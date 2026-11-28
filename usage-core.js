@@ -41,9 +41,6 @@ faust|53930|浮士德||ファウスト|Faust
 screw|57484|螺丝在拧紧|碧廬冤孽|ねじの回転|The Turn of the Screw
 aesop|60707|伊索寓言||イソップ寓話|Aesop's Fables
 peter|63821|彼得·潘|小飛俠彼得潘|ピーター・パン|Peter Pan
-gatsby|65763|了不起的盖茨比|大亨小傳|グレート・ギャツビー|The Great Gatsby
-prince|66670|君主论|君王論|君主論|The Prince
-invisible|68163|隐形人|隱形人|透明人間|The Invisible Man
 andersen|73931|安徒生童话|安徒生童話|アンデルセン童話集|Andersen's Fairy Tales
 worlds|80168|世界大战|世界大戰|宇宙戦争|The War of the Worlds
 beyond|89836|善恶的彼岸|善惡的彼岸|善悪の彼岸|Beyond Good and Evil
