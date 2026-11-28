@@ -101,7 +101,7 @@ namespace AgyClaudeStyle.Installer
         }
 
         /// <summary>
-        /// 规范化目录路径，保留盘符根路径末尾斜杠（例如 C:\ 不会被截断为 C:）。
+        /// directorypath, path(C:\ C:)。
         /// </summary>
         public static string NormalizeDirPath(string path)
         {
@@ -252,7 +252,7 @@ namespace AgyClaudeStyle.Installer
         }
 
         /// <summary>
-        /// 判断路径是否为驱动器根目录、用户主目录或系统关键目录等危险根路径。
+        /// pathdirectory、userdirectorydirectorypath。
         /// </summary>
         public static bool IsDangerousRootPath(string dirPath)
         {
@@ -696,7 +696,7 @@ namespace AgyClaudeStyle.Installer
 
         private static void PurgeUserPluginData(string pluginDir)
         {
-            // 绝对红线：严禁触碰 conversations_archive、Antigravity-Spark、prism-knowledge-space
+            // :  conversations_archive、Antigravity-Spark、prism-knowledge-space
             string hostCfgDir = CdpHelper.ResolveHostGeminiConfigDir(pluginDir);
             if (!string.IsNullOrEmpty(hostCfgDir) && Directory.Exists(hostCfgDir) && !IsReparsePoint(hostCfgDir))
             {
@@ -901,7 +901,7 @@ namespace AgyClaudeStyle.Installer
                 catch { }
             }
 
-            // 额外清理命令行精确指向当前 pluginDir 入口脚本的残留孤儿 daemon（组合完整路径匹配 + 宿主主进程强门禁，绝不误杀宿主主窗口或其他插件）
+            // clean pluginDir daemon(path + host, hostmain windowplugins)
             try
             {
                 string normPlugin = NormalizeDirPath(pluginDir).Replace('\\', '/').TrimEnd('/').ToLowerInvariant();
@@ -1521,7 +1521,7 @@ namespace AgyClaudeStyle.Installer
                         }
                         if (!File.Exists(destPath))
                         {
-                            // 全新文件以 CreateNew 一次原子落盘，避免先写 .tmp 再改名触发实时防护双重扫描与抢锁重试
+                            // file CreateNew atomic disk write,  .tmp scanretry
                             using (FileStream directStream = new FileStream(destPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                             {
                                 directStream.Write(payloadBytes, 0, payloadBytes.Length);
@@ -1563,7 +1563,7 @@ namespace AgyClaudeStyle.Installer
                             }
                             if (isExe)
                             {
-                                // Windows 允许对运行中/杀软扫描中的 PE 可执行映像重命名为 .old，再将新版 exe 原子移入；二阶段失败尽力回滚原 PE
+                                // Windows running/scan PE executerename .old,  exe ；failure PE
                                 string staleOld = destPath + ".old." + pid + "." + seq + "." + attempt;
                                 bool movedToOld = false;
                                 try
@@ -1597,7 +1597,7 @@ namespace AgyClaudeStyle.Installer
                             }
                             else
                             {
-                                // 非可执行文件（如 main.mjs/cdp.js）若正被宿主 Sidecar 共享只读打开，回退写入前复检重解析点再使用 FileShare.ReadWrite 覆盖内容
+                                // executefile(main.mjs/cdp.js)host Sidecar , writeparse FileShare.ReadWrite overwrite
                                 uint fallbackTag;
                                 if (IsReparsePoint(destPath, out fallbackTag))
                                 {
@@ -2779,7 +2779,7 @@ namespace AgyClaudeStyle.Installer
                 }
             }
 
-            // 跨盘符降级：移至同卷父目录隐藏临时文件，确保普通用户权限下也能立即同步删净安装目录
+            // fallback: directoryfile, usersyncinstalldirectory
             string parentDir = Path.GetDirectoryName(safeInstallDir.TrimEnd('\\', '/'));
             if (!string.IsNullOrEmpty(parentDir) && Directory.Exists(parentDir) && !IsReparsePoint(parentDir))
             {
@@ -2871,7 +2871,7 @@ namespace AgyClaudeStyle.Installer
             string installPrefix = safeInstallDir.TrimEnd('\\', '/') + "\\";
             if (!selfFull.StartsWith(installPrefix, StringComparison.OrdinalIgnoreCase)) return;
 
-            // 纯原生无子进程清理：先切离安装目录并把运行中的自身同卷移至临时文件，再立即同步删空安装目录（零脚本宿主）
+            // clean: installdirectoryrunningfile, syncinstalldirectory(host)
             string tempDir = Path.GetTempPath();
             try
             {
@@ -2933,7 +2933,7 @@ namespace AgyClaudeStyle.Installer
                 return;
             }
 
-            // 极端只读跨卷兜底：标记系统重启清理，绝不派生脚本或命令行子进程
+            // fallback: clean,
             try
             {
                 MoveFileExW(selfFull, null, MOVEFILE_DELAY_UNTIL_REBOOT);

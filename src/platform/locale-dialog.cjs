@@ -1,11 +1,11 @@
-// 系统 UI 语言探测、跨平台温和重开提示弹窗与重启顺序状态机（无反向依赖）
+// UI probe、relaunchnoticestate machine
 'use strict';
 
 const { execFile, execFileSync } = require('child_process');
 const { IS_WIN } = require('../utils/fs-safe.cjs');
 const { CDP_OPT_IN_SWITCH } = require('./shortcut-flags.cjs');
 
-// Windows 桌面弹窗交由原生 C# 图形安装器/Watcher 处理，Node 侧不再派生 PowerShell MessageBox
+// Windows C# install/Watcher , Node PowerShell MessageBox
 const MAC_DIALOG_APPLESCRIPT = [
   'on run argv',
   '  set msgText to item 1 of argv',
@@ -145,7 +145,7 @@ function createLocaleDialog() {
     const env = opts.env || process.env;
     return new Promise((resolve) => {
       if (effectivePlatform === 'win32') {
-        // Windows 图形弹窗统一交由原生 C# 安装器/Watcher 处理，Node 侧仅输出清晰 CLI 提示并返回 false（零 PowerShell 弹窗）
+        // Windows C# install/Watcher , Node CLI notice false(PowerShell)
         const notice = {
           title: copy.title,
           body: copy.body,
@@ -240,7 +240,7 @@ function createLocaleDialog() {
     });
   }
 
-  // 纯异步顺序控制模型：温和请求退出 -> 轮询确认单实例锁完全释放 -> 带 --remote-debugging-port=0 拉起（供单测与脱离微进程复用）
+  // models: exit -> confirm -> --remote-debugging-port=0
   async function executeHostRelaunchSequence(task, hooks = {}) {
     const pid = Number(task && task.hostPid);
     const exePath = String((task && task.exePath) || '').trim();

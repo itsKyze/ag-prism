@@ -1,4 +1,4 @@
-// 会话正文与代码自定义字体引擎（Issue #98）：严格防 CSS 注入消毒、受管 <style> 隔离、可选按需本机字体读取
+// sessioncustom font(Issue #98):  CSS inject、 <style> 、read
 (function (root, factory) {
   const api = factory(root);
   if (root) root.__agPrismFontCustomizer = api;
@@ -33,10 +33,10 @@
       "'HarmonyOS Sans SC', 'HarmonyOS Sans', 'MiSans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif",
   });
 
-  // 危险字符与 CSS 注入关键字拦截表（在去引号前对每段做前置否决）
+  // CSS injectintercept
   const DANGEROUS_TOKEN_RE =
     /[;{}()\\<>`$\r\n\0\x01-\x1f\x7f]|url\s*\(|expression\s*\(|@import|@charset|@font-face|@media|@layer|javascript:|data:/i;
-  // 严格安全字符白名单：Unicode 字母（含拉丁/CJK/假名/韩文等）、数字、空格、-、_、.
+  // : Unicode (/CJK//)、、、-、_、.
   const SAFE_FAMILY_NAME_RE = /^[\p{L}\p{N} ._-]+$/u;
   const RESERVED_CSS_KEYWORDS = new Set([
     'inherit', 'initial', 'unset', 'revert', 'revert-layer', 'default', 'none', 'auto',
@@ -62,7 +62,7 @@
         continue;
       }
 
-      // 去除首尾包裹引号（单引号或双引号），但不允许内部残留引号
+      // ,
       let unwrapped = trimmedRaw;
       while (
         unwrapped.length >= 2 &&
@@ -127,7 +127,7 @@
 
     const rules = [];
     if (chatStack) {
-      // 精准作用域：会话消息正文与输入框，绝不污染图标字体（codicon/SVG）且保护代码块
+      // : session, (codicon/SVG)
       rules.push(
         `html[data-ag-cs-style] :is([data-testid="conversation-view"],[data-testid="planner-response-text"],[data-testid="agent-response"],[data-testid="user-message"],[data-testid="message-content"],[data-testid="artifact-view"],.ag-prism-thought-body,.ag-prism-thought-overlay,[data-testid="agent-input-box"] :is([data-lexical-editor="true"],[contenteditable="true"],textarea,input)){--font-sans:${chatStack};font-family:${chatStack} !important;}`
       );
@@ -142,7 +142,7 @@
       );
     }
     if (codeStack) {
-      // 代码自定义字体：与既有 codeLigatures 开关（--_fvl / --_ffs）100% 兼容协同
+      // custom font:  codeLigatures (--_fvl / --_ffs)100%
       rules.push(
         `html[data-ag-cs-style][data-ag-cs-code-font="custom"]{--ag-cs-mono-stack:${codeStack};--font-mono:${codeStack} !important;--editor-font-family:${codeStack} !important;}`
       );
@@ -197,7 +197,7 @@
     return { active: true, css };
   }
 
-  // 仅在用户主动点击设置面板按钮时触发，绝不自动调用 window.queryLocalFonts()
+  // usersettings panel,  window.queryLocalFonts
   async function listLocalFontFamilies(winOverride) {
     const win = winOverride || (typeof window !== 'undefined' ? window : G);
     if (!win || typeof win.queryLocalFonts !== 'function') {

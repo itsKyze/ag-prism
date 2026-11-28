@@ -1416,7 +1416,7 @@ for (const ov of cands) {
 if (!ha(ov, 'data-hover-card-popup') && !seenOverlays.has(ov) && !bus?.isSkipped?.(ov)) freshNew.push(ov);
 }
 if (freshNew.length === 0) return [];
-// 仅在真有新浮层弹出时才懒测距点击源，消除普通正文点击时的同步回流
+// Lazily measure click source only when a new overlay appears, eliminating layout reflow
 const trig = resolveTriggerOriginCoords(heroState.lastTriggerOrigin);
 const out = [];
 for (const ov of freshNew) out.push({ ov, rect: trig ? rectOf(ov) : null });

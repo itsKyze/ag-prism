@@ -1,4 +1,4 @@
-// Obsidian Prism 受限只读行内 Diff 服务（Git 子进程安全隔离、LRU 缓存与信号量并发控制，Tier 1）
+// Obsidian Prism Diff (Git 、LRU cache, Tier 1)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -280,7 +280,7 @@ function findGitRootFast(startDir, { noCache = false } = {}) {
       return { status: 'invalid' };
     }
 
-    // 严格 Fail-Closed：.git 为符号链接或非常规文件/目录时一律立即拒绝
+    // Fail-Closed: .git file/directory
     if (gst.isSymbolicLink()) return { status: 'invalid' };
 
     let realCur;
@@ -562,7 +562,7 @@ function projectInlineDiffEntry(rawEntry, { maxDiffLines, maxSnapshotLines, maxL
   };
 }
 
-// 受限只读行内 Diff 读取器：严防 UNC/NT 设备路径/路径穿越/符号链接逃逸/敏感凭据读取、非 Git 越界读取与 Shell 注入
+// Diff read:  UNC/NT path/path//read、 Git read Shell inject
 export async function readSafeInlineDiff(rawUri, opts = {}) {
   const expand = opts?.expand === true;
   const defaultDiffLines = expand ? INLINE_DIFF_EXPAND_MAX_DIFF_LINES : INLINE_DIFF_MAX_DIFF_LINES;
@@ -644,7 +644,7 @@ export async function readSafeInlineDiff(rawUri, opts = {}) {
       return { ok: false, reason: 'outside_git_repo', error: 'outside_git_repo' };
     }
   } else {
-    // 已通过全部路径规范化、敏感路径、UNC/ADS 与非符号链接校验的纯非 Git 文件：降级为受控只读快照
+    // path、path、UNC/ADS validation Git file: fallback
     isNonGit = true;
   }
 

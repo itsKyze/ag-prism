@@ -28,7 +28,7 @@
   const SETTINGS_FALLBACK_CSS =
     '.ag-cs-settings-fold-body:not(.is-open),.ag-cs-settings-group[hidden]{display:none!important}';
 
-  // Ch9 设置面板专属样式（按需注入）
+  // Ch9 Settings panel exclusive styles (injected on-demand)
   const SETTINGS_CH9_CSS = (() => {
     const S = 'html[data-ag-cs-style] #ag-cs-settings-sec';
     const L1 = 'html[data-ag-cs-style][data-ag-cs-theme="light"] #ag-cs-settings-sec';
@@ -255,7 +255,7 @@
     return 'r:' + parts.join(',') + (minis ? '+m' : '');
   };
 
-  // 16x10 像素精灵兜底引擎
+  // 16x10 pixel sprite fallback engine
   const FALLBACK_MASCOT_ART = (() => {
     const decPal = (s, base) => {
       const o = base ? { ...base } : {};
@@ -420,7 +420,7 @@
     if (n) h.replaceChildren ? h.replaceChildren(n) : (h.removeChild && (() => { let c; while ((c = h.firstChild || h.children?.[0])) h.removeChild(c); })(), h.appendChild?.(n));
   };
 
-  // 3D 视差选角子面板（按需渲染，关闭即回收显存）
+  // 3D parallax mascot sub-panel (rendered on-demand, freed on close)
   const STAGE_SLOTS = O.freeze([
     { key: 'c', toggleId: 'c', kind: 'clawd', cx: 72, i18nKey: 'mascotSpeciesCrab', fb: 'Claude Crab', hex: '#d97757', rayA: '249,115,22', rayB: '251,146,60', cheerPose: 'happy', cheerSym: 'spark' },
     { key: 'k', toggleId: 'k', kind: 'cat', cx: 196, i18nKey: 'mascotSpeciesCat', fb: 'Gemini Cat', hex: '#947fd6', rayA: '139,92,246', rayB: '56,189,248', cheerPose: 'happy', cheerSym: 'heart' },
@@ -479,7 +479,7 @@
       });
     }
 
-    // 1. 顶栏
+    // 1. Top bar
     const hdr = mk('div');
     sa(hdr, 'data-ag-stage-header', '1');
     if (hdr.style) O.assign(hdr.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' });
@@ -539,7 +539,7 @@
     sa(hintEl, 'data-ag-stage-hint', '1');
     if (hintEl.style) O.assign(hintEl.style, { fontSize: '11.5px', opacity: '0.72', lineHeight: '1.4' });
 
-    // 2. 16:9 电影画幅 HD-2D 微缩酒馆舞台容器
+    // 2. 16:9 cinematic HD-2D tavern stage container
     const stageFrame = mk('div');
     sa(stageFrame, 'data-ag-stage-frame', '1');
     if (stageFrame.style) {
@@ -577,7 +577,7 @@
     let canvas = createStageCanvas();
     ap(stageFrame, canvas);
 
-    // 3. 5 站位名牌开关
+    // 3. 5-slot nameplate toggles
     const dockGrid = mk('div');
     sa(dockGrid, 'data-ag-stage-dock', '1');
     if (dockGrid.style) {
@@ -588,7 +588,7 @@
       });
     }
 
-    // 4. 快捷预设胶囊
+    // 4. Preset shortcut chips
     const presetRow = mk('div');
     sa(presetRow, 'data-ag-stage-presets', '1');
     if (presetRow.style) {
@@ -604,7 +604,7 @@
 
     ap(view, hdr, hintEl, stageFrame, dockGrid, presetRow);
 
-    // 舞台状态
+    // Stage state
     let isOpen = false;
     let disposed = false;
     let rafId = 0;
@@ -692,7 +692,7 @@
       applyRosterChange(next, ev);
     };
 
-    // 5 站位开关按钮
+    // 5-slot toggle buttons
     STAGE_SLOTS.forEach((sl, idx) => {
       const btn = mk('button', BTN);
       btn.type = 'button';
@@ -769,7 +769,7 @@
       ap(dockGrid, btn);
     });
 
-    // 底部 4 枚快捷预设胶囊
+    // Bottom 4 preset shortcut chips
     const STAGE_PRESETS = [['crab', 'mascotStagePresetDual', 'Classic Dual'], ['quad', 'mascotStagePresetQuad', 'All Four'], ['quad-minis', 'optMascotQuadMinis', 'Quad + Crabs'], ['off', 'mascotStagePresetOff', 'All Resting']];
     for (const [val, i18nKey, fb] of STAGE_PRESETS) {
       const pb = mk('button', BTN); pb.type = 'button'; sa(pb, 'data-ag-stage-preset', val);
@@ -778,7 +778,7 @@
       presetBtns.push({ btn: pb, val, i18nKey, fb }); ap(presetRow, pb);
     }
 
-    // 同步舞台文案与开关态
+    // Sync stage text and toggle states
     const syncStageControls = () => {
       const l = getLang(), u = uiText(l) || {}, r = readRoster(), encoded = encodeMascotSpec(r), total = r.c + r.k + r.d + r.w;
       sa(view, 'data-mascot-val', encoded);
@@ -830,7 +830,7 @@
       }
     };
 
-    // Canvas 坐标映射（250ms 矩形缓存，避免 pointermove 强制回流）
+    // Canvas coordinate mapping (250ms rect cache to avoid pointermove reflow)
     let cRect = null, cRectAt = 0;
     const clrRect = () => { cRect = null; cRectAt = 0; };
     const getRect = () => {
@@ -933,7 +933,7 @@
       return null;
     };
 
-    // HD-2D 像素剧场渲染管线
+    // HD-2D pixel theater rendering pipeline
     const ensureCanvasBacking = () => {
       const dpr = Math.min((win?.devicePixelRatio) || 1, 1.5);
       const tw = Math.round(STAGE_W * dpr);
@@ -963,7 +963,7 @@
       const art = resolveMascotArt();
       lastArtSource = art?.source || 'unknown';
 
-      // 1. 统一推进 5 槽位聚光灯插值、欢呼/告别/涟漪与姿态状态
+      // 1. Advance spotlight interpolation, cheer/farewell/ripples, and pose states
       const smoothK = Math.min(1, dt / 110);
       const slotInfos = [];
       for (let i = 0; i < STAGE_SLOTS.length; i++) {
@@ -1008,7 +1008,7 @@
         });
       }
 
-      // 2. 优先走 WebGL2 HD-2D 3D 视差像素舞台引擎
+      // 2. Prefer WebGL2 HD-2D 3D parallax pixel stage engine
       const glInst = ensureWebglStage();
       if (glInst && !glInst.isContextLost()) {
         const ok = glInst.render(now, { dt, light, reducedMotion: reduced, art, tickIdx, slotInfos });
@@ -1020,7 +1020,7 @@
         return;
       }
 
-      // 3. 2.5D 降级引擎
+      // 3. 2.5D fallback engine
       renderBackend = 'canvas2d';
       const dpr = ensureCanvasBacking();
       const ctx = canvas.getContext?.('2d');
@@ -1036,7 +1036,7 @@
 
       const parX = reduced || !ptrInside ? 0 : Math.round(ptrNormX * 8);
 
-      // 3a) HD-2D 黑曜石星夜酒馆后墙（拱窗星月 + 书架 + 壁炉微光）
+      // 3a) HD-2D obsidian night tavern backwall (arched windows, bookshelf, fireplace glow)
       if (hasGrad) {
         const bg = ctx.createLinearGradient(0, 0, 0, 248);
         if (light) {
@@ -1054,7 +1054,7 @@
       }
       ctx.fillRect(0, 0, STAGE_W, 248);
 
-      // 石砖纹理 + 哥特拱窗星月
+      // Stone tile texture + gothic arched window moon & stars
       ctx.fillStyle = light ? 'rgba(138,108,72,0.06)' : 'rgba(255,255,255,0.025)';
       for (let y = 32; y < 238; y += 20) ctx.fillRect(0, y, STAGE_W, 1);
       for (const wx of [146, 494]) {
@@ -1069,7 +1069,7 @@
         ctx.fillRect(x0 - 16, 108, 3, 3);
       }
 
-      // 居中暖光壁炉
+      // Centered warm fireplace
       const hx = 320 + Math.round(parX * 0.5);
       ctx.fillStyle = light ? '#a58d70' : '#2e3246';
       ctx.fillRect(hx - 40, 152, 80, 96);
@@ -1080,7 +1080,7 @@
       ctx.fillStyle = '#ffbc42';
       ctx.fillRect(hx - 10, 200 + (tickIdx % 2) * 3, 20, 34);
 
-      // 散景暖光点
+      // Bokeh warm light particles
       const bokeh = [[52, 72, 16], [164, 54, 12], [274, 82, 18], [392, 60, 14], [510, 74, 16], [596, 56, 12]];
       for (let i = 0; i < bokeh.length; i++) {
         const [bx, by, br] = bokeh[i];
@@ -1094,13 +1094,13 @@
         }
       }
 
-      // 顶部木石横梁
+      // Top timber & stone beams
       ctx.fillStyle = light ? '#8c6d4f' : '#0f1320';
       ctx.fillRect(0, 0, STAGE_W, 14);
       ctx.fillStyle = light ? '#b08e68' : '#232c44';
       ctx.fillRect(0, 14, STAGE_W, 3);
 
-      // 3b) 透视拼花木石舞台地板 + 阶梯台沿厚度
+      // 3b) Perspective parquet wood-stone stage floor + step edges
       if (hasGrad) {
         const fl = ctx.createLinearGradient(0, 244, 0, 330);
         if (light) {
@@ -1134,7 +1134,7 @@
         ctx.restore();
       }
 
-      // 立体舞台前缘与台阶深影
+      // 3D stage front edge and deep step shadow
       ctx.fillStyle = light ? '#b59971' : '#322b3e';
       ctx.fillRect(0, 328, STAGE_W, 4);
       ctx.fillStyle = light ? '#8d704c' : '#120f18';
@@ -1142,7 +1142,7 @@
       ctx.fillStyle = light ? 'rgba(72,52,32,0.22)' : 'rgba(0,0,0,0.55)';
       ctx.fillRect(0, 348, STAGE_W, 12);
 
-      // 第 5 站位（右侧抬高苔藓迷你蟹专属双层石台）
+      // Slot 5 (right elevated mossy mini-crab dual-tier stone pedestal)
       const mPlatX = 502;
       const mPlatW = 126;
       const mPlatY = 232;
@@ -1159,7 +1159,7 @@
       ctx.fillStyle = light ? '#9d7f57' : '#181421';
       ctx.fillRect(mPlatX - 12, mPlatY + 70, 12, 6);
 
-      // 3c) 逐站位绘制地板光环、主角精灵与聚光灯
+      // 3c) Draw floor halos, character sprites, and spotlights per slot
       for (let i = 0; i < slotInfos.length; i++) {
         const info = slotInfos[i];
         const { sl, st, cnt, isHov, cheering, farewell, pose, sym, jumpPx, breath, blink, clipTick } = info;
@@ -1217,7 +1217,7 @@
         }
         ctx.restore();
 
-        // 体积感丁达尔聚光灯 + 上升星尘
+        // Volumetric Tyndall spotlights + rising stardust
         if (st.light > 0.03 && hasPoly) {
           ctx.save();
           if (!light) ctx.globalCompositeOperation = 'lighter';
@@ -1280,7 +1280,7 @@
         }
       }
 
-      // 3d) 电影级暗角 (Vignette)
+      // 3d) Cinematic vignette
       if (hasRad) {
         const vig = ctx.createRadialGradient(STAGE_W / 2, STAGE_H * 0.52, STAGE_W * 0.28, STAGE_W / 2, STAGE_H * 0.52, STAGE_W * 0.64);
         vig.addColorStop(0, 'rgba(0,0,0,0)');
@@ -1594,7 +1594,7 @@
     'See LICENSE, NOTICE, and CITATION.cff in the repository.',
   ].join('\n');
 
-  // Channel 9 内置 8 语种存储明细与归档工作台文案（0 B 进 Ch1，完整 8 语、无废弃 yue、未知语种回退 en）
+  // Channel 9 storage breakdown & archive workbench copy
   const STORAGE_WB_UI = O.freeze({
     'zh-CN': O.freeze({
       summary: '存储明细与无损归档工作台',
@@ -2500,7 +2500,7 @@
                 if (ev && typeof ev === 'object' && handledGroupClicks) handledGroupClicks.add(ev);
                 const prevBtn = Array.from(group.children).find((s) => s.tagName === 'BUTTON' && (ga(s, 'aria-pressed') === 'true' || s.hasAttribute('data-pressed')));
                 if (prevBtn === b && matchBtn(r.key, valJson, effVal(r.key, getLang()))) return;
-                // Read-then-Write: 在任何 DOM 写入与 saveSetting 之前仅读取当前行的 prevBtn 与 b，其余 29 行 0 次回流！
+                // Read-then-Write: Read prevBtn and b before DOM write & saveSetting; zero reflow!
                 const needGlide = !isSwitch && !!(prevBtn && prevBtn !== b && typeof runSettingsGroupGlide === 'function');
                 const prevRect = needGlide ? rc(prevBtn) : null;
                 const nextRect = needGlide ? rc(b) : null;
@@ -2874,7 +2874,7 @@
             ap(mkEl('div', 'ag-cs-thought-actions'), ap(mkEl('div', 'ag-cs-thought-btn-group'), restoreCancel, restoreScriptBtn, restoreConfirmOk))
           );
 
-          // 存储明细与归档工作台抽屉
+          // Storage breakdown & archive workbench drawer
           const stWb = mkEl('details', 'ag-cs-thought-cfg-box');
           sa(stWb, 'data-ag-cs-storage-wb', '1');
           const stSum = mkEl('summary', '', wbInitUi.summary), stPre = mkEl('pre', 'ag-cs-license-pre', ''); sa(stPre, 'data-ag-cs-storage-detail', '1');
@@ -3070,7 +3070,7 @@
               try { saveSetting('autoArchiveOnExit', enabled); } catch {}
               return;
             }
-            // 无 CDP setting 绑定（纯内存状态/单测环境）时同步本地状态；真运行态仅走 storage-auto-exit 单路写盘与广播
+            // Sync local state when CDP setting binding absent; runtime uses storage-auto-exit
             if (!hasSettingBinding) {
               try { saveSetting('autoArchiveOnExit', enabled); } catch {}
             }

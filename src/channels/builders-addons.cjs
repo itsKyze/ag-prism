@@ -1,4 +1,4 @@
-// 扩展功能独立通道构建器：通道 5（思维链转译）、通道 9（设置面板与全量词典）、通道 10（双桌宠）、通道 11（Prompt Suggester）
+// extensionsstandalone channelbuilder: channel 5(thought chain)、channel 9(settings paneldictionary)、channel 10(dual mascot)、channel 11(Prompt Suggester)
 'use strict';
 
 const fs = require('fs');
@@ -76,7 +76,7 @@ function createAddonChannelBuilders({ rootDir, readConfig, bundleCache }) {
     });
   }
 
-  // 第五通道独立注入（思维链实时转译 + AI 渠道工作台 UI）：默认 off 态 0 B Fail-Closed，支持零刷新热插拔与无损卸载
+  // channelstandalone injection(thought chainlive translation + AI workbench UI):  off 0 B Fail-Closed, refreshhot-pluggablelossless teardown
   function buildThoughtExpression(config = null, opts = null) {
     const cfg = config && typeof config === 'object' ? reconcileConfigAliases(config) : readConfig();
     if (!shouldEnableThought(cfg)) {
@@ -269,7 +269,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     });
   }
 
-  // 第九通道：设置面板 + 全量 8 语言词典 + 3D 视差黑曜石星辰酒馆 WebGL2 选角舞台按需独立注入
+  // channel: settings panel + 8 dictionary + 3D WebGL2 standalone injection
   function buildSettingsChannelExpression(config = null, opts = null) {
     let resolvedOpts = opts;
     if (config && typeof config === 'object' && ('cachePath' in config || 'noDiskCache' in config || 'deferCacheWrite' in config) && !resolvedOpts) {
@@ -376,7 +376,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     });
   }
 
-  // 第十通道：双桌宠（mascot-hop-transition.js + dual-mascot-rig.js）配置门控独立注入（mascot === 'off' 时 0 B）
+  // channel: dual mascot(mascot-hop-transition.js + dual-mascot-rig.js)configstandalone injection(mascot === 'off' 0 B)
   function buildMascotChannelExpression(config = null, opts = null) {
     const cfg = config && typeof config === 'object' ? reconcileConfigAliases(config) : readConfig();
     if (!shouldEnableMascot(cfg)) {
@@ -477,7 +477,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     });
   }
 
-  // 第十一通道独立注入（对话续写幽灵补全 + 8 语种 Beta 设置卡片）
+  // channelstandalone injection(conversation + 8 Beta)
   function buildSuggesterExpression(config = null, opts = null) {
     let resolvedOpts = opts;
     if (

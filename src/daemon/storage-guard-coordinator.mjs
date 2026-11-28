@@ -1,4 +1,4 @@
-// Obsidian Prism 存储守卫协调引擎（还原、弹窗、退出自动归档、GoMemLimit、Addons 与卸载，Tier 1，无原型 Mixin）
+// Obsidian Prism (、、exitarchive、GoMemLimit、Addons uninstall, Tier 1,  Mixin)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

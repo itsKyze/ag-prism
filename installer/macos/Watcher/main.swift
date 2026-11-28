@@ -298,7 +298,7 @@ final class WatcherApp {
         var attaching: Set<String> = []
         var lastDirStamp: [String: String] = [:]
 
-        // 懒加载兜底脚本：仅在确认原生 Daemon 离线、由 Watcher 接管时才读取拼接
+        // fallback: confirm Daemon 、 Watcher read
         let ensureFallbackScriptsLoaded: () -> Void = {
             stateLock.lock()
             if fallbackScriptsLoaded { stateLock.unlock(); return }
@@ -731,7 +731,7 @@ final class WatcherApp {
                         if CdpHelper.ensureNativeDaemonRunning(pluginDir: pluginDir, cdpPort: activeLivePort, log: { msg in
                             self.log("[+] \(msg)")
                         }) {
-                            // 1.5s 避让窗口等待原生 Daemon 落锁接管，防未压缩 codeHash 抢注引发二次全量重注
+                            // 1.5s Daemon ,  codeHash
                             for _ in 0..<10 where !isExiting() {
                                 if CdpHelper.isNativeDaemonAlive(pluginDir: pluginDir) { break }
                                 _ = exitSem.wait(timeout: .now() + .milliseconds(150))
@@ -771,7 +771,7 @@ final class WatcherApp {
                 ))
             }
 
-            // DispatchSource 已监听目录变更；仅在 dirSource 不可用且进入兜底态时才降级扫描
+            // DispatchSource directorychange； dirSource fallbackfallbackscan
             if dirSource == nil && fallbackScriptsLoaded {
                 reloadQueue.sync { performReload(nil) }
             }
@@ -1016,7 +1016,7 @@ final class WatcherApp {
             }
             return parsedRows == 0
         } catch {
-            // 进程查询失败一律 fail-closed，绝不冒险移动文件
+            // failure fail-closed, movefile
             return true
         }
     }
@@ -1236,7 +1236,7 @@ final class WatcherApp {
     }
 
     private func stateObjMatchesCurrentHost(_ obj: [String: JsonValue], pid: Int32, startTimeMs: Int64, hostVersion: String) -> Bool {
-        // 跨版本更新自动复位：若宿主版本发生变化，旧版本的“稍后”决定不再静音新版本
+        // update: host, “”
         let savedVersion = (obj["hostVersion"]?.stringValue ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         if !hostVersion.isEmpty && !savedVersion.isEmpty && savedVersion != hostVersion {
             return false
@@ -1335,7 +1335,7 @@ final class WatcherApp {
                 matched = true
                 rememberPromptedInMemory(pid: bare.pid, startTimeMs: bare.startTimeMs, hostVersion: hostVersion)
             } else {
-                // 新进程 PID 或新版本出现时自动复位旧的跳过记录，防止旧“稍后”永久静音
+                // PID skip, “”
                 try? fm.removeItem(atPath: statePath)
                 if !resetLogged {
                     resetLogged = true
@@ -1352,7 +1352,7 @@ final class WatcherApp {
 
     private func recordPromptedForHostWithVersion(bare: BareHostAppInfo, hostVersion: String, decision: String) {
         guard bare.pid > 0 else { return }
-        // 先记入进程内 Set<String> 兜底，即使磁盘只读/满或写盘失败也绝不每 2s 无限弹窗
+        // Set<String> fallback, /failure 2s
         rememberPromptedInMemory(pid: bare.pid, startTimeMs: bare.startTimeMs, hostVersion: hostVersion)
         let hostKey = makePromptHostKey(pid: bare.pid, startTimeMs: bare.startTimeMs, hostVersion: hostVersion)
         let nowMs = Int64(Date().timeIntervalSince1970 * 1000.0)
@@ -1374,7 +1374,7 @@ final class WatcherApp {
             do {
                 try fm.createDirectory(atPath: dir, withIntermediateDirectories: true, attributes: nil)
                 try payload.write(toFile: tmpPath, atomically: true, encoding: .utf8)
-                // 写盘前无条件移除旧路径（含 lstat 存在但目标失效的悬空软链，避免 fileExists 为 false 导致 moveItem 报 EEXIST）
+                // path(lstat ,  fileExists false moveItem EEXIST)
                 removePathIncludingDanglingSymlink(statePath)
                 try? fm.removeItem(atPath: statePath)
                 #if canImport(Darwin)

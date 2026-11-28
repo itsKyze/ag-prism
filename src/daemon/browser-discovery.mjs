@@ -1,4 +1,4 @@
-// Obsidian Prism Browser 级 CDP 目标发现与防 25Hz 抖动过滤辅助（Tier 2，无原型 Mixin，由 SessionRegistry 组合调用）
+// Obsidian Prism Browser CDP 25Hz (Tier 2,  Mixin,  SessionRegistry)
 import { extractScopeKeyFromTitle, extractScopeKeyFromUri } from './telemetry-scope.mjs';
 import { evaluateTargetInfoChange, isSameSpaDocumentRoute } from './session-fsm.mjs';
 

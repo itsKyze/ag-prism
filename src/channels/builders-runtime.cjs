@@ -1,5 +1,5 @@
-// 下沉运行期独立通道构建器：通道 13（Telemetry 遥测状态栏与实体试管）、通道 14（Effort Slider 推理档位滑条）、
-// 通道 15（Workbench Enhancer 工作台深度增强）、通道 16（Context Menu /btw 右键菜单）
+// standalone channelbuilder: channel 13(Telemetry telemetry)、channel 14(Effort Slider reasoning effort)、
+// channel 15(Workbench Enhancer workbench)、channel 16(Context Menu /btw context menu)
 'use strict';
 
 const fs = require('fs');

@@ -1,4 +1,4 @@
-// 视觉与工作台独立通道构建器：通道 7（背景壁纸）、通道 8（元素周期表 3D 模型选择器）、通道 12（Studio 首页仪表盘）
+// workbenchstandalone channelbuilder: channel 7(background wallpaper)、channel 8(periodic table 3D model selector)、channel 12(Studio)
 'use strict';
 
 const fs = require('fs');
@@ -59,7 +59,7 @@ function createStudioChannelBuilders({ rootDir, readConfig, bundleCache }) {
     });
   }
 
-  // 第七通道独立注入（本地静态/动态背景壁纸引擎 + 5 语种设置卡片）：完全独立于 Channel 1，缺文件时安全返回 ''，支持 codeHash 幂等复用与零泄漏热卸载
+  // channelstandalone injection(/background wallpaper + 5):  Channel 1, file '',  codeHash idempotentuninstall
   function buildWallpaperExpression(config = null, opts = null) {
     let minClient = '';
     let minSettingsUi = '';
@@ -194,7 +194,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     return cfg.periodicModelPicker !== 'off' && cfg.periodicModelPicker !== false;
   }
 
-  // 纯数据表模块（非热渲染循环）保留属性键池化，给 Ch8 820 KB 预算留足充裕安全余量，其余 6 个热交互/渲染模块恢复原生 V8 .prop IC
+  // ,  Ch8 820 KB ,  6 /restore V8 .prop IC
   const PERIODIC_PICKER_DATA_ONLY_MODULES = new Set(['pbr-grain-assets.js', 'model-catalog.js']);
 
   function readCompiledPeriodicPickerStubAssets(opts = null) {
@@ -234,7 +234,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     });
   }
 
-  // 第八通道首帧轻触发桩（<2 KB）：监听 [data-testid="model-selector-trigger"] hover 预热与 pointerdown，经控制信道按需拉取完整 8 模块包；off 态连桩也不注入
+  // channel(<2 KB):  [data-testid="model-selector-trigger"] hover pointerdown,  8 ；off inject
   function buildPeriodicPickerStubExpression(config = null, opts = null) {
     const cfg = config && typeof config === 'object' ? reconcileConfigAliases(config) : readConfig();
     if (!shouldEnablePeriodicPicker(cfg)) {
@@ -383,7 +383,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     });
   }
 
-  // 第八通道完整包按需注入（元素周期表 3D 模型选择器 8 模块）：绝不打入静态主包，加载后自动接管轻桩与挂起打开状态并 100% 对称卸载
+  // channelinject on-demand(periodic table 3D model selector 8): ,  100% uninstall
   function buildPeriodicPickerExpression(config = null, opts = null) {
     const cfg = config && typeof config === 'object' ? reconcileConfigAliases(config) : readConfig();
     if (!shouldEnablePeriodicPicker(cfg)) {
@@ -437,7 +437,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
           inst.open(pending.trigger || undefined);
           return;
         }
-        // 拉包快于 260ms 且用户仍按住不放：补齐剩余长按时长，中途松手则静默取消防短按误弹
+        // 260ms user: , cancel
         if (typeof setTimeout === 'function' && typeof document.addEventListener === 'function') {
           let done = false;
           const cleanup = () => {
@@ -563,7 +563,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     });
   }
 
-  // 第十二通道独立注入（Studio 首页用量仪表盘与缓存控制器）：完全独立于 Channel 1，接入磁盘缓存，支持幂等复用、热替换旧实例与零泄漏卸载
+  // channelstandalone injection(Studio usagecache):  Channel 1, cache, idempotent、uninstall
   function buildHomeStudioChannelExpression(config = null, opts = null) {
     let resolvedCfg = config;
     let resolvedOpts = opts;

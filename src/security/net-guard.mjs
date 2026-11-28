@@ -1,4 +1,4 @@
-// 出网 SSRF / DNS Rebinding 防护与防符号链接独占原子落盘工具（L3 安全底座）
+// egress SSRF / DNS Rebinding anti-symlinkatomic disk write(L3)
 import crypto from 'node:crypto';
 import dns from 'node:dns';
 import fs from 'node:fs';
@@ -121,7 +121,7 @@ export function isExplicitLoopbackHost(rawHost) {
 }
 
 /**
- * 静态元数据 / 未指定 / 链路本地 SSRF 主机拦截（永远拒绝，即便允许内网/明文 HTTP）。
+ * / / link-local SSRF intercept(, / HTTP)。
  */
 export function isBlockedSsrfHost(rawHost) {
   const host = String(rawHost || '').toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
@@ -157,8 +157,8 @@ export function isBlockedSsrfHost(rawHost) {
 }
 
 /**
- * 判断解析出的 IP 是否属于私有内网 / 回环 / 云元数据 / 链路本地 / 未指定地址。
- * 用于封堵非回环域名经 DNS Rebinding 解析到内网或本机回环的 SSRF 攻击。
+ * parse IP private network / loopback / cloud metadata / link-local / unspecified address。
+ * loopback DNS Rebinding parseloopback SSRF 。
  */
 export function isPrivateOrReservedIp(rawIp) {
   const ip = String(rawIp || '').trim().toLowerCase().replace(/^\[|\]$/g, '');
@@ -185,10 +185,10 @@ export function isPrivateOrReservedIp(rawIp) {
 }
 
 /**
- * 对出网目标 URL 执行静态 + DNS 二次解析 SSRF / DNS Rebinding 校验：
- * - 用户显式填写的本机回环（127.0.0.1 / localhost / [::1]）放行（支持本地 Ollama / LM Studio）；
- * - 非回环域名若经 DNS 解析到回环/私有内网/云元数据 IP，立即拦截；
- * - 代理模式下若本地无法解析（ENOTFOUND/EAI_AGAIN），可按 allowUnresolvedForProxy 交由代理处理。
+ * egress URL execute + DNS parse SSRF / DNS Rebinding validation:
+ * - userloopback(127.0.0.1 / localhost / [::1])(Ollama / LM Studio)；
+ * - loopback DNS parseloopback/private network/cloud metadata IP, intercept；
+ * - parse(ENOTFOUND/EAI_AGAIN),  allowUnresolvedForProxy 。
  */
 export async function verifyOutboundUrlSafety(urlStr, opts = {}) {
   let target;
@@ -212,12 +212,12 @@ export async function verifyOutboundUrlSafety(urlStr, opts = {}) {
     throw new Error('Blocked target host (SSRF protection)');
   }
 
-  // 用户显式填写的合法回环端点（如 http://127.0.0.1:11434 / http://localhost:1234 / http://[::1]:8000）放行
+  // userloopback(http://127.0.0.1:11434 / http://localhost:1234 / http://[::1]:8000)
   if (isExplicitLoopbackHost(host)) {
     return { ok: true, host, loopback: true };
   }
 
-  // 非回环 IP 字面量：拒绝私有/保留地址段（除非显式配置 allowPrivateIp）
+  // loopback IP : /(config allowPrivateIp)
   if (net.isIP(host) !== 0) {
     if (isPrivateOrReservedIp(host) && !opts.allowPrivateIp) {
       throw new Error('Blocked private or reserved IP address (SSRF protection)');

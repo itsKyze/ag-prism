@@ -1,4 +1,4 @@
-// 跨平台 Antigravity 快捷方式 CDP 参数补齐与卸载还原统一门面（Windows .lnk / Linux XDG .desktop）
+// Antigravity shortcut CDP parametersuninstall(Windows .lnk / Linux XDG .desktop)
 'use strict';
 
 const fs = require('fs');
@@ -20,7 +20,7 @@ const {
   restoreLinuxDesktopShortcutsCdpFlag,
 } = require('./linux-desktop.cjs');
 
-// 异步非阻塞版：供常驻 Daemon 事件循环后台巡检快捷方式，避免 execFileSync 卡死 CDP RPC 与 Omni 流式媒体
+// :  Daemon shortcut,  execFileSync CDP RPC Omni
 async function ensureAntigravityShortcutsCdpFlagAsync(opts = {}) {
   const effectivePlatform = opts.platformOverride || process.platform;
   if (effectivePlatform === 'linux' && typeof opts.shortcutAdapter !== 'function') {
@@ -75,7 +75,7 @@ async function ensureAntigravityShortcutsCdpFlagAsync(opts = {}) {
   }
 }
 
-// 扫描并无损为 Antigravity 快捷方式（Windows .lnk / Linux XDG .desktop）补齐 --remote-debugging-port=0
+// scan Antigravity shortcut(Windows .lnk / Linux XDG .desktop) --remote-debugging-port=0
 function ensureAntigravityShortcutsCdpFlag(opts = {}) {
   const effectivePlatform = opts.platformOverride || process.platform;
   if (effectivePlatform === 'linux' && typeof opts.shortcutAdapter !== 'function') {
@@ -130,7 +130,7 @@ function ensureAntigravityShortcutsCdpFlag(opts = {}) {
   }
 }
 
-// 卸载时精准剥离 Antigravity 快捷方式（Windows .lnk / Linux XDG .desktop + Shadow Copy 撤回）中的 --remote-debugging-port=0
+// uninstall Antigravity shortcut(Windows .lnk / Linux XDG .desktop + Shadow Copy) --remote-debugging-port=0
 function restoreAntigravityShortcutsCdpFlag(opts = {}) {
   const effectivePlatform = opts.platformOverride || process.platform;
   if (effectivePlatform === 'linux' && typeof opts.shortcutAdapter !== 'function') {

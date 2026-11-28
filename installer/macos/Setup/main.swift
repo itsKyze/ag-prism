@@ -188,7 +188,7 @@ enum InstallerCore {
                 ))
             }
         }
-        // 清理命令行精确指向当前 pluginDir 入口脚本的残留孤儿 daemon（组合完整路径 + argv[0] 白名单 + 排除自身与父进程）
+        // clean pluginDir daemon(path + argv[0] +)
         let rawStdDir = URL(fileURLWithPath: pluginDir).standardizedFileURL.path
         let stdDirClean = (rawStdDir.count > 1 && rawStdDir.hasSuffix("/")) ? String(rawStdDir.dropLast()) : rawStdDir
         let sysNormDir = normalizeSystemRootPrefix(pluginDir)
@@ -636,7 +636,7 @@ enum InstallerCore {
                         "Source file does not exist: \(src)"
                     ))
                 }
-                // 先拷贝至同目录唯一临时路径再原子替换，复制失败绝不丢失原目标
+                // directorypath, copyfailure
                 try fm.copyItem(atPath: src, toPath: tmpPath)
                 copiedTmp = true
 
@@ -667,7 +667,7 @@ enum InstallerCore {
                     }
                 }
 
-                // 目录或 rename 受阻时采用可回滚 .old 两阶段替换
+                // directory rename .old
                 clearReadOnlyPermissionsNoSymlink(dest)
                 if isSymbolicLink(dest) {
                     throw CdpError(InstallerI18n.tr(
@@ -1758,7 +1758,7 @@ enum InstallerCore {
         return false
     }
 
-    /// 检查路径是否为符号链接；除明确 ENOENT（目标不存在）外，所有 attributesOfItem 异常均 Fail-Closed 返回 true（视为不安全）。
+    /// path； ENOENT,  attributesOfItem exception Fail-Closed true。
     private static func isSymbolicLink(_ path: String) -> Bool {
         guard !path.isEmpty else { return true }
         do {
@@ -2014,7 +2014,7 @@ enum InstallerCore {
     }
 
     private static func purgeUserPluginData(pluginDir: String) {
-        // 绝对红线：严禁触碰 conversations_archive、Antigravity-Spark、prism-knowledge-space
+        // :  conversations_archive、Antigravity-Spark、prism-knowledge-space
         let fm = FileManager.default
         let hostCfgDir: String? = CdpHelper.resolveHostGeminiConfigDir(pluginDir: pluginDir)
         let geminiRoot: String? = {

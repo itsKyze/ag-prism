@@ -186,11 +186,11 @@
         if (!isCol) return NO_BOX;
         if (range && ed.contains?.(range.startContainer)) {
           const sc = range.startContainer, so = range.startOffset, scIsEl = isEl(sc), scn = scIsEl ? sc.childNodes : null;
-          // Guard 1 & 2: 芯片内部对齐右侧；元素级光标紧邻内联芯片/元素后先于 getClientRects() 对齐右侧
+          // Guard 1 & 2: Align right inside chips; element cursor immediately following inline chip
           const chip = (scIsEl ? sc : sc?.parentElement || sc?.parentNode)?.closest?.('[contenteditable="false"],[data-lexical-decorator]');
           let box = chip && chip !== ed && ed.contains(chip) ? inlineRight(chip, 1) : scn && so > 0 ? inlineRight(scn[so - 1]) : null;
           if (box) return box;
-          // Guard 3: 文本/ZWSP offset===0 或空白文本的假矩形交叉校验
+          // Guard 3: Text/ZWSP offset===0 or whitespace cross-validation
           const r0 = rRect(range);
           if (okR(r0)) {
             if (!so || (isTxt(sc) && isBlankTxt(sc))) {
@@ -215,7 +215,7 @@
             if (mg && scn?.length <= 1 && isQuickEmpty(ed, sc)) saveProbe({ left, top, height: br.height });
             return mkBox(left, top, br.height);
           }
-          // Guard 4: 元素边界/空内联 span/ZWSP 前驱（折行芯片或普通文本）测距
+          // Guard 4: Element boundary / empty inline span / ZWSP predecessor metrics
           if ((box = cp ? prevEnd(cp, 1) : (scIsEl && !so) || (isTxt(sc) && isBlankTxt(sc)) ? prevEnd(sc) : null)) return box;
           if (scIsEl && sc !== ed && !so) {
             const sr = rectOf(sc);

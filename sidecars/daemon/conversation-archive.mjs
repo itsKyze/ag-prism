@@ -621,14 +621,14 @@ export function inspectLanguageServerProcesses({
   }
 }
 
-// Fail-closed：检测到 language_server/宿主运行或探针异常均返回 true
+// Fail-closed: detect language_server/hostexception true
 export function isLanguageServerRunning(opts = {}) {
   return inspectLanguageServerProcesses(opts).running;
 }
 
 const LOOP_RUNNING_CHECK_INTERVAL_MS = 500;
 
-// 批量移动循环节流探针（500ms 窗 + 时钟回拨保护，未标记单测 mock 零节流）
+// move(500ms + ,  mock)
 export function createLoopRunningChecker(
   isRunning,
   rawCheckRunning,
@@ -689,7 +689,7 @@ export function appendArchiveTrace(archiveDir, event, detail = {}) {
 }
 
 /**
- * 只读解析 Windows tasklist /NH /FO CSV 中 language_server 进程内存占用（严格只读，零跨进程操作）。
+ * parse Windows tasklist /NH /FO CSV language_server (, operation)。
  */
 export function parseWindowsTasklistMemoryCsv(csvText) {
   const text = String(csvText || '').trim();
@@ -724,7 +724,7 @@ export function parseWindowsTasklistMemoryCsv(csvText) {
 }
 
 /**
- * 只读解析 POSIX ps -eo pid=,rss=,args= 中 language_server 进程常驻内存占用（KB -> MB）。
+ * parse POSIX ps -eo pid=,rss=,args= language_server (KB -> MB)。
  */
 export function parsePosixPsRss(psText, { selfPid = process.pid, selfPpid = process.ppid } = {}) {
   const text = String(psText || '').trim();
@@ -775,7 +775,7 @@ function defaultExecFileAsync(file, args, options) {
 }
 
 /**
- * 异步只读探测当前 language_server 进程内存占用（仅通过系统标准进程列表接口只读采集，零跨进程句柄操作，0 Google 风控）。
+ * probe language_server (, operation, 0 Google)。
  */
 export async function getLanguageServerMemoryStatsAsync({
   platform = process.platform,
@@ -939,7 +939,7 @@ export function extractCatalogIndexFromSummaries(rawSummaries, extraSignals = nu
     };
   }
 
-  // 补充写入通过主对话 invokeSubagent / delegatedConversations 发现但未出现在 Redux 摘要里的子代理
+  // writeconversation invokeSubagent / delegatedConversations Redux
   for (const [id, discInfo] of discoveredSubs.entries()) {
     if (map[id]) continue;
     if (protectedMainIds.has(id) || chapterTitleIds.has(id)) continue;
@@ -954,7 +954,7 @@ export function extractCatalogIndexFromSummaries(rawSummaries, extraSignals = nu
     };
   }
 
-  // 将显式可见主对话白名单固化为 main，死守主对话
+  // conversation main, conversation
   for (const mainId of protectedMainIds) {
     if (!map[mainId]) {
       map[mainId] = {
@@ -988,7 +988,7 @@ export function saveCatalogIndex(archiveDir, rawSummaries, opts = {}) {
       for (const [id, next] of Object.entries(fresh)) {
         const prev = merged[id];
         if (prev && prev.subagent === true && !next.subagent && !next.protectedMain) {
-          // 防止 v2.34+ 剥离了父字段的 Redux / searchConversations 条目冲掉已权威确认的子代理分类
+          // v2.34+ Redux / searchConversations confirm
           merged[id] = {
             ...prev,
             ...(next.title && !prev.title ? { title: next.title } : {}),
@@ -997,7 +997,7 @@ export function saveCatalogIndex(archiveDir, rawSummaries, opts = {}) {
             ...(Number(next.lastModifiedMs) > Number(prev.lastModifiedMs || 0) ? { lastModifiedMs: next.lastModifiedMs } : {}),
           };
         } else if (prev && prev.protectedMain === true && (!next.subagent || next.source === 'discovered')) {
-          // 保留先前确认的侧栏可见主对话白名单标记，防后续无 DOM 摘要刷新或启发式 DOM 发现覆盖主对话保护
+          // confirmconversation,  DOM refresh DOM overwriteconversation
           merged[id] = next.subagent
             ? { ...prev, subagent: false, protectedMain: true }
             : { ...next, subagent: false, protectedMain: true };
@@ -1071,7 +1071,7 @@ function normalizeNonNegativeThreshold(value, fallback, { integer = false } = {}
 const ASYNC_SCAN_LSTAT_CONCURRENCY = 24;
 const TOP_CONSUMERS_LIMIT = 5;
 
-// 与 main.mjs sanitizeSecretText 对齐并补全 rk-/pk-/ak-/AKIA 及控制字符脱敏
+// main.mjs sanitizeSecretText rk-/pk-/ak-/AKIA
 const REPORT_URL_CREDENTIALS_RE = /https?:\/\/[^/\s:@]+:[^/\s@]+@/gi;
 const REPORT_URL_SECRET_QUERY_RE = /([?&](?:token|auth|signature|key|secret)=)[^&\s#"']+/gi;
 const REPORT_BEARER_RE = /\bBearer\s+[A-Za-z0-9._\-]{8,}\b/gi;
@@ -1110,8 +1110,8 @@ function buildStorageScanReport({
   for (const g of groups.values()) {
     const info = catalogEntries ? catalogEntries[g.id] || null : null;
     const kind = info ? (info.subagent ? 'subagent' : 'main') : 'unknown';
-    // 判龄严格免疫 .db-shm（Antigravity 重启会刷新全部 .db-shm 时间戳）及 0 字节空 .db-wal：
-    // 优先使用宿主权威 RPC lastModifiedMs，缺失时以主 .db 与非空 .db-wal 的最新 mtime 兜底。
+    // .db-shm(Antigravity refresh .db-shm) 0 .db-wal:
+    // host RPC lastModifiedMs,  .db .db-wal mtime fallback。
     const fileMtimeMs = Math.max(g.dbMtimeMs || 0, g.walNonEmptyMtimeMs || 0) || g.mtimeMs || 0;
     const rpcMs = info && Number(info.lastModifiedMs) > 0 ? Number(info.lastModifiedMs) : 0;
     const activityMs = rpcMs > 0 ? rpcMs : fileMtimeMs;
@@ -2202,7 +2202,7 @@ export function getDefaultWindowsAppStoragePath({ env = process.env, homeDir = o
   return path.join(appData, 'Antigravity', 'app_storage.json');
 }
 
-// Windows 托盘防卡死守卫：临时挂起 runInBackground 并落盘崩溃恢复标记，退出后重试无损恢复。
+// Windows :  runInBackground restore, exitretryrestore。
 export function suspendWindowsRunInBackgroundForQuit(appStoragePath, opts = {}) {
   const platform = opts.platform || process.platform;
   const resolved = appStoragePath ? path.resolve(String(appStoragePath)) : '';
@@ -2372,7 +2372,7 @@ function isAntigravityCdpTarget(target) {
   return /\bantigravity\b/i.test(title);
 }
 
-// 通过本机回环 CDP 浏览器端点校验身份并发送标准 Browser.close 请求宿主优雅退出
+// loopback CDP browservalidation Browser.close hostexit
 export async function requestCdpBrowserClose(cdpPort, opts = {}) {
   const port = normalizeLoopbackCdpPort(cdpPort);
   if (!port) return false;
@@ -2419,7 +2419,7 @@ export async function requestCdpBrowserClose(cdpPort, opts = {}) {
     return false;
   }
 
-  // 二次校验 /json/list 确认目标端口属于 Antigravity，防止复用端口误关 Chrome/Edge/VS Code/其他 Electron
+  // validation /json/list confirm Antigravity,  Chrome/Edge/VS Code/ Electron
   const targets = await fetchJsonLoopback('/json/list');
   if (!Array.isArray(targets) || !targets.some(isAntigravityCdpTarget)) {
     return false;
@@ -2438,7 +2438,7 @@ export async function requestCdpBrowserClose(cdpPort, opts = {}) {
       } catch {}
       resolve(Boolean(ok));
     };
-    // 超时未收到 {id:1} ACK 且未正常关闭时一律 fail-closed 返回 false
+    // {id:1} ACK close fail-closed false
     const timer = setTimeout(() => finish(false), timeoutMs);
     try {
       ws = new WsCtor(parsed.href);
@@ -2499,7 +2499,7 @@ export async function requestGracefulHostQuit(hostPid, exePath, platform = proce
   const killFn = typeof opts?.killFn === 'function' ? opts.killFn : process.kill;
   try {
     if (platform === 'win32') {
-      // Windows 零脚本/零强杀策略：无可用 loopback CDP 或 CDP 未响应时返回温和提示，引导用户手动完全退出
+      // Windows /:  loopback CDP CDP notice, userexit
       return makeResult(
         false,
         'manual-required',
@@ -2539,7 +2539,7 @@ export function launchHostWithCdpFlag(exePath, platform = process.platform, opts
   const cleanEnv = { ...baseEnv };
   delete cleanEnv.ELECTRON_RUN_AS_NODE;
   if (platform === 'win32') {
-    // 通过原生 reg.exe 同步读取最新的用户级 GOMEMLIMIT（仅白名单值），使设置后紧接一键重启即可立即生效
+    // reg.exe syncreaduser GOMEMLIMIT,
     const regResult = readWindowsUserGoMemLimitSync({ execFileSyncFn: execSyncFn });
     if (regResult.found) {
       if (ALLOWED_GOMEMLIMIT_RE.test(regResult.value)) cleanEnv.GOMEMLIMIT = regResult.value;
@@ -2626,7 +2626,7 @@ function readDaemonPidFromPluginDir(pluginDir) {
   } catch { return 0; }
 }
 
-// 离线归档/还原与可选重启编排器：温和退出 -> 等退出(含自有 Daemon 让位) -> 静置双检 -> 移动 -> 重启
+// archive/: exit -> exit(Daemon) -> -> move ->
 export async function executeArchiveTaskSequence(task = {}, hooks = {}) {
   const action = String(task.action || 'archive-and-restart');
   const targetPlatform = hooks.platform || process.platform;
@@ -2769,7 +2769,7 @@ export async function executeArchiveTaskSequence(task = {}, hooks = {}) {
         trace('QUIT_REQUESTED', { ok: quitRequested });
       }
 
-      // 等待 Antigravity 与 language_server 完全退出
+      // Antigravity language_server exit
       const deadline = Date.now() + waitExitTimeoutMs;
       exited = !safeIsRunning();
       if (!exited) tryYieldOwnDaemonBlockers();
@@ -2855,7 +2855,7 @@ export async function executeArchiveTaskSequence(task = {}, hooks = {}) {
 
     trace('HOST_EXITED', { elapsedMs: Date.now() - seqStartedAt, ignoredAcp: lastInspect.ignoredAcp });
 
-    // 静置 3~5 秒 + 双重 fail-closed 复检
+    // 3~5 + fail-closed
     if (settleMs > 0) await sleepFn(settleMs);
     if (safeIsRunning()) {
       trace('HOST_RESTARTED_DURING_SETTLE', { phase: 'settle-1', blockers: lastInspect.blockers });
@@ -2948,7 +2948,7 @@ function isElectronHostBinaryPath(rawPath) {
   return false;
 }
 
-// 解析离线归档 Node 运行时：优先独立 node，无全局 node 时回退宿主二进制 + ELECTRON_RUN_AS_NODE=1
+// parsearchive Node :  node,  node host + ELECTRON_RUN_AS_NODE=1
 export function resolveArchiveNodeRuntime(
   nodeExec = process.execPath,
   { platform = process.platform, whichSync = null, existsSync = fs.existsSync } = {}
@@ -3001,7 +3001,7 @@ export function resolveArchiveNodeRuntime(
 }
 
 /**
- * 派生物理脱离当前进程树的独立离线任务进程（纯 Node 原生 detached spawn + unref）。
+ * (Node detached spawn + unref)。
  */
 export function spawnDetachedArchiveTask(task = {}, opts = {}) {
   const targetPlatform = opts.platform || process.platform;
@@ -3320,8 +3320,8 @@ function resolveRealpathForEntry(targetPath) {
 }
 
 /**
- * 判断当前模块是否作为 CLI 主入口直接启动。
- * 解析符号链接与 Windows Junction（例如 ~/.gemini 迁至其他盘符），并在 Win32 下归一化盘符大小写。
+ * CLI start。
+ * parse Windows Junction(~/.gemini),  Win32 。
  */
 export function isMainEntry(argv1, moduleUrl = import.meta.url) {
   if (!argv1 || !moduleUrl) return false;

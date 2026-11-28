@@ -1,4 +1,4 @@
-// 跨平台 CDP 启动参数词法操作、主进程目标签名判别与快捷方式修补记录（供 win-lnk / linux-desktop / host-relaunch 共用）
+// CDP startparametersoperation、shortcut(win-lnk / linux-desktop / host-relaunch)
 'use strict';
 
 const fs = require('fs');
@@ -8,7 +8,7 @@ const CDP_OPT_IN_SWITCH = '--remote-debugging-port=0';
 const RELAUNCH_STATE_FILENAME = '.relaunch-prompt-state.json';
 const PATCHED_SHORTCUTS_FILENAME = '.patched-shortcuts.json';
 
-// 纯线性扫描检测命令行是否已显式携带 --remote-debugging-port（零嵌套正则，杜绝 ReDoS）
+// scandetect --remote-debugging-port(, prevent ReDoS)
 function hasRemoteDebuggingPortSwitch(commandLine) {
   const raw = String(commandLine || '');
   if (!raw) return false;
@@ -29,7 +29,7 @@ function hasRemoteDebuggingPortSwitch(commandLine) {
   return false;
 }
 
-// 无损追加 --remote-debugging-port=0（若已含任意 --remote-debugging-port 则原样保留）
+// --remote-debugging-port=0(--remote-debugging-port)
 function appendCdpFlagToArguments(rawArgs) {
   const orig = String(rawArgs || '');
   if (hasRemoteDebuggingPortSwitch(orig)) {
@@ -42,7 +42,7 @@ function appendCdpFlagToArguments(rawArgs) {
   return { args: `${trimmed} ${CDP_OPT_IN_SWITCH}`, changed: true };
 }
 
-// 纯线性词法扫描剥离 --remote-debugging-port=0，100% 保留引号内空白与用户其余参数
+// scan --remote-debugging-port=0, 100% userparameters
 function stripCdpFlagFromArguments(rawArgs) {
   const s = String(rawArgs || '');
   if (!s) return { args: '', changed: false };
@@ -85,7 +85,7 @@ function stripCdpFlagFromArguments(rawArgs) {
   return { args: tokens.join(' '), changed: true };
 }
 
-// 严格按可执行文件名精确匹配 Antigravity.exe（自动排除 antigravity-tools.exe 与 Uninstall Antigravity.exe）
+// executefile Antigravity.exe(antigravity-tools.exe Uninstall Antigravity.exe)
 function isAntigravityShortcutTarget(targetPath) {
   const cleaned = String(targetPath || '').trim().replace(/^"+|"+$/g, '');
   if (!cleaned) return false;
@@ -94,7 +94,7 @@ function isAntigravityShortcutTarget(targetPath) {
   return base === 'antigravity.exe';
 }
 
-// 严格识别 Linux 下的 Antigravity 主可执行目标（原生二进制、.AppImage，排除 crashpad/language_server/tools/obsidian-prism）
+// Linux Antigravity execute(、.AppImage,  crashpad/language_server/tools/obsidian-prism)
 function isAntigravityLinuxTarget(targetPath) {
   const cleaned = String(targetPath || '').trim().replace(/^["']+|["']+$/g, '');
   if (!cleaned) return false;
@@ -117,7 +117,7 @@ function isAntigravityLinuxTarget(targetPath) {
   return false;
 }
 
-// 精准识别真正的 Antigravity 主进程（过滤 --type= 渲染/GPU 子进程、crashpad、language_server、sidecar_sdk 守护进程与第三方 antigravity-tools）
+// Antigravity (--type= /GPU 、crashpad、language_server、sidecar_sdk daemon process antigravity-tools)
 function isMainAntigravityProcessSignature(imageName, commandLine = '') {
   const rawImg = String(imageName || '').trim().replace(/^["']+|["']+$/g, '');
   const normImg = rawImg.replace(/\\/g, '/').toLowerCase();

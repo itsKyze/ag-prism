@@ -1,4 +1,4 @@
-// .bundle-cache.json / 分片 .bundle-cache/ v2 高层编排：热模板复用、stat 快速验签、多通道磁盘缓存、延迟批量刷盘与 buildInjectExpression
+// .bundle-cache.json / .bundle-cache/ v2 : 、stat 、channelcache、 buildInjectExpression
 'use strict';
 
 const path = require('path');

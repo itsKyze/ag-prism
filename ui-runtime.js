@@ -167,7 +167,7 @@ let destroyed = false;
 let internalDomMutating = false;
 let pendingHiddenFullSync = false;
 
-// 细粒度增量同步标记与脏节点队列
+// Fine-grained incremental sync markers and dirty node queue
 const dirtyAddedRoots = new Set();
 const dirtyCollapsibleTargets = new Set();
 const dirtyBgCmds = new Set();
@@ -536,7 +536,7 @@ notifyMascot('host-sleep', { sleep: chatSleep });
 }
 };
 
-// Domain Controllers (零 Proxy 显式薄委托)
+// Domain Controllers (zero-proxy explicit thin delegation)
 const noopFn = () => null;
 const mkStub = (ks, ov) => { const o = { ...(ov || {}) }; for (const k of ks.split('|')) if (k && !(k in o)) o[k] = noopFn; return o; };
 const mkDel = (res, ks, ext) => { const o = ext ? O.defineProperties({}, O.getOwnPropertyDescriptors(ext)) : {}; for (const k of ks.split('|')) o[k] = (...a) => { const c = res(); return isFn(c?.[k]) ? c[k].apply(c, a) : null; }; return o; };

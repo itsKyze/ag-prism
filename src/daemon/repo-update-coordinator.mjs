@@ -1,4 +1,4 @@
-// Obsidian Prism 更新检查、Git 热更协调与 Repo Action 统一分发引擎（Tier 1，无原型 Mixin，由 UpdateStorageSubsystem 组合调用）
+// Obsidian Prism update、Git Repo Action (Tier 1,  Mixin,  UpdateStorageSubsystem)
 import fs from 'node:fs';
 import path from 'node:path';
 import { isBlockedUncPath } from '../../vendor/omni-viewer/omni-server.mjs';

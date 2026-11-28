@@ -1,4 +1,4 @@
-// Obsidian Prism 全 16 通道表驱动挂载、3 级关键路径流水线、按需 Ch8 下发、配置广播收敛与拆卸引擎（消费 CHANNEL_REGISTRY）
+// Obsidian Prism 16 channel、3 path、 Ch8 、configbroadcast(CHANNEL_REGISTRY)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import {
   THOUGHT_BINDING,
@@ -253,7 +253,7 @@ async function recordPersistentEvalOutcome(orch, entry, spec, evalRes, { chHash,
   }
 }
 
-// Ch8 按需拉取完整 8 模块包并自动接管轻桩（由 request-periodic-picker 控制信道触发）
+// Ch8 8 (request-periodic-picker)
 export async function deliverPeriodicPickerFullToEntry(orch, entry, executionContextId = null) {
   if (!orch || !entry || entry.session?.closed || entry._periodicPickerFullInFlight) return false;
   const cdp = orch.getCdp();
@@ -495,7 +495,7 @@ export async function applyAllChannelsToEntry(orch, entry) {
       if (usedChCache && orch.isRunning()) orch.scheduleBundleCacheFlush();
     }
 
-    // Tier 1：Ch1 样式与运行期主框架优先注入
+    // Tier 1: Ch1 inject
     await replaceEntryNewDocScript(entry, 'scriptId', orch.injectExpr);
     const sidebarDocument = entry.sidebarDocument;
     const mainRes = await entry.session.evaluate(orch.injectExpr);
@@ -518,13 +518,13 @@ export async function applyAllChannelsToEntry(orch, entry) {
       return mainRes;
     }
 
-    // Tier 2：核心可见交互通道（core / i18n / telemetry / homeStudio）并发注入
+    // Tier 2: channel(core / i18n / telemetry / homeStudio)inject
     const tier2Specs = PERSISTENT_SPECS.filter(isTier2PipelineSpec);
     const tier3Specs = PERSISTENT_SPECS.filter((s) => !isTier2PipelineSpec(s));
     if (!entry.session.closed && tier2Specs.length > 0) {
       await Promise.allSettled(tier2Specs.map((spec) => applySinglePersistentChannel(orch, entry, spec, getCurrentCfg)));
     }
-    // Tier 3：次级与轻桩通道分批并发（每批 4 个）
+    // Tier 3: channel(4)
     for (let i = 0; i < tier3Specs.length && !entry.session.closed; i += 4) {
       await Promise.allSettled(tier3Specs.slice(i, i + 4).map((spec) => applySinglePersistentChannel(orch, entry, spec, getCurrentCfg)));
     }

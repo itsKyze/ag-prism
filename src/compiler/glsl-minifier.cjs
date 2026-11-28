@@ -1,4 +1,4 @@
-// 零依赖 GLSL ES 3.00 安全压缩与局部变量重命名器（L0 纯变换，保护 uniform/in/out/struct 与内置符号）
+// GLSL ES 3.00 rename(L0 ,  uniform/in/out/struct)
 'use strict';
 
 const GLSL_RESERVED_IDS = new Set(

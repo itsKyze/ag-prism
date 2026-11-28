@@ -1799,7 +1799,7 @@
     return { lang: norm, strings };
   }
 
-  // 全局宿主 DOM 词典覆盖默认置空（不干涉宿主原生语言与界面文案）
+  // Global host DOM dictionary override defaults to empty (preserves native copy)
   const DICT_ROWS = [];
 
   function resolveLocaleBundle(lang) {

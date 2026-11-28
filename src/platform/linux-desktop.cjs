@@ -1,4 +1,4 @@
-// Linux XDG .desktop Shadow Copy 无损补丁、卸载还原与 environment.d 读取（零 sudo、零符号链接写穿透）
+// Linux XDG .desktop Shadow Copy lossless patch、uninstall environment.d read(sudo、zero symlink passthrough)
 'use strict';
 
 const fs = require('fs');
@@ -45,7 +45,7 @@ function getDefaultLinuxDesktopDirs(opts = {}) {
   };
 }
 
-// 线性词法分词器解析 freedesktop Desktop Entry Exec= 值（支持双引号、单引号与反斜杠转义）
+// parse freedesktop Desktop Entry Exec= (、)
 function tokenizeDesktopExec(execValue) {
   const s = String(execValue || '');
   const tokens = [];
@@ -101,7 +101,7 @@ function tokenizeDesktopExec(execValue) {
   return tokens;
 }
 
-// 从 Exec= token 序列提取真正的目标可执行路径（自动跳过前置 env 与 KEY=VAL 环境变量赋值）
+// Exec= token executepath(skip env KEY=VAL)
 function extractDesktopExecTarget(execValue) {
   const tokens = tokenizeDesktopExec(execValue);
   if (tokens.length === 0) return { target: '', targetIndex: -1, tokens };
@@ -130,7 +130,7 @@ function extractDesktopExecTarget(execValue) {
   return { target: tokens[idx].value, targetIndex: idx, tokens };
 }
 
-// 无损修补单条 Desktop Entry Exec= 值：保留已有 --remote-debugging-port，并在 %U/%F 等占位符前精确插入
+// Desktop Entry Exec= :  --remote-debugging-port,  %U/%F
 function patchDesktopExecLine(execValue) {
   const orig = String(execValue || '');
   const { target, targetIndex, tokens } = extractDesktopExecTarget(orig);
@@ -156,7 +156,7 @@ function patchDesktopExecLine(execValue) {
   return { value: rawTokens.join(' '), changed: true, matched: true, alreadySet: false };
 }
 
-// 精准剥离单条 Desktop Entry Exec= 值中的 --remote-debugging-port=0（保留自定义端口、引号与占位符顺序）
+// Desktop Entry Exec= --remote-debugging-port=0(、)
 function stripDesktopExecLine(execValue) {
   const orig = String(execValue || '');
   const { target, targetIndex, tokens } = extractDesktopExecTarget(orig);
@@ -194,7 +194,7 @@ function isManagedPrismDesktopContent(content) {
   return /^\s*X-ObsidianPrism-Managed\s*=\s*true\s*$/im.test(String(content || ''));
 }
 
-// 解析并修补整份 .desktop 内容（支持 [Desktop Entry] 与多个 [Desktop Action ...] 段）
+// parse .desktop ([Desktop Entry] [Desktop Action ...])
 function patchDesktopEntryContent(rawContent, opts = {}) {
   const lines = String(rawContent || '').replace(/\r\n/g, '\n').split('\n');
   let inSupportedSection = false;
@@ -241,7 +241,7 @@ function patchDesktopEntryContent(rawContent, opts = {}) {
   };
 }
 
-// 卸载还原整份 .desktop 内容中的 --remote-debugging-port=0
+// uninstall .desktop --remote-debugging-port=0
 function stripDesktopEntryContent(rawContent) {
   const lines = String(rawContent || '').replace(/\r\n/g, '\n').split('\n');
   let inSupportedSection = false;
@@ -323,7 +323,7 @@ function ensureLinuxDesktopShortcutsCdpFlag(opts = {}) {
   const seenFiles = new Set();
   const userBasenames = new Set();
 
-  // 预先记录用户 applications 目录中已有的 .desktop basename，用于识别已存在的 XDG 覆盖
+  // user applications directory .desktop basename,  XDG overwrite
   try {
     if (fs.existsSync(userAppsDir) && !isSymlinkPathSync(userAppsDir)) {
       for (const name of fs.readdirSync(userAppsDir)) {
@@ -371,7 +371,7 @@ function ensureLinuxDesktopShortcutsCdpFlag(opts = {}) {
       if (!st.isFile()) continue;
 
       const isSystemOrRo = isLinuxReadOnlyOrSystemDesktopPath(filePath, systemDirs);
-      // 若系统目录的 .desktop 在用户 applications 目录已有同名条目，则遵循 XDG 优先级跳过
+      // directory .desktop user applications directory,  XDG skip
       if (isSystemOrRo && userBasenames.has(name) && !isPathInsideDir(filePath, userAppsDir)) {
         continue;
       }
@@ -536,7 +536,7 @@ function restoreLinuxDesktopShortcutsCdpFlag(opts = {}) {
   };
 }
 
-// 严格按白名单正则读取 ~/.config/environment.d/90-obsidian-prism-gomemlimit.conf（零 source / eval，拦截 symlink）
+// read ~/.config/environment.d/90-obsidian-prism-gomemlimit.conf(source / eval, intercept symlink)
 function readLinuxGoMemLimitFromEnvD(opts = {}) {
   const env = opts.env || process.env;
   const home = opts.homeDir ? path.resolve(opts.homeDir) : os.homedir();

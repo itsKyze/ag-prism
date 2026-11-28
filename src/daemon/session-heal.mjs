@@ -1,4 +1,4 @@
-// Obsidian Prism 窗口健康探针调度与显式 FSM 增量自愈（Per-Window AWAITING_DOM 护栏 + 表驱动 Per-Channel 熔断，无原型 Mixin）
+// Obsidian Prism FSM (Per-Window AWAITING_DOM + Per-Channel ,  Mixin)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import {
   METRICS_BINDING,

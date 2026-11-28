@@ -1,4 +1,4 @@
-// 敏感凭据、URL 查询参数与用户主目录路径脱敏工具模块（独立抽离，供守护进程与单测共用）
+// 、URL parametersuserdirectorypath(, daemon process)
 import os from 'node:os';
 
 export const SECRET_TOKEN_RE =
@@ -11,7 +11,7 @@ function escapeRegexChars(str) {
 }
 
 /**
- * 对日志、路径或错误消息执行凭据脱敏（覆盖 URL 内置账密、敏感 Query 参数及 API Key/Token）。
+ * 、patherrorexecute(overwrite URL 、 Query parameters API Key/Token)。
  */
 export function sanitizeSecretText(text) {
   return String(text || '')
@@ -21,7 +21,7 @@ export function sanitizeSecretText(text) {
 }
 
 /**
- * 将文本中的本机用户主目录（os.homedir()，含正斜杠/反斜杠/JSON 转义双反斜杠变体）脱敏为 <USER_HOME>。
+ * userdirectory(os.homedir, //JSON) <USER_HOME>。
  */
 export function sanitizeHomeDirPaths(text, homeDir = os.homedir()) {
   const input = String(text || '');
@@ -38,7 +38,7 @@ export function sanitizeHomeDirPaths(text, homeDir = os.homedir()) {
 }
 
 /**
- * 组合日志格式化脱敏：先脱敏密钥凭据，再脱敏用户主目录路径。
+ * : , userdirectorypath。
  */
 export function sanitizeLogLine(text, homeDir = os.homedir()) {
   return sanitizeHomeDirPaths(sanitizeSecretText(text), homeDir);

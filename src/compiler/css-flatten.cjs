@@ -1,6 +1,6 @@
-// 零外部依赖的 Node 编译期文本级 CSS Nesting 扁平化引擎（L1 src/compiler/）
-// 100% 语义等价：逐字节保留声明（含 var() 简写），保序输出 CSSNestedDeclarations，
-// 仅在特异性与匹配集合严格一致时展开父选择器列表和顶层 :is()，完整保护 @media/@supports/@container/@keyframes/@font-face/字符串/属性选择器/url(...)。
+// zero external dependencies Node CSS Nesting (L1 src/compiler/)
+// 100% : (var),  CSSNestedDeclarations,
+// expandselector :is,  @media/@supports/@container/@keyframes/@font-face//selector/url(...)。
 'use strict';
 
 const GROUP_AT_RULE_RE = /^@(?:media|supports|container|layer|starting-style|scope)\b/i;
@@ -66,7 +66,7 @@ function skipUrlToken(s, i) {
   return n - 1;
 }
 
-// 词法安全地剥离裸 /* ... */ 注释，严格跳过引号字符串与 url(...)
+// /* ... */ , skip url(...)
 function stripCssCommentsSafe(css) {
   if (!css.includes('/*')) return css;
   const n = css.length;
@@ -98,7 +98,7 @@ function stripCssCommentsSafe(css) {
   return out + css.slice(last);
 }
 
-// 在引号外扫描字符串，fn(char, index, bracketDepth) 返回 false 即提前中止
+// scan, fn(char, index, bracketDepth) false
 function scanSelector(s, fn) {
   for (let i = 0, d = 0, c; i < s.length; i++) {
     c = s[i];
@@ -130,13 +130,13 @@ function isCompoundSelector(s) {
   return scanSelector(s, (c, _i, d) => d || !/[\s>+~]/.test(c));
 }
 
-// 计算 CSS Selectors Level 4 特异性（a*1e6 + b*1e3 + c）；遇到未知复杂语法保守返回 NaN
+// CSS Selectors Level 4 (a*1e6 + b*1e3 + c)； NaN
 function computeSelectorSpecificity(sel) {
   if (typeof sel !== 'string' || !sel.trim()) return NaN;
   let n = 0;
   let s = sel.replace(/\\.|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, (m) => (m[0] === '\\' ? '_' : '""'));
 
-  // 先由内向外解析多层嵌套的 :is()/:not()/:has()/:where()，再统计顶层属性选择器 [...]，避免双重计数或错算 :where([a])
+  // parse :is/:not/:has/:where, selector [...],  :where([a])
   const fnRe = /:(is|not|has|where)\(([^()]*)\)/g;
   for (let guard = 0; guard < 16 && fnRe.test(s); guard++) {
     fnRe.lastIndex = 0;
@@ -169,7 +169,7 @@ function computeSelectorSpecificity(sel) {
   });
   if (/["'\\[\]]/.test(s)) return NaN;
 
-  // :nth-*(An+B) / :lang(...) / :dir(...) 仅在不含 ` of ` 复杂子句时按单个伪类计算
+  // :nth-*(An+B) / :lang(...) / :dir(...) ` of `
   const stripped = s.replace(/:nth-[\w-]+\((?:[^()](?!\bof\b))*\)|:(?:lang|dir)\([\w-]+\)/gi, ':x');
   if (/[()]/.test(stripped)) return NaN;
 
@@ -195,7 +195,7 @@ function isSafeExpandableSelector(sel, supportsSelector) {
     }
   }
   if (UNSAFE_VENDOR_SEL_RE.test(t)) return false;
-  // 验证括号与引号平衡
+  // Internal implementation details
   let p = 0;
   let b = 0;
   let q = '';
@@ -310,7 +310,7 @@ function flattenNestedCss(rawCss, options = null) {
     return v;
   };
 
-  // 将子选择器中的 & 替换为父选择器 P（或在纯文本替换会改变匹配语义时保守包裹为 :is(P)）
+  // selector & selector P(:is(P))
   const substParent = (child, parentText, plainMode) => {
     let out = '';
     let last = 0;
@@ -334,7 +334,7 @@ function flattenNestedCss(rawCss, options = null) {
     return out + child.slice(last);
   };
 
-  // 仅在匹配集合与特异性完全等价且不触及 :not()/:where()/:has()/属性内部时展开顶层 :is(...)
+  // :not/:where/:has/expand :is(...)
   const expandTopLevelIs = (sel, from = 0) => {
     let at = -1;
     let end = -1;

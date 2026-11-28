@@ -544,7 +544,7 @@ namespace AgyClaudeStyle
             HttpClientHandler handler = new HttpClientHandler();
             handler.UseProxy = false;
             HttpClient client = new HttpClient(handler);
-            // Windows loopback 关闭端口 TCP SYN 重传耗时约 2000~2100ms，Timeout 需高于该值才能准确捕获 ConnectionRefused 而非被 2000ms 超时截胡
+            // Windows loopback close TCP SYN 2000~2100ms, Timeout ConnectionRefused 2000ms
             client.Timeout = TimeSpan.FromMilliseconds(3000);
             return client;
         }
@@ -712,7 +712,7 @@ namespace AgyClaudeStyle
                 res.IsConnectionRefused = isRefused;
                 res.IsTransientTimeout = isTimeout;
                 res.ConsecutiveFailures = nextFailures;
-                // 已有活跃 attached 会话时：ConnectionRefused 立即判死，瞬态超时需连续 2 次失败才判 IsStalePort 断连
+                // attached session: ConnectionRefused ,  2 failure IsStalePort
                 if (isRefused)
                 {
                     res.IsStalePort = true;
@@ -838,7 +838,7 @@ namespace AgyClaudeStyle
         private static readonly string[] NotOffBoolKeys = new string[] { "smoothCaret", "contextMenu" };
         private static readonly string[] BoolToOnOffKeys = new string[] { "telemetryModule", "effortSliderModule", "effortMemory", "periodicModelPicker", "sidebarNavFold", "omniModule", "sidebarStudio", "autoUpdate" };
 
-        // 单源声明式 Schema 表（与 src/config/schema.cjs 全部 54 键 100% 对齐：40 枚举 + 9 非可选布尔 + 2 字符串 + 1 整数 + 2 可选受控布尔）
+        // Schema (src/config/schema.cjs 54 100% : 40 + 9 + 2 + 1 + 2)
         private static readonly string[,] EnumSchemaSpecs = new string[,]
         {
             { "language", "auto", "L" }, { "lang", "auto", "L" },
@@ -1250,8 +1250,8 @@ namespace AgyClaudeStyle
         private static extern bool FindClose(IntPtr hFindFile);
 
         /// <summary>
-        /// 仅放行微软标准非重定向存储层/云占位重解析标签（WOF CompactOS 压缩、OneDrive Cloud Filter、NTFS Dedup）。
-        /// Symlink / Junction / 未知标签一律返回 false（Fail-Closed）。
+        /// /parse(WOF CompactOS 、OneDrive Cloud Filter、NTFS Dedup)。
+        /// Symlink / Junction / false(Fail-Closed)。
         /// </summary>
         public static bool IsSafeNonRedirectReparseTag(uint tag)
         {
@@ -1397,9 +1397,9 @@ namespace AgyClaudeStyle
         }
 
         /// <summary>
-        /// 判断路径是否为具有重定向风险的重解析点（符号链接、目录联接、悬空软链或未知重解析点）。
-        /// 直接通过 FindFirstFileW 判定（拦截通配符，超长路径自动补 \\?\ 前缀），放行纯存储层/云占位标签（WOF / OneDrive Cloud / Dedup）；
-        /// 仅在 ERROR_FILE_NOT_FOUND(2) 或 ERROR_PATH_NOT_FOUND(3) 时返回 false，其余任何错误/异常严格 Fail-Closed 返回 true。
+        /// pathparse(、directory、parse)。
+        /// FindFirstFileW (intercept, path \\?\), /(WOF / OneDrive Cloud / Dedup)；
+        /// ERROR_FILE_NOT_FOUND(2) ERROR_PATH_NOT_FOUND(3) false, error/exception Fail-Closed true。
         /// </summary>
         public static bool IsUnsafeReparsePoint(string path, out uint reparseTag)
         {
@@ -1462,8 +1462,8 @@ namespace AgyClaudeStyle
         }
 
         /// <summary>
-        /// 检查目录链路（覆盖 ~/.gemini → cfgDir 或沙盒 .gemini → cfgDir 祖先链）是否存在不安全重解析点。
-        /// 任何无法解析或越界异常均 Fail-Closed 返回 true。
+        /// directory(overwrite ~/.gemini → cfgDir .gemini → cfgDir)parse。
+        /// parseexception Fail-Closed true。
         /// </summary>
         public static bool HasUnsafeReparsePointInChain(string dirPath, out string unsafePath, out uint reparseTag)
         {
@@ -1901,7 +1901,7 @@ namespace AgyClaudeStyle
         {
             accessDenied = false;
             if (pid <= 0) return "";
-            // 纯 Win32 PEB 通道：遇 ACCESS_DENIED 或进程已退出立即返回；仅对瞬态空串执行有界极短退避重试（零外部进程、零 WMI）
+            // Win32 PEB channel:  ACCESS_DENIED exit；executebackoff retry(、 WMI)
             int maxAttempts = 2;
             int retryDelayMs = allowRetry ? 50 : 25;
             for (int attempt = 0; attempt < maxAttempts; attempt++)
@@ -2750,8 +2750,8 @@ namespace AgyClaudeStyle
                 return dirs;
             }
 
-            // 严格隔离自动化测试与临时沙盒目录，避免触碰真实桌面快捷方式；
-            // 允许真实用户在非默认目录安装时正常修补快捷方式。
+            // directory, shortcut；
+            // userdirectoryinstallshortcut。
             if (IsTestSandboxEnvironment(installDir))
             {
                 return dirs;
@@ -2964,7 +2964,7 @@ namespace AgyClaudeStyle
                         string nextArgs = string.IsNullOrEmpty(origArgs.Trim())
                             ? CdpOptInFlag
                             : (origArgs.TrimEnd() + " " + CdpOptInFlag);
-                        // 仅对非符号链接的普通 .lnk 文件尝试清理只读属性后再以纯 MS-SHLLINK 写回；若位于受保护目录无权限或被锁定则记录告警继续
+                        // .lnk fileclean MS-SHLLINK ；directory
                         ClearReadOnlyAndHiddenAttributes(lnkPath);
                         WindowsLnkCodec.WriteArguments(lnkPath, nextArgs);
                         recorded.Add(lnkPath);
@@ -3169,7 +3169,7 @@ namespace AgyClaudeStyle
                         }
                         catch (Win32Exception wex)
                         {
-                            // 权限不足（如管理员宿主进程）直接跳过，绝不误判为裸启
+                            // (host)skip,
                             if (wex.NativeErrorCode == ERROR_ACCESS_DENIED) continue;
                         }
                         if (exited) continue;
@@ -3179,7 +3179,7 @@ namespace AgyClaudeStyle
                         string cmd = QueryWindowsProcessCommandLine(p.Id, hasMainWindow, out accessDenied);
                         if (string.IsNullOrEmpty(cmd))
                         {
-                            // 权限不足导致命令行不可读时绝不激活 windowFallbackCandidate，避免将已带参管理员主窗口误判为裸启
+                            // windowFallbackCandidate, main window
                             if (!accessDenied && windowFallbackCandidate == null && hasMainWindow)
                             {
                                 bool mainModuleDenied = false;
@@ -3371,7 +3371,7 @@ namespace AgyClaudeStyle
         public static void RecordPromptedForHost(int hostPid, long startTimeMs, string decision, string installDir, string pluginDir)
         {
             if (hostPid <= 0) return;
-            // 先写入进程内 HashSet 兜底，即使磁盘只读/满导致状态文件写盘失败，也绝不每 2s 无限弹窗
+            // write HashSet fallback, /filefailure,  2s
             RememberPromptedHostInMemory(hostPid, startTimeMs);
             string hostKey = hostPid + ":" + startTimeMs;
             Dictionary<string, object> obj = new Dictionary<string, object>(StringComparer.Ordinal);
@@ -4038,9 +4038,9 @@ namespace AgyClaudeStyle
     }
 
     /// <summary>
-    /// 纯 C# MS-SHLLINK (.lnk) 二进制读写器与原生标准 ShellLink COM 创建器。
-    /// 读写已有快捷方式全程零 COM、零子进程，逐字节无损保留 Header/IDList/LinkInfo/ExtraData；
-    /// 新建快捷方式使用 Explorer 标准 CLSID_ShellLink (IShellLinkW + IPersistFile)。
+    /// C# MS-SHLLINK (.lnk) ShellLink COM 。
+    /// shortcut COM、,  Header/IDList/LinkInfo/ExtraData；
+    /// shortcut Explorer CLSID_ShellLink (IShellLinkW + IPersistFile)。
     /// </summary>
     public static class WindowsLnkCodec
     {
@@ -4558,7 +4558,7 @@ namespace AgyClaudeStyle
                 return output;
             }
 
-            // ANSI .lnk 写入非 ASCII 参数时升格 IsUnicode 并无损转码已有 StringData，其余字节原样保留
+            // ANSI .lnk write ASCII parameters IsUnicode StringData,
             uint upgradedFlags = parsed.Flags | FlagIsUnicode | FlagHasArguments;
             List<byte[]> chunks = new List<byte[]>();
             byte[] beforeStrings = new byte[parsed.StringDataStart];

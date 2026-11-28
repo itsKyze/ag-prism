@@ -1,10 +1,10 @@
-// 声明式多通道微内核注册表（全仓 16 通道唯一真相源：CHANNEL_REGISTRY / 磁盘缓存格式 / 探针片段 / 打包清单 / 预算报表）
+// channelregistry(16 channelsingle source of truth: CHANNEL_REGISTRY / cache / / /)
 'use strict';
 
 const { reconcileConfigAliases } = require('../config/schema.cjs');
 const { CHANNEL_TEARDOWN_MAP } = require('./channel-teardowns.cjs');
 
-// Ch8 3D 元素周期表模块文件清单（唯一声明源，打破 registry <-> builders-studio 环依赖）
+// Ch8 3D periodic tablefile(,  registry <-> builders-studio)
 const PERIODIC_PICKER_MODULE_FILES = Object.freeze([
   'pbr-grain-assets.js',
   'audio-fx.js',
@@ -74,7 +74,7 @@ function defineSpec(cfg) {
   });
 }
 
-// 静态元数据清单（全部 16 条延迟/按需通道 Ch2~Ch16 唯一真相源）
+// (16 /channel Ch2~Ch16 single source of truth)
 const CHANNEL_STATIC_SPECS = Object.freeze([
   defineSpec({
     id: 'omni', cacheFormat: 'minCode', channelNumber: 2, order: 20, tier: 'core', topLevelPack: true,
@@ -375,7 +375,7 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
   }),
 ]);
 
-// 从唯一真相源自动派生：磁盘缓存键清单、缓存格式映射、Runtime 下沉通道 ID 清单
+// single source of truth: cache、cache、Runtime channel ID
 const CHANNEL_CACHE_NAMES = Object.freeze(CHANNEL_STATIC_SPECS.map((s) => s.cacheKey));
 const CHANNEL_CACHE_FORMAT_MAP = Object.freeze(
   Object.fromEntries(CHANNEL_STATIC_SPECS.map((s) => [s.cacheKey, s.cacheFormat]))
@@ -384,7 +384,7 @@ const RUNTIME_TIER_CHANNEL_IDS = Object.freeze(
   CHANNEL_STATIC_SPECS.filter((s) => s.tier === 'runtime').map((s) => s.id)
 );
 
-// 从 CHANNEL_REGISTRY 声明式 probeExpr 自动拼装整页健康探针表达式（零手工复制粘贴）
+// CHANNEL_REGISTRY probeExpr expression(copy)
 function buildPageHealthProbeExpression(specs = CHANNEL_STATIC_SPECS) {
   const channelProbeSnippets = specs
     .map((s) => (typeof s?.probeExpr === 'string' ? s.probeExpr.trim() : ''))

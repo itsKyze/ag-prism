@@ -1,4 +1,4 @@
-// Channel 1 运行时语种切片、增量 configRefresh 模板与主注入壳模板生成器
+// Channel 1 、 configRefresh injectgenerate
 'use strict';
 
 const fs = require('fs');
@@ -15,7 +15,7 @@ const {
 } = require('../config/schema.cjs');
 const { minifySingleSource } = require('./js-string-pool.cjs');
 
-// Channel 1 自身实际消费的最小运行时 key 集（Omni / InlineDiff 均在各自独立通道内自带完整 8 语表，无需重复打入 Channel 1 bootCfg）
+// Channel 1 key (Omni / InlineDiff standalone channel 8 ,  Channel 1 bootCfg)
 const CH1_RUNTIME_UI_KEYS = Object.freeze([
   'cacheRead', 'cacheShort', 'effortTitle', 'fiveHourLabel',
   'homeLocalOnlyTag', 'homeLocalScopeNote', 'homeScopeActive', 'homeScopeActiveCount', 'homeScopeAll', 'homeScopeArchivedCount',
@@ -102,7 +102,7 @@ function createCh1Templates({
     }
   }
 
-  // 返回 0=显式锁定，1=缺省未设置（低配机自动默认 performance，但尊重用户手动偏好），2=显式设为 auto
+  // 0=, 1=(performance, user), 2= auto
   function resolvePerfModeAutoTag(config, rawInput = undefined) {
     if (rawInput !== undefined) {
       if (rawInput === null) {
@@ -131,7 +131,7 @@ function createCh1Templates({
     if (!raw) return 1;
     if (raw === 'auto') return 2;
     if (raw !== 'balanced') return 0;
-    // performanceMode === 'balanced'：区分「磁盘无显式配置由 readConfig() 补全的全量默认对象」与「调用方显式指定 balanced」
+    // performanceMode === 'balanced': 「config readConfig 」「 balanced」
     const keyCount = Object.keys(config).length;
     if (keyCount < DEFAULT_KEY_COUNT) return 0;
     const disk = readDiskPerfExplicitState();
@@ -161,7 +161,7 @@ function createCh1Templates({
     return normalizeLangIdNode(stripped, 'en');
   }
 
-  // 为 Channel 1 bootCfg 生成当前活跃语言（及 auto 模式下的 en 兜底）迷你运行时词典（列式编码消除双语重复键名）
+  // Channel 1 bootCfg generate(auto en fallback)dictionary
   function buildRuntimeUiSlicePayload(config) {
     const mod = loadLocalesModuleFresh();
     if (!mod) return null;

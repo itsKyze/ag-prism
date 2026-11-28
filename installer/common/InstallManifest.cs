@@ -144,7 +144,7 @@ namespace AgyClaudeStyle.Installer
             }
             catch
             {
-                // 解析失败时降级使用内置受保护默认列表，绝不阻塞安装
+                // parsefailurefallback, install
             }
             return info;
         }
@@ -229,7 +229,7 @@ namespace AgyClaudeStyle.Installer
                 }
                 catch
                 {
-                    // 单条清理失败不中断主安装流程
+                    // cleanfailureinstall
                 }
             }
             return removed;

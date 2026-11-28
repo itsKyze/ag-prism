@@ -1,4 +1,4 @@
-// Obsidian Prism Binding RPC 表驱动分发器与统一主帧上下文鉴权（Tier 2，独立组合类，无原型 Mixin）
+// Obsidian Prism Binding RPC (Tier 2, ,  Mixin)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import { sanitizeSecretText } from '../../sidecars/daemon/redact.mjs';
 import {
@@ -21,7 +21,7 @@ import { INLINE_DIFF_MAX_PAYLOAD_BYTES, INLINE_DIFF_MAX_URI_LENGTH } from './inl
 import { readSafeInlineDiff } from './inline-diff-service.mjs';
 import { deliverPeriodicPickerFullToEntry } from './channel-sync-engine.mjs';
 
-// 统一 Fire-and-Forget 回调派发：强制 returnByValue:false / awaitPromise:false 且表达式末尾 ;void 0，防 V8 Inspector objectId 泄漏
+// Fire-and-Forget :  returnByValue:false / awaitPromise:false expression ;void 0,  V8 Inspector objectId
 function sendFireAndForgetEval(session, expr, executionContextId = null, timeoutMs = 0, { rethrow = false } = {}) {
   if (!session || session.closed || !expr) return Promise.resolve();
   const trimmed = String(expr).trim().replace(/;+\s*$/, '');
@@ -38,7 +38,7 @@ function sendFireAndForgetEval(session, expr, executionContextId = null, timeout
 }
 
 /**
- * 公共主帧执行上下文基础校验（fail-closed）。
+ * executevalidation(fail-closed)。
  */
 export function isTrustedMainFrameBindingCall(entry, executionContextId) {
   if (!entry) return false;
@@ -61,7 +61,7 @@ export function isTrustedMainFrameBindingCall(entry, executionContextId) {
 }
 
 /**
- * 统一受信任宿主上下文守卫：校验窗口存活、sidebarHostVerified、主帧默认上下文引用、docGen 文档代际及 sidebarHostContextId。
+ * host: validation、sidebarHostVerified、、docGen sidebarHostContextId。
  */
 export function isTrustedHostContext(
   entry,

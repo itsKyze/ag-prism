@@ -1,4 +1,4 @@
-// 分通道无损卸载表达式集合与主帧 Isolated Context 协同静音表达式
+// channellossless teardownexpression Isolated Context expression
 'use strict';
 
 const OMNI_REMOVE_EXPRESSION = `(() => {
@@ -50,8 +50,8 @@ const HOST_I18N_REMOVE_EXPRESSION = `(() => {
   return { ok: true, status: 'off' };
 })()`;
 
-// 主帧 Electron Isolated Context 外部汉化器（如 preload 注入版社区汉化器、yuexps/Antigravity-Hans）可逆协同静音表达式
-// 零 app.asar 修改、绝不修改 Map.prototype、绝不删改词典/缓存条目，退出或切回 auto/on 时 100% 无损恢复
+// Electron Isolated Context (preload inject、yuexps/Antigravity-Hans)expression
+// app.asar 、 Map.prototype、dictionary/cache, exit auto/on 100% restore
 const ISOLATED_HOST_I18N_PAUSE_EXPRESSION = `(() => {
   try {
     const g = globalThis;

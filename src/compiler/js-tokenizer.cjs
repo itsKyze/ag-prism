@@ -1,4 +1,4 @@
-// 零依赖 JS 词法扫描器、保护字集合与短标识符生成器
+// JS scan、generate
 'use strict';
 
 const { minifyGlsl } = require('./glsl-minifier.cjs');

@@ -1,4 +1,4 @@
-// Obsidian Prism 守护进程基础常量、路径解析与端口/配置探测（Tier 0）
+// Obsidian Prism daemon process、pathparse/configprobe(Tier 0)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

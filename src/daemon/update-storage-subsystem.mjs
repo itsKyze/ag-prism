@@ -1,4 +1,4 @@
-// Obsidian Prism 更新与存储守卫子系统（UpdateStorageSubsystem：封装更新检查、Git 热更、存储体检弹窗、退出归档、GoMemLimit、Addons 与卸载，无原型 Mixin）
+// Obsidian Prism update(UpdateStorageSubsystem: update、Git 、、exitarchive、GoMemLimit、Addons uninstall,  Mixin)
 import path from 'node:path';
 import { UpdateService } from '../../sidecars/daemon/update-service.mjs';
 import { AddonRegistry } from '../../sidecars/daemon/addon-registry.mjs';

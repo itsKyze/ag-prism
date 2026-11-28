@@ -1,4 +1,4 @@
-// Obsidian Prism 窗口会话注册表子系统（SessionRegistry：窗口会话 Map、主帧/上下文追踪、Per-Window Entry FSM、事件订阅与目标发现）
+// Obsidian Prism sessionregistry(SessionRegistry: session Map、/、Per-Window Entry FSM、)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import {
   METRICS_BINDING,
@@ -453,7 +453,7 @@ export class SessionRegistry {
         return swallowErr ? p.catch(() => {}) : p;
       };
 
-      // 并发打包 CDP 域握手与去重后的 Runtime.addBinding（11 RTT -> 1 并发批次）
+      // CDP deduplication Runtime.addBinding(11 RTT -> 1)
       const handshakeTasks = [
         session.send('Page.enable'),
         this.ensureMainFrameId(entry, 4500, 1),

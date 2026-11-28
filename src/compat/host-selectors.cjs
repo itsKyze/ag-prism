@@ -1,4 +1,4 @@
-// Antigravity 宿主 UI 弹性选择器契约注册表（L0 纯数据与只读求值叶子模块，0 副作用、0 外部依赖）
+// Antigravity host UI selectorcontractregistry(L0 pure data and read-only evaluation leaf module, 0 、0)
 'use strict';
 
 const CONTRACT_TIERS = Object.freeze({ CRITICAL: 'critical', MAJOR: 'major', OPTIONAL: 'optional' });
@@ -16,7 +16,7 @@ const mkContract = (id, tier, scope, sinceHostVersion, affectedModules, primary,
     structural: Object.freeze({ selector: structural[0], description: structural[1], fragile: true }),
   });
 
-// 13 条核心宿主 UI 契约：主锚点（稳定 data-testid/role）-> 语义降级（.agy-*）-> 结构兜底（标注 fragile: true）
+// 13 host UI contract: (data-testid/role)-> fallback(.agy-*)-> fallback(fragile: true)
 const HOST_SELECTOR_CONTRACTS = Object.freeze([
   mkContract(
     'sidebarSplit', 'critical', 'shell', '2.33.0',
@@ -139,7 +139,7 @@ function inspectMatchGeometry(nodes) {
   return { visibleCount, sampleRect };
 }
 
-// 纯只读评估器：仅调用 querySelectorAll 与可选 getBoundingClientRect，零 DOM 写入、零点击、零副作用
+// :  querySelectorAll getBoundingClientRect,  DOM write、zero clicks、zero side effects
 function evaluateSelectorsInDoc(doc, opts = {}) {
   const contracts = Array.isArray(opts.contracts) ? opts.contracts : HOST_SELECTOR_CONTRACTS;
   const snapshotShellOnly = opts.snapshotShellOnly === true;
@@ -191,7 +191,7 @@ function evaluateSelectorsInDoc(doc, opts = {}) {
   };
 }
 
-// 生成在运行中 Antigravity 主窗口通过 CDP Runtime.evaluate 执行的纯只读探针表达式（零点击、零写入、零副作用）
+// generaterunning Antigravity main window CDP Runtime.evaluate executeread-only probeexpression(zero clicks、zero writes、zero side effects)
 function buildLiveProbeExpression(contracts = HOST_SELECTOR_CONTRACTS, opts = {}) {
   const payload = JSON.stringify(
     contracts.map((c) => ({
@@ -243,7 +243,7 @@ function buildLiveProbeExpression(contracts = HOST_SELECTOR_CONTRACTS, opts = {}
 })()`;
 }
 
-// 跨模块交互与侧栏滚动选择器共享契约（@host-compat，与 ui-runtime / mascot-hop-transition / host-workbench-enhancer 对齐）
+// selectorcontract(@host-compat,  ui-runtime / mascot-hop-transition / host-workbench-enhancer)
 const HOST_INTERACTION_SELECTORS = Object.freeze({
   takeoverCard: '[data-testid="interaction-takeover-card"]',
   takeoverFrame: '.agy-takeover-frame',

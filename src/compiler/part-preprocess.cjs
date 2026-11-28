@@ -1,4 +1,4 @@
-// 运行时模块清单常量、GLSL/模板预处理、死函数裁剪与静态 CSS 常量折叠
+// 、GLSL/、 CSS collapse
 'use strict';
 
 const fs = require('fs');
@@ -21,7 +21,7 @@ const {
   minifyEmbeddedCssTemplate,
 } = require('./js-serializer.cjs');
 
-// 按需独立通道模块（不打入 Channel 1 主包以严控体积 < 390 KB，仍纳入 SYNC_ROOT_FILES 随安装包/热更新同步）
+// standalone channel(Channel 1 < 390 KB,  SYNC_ROOT_FILES install/updatesync)
 const DEFERRED_ROOT_MODULES = [
   'i18n-locales.js',
   'dual-mascot-rig.js',
@@ -77,8 +77,8 @@ const BASE_SYNC_ROOT_FILES = Object.freeze([
 ]);
 
 /**
- * 动态拼装同步文件总表（兼容旧版 <= v1.0.8-beta.3 在线同步仅消费 SYNC_ROOT_FILES 的路径）：
- * 基础根目录/工具受管文件 + 实时扫描 src/ 下全部合法运行期文件（去重、POSIX 相对路径、自动过滤非运行期垃圾文件与 symlink）。
+ * syncfile(<= v1.0.8-beta.3 sync SYNC_ROOT_FILES path):
+ * directory/file + scan src/ file(deduplication、POSIX path、file symlink)。
  */
 function buildSyncRootFiles(rootDir = REPO_ROOT_DIR) {
   const out = [];

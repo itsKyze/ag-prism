@@ -1,4 +1,4 @@
-// Channel 1 主包统一共享字符串池编译器、CSS 压缩缓存与基础注入模板生成器
+// Channel 1 、CSS cacheinjectgenerate
 'use strict';
 
 const fs = require('fs');
@@ -26,7 +26,7 @@ const {
   foldStaticCssConstTokens,
 } = require('./part-preprocess.cjs');
 
-// Ch1 高频 DOM 热模块禁用成员属性（.prop / ?.prop）池化，恢复 V8 原生 Monomorphic IC
+// Ch1 DOM (.prop / ?.prop), restore V8 Monomorphic IC
 const CH1_NO_MEMBER_PROP_POOL_PARTS = new Set([
   'src/runtime/dom-bus.js',
   'stream-choreography.js',

@@ -1,4 +1,4 @@
-// Obsidian Prism 存储健康体检、目录索引信号融合与离线归档调度引擎（Tier 1，无原型 Mixin，由 UpdateStorageSubsystem 组合调用）
+// Obsidian Prism 、directoryarchive(Tier 1,  Mixin,  UpdateStorageSubsystem)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -251,7 +251,7 @@ export function resolveWatcherPidFilePath({ platform = process.platform, env = p
 export function isLocalWatcherAlive(_testOverrides = null) {
   if (typeof _testOverrides?.watcherAlive === 'boolean') return _testOverrides.watcherAlive;
   if (typeof _testOverrides?.watcherAlive === 'function') return Boolean(_testOverrides.watcherAlive());
-  // 既有单测注入 spawnHook 但未显式指定 watcherAlive 时走回退 spawn，避免受本机真实 Watcher 干扰
+  // inject spawnHook watcherAlive spawn,  Watcher
   if (typeof _testOverrides?.spawnHook === 'function') return false;
   const pidFile =
     typeof _testOverrides?.watcherPidFile === 'string'

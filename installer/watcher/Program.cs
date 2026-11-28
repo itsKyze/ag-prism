@@ -486,7 +486,7 @@ namespace AgyClaudeStyle.Watcher
                     selfPid
                 ));
 
-                // 懒加载兜底脚本：仅在确认原生 Daemon 离线、需由 Watcher 接管时才读取拼接，避免热备态无谓 I/O 与内存占用
+                // fallback: confirm Daemon 、 Watcher read,  I/O
                 string currentExpr = "";
                 string currentOmniExpr = "";
                 string currentThoughtExpr = "";
@@ -1067,7 +1067,7 @@ namespace AgyClaudeStyle.Watcher
                                         lastDaemonBootTick = nowTick;
                                         if (CdpHelper.EnsureNativeDaemonRunning(_pluginDir, overridePort, null, Log))
                                         {
-                                            // 给足 1.5s 避让窗口等待原生 Daemon 写锁并接管，防止未压缩 codeHash 抢注引发二次全量重注
+                                            // 1.5s Daemon ,  codeHash
                                             for (int waitIdx = 0; waitIdx < 10 && !exitEvent.IsSet; waitIdx++)
                                             {
                                                 if (CdpHelper.IsNativeDaemonAlive(_pluginDir)) break;
@@ -1235,7 +1235,7 @@ namespace AgyClaudeStyle.Watcher
                                     BareHostProcessInfo bare = CdpHelper.FindBareAntigravityMainProcess();
                                     if (bare != null)
                                     {
-                                        // 发现裸启主进程时立即复检并自愈补齐快捷方式参数（无需干等 45 秒周期）
+                                        // shortcutparameters(45)
                                         lastShortcutCheckTick = Environment.TickCount & int.MaxValue;
                                         CdpHelper.EnsureAntigravityShortcutsOptIn(
                                             _baseDir,
@@ -1283,7 +1283,7 @@ namespace AgyClaudeStyle.Watcher
                                         livePort.Value
                                     ));
                                     lastPort = livePort.Value;
-                                    // 端口切换或重连后立即复检快捷方式（应对更新覆盖 .lnk）
+                                    // shortcut(updateoverwrite .lnk)
                                     lastShortcutCheckTick = Environment.TickCount & int.MaxValue;
                                     CdpHelper.EnsureAntigravityShortcutsOptIn(
                                         _baseDir,
@@ -1447,7 +1447,7 @@ namespace AgyClaudeStyle.Watcher
             }
             catch
             {
-                // 任何进程枚举异常一律 fail-closed，绝不冒险移动文件
+                // exception fail-closed, movefile
                 return true;
             }
         }

@@ -1,4 +1,4 @@
-// .bundle-cache.json / 分片 .bundle-cache/ v2 底层磁盘 I/O、stat 快速验签、SHA-256 源指纹与单读根缓存
+// .bundle-cache.json / .bundle-cache/ v2 I/O、stat 、SHA-256 cache
 'use strict';
 
 const crypto = require('crypto');
@@ -31,7 +31,7 @@ const {
   isValidChannelCacheEntry,
 } = require('./cache-validate.cjs');
 
-// 收集所有会影响打包/通道输出的自源模块（cdp.js + 工具/配置真相源 + src/compiler + src/channels）
+// /channel(cdp.js + /config + src/compiler + src/channels)
 function listSelfFingerprintFiles(rootDir) {
   const files = [{ rel: 'cdp.js', fullPath: path.join(rootDir, 'cdp.js'), optional: false }];
   const fixedSrc = [
@@ -140,7 +140,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
     const files = [
       ...getCachedSelfFingerprintFiles(),
       { rel: 'style.css', fullPath: path.join(rootDir, 'style.css'), optional: false },
-      // i18n-locales.js 活跃语言迷你切片会打入 Channel 1 bootCfg.__uiSlice，纳入源哈希确保缓存强一致
+      // i18n-locales.js Channel 1 bootCfg.__uiSlice, cache
       { rel: 'i18n-locales.js', fullPath: path.join(rootDir, 'i18n-locales.js'), optional: true },
     ];
     for (const partName of RUNTIME_PARTS) {
@@ -216,7 +216,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
     return matchesCachedStatTuples(entry.sourceStats, specs).ok;
   }
 
-  // 快速 stat 指纹（单次 statSync 无多余 existsSync）
+  // stat (statSync existsSync)
   function getBundleSourceStatSig() {
     const parts = [];
     for (const item of getBundleSourceFiles()) {
@@ -230,7 +230,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
     return parts.join(';');
   }
 
-  // 计算全部打包输入源文件的 SHA-256 内容指纹（100% 免疫 mtime 抖动与 git checkout）
+  // file SHA-256 (100% mtime git checkout)
   function computeBundleSourceHash() {
     const hash = crypto.createHash('sha256');
     hash.update(`schema:${BUNDLE_CACHE_SCHEMA_VERSION}\0`);
@@ -250,7 +250,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
     return hash.digest('hex');
   }
 
-  // 轻量快速配置指纹（不加载/解析 180KB i18n-locales.js，配合 sourceStats 锁死 i18n-locales.js 100% 等价）
+  // config(/parse 180KB i18n-locales.js,  sourceStats i18n-locales.js 100%)
   function computeBundleFastConfigKey(config) {
     const rawLang = config && typeof config === 'object' ? (config.language || config.lang || 'auto') : 'auto';
     const resolvedLang =
@@ -275,7 +275,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
       .digest('hex');
   }
 
-  // 计算规范化后的有效 bootCfg 指纹（支持传入预计算 uiSlice 避免重复构建）
+  // bootCfg (uiSlice build)
   function computeBundleConfigHash(config, precomputedUiSlice = undefined) {
     const uiSlice = precomputedUiSlice !== undefined ? precomputedUiSlice : templates.buildRuntimeUiSlicePayload(config);
     const effective = {
@@ -293,7 +293,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
       .digest('hex');
   }
 
-  // 计算编译管线自身（cdp.js + src/config/schema.cjs + src/compiler/*.cjs + src/channels/*.cjs）统一指纹
+  // (cdp.js + src/config/schema.cjs + src/compiler/*.cjs + src/channels/*.cjs)
   function getCdpSelfSourceHash() {
     try {
       const files = listSelfFingerprintFiles(rootDir);
@@ -525,7 +525,7 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
           if (loaded.fromMemCache && attempt === 0) continue;
           return miss('corrupt-matching-entry');
         }
-        // config-miss 复用 baseTemplate 前必须完整校验 baseSha256
+        // config-miss baseTemplate validation baseSha256
         if (!isValidBundleBaseTemplate(parsed)) {
           invalidateBundleCacheRootCache(target.filePath);
           if (loaded.fromMemCache && attempt === 0) continue;

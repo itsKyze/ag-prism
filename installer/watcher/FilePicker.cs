@@ -7,8 +7,8 @@ using System.Windows.Forms;
 namespace AgyClaudeStyle.Watcher
 {
     /// <summary>
-    /// 纯编译原生只读文件/目录选择对话框子命令（--pick-file / --pick-folder）。
-    /// 使用 .NET WinForms 原生 STA 对话框，无外部脚本依赖。
+    /// file/directoryconversation(--pick-file / --pick-folder)。
+    /// .NET WinForms STA conversation, 。
     /// </summary>
     internal static class FilePicker
     {

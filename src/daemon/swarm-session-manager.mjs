@@ -1,4 +1,4 @@
-// Obsidian Prism Swarm 汉化独立生命周期管理器（OOPIF + 同进程子 Frame + 隔离世界 host-i18n 协调，独立组合类，无原型 Mixin）
+// Obsidian Prism Swarm (OOPIF + Frame + host-i18n , ,  Mixin)
 
 export class SwarmSessionManager {
   constructor({

@@ -730,7 +730,7 @@ export class UpdateService {
         }
         const buf = await readResponseBufferWithLimit(dlRes, this.maxAssetBytes);
 
-        // 写盘前先在内存中完成 SHA-256 验签，杜绝未验签二进制落盘
+        // SHA-256 ,
         const actualSha256 = crypto.createHash('sha256').update(buf).digest('hex').toLowerCase();
         if (actualSha256 !== expectedSha256) {
           throw new Error('sha256_mismatch');

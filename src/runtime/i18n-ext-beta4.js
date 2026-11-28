@@ -1,4 +1,4 @@
-// Beta.4 独立 9 语种扩展词典（Issue #98 自定义字体 + Issue #101 忽略系统减弱动效 + 性能模式）
+// Beta.4 9 extensionsdictionary(Issue #98 custom font + Issue #101 reduced motion + performance mode)
 // 严格遵循 9 语种规范：zh-CN / zh-TW / en / ja / ko / es / fr / de / tr；非 CJK 语种 0 汉字、0 yue、0 禁用词
 (function (root, factory) {
   const api = factory();

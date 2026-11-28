@@ -1,5 +1,5 @@
-// Obsidian Prism 统一安装清单（schemaVersion: 2, layoutVersion: 2）与 4 阶段原子事务升级引擎（纯 CJS，兼容 Node 22.0+）
-// 零外部依赖（仅 Node.js >= 22 内置模块），全仓受保护用户路径与清理白名单单一真相源。
+// Obsidian Prism install(schemaVersion: 2, layoutVersion: 2) 4 (CJS,  Node 22.0+)
+// zero external dependencies(Node.js >= 22), userpathclean。
 'use strict';
 
 const crypto = require('node:crypto');
@@ -37,7 +37,7 @@ const PURGE_DATA_FILES = Object.freeze([
   'obsidian-prism-suggester.json',
 ]);
 const DEFAULT_OBSOLETE_PATHS = Object.freeze([
-  // 历史已退役模块（10 项：原 Swarm 独立包与旧版壁纸 Studio/HUD/程序化脚本，仓内已清零）
+  // (10 :  Swarm Studio/HUD/, )
   'vendor/swarm-prism/index.js',
   'vendor/swarm-prism/swarm-assets.js',
   'vendor/swarm-prism/swarm-i18n.js',
@@ -48,10 +48,10 @@ const DEFAULT_OBSOLETE_PATHS = Object.freeze([
   'vendor/wallpaper/studio-ui/studio.js',
   'vendor/wallpaper/wallpaper-hud.js',
   'vendor/wallpaper/wallpaper-procedural.js',
-  // 已彻底退役的旧版 app.asar 补丁与旧多通道注入文件
+  // app.asar channelinjectfile
   'tools/patch-asar.cjs',
   'src/channels/inject-runtime-channels.cjs',
-  // 历史已迁移至 docs/CONTRIBUTORS.md 的根目录旧副本（安全清理老插件目录残留）
+  // docs/CONTRIBUTORS.md directory(cleanpluginsdirectory)
   'CONTRIBUTORS.md',
 ]);
 const ATOMIC_UPGRADE_RETRY_BACKOFFS_MS = Object.freeze([100, 250, 500]);
@@ -265,11 +265,11 @@ function pruneEmptyParentDirs(filePath, stopRoot) {
 }
 
 /**
- * 4 阶段纯 Node 原子事务升级引擎：
- * 1) 同卷 .staging-<token> 落盘并全量校验 SHA-256；
- * 2) 被覆盖受管文件与待清扫废弃文件快照到 .rollback-<token>（严禁触碰 protectedUserPaths）；
- * 3) 原子替换到位（Windows 锁文件按 100/250/500ms 退避重试）并按 obsoletePaths 精准清扫；
- * 4) 完整性复核，任意步骤失败自动逆序从 .rollback-<token> 完整回滚；若任一文件回滚恢复失败，严禁删除 .rollback-<token> 并明示现场路径。
+ * 4 Node :
+ * 1) .staging-<token> validation SHA-256；
+ * 2) overwritefilefile .rollback-<token>(protectedUserPaths)；
+ * 3) (Windows file 100/250/500ms backoff retry) obsoletePaths ；
+ * 4) , failure .rollback-<token> ；filerestorefailure, delete .rollback-<token> path。
  */
 function applyManifestAtomicUpgrade({
   targetDir,
@@ -402,7 +402,7 @@ function applyManifestAtomicUpgrade({
   };
 
   try {
-    // Stage 1: 同卷 .staging-<token> 落盘并全量校验 SHA-256
+    // Stage 1: .staging-<token> validation SHA-256
     fs.mkdirSync(stagingDir, { recursive: true });
     for (const item of deployPlan) {
       item.stageAbs = resolveUnderRootStrict(stagingDir, item.entry.path);
@@ -420,7 +420,7 @@ function applyManifestAtomicUpgrade({
       }
     }
 
-    // Stage 2: 将被覆盖受管文件与待清扫废弃文件快照到 .rollback-<token>
+    // Stage 2: overwritefilefile .rollback-<token>
     fs.mkdirSync(rollbackDir, { recursive: true });
     for (const item of deployPlan) {
       assertNoSymlinkRelative(absTarget, item.entry.path);
@@ -452,7 +452,7 @@ function applyManifestAtomicUpgrade({
       }
     }
 
-    // Stage 3: 原子替换到位（退避重试）+ obsoletePaths 精准清扫
+    // Stage 3: (backoff retry)+ obsoletePaths
     for (let idx = 0; idx < deployPlan.length; idx++) {
       const item = deployPlan[idx];
       if (typeof hooks.beforeCommitFile === 'function') hooks.beforeCommitFile(item.entry.path, idx, item);
@@ -481,7 +481,7 @@ function applyManifestAtomicUpgrade({
       pruneEmptyParentDirs(obs.absPath, absTarget);
     }
 
-    // Stage 4: 完整性复核
+    // Stage 4:
     if (typeof hooks.beforeVerify === 'function') hooks.beforeVerify({ targetDir: absTarget, deployPlan });
     for (const item of deployPlan) {
       const diskSha = computeFileSha256(item.destAbs);
@@ -504,7 +504,7 @@ function applyManifestAtomicUpgrade({
   } catch (err) {
     const rollbackResult = rollbackCommitted();
     const rollbackOk = rollbackResult.ok;
-    // 任一文件回滚恢复失败时严禁删除 .rollback-<token> 备份目录，保留现场供人工或后续恢复
+    // filerestorefailuredelete .rollback-<token> directory, restore
     cleanupTemps({ keepRollback: !rollbackOk });
     if (err && typeof err === 'object') {
       err.rolledBack = rollbackOk;

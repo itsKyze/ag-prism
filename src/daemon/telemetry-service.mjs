@@ -1,4 +1,4 @@
-// Obsidian Prism 遥测账本汇总引擎（UsageService：轨迹摘要、子代理发现与批量增量 Rollup，无原型 Mixin，供 TelemetrySubsystem 调用）
+// Obsidian Prism telemetry(UsageService: 、 Rollup,  Mixin,  TelemetrySubsystem)
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { discoverLocalConversations } from '../../vendor/pulse-dashboard/sidecars/panel/local-conversations.mjs';

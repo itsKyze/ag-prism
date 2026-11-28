@@ -1,4 +1,4 @@
-// Obsidian Prism .daemon.pid 锁抢占、存活检测、释放与优雅关闭既有 daemon（Tier 0，无原型 Mixin）
+// Obsidian Prism .daemon.pid 、detect、close daemon(Tier 0,  Mixin)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

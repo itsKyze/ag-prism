@@ -1,4 +1,4 @@
-// 纯 Node MS-SHLLINK (.lnk) 二进制编解码与 Windows 快捷方式无损读写器（零子进程、零 PowerShell、零 COM）
+// Node MS-SHLLINK (.lnk) Windows shortcut(、 PowerShell、 COM)
 'use strict';
 
 const fs = require('fs');
@@ -282,7 +282,7 @@ function parseWindowsLnkBuffer(buf, lnkPath = '') {
   const extraDataStart = offset;
   const extraDataBuf = buf.subarray(extraDataStart);
 
-  // 4 级目标路径解析：LinkInfo -> ExtraData(EnvironmentVariableDataBlock) -> RELATIVE_PATH -> LinkTargetIDList
+  // 4 pathparse: LinkInfo -> ExtraData(EnvironmentVariableDataBlock) -> RELATIVE_PATH -> LinkTargetIDList
   let targetPath = linkInfoBuf ? extractTargetFromLinkInfo(linkInfoBuf) : '';
   if (!targetPath) {
     targetPath = extractTargetFromExtraData(extraDataBuf);
@@ -297,7 +297,7 @@ function parseWindowsLnkBuffer(buf, lnkPath = '') {
   if (!targetPath && idListPayload) {
     targetPath = extractTargetFromIdList(idListPayload);
   }
-  // 当 LinkInfo 仅含 ANSI 且含高位字节（非纯 ASCII 本地代码页）时，优先用 UTF-16LE 的 RELATIVE_PATH / IDList 还原准确 Unicode 路径
+  // LinkInfo ANSI (ASCII),  UTF-16LE RELATIVE_PATH / IDList Unicode path
   if (targetPath && /[^\x00-\x7f]/.test(targetPath) && linkInfoBuf && linkInfoBuf.readUInt32LE(4) < 0x24) {
     const unicodeFallback =
       extractTargetFromExtraData(extraDataBuf) ||
@@ -351,7 +351,7 @@ function encodeLnkStringDataField(text, isUnicode) {
   return Buffer.concat([header, payload]);
 }
 
-// 严格遵守 MS-SHLLINK 规范更新 COMMAND_LINE_ARGUMENTS，100% 原样保留其余 Header/IDList/LinkInfo/StringData/ExtraData 字节
+// MS-SHLLINK update COMMAND_LINE_ARGUMENTS, 100% Header/IDList/LinkInfo/StringData/ExtraData
 function updateWindowsLnkArguments(buf, nextArguments) {
   const parsed = parseWindowsLnkBuffer(buf);
   const nextStr = String(nextArguments || '');
@@ -369,7 +369,7 @@ function updateWindowsLnkArguments(buf, nextArguments) {
     return Buffer.concat([prefix, argChunk, suffix]);
   }
 
-  // ANSI .lnk 写入非 ASCII 参数时，升格 IsUnicode 并无损转码现有 StringData 字段，保留 Header/IDList/LinkInfo/ExtraData 原样
+  // ANSI .lnk write ASCII parameters,  IsUnicode StringData ,  Header/IDList/LinkInfo/ExtraData
   const nextFlags = (parsed.flags | LNK_FLAG_IS_UNICODE | LNK_FLAG_HAS_ARGUMENTS) >>> 0;
   const beforeStrings = Buffer.from(buf.subarray(0, parsed.offsets.stringDataStart));
   beforeStrings.writeUInt32LE(nextFlags, 20);
@@ -399,7 +399,7 @@ function writeWindowsLnkArgumentsSync(lnkPath, nextArguments) {
   const { resolved } = assertSafeRegularFileSync(lnkPath, LNK_MAX_FILE_BYTES);
   const origBuf = fs.readFileSync(resolved);
   const nextBuf = updateWindowsLnkArguments(origBuf, nextArguments);
-  // 写盘前自检：确保新二进制可被严格回读且参数 100% 匹配
+  // : parameters 100%
   const verify = parseWindowsLnkBuffer(nextBuf, resolved);
   if (verify.arguments !== String(nextArguments || '')) {
     throw new Error('Updated .lnk verification mismatch');

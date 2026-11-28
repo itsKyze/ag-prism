@@ -1,4 +1,4 @@
-// JS 压缩后段 Token 级无损精简 Pass（const->let、布尔字面量折叠、尾逗号/冗余分号/前导零/单参箭头合并）
+// JS Token Pass(const->let、collapse、///)
 'use strict';
 
 const {

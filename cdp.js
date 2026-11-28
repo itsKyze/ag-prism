@@ -1,4 +1,4 @@
-// Obsidian Prism CDP 核心兼容门面（Facade）：聚合 src/ 下无环分层模块，100% 保持历史导出与 CLI 契约
+// Obsidian Prism CDP compatibility facade: aggregates layered modules under src/
 'use strict';
 
 const fs = require('fs');
@@ -39,7 +39,7 @@ const { createChannelRegistry } = require('./src/channels/registry.cjs');
 
 const PLUGIN_VERSION = fsSafe.readPkgVersionSafe(ROOT_DIR);
 
-// 每次 require('./cdp.js') 独立实例化有状态域，保持测试与守护进程热重载的状态隔离
+// Each require('./cdp.js') instantiates stateful domains independently for state isolation
 const configStore = createConfigStore({ rootDir: ROOT_DIR });
 const processProbe = createProcessProbe({ rootDir: ROOT_DIR, portFile: fsSafe.PORT_FILE });
 const localeDialog = createLocaleDialog();

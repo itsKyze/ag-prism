@@ -1,5 +1,5 @@
-// Obsidian Prism 仓库运行时热同步与插件原子同步模块（纯 CJS，兼容 Node 22.0+）
-// 统一经由 install-manifest.cjs 的 applyManifestAtomicUpgrade 执行同卷 staging + SHA-256 校验 + 回滚保护与用户数据隔离。
+// Obsidian Prism syncpluginssync(CJS,  Node 22.0+)
+// install-manifest.cjs applyManifestAtomicUpgrade execute staging + SHA-256 validation + rollback protectionuser。
 'use strict';
 
 const fs = require('node:fs');
@@ -50,8 +50,8 @@ function hasSymlinkSegment(rootDir, targetPath) {
 }
 
 /**
- * 递归清理指定根目录下 cdp.js 及 src/**\/*.cjs 全部 CommonJS 模块的 require.cache，
- * 确保拆分后的 src/ 子模块在热重载或仓库热更新后均能真正重新加载。
+ * cleandirectory cdp.js src/**\/*.cjs CommonJS require.cache,
+ * src/ update。
  */
 function clearCdpRequireCache(rootDir) {
   if (!rootDir || typeof rootDir !== 'string') return 0;
@@ -161,7 +161,7 @@ function collectSafeFileIntoStage({
     }
   }
 
-  // 验证已有父目录未指向目标根目录外部
+  // directorydirectory
   let existingParent = path.dirname(dst);
   while (existingParent && isPathWithinRoot(targetRoot, existingParent, true)) {
     if (fs.existsSync(existingParent)) {
@@ -366,8 +366,8 @@ function copyUpdatedRuntimeFromRepo(repoDir, pluginDir, syncFilesList, opts = nu
     });
   }
 
-  // 优先消费新仓声明的 SYNC_SUBDIRS（其次 install-manifest.json 的 syncSubdirs / 调用方兜底 / 默认清单），
-  // 经严格路径与受保护路径过滤后递归同步，杜绝未来新增顶层目录漏拷与越界风险。
+  // SYNC_SUBDIRS(install-manifest.json syncSubdirs / fallback /),
+  // pathpathsync, directory。
   let rawSubdirs = resolvedSubdirs;
   if (!rawSubdirs && Array.isArray(repoManifest?.syncSubdirs) && repoManifest.syncSubdirs.length > 0) {
     rawSubdirs = repoManifest.syncSubdirs;

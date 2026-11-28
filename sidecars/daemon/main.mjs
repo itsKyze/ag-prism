@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Obsidian Prism 守护进程兼容入口壳（薄 Facade：保持 plugin.json 启动路径、CLI 行为与全部 named exports 100% 兼容）
+// Obsidian Prism daemon process(Facade:  plugin.json startpath、CLI named exports 100%)
 import module from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
@@ -66,7 +66,7 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 
 /**
- * 保留默认参数为本入口文件路径，兼容历史 CLI 与单测调用。
+ * parametersfilepath,  CLI 。
  */
 export function isMainEntry(argv1, moduleFilename = __filename) {
   return isMainEntryBase(argv1, moduleFilename);

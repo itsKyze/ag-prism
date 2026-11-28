@@ -1,4 +1,4 @@
-// 跨平台脱离宿主重启微助手：app_storage.json 3 次重试保护、回环 CDP Browser.close 与 --run-relaunch-task 执行器
+// host: app_storage.json 3 retry、loopback CDP Browser.close --run-relaunch-task execute
 'use strict';
 
 const crypto = require('crypto');
@@ -28,7 +28,7 @@ try {
   _runInBgRec = require('./run-in-bg-recovery.cjs');
 } catch {}
 
-// 纯 Node Windows 脱离重启引擎（零 PowerShell/WMI）
+// Node Windows (PowerShell/WMI)
 const APP_STORAGE_MAX_BYTES = 8 * 1024 * 1024;
 const APP_STORAGE_RESTORE_RETRIES = 3;
 const APP_STORAGE_RESTORE_RETRY_DELAY_MS = 50;
@@ -134,7 +134,7 @@ function isAntigravityCdpCloseTarget(target) {
   return isEligibleTarget(target);
 }
 
-// 通过本机回环 CDP 发送 Browser.close（严格双重校验 /json/version 与 /json/list 属于 Antigravity；严禁调用 timer.unref 避免 Node 22 早退）
+// loopback CDP Browser.close(validation /json/version /json/list Antigravity； timer.unref Node 22)
 async function requestLoopbackCdpBrowserClose(cdpPort, opts = {}) {
   const port = normalizeLoopbackPort(cdpPort);
   if (!port) return false;
@@ -257,7 +257,7 @@ const MAC_DETACHED_RELAUNCH_SH = [
   'open -na "$app_path" --args --remote-debugging-port=0 >/dev/null 2>&1 &',
 ].join('\n');
 
-// 纯 POSIX sh 脱离重启脚本（所有动态参数经位置参数 "$1" "$2" 传入，零拼接、零强制终止、零宿主归档修改）
+// POSIX sh (parametersparameters "$1" "$2" , zero concatenation、zero kill、hostarchive)
 const LINUX_DETACHED_RELAUNCH_SH = [
   'target_pid="$1"',
   'exe_path="$2"',
@@ -481,7 +481,7 @@ function createRelaunchHelper({ rootDir = path.resolve(__dirname, '..', '..'), c
     }
   }
 
-  // 派生物理脱离宿主进程树与 Job Object 的独立微进程执行「温和退出 -> 等单实例锁释放 -> 带参重开」
+  // host Job Object execute「exit -> -> relaunch」
   function spawnDetachedHostRelaunchHelper(task, opts = {}) {
     const hostPid = Number(task && task.hostPid);
     if (!Number.isInteger(hostPid) || hostPid <= 0) {

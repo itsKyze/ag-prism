@@ -1,4 +1,4 @@
-// Obsidian Prism 守护进程顶层薄编排器（真组件化组合：零原型 Mixin，L3 Assembly）
+// Obsidian Prism daemon process(:  Mixin, L3 Assembly)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -303,7 +303,7 @@ export class PrismDaemon extends PrismDaemonCompatBase {
     this._subsystemsReady = true;
   }
 
-  // ---- 薄委托方法（全部转交对应子系统） ----
+  // ----  ----
   log(msg) { return this._s().logger.log(msg); }
   _redactSensitiveText(text) { return this._s().logger.redactSensitiveText(text); }
 

@@ -1,4 +1,4 @@
-// 核心独立通道构建器：通道 2（Omni Viewer）、通道 3（Sidebar Studio）、通道 6（Inline Diff）
+// standalone channelbuilder: channel 2(Omni Viewer)、channel 3(Sidebar Studio)、channel 6(Inline Diff)
 'use strict';
 
 const fs = require('fs');
@@ -24,7 +24,7 @@ const {
 function isSafeV2SidebarClientSource(src) {
   if (typeof src !== 'string' || !src.trim()) return false;
   if (!src.includes('SIDEBAR_STUDIO_CLIENT_V2')) return false;
-  // 任何出现 setPrefValue / setPrefValues 标识符或字符串字面量的客户端源码一律拒载（含括号属性访问）
+  // setPrefValue / setPrefValues
   if (/setPrefValues?/i.test(src)) return false;
   return true;
 }
@@ -65,7 +65,7 @@ function createCoreChannelBuilders({ rootDir, pluginVersion, readConfig, bundleC
     });
   }
 
-  // 第二通道独立注入：绝不挤占静态主包 680KiB 配额，支持服务端 serverMeta 热同步与 codeHash 快速跳过重挂载
+  // channelstandalone injection:  680KiB ,  serverMeta sync codeHash skip
   function buildOmniClientExpression(serverMeta = null, customClientSource = null, opts = null) {
     const resolvedOpts = opts || (customClientSource && typeof customClientSource === 'object' ? customClientSource : null);
     let minCode = '';
@@ -232,7 +232,7 @@ ${CHANNEL_OMNI_SIDEBAR_HOST_GUARD}
     });
   }
 
-  // 第三通道独立注入（Sidebar Studio）：绝不挤占静态主包 670KiB 配额，支持服务端 meta 热同步、codeHash 快速跳过与热启停卸载
+  // channelstandalone injection(Sidebar Studio):  670KiB ,  meta sync、codeHash skipuninstall
   function buildSidebarStudioExpression(serverMeta = null, customClientSource = null, opts = null) {
     const resolvedOpts = opts || (customClientSource && typeof customClientSource === 'object' ? customClientSource : null);
     let minCode = '';
@@ -417,7 +417,7 @@ ${CHANNEL_OMNI_SIDEBAR_HOST_GUARD}
     });
   }
 
-  // 第六通道独立注入（Inline Diff 展开预览 + 样式与右键菜单）：与 Channel 1 解耦，缺文件时安全返回 ''，支持 codeHash 幂等跳过与热重载
+  // channelstandalone injection(Inline Diff expand + context menu):  Channel 1 , file '',  codeHash idempotentskip
   function buildInlineDiffInjectExpression(config = null, opts = null) {
     const cfg = config && typeof config === 'object' ? reconcileConfigAliases(config) : readConfig();
     let minCode = '';

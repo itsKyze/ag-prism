@@ -19,7 +19,7 @@
   const LANG_META = Object.fromEntries(LANG_OPTIONS.map((opt) => [opt.id, opt]));
 
   /**
-   * 规范化界面语言标识至插件支持的 9 种本地化语言之一（历史 yue 平滑迁移至 zh-CN）。
+   * Normalize interface language tag to one of the 9 supported languages.
    */
   function normalizeLanguage(lang, fallback = 'zh-CN') {
     if (lang === true) return 'zh-CN';
@@ -102,8 +102,8 @@
   }
 
   /**
-   * 为避免与宿主原生语言包或独立本地化层冲突并消除额外 MutationObserver 开销，
-   * 已禁用全局宿主 DOM 词典覆盖引擎（始终返回 null）。
+   * Avoid conflict with host native locale packages and eliminate observer overhead.
+   * Host DOM dictionary override engine disabled (returns null).
    */
   function createDomTranslator() {
     return null;

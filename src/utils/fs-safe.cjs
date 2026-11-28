@@ -1,4 +1,4 @@
-// 叶子安全文件系统、哈希与平台基础常量工具（L0，零内部模块依赖）
+// file、(L0, zero internal module dependencies)
 'use strict';
 
 const crypto = require('crypto');
@@ -193,7 +193,7 @@ function computeHash(str) {
   return (h >>> 0).toString(36);
 }
 
-// 转义 < > / 与 Unicode 行分隔符，避免跨通道 eval 注入时触发语法截断或脚本逃逸
+// < > / Unicode , channel eval inject
 function serializeJsonForEval(val) {
   const raw = JSON.stringify(val === undefined ? null : val);
   return String(raw).replace(/[<>/\u2028\u2029]/g, (ch) =>

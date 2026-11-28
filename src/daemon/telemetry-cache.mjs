@@ -1,4 +1,4 @@
-// Obsidian Prism 遥测服务懒加载、闲置释放与 4MB LRU 磁盘缓存引擎（无原型 Mixin，供 TelemetrySubsystem 组合调用）
+// Obsidian Prism telemetry、 4MB LRU cache(Mixin,  TelemetrySubsystem)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -59,7 +59,7 @@ export function releaseIdleTelemetry(tel, force = false) {
   tel._scopedTrajCache?.clear?.();
   tel._scopedTrajInFlight?.clear?.();
   flushUsageDiskCache(tel);
-  // 无论内存缓存是否已为空，均再次确保飞行中异步刷盘代数失效并解除引用，杜绝释后晚到覆盖
+  // cache, , overwrite
   if (tel._usageCacheFlushPromise || tel._usageCacheTimer) {
     if (tel._usageCacheTimer) {
       clearTimeout(tel._usageCacheTimer);
@@ -388,7 +388,7 @@ export function putUsageDiskCache(tel, id, stepCount, lastModifiedSec, record, s
     ...(dbSize > 0 ? { dbSize } : existing?.dbSize > 0 ? { dbSize: existing.dbSize } : {}),
     record: nextRecord,
   };
-  // 字段等值 dirty diff 守卫：无变化严禁设 _usageCacheDirty 与触发 fsync 写盘
+  // dirty diff :  _usageCacheDirty fsync
   if (existing && isUsageCacheEntryEqual(existing, nextEntry)) {
     return;
   }
@@ -513,7 +513,7 @@ export function flushUsageDiskCache(tel) {
   }
   const hadInFlight = Boolean(tel._usageCacheFlushPromise);
   if (!tel._usageCacheDirty && !hadInFlight) return;
-  // 先行递增 flushGen/epoch 并解绑飞行中异步刷盘，确保旧异步写在 rename/copyFile 前中止
+  // flushGen/epoch ,  rename/copyFile
   invalidateInFlightUsageFlush(tel);
   if (!(tel._usageDiskCache instanceof Map)) {
     tel._usageCacheDirty = false;
@@ -588,7 +588,7 @@ export function flushUsageDiskCacheAsync(tel) {
           tel._lastFlushedUsageJson &&
           tel._lastFlushedUsageJson !== serialized
         ) {
-          // 极端 libuv 线程池竞态兜底：若旧 rename 已派发并在同步写之后完成，立即写回最新已确认快照
+          // libuv fallback:  rename sync, confirm
           const latestGen = tel._usageCacheFlushGen;
           const latestJson = tel._lastFlushedUsageJson;
           await writeFileAtomicAsync(cacheFile, latestJson, {

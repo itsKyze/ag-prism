@@ -1,4 +1,4 @@
-// 宿主 Antigravity 运行态探测、本机回环 CDP 校验与单次弹窗去重状态记录
+// host Antigravity probe、loopback CDP validationdeduplication
 'use strict';
 
 const fs = require('fs');
@@ -213,12 +213,12 @@ const WIN_NON_MAIN_TITLES_RE = /^(?:|n\/a|暂缺|olemainthreadwndname|default im
 function isMeaningfulWindowsHostTitle(rawTitle) {
   const t = String(rawTitle || '').trim();
   if (!t || WIN_NON_MAIN_TITLES_RE.test(t)) return false;
-  // 中文 CP936 "暂缺" 在 UTF-8 解码下为短替换符串（<=4 字符且全是 U+FFFD 或非可见 ASCII）
+  // CP936 "" UTF-8 (<=4 U+FFFD ASCII)
   if (t.length <= 4 && /^[\ufffd\x80-\xff]+$/.test(t)) return false;
   return true;
 }
 
-// 解析 POSIX `ps -axo pid=,etime=,comm=,args=` 的 BSD/Linux etime（[[dd-]hh:]mm:ss）为毫秒
+// parse POSIX `ps -axo pid=,etime=,comm=,args=` BSD/Linux etime([[dd-]hh:]mm:ss)
 function parsePsElapsedMs(etimeStr) {
   const raw = String(etimeStr || '').trim();
   if (!raw) return 0;
@@ -435,7 +435,7 @@ function getRelaunchPromptStatePaths(pluginDir, extraDirs = []) {
   return uniq;
 }
 
-// 与 C# / Swift Watcher 超集双向兼容的单次去重检查（容忍毫秒/秒级精度误差，同时防系统重启后 PID 复用）
+// C# / Swift Watcher deduplication(/,  PID)
 function hasRelaunchBeenPromptedForHost(pluginDir, hostPid, hostStartMs = 0, extraDirs = []) {
   const pid = Number(hostPid);
   if (!Number.isInteger(pid) || pid <= 0) return false;

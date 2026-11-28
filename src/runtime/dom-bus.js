@@ -1,4 +1,4 @@
-// Obsidian Prism DOM 观察总线、三档调度器、零回流观察与双拍 Batcher
+// Obsidian Prism DOM 、、zero reflow Batcher
 (function (root, factory) {
   const api = factory(root);
   const bind = (t) => { if (t) { t.__agPrismDomBus = t.__agDomBus = api; t.__agPrismPerfCaps = api.getPerfCaps; } };
@@ -175,7 +175,7 @@
       }
       return out;
     };
-    // 仅丢弃全子树 rootMo (slots[0])，保留 <html>/<body> 根属性通知通道
+    // rootMo (slots[0]),  <html>/<body> notificationschannel
     const drainM = () => takeAll(1), discardM = () => takeAll(0, 1);
     const dropSl = (sl) => { if (sl.m) { T(() => sl.m.disconnect()); sl.m = null; } sl.t = null; sl.k = ''; };
     function syncSl(sl, tg, opts, MO) {

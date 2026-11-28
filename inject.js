@@ -50,7 +50,7 @@ const FALLBACK_INLINE_DIFF_REMOVE_EXPRESSION =
 const INLINE_DIFF_MAX_PAYLOAD_BYTES = 16384;
 const INLINE_DIFF_MAX_URI_LENGTH = 2048;
 
-// 全部运行期下沉通道（Ch13~Ch16）与清理句柄均直接从 cdp.CHANNEL_REGISTRY 唯一真相源派生
+// All runtime sink channels (Ch13-Ch16) and cleanup handles derive directly from cdp.CHANNEL_REGISTRY SSOT
 function getRuntimeRegistryChannels(mod) {
   return Array.isArray(mod?.CHANNEL_REGISTRY) ? mod.CHANNEL_REGISTRY.filter((ch) => ch && ch.tier === 'runtime') : [];
 }
@@ -136,7 +136,7 @@ function log(...a) {
 
 const shortTitle = (p) => { const t = sanitizeSecretText(p.title || p.url || ''); return t.length > 60 ? t.slice(0, 57) + '...' : t; };
 const serializeJsonForEval = (v) => String(JSON.stringify(v === undefined ? null : v)).replace(/[<>/\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-// 大载荷（>4 KiB）改走 V8 C++ JSON.parse 快速路径，避免渲染器主线程编译巨型对象字面量
+// Large payloads (>4 KiB) use V8 C++ JSON.parse fast path to avoid compiler overhead on renderer main thread
 const formatJsonArgForEval = (v) => {
   const safeJson = serializeJsonForEval(v);
   return safeJson.length > 4096 ? `JSON.parse(${serializeJsonForEval(safeJson)})` : safeJson;
@@ -451,18 +451,18 @@ function createFastConfigRefreshBroadcaster({
 async function injectOnce() {
   const port = readPort();
   if (!port) {
-    throw new Error(`未找到调试端口文件，Antigravity 可能未运行: ${PORT_FILE}`);
+    throw new Error(`Debug port file not found, Antigravity might not be running: ${PORT_FILE}`);
   }
   let pages;
   try {
     pages = await listPages(port);
   } catch {
-    throw new Error(`端口 ${port} 无响应：请确认 Antigravity 正在运行`);
+    throw new Error(`Port ${port} not responding: please ensure Antigravity is running`);
   }
   const targets = pages.filter(isEligibleTarget);
-  if (targets.length === 0) throw new Error('未找到 Antigravity 窗口页面');
+  if (targets.length === 0) throw new Error('No Antigravity window pages found');
 
-  log(`[+] 调试端口 ${port}，发现 ${targets.length} 个窗口`);
+  log(`[+] Debug port ${port}, found ${targets.length} windows`);
   const cfgNow = typeof readConfig === 'function' ? readConfig() : {};
   const omniEnabled = cfgNow?.omniModule !== 'off';
   const sidebarEnabled = cfgNow?.sidebarStudio === 'on';
@@ -538,9 +538,9 @@ async function injectOnce() {
       } else if (!periodicPickerEnabled && PERIODIC_PICKER_REMOVE_EXPRESSION) {
         await session.evaluate(PERIODIC_PICKER_REMOVE_EXPRESSION).catch(() => {});
       }
-      log(`[✓] ${shortTitle(page)} (obsidian-prism ${res.version} · 状态: ${res.status})`);
+      log(`[✓] ${shortTitle(page)} (obsidian-prism ${res.version} · status: ${res.status})`);
     } catch (err) {
-      log(`[!] 跳过异常窗口 ${shortTitle(page)}: ${err.message}`);
+      log(`[!] Skip abnormal window ${shortTitle(page)}: ${err.message}`);
     } finally {
       if (session) session.close();
     }
@@ -565,7 +565,7 @@ function acquireLock() {
     if (pid && pid !== process.pid && isAlive(pid)) {
       const isDaemon = typeof isExpectedDaemonProcess === 'function' ? isExpectedDaemonProcess(pid) : true;
       if (isDaemon) {
-        console.error(`[!] 守护进程已在运行 (PID ${pid})。如需重启请先运行 remove.js`);
+        console.error(`[!] Daemon already running (PID ${pid}). Run remove.js to restart.`);
         process.exit(1);
       }
     }
@@ -589,7 +589,7 @@ async function watch() {
   try {
     fs.writeFileSync(LOG_FILE, '');
   } catch {}
-  log(`[*] Obsidian Prism 守护模式启动 (PID ${process.pid})，每 2 秒检查一次窗口`);
+  log(`[*] Obsidian Prism daemon mode started (PID ${process.pid}), polling windows every 2s`);
 
   const attached = new Map();
   let omniServer = null;
@@ -605,7 +605,7 @@ async function watch() {
       });
     }
   } catch (err) {
-    log(`[!] Omni 流式网关启动跳过: ${err.message}`);
+    log(`[!] Omni stream gateway start skipped: ${err.message}`);
   }
 
   let sidebarService = null;
@@ -638,7 +638,7 @@ async function watch() {
       });
     }
   } catch (err) {
-    log(`[!] Sidebar Studio 后端服务启动跳过: ${err.message}`);
+    log(`[!] Sidebar Studio backend service start skipped: ${err.message}`);
   }
 
   const initCfg = readConfig();
@@ -922,7 +922,7 @@ async function watch() {
       attached.set(page.id, entry);
       session.onClose = () => {
         attached.delete(page.id);
-        log(`[-] 窗口已关闭: ${shortTitle(page)}`);
+        log(`[-] Window closed: ${shortTitle(page)}`);
       };
       session.on('Runtime.executionContextCreated', (params) => {
         const ctx = params?.context;
@@ -1118,13 +1118,13 @@ async function watch() {
             selfConfigWriteUntil = Date.now() + 650;
             if (updateConfigBatch(parsed.entries)) {
               changed = true;
-              log(`[⚙] 批量设置已保存: ${Object.keys(parsed.entries).join(', ')}`);
+              log(`[⚙] Batch settings saved: ${Object.keys(parsed.entries).join(', ')}`);
             }
           } else if (parsed) {
             selfConfigWriteUntil = Date.now() + 650;
             if (updateConfigSetting(parsed.key, parsed.value)) {
               changed = true;
-              log(`[⚙] 设置已保存: ${parsed.key} = ${JSON.stringify(parsed.value)}`);
+              log(`[⚙] Setting saved: ${parsed.key} = ${JSON.stringify(parsed.value)}`);
             }
           }
           if (changed) {
@@ -1147,7 +1147,7 @@ async function watch() {
       }
       await ensureSidebarBinding(session, entry, readConfig());
       const res = await apply(entry);
-      log(`[✓] 已注入 obsidian-prism: ${shortTitle(page)} (${res.status})`);
+      log(`[✓] Injected obsidian-prism: ${shortTitle(page)} (${res.status})`);
     } catch (err) {
       const entry = attached.get(page.id);
       if (entry) {
@@ -1155,7 +1155,7 @@ async function watch() {
         entry.session.close();
       }
       attached.delete(page.id);
-      log(`[!] 注入失败，稍后重试: ${shortTitle(page)} — ${err.message}`);
+      log(`[!] Injection failed, will retry: ${shortTitle(page)} — ${err.message}`);
     }
   }
 
@@ -1174,7 +1174,7 @@ async function watch() {
         return;
       }
       if (port !== lastPort) {
-        log(`[+] 连接到调试端口 ${port}`);
+        log(`[+] Connected to debug port ${port}`);
         lastPort = port;
       }
       await Promise.all(pages.filter((p) => !attached.has(p.id)).map(attach));
@@ -1227,7 +1227,7 @@ async function watch() {
             ? freshCdp.buildPeriodicPickerExpression(freshCfg, PERIODIC_PICKER_CACHE_OPTS)
             : '';
       } catch (err) {
-        log(`[!] 读取文件失败: ${err.message}`);
+        log(`[!] Failed to read file: ${err.message}`);
         return;
       }
       let n = 0;
@@ -1238,16 +1238,16 @@ async function watch() {
           n++;
         } catch {}
       }
-      log(`[↻] ${filename} 已变更，已热更新 ${n} 个窗口`);
+      log(`[↻] ${filename} changed, hot-reloaded ${n} windows`);
     }, 180);
   });
 
   if (WATCH) {
     process.on('uncaughtException', (err) => {
-      log(`[!] 未捕获异常: ${err && err.stack ? err.stack : err}`);
+      log(`[!] Uncaught exception: ${err && err.stack ? err.stack : err}`);
     });
     process.on('unhandledRejection', (err) => {
-      log(`[!] 未处理 Promise 拒绝: ${err && err.stack ? err.stack : err}`);
+      log(`[!] Unhandled Promise rejection: ${err && err.stack ? err.stack : err}`);
     });
   }
 

@@ -588,7 +588,7 @@ enum CdpHelper {
     private static let strictOnBoolKeys = ["ignoreReducedMotion", "sidebarCompact", "codeLigatures", "autoArchiveOnExit"]
     private static let notOffBoolKeys = ["smoothCaret", "contextMenu"]
 
-    // 单源声明式 Schema 表（与 src/config/schema.cjs 全部 54 键 100% 对齐：40 枚举 + 9 非可选布尔 + 2 字符串 + 1 整数 + 2 可选受控布尔）
+    // Schema (src/config/schema.cjs 54 100% : 40 + 9 + 2 + 1 + 2)
     private static let enumSchemaSpecs: [(String, String, String)] = [
         ("language", "auto", "L"), ("lang", "auto", "L"),
         ("palette", "obsidian", "host,obsidian,warm,claude"), ("lightPreset", "crystal", "crystal,alabaster"),
@@ -1070,7 +1070,7 @@ enum CdpHelper {
         return clean
     }
 
-    /// 通过 lstat 检查路径是否为符号链接；除 ENOENT（目标不存在）外，所有非 ENOENT 错误均 Fail-Closed 返回 true。
+    /// lstat path； ENOENT,  ENOENT error Fail-Closed true。
     static func isSymbolicLinkOrUnsafePath(_ path: String) -> Bool {
         guard !path.isEmpty else { return true }
         var st = stat()
@@ -1080,7 +1080,7 @@ enum CdpHelper {
         return (st.st_mode & S_IFMT) == S_IFLNK
     }
 
-    /// 检查宿主配置目录祖先链（覆盖 ~/.gemini → cfgDir 或沙盒 .gemini → cfgDir）是否含符号链接或不可验证节点（Fail-Closed）。
+    /// hostconfigdirectory(overwrite ~/.gemini → cfgDir .gemini → cfgDir)(Fail-Closed)。
     static func hasSymbolicLinkInHostConfigChain(_ cfgDir: String) -> Bool {
         let normDir = normalizeHostSystemRootPrefix(cfgDir)
         if normDir.isEmpty { return true }

@@ -1,4 +1,4 @@
-// Obsidian Prism 通道专属本地后端服务懒启停管理器（Omni / Sidebar / Thought / Wallpaper / Suggester，无原型 Mixin）
+// Obsidian Prism channel(Omni / Sidebar / Thought / Wallpaper / Suggester,  Mixin)
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
