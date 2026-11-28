@@ -11,6 +11,7 @@
     return e;
   }
   const STUDIO_EXTRA_CSS =
+    '.ag-cs-home-ws-wrap{position:relative;display:inline-flex}.ag-cs-home-ws-menu{position:absolute;top:calc(100% + 4px);right:0;max-height:240px;overflow-y:auto}.ag-cs-home-ws-tok{margin-left:auto;padding-left:8px;font-size:10px;color:var(--muted-foreground)}.ag-cs-home-ws-arrow{flex:none;width:10px;height:10px;stroke:currentColor;fill:none;transition:transform .14s ease}.ag-cs-home-ws-select[aria-expanded="true"] .ag-cs-home-ws-arrow{transform:rotate(180deg)}' +
     '.ag-cs-home-panel-body{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;flex:auto;min-height:0;padding:14px;overflow:hidden auto}' +
     '.ag-cs-home-panel-head{flex-wrap:wrap;row-gap:8px}' +
     '.ag-cs-home-tab,.ag-cs-home-range{white-space:nowrap}.ag-cs-home-ws-select{color-scheme:inherit}.ag-cs-home-ws-select option{background:var(--card,#141418);color:var(--foreground,#F2F2F5);}:focus-visible{outline:2px solid var(--_a);outline-offset:1px}' +
@@ -40,11 +41,11 @@
       const camp = detectModelCamp(id);
       let picked = [...(MODEL_CAMP_PALETTES[camp] || []), ...MODEL_ALL_FALLBACKS].find((p) => !usedDark.has(p[0]) && !usedLight.has(p[1])) || null;
       if (!picked) {
-        const baseHue = fnv1aHash(id) % 360;
-        for (let s = 0; s < 360; s++) {
-          const dHex = hslToHex((baseHue + s * 137.508) % 360, 76, s % 2 === 0 ? 64 : 54), lHex = hslToHex((baseHue + s * 137.508) % 360, 72, s % 2 === 0 ? 42 : 34);
-          if (!usedDark.has(dHex) && !usedLight.has(lHex)) { picked = [dHex, lHex]; break; }
-        }
+      const baseHue = fnv1aHash(id) % 360;
+      for (let s = 0; s < 360; s++) {
+        const dHex = hslToHex((baseHue + s * 137.508) % 360, 76, s % 2 === 0 ? 64 : 54), lHex = hslToHex((baseHue + s * 137.508) % 360, 72, s % 2 === 0 ? 42 : 34);
+        if (!usedDark.has(dHex) && !usedLight.has(lHex)) { picked = [dHex, lHex]; break; }
+      }
       }
       usedDark.add(picked[0]); usedLight.add(picked[1]);
       out[id] = { idx: fallbackIndices && Number.isInteger(fallbackIndices[id]) ? fallbackIndices[id] : seqIdx % 10, dark: picked[0], light: picked[1], camp };
@@ -155,37 +156,37 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
     const wsUrisOf = (s) => {
       const o = [], tm = s?.trajectoryMetadata;
       for (const w of [...(s?.workspaces || tm?.workspaces || []), s?.workspaceUri, s?.workspacePath, tm?.workspaceUri]) {
-        const u = String(typeof w === 'string' ? w : w?.workspaceFolderAbsoluteUri || w?.gitRootAbsoluteUri || w?.uri || w?.path || '').trim();
-        if (u && !o.includes(u) && o.length < 4) o.push(u);
+      const u = String(typeof w === 'string' ? w : w?.workspaceFolderAbsoluteUri || w?.gitRootAbsoluteUri || w?.uri || w?.path || '').trim();
+      if (u && !o.includes(u) && o.length < 4) o.push(u);
       }
       return o;
     };
     const detectScope = (entries, st, bScope) => {
       const w = getWin(), d = getDoc() || w?.document || null, bn = normalizeScopeKey(bScope);
       for (const c of [scOpt, w?.__agPrismScopeKey, bn, w?.location?.href, d?.title, st?.remoteAuthority, st?.workspace?.uri, st?.workspaceUri]) {
-        const sc = normalizeScopeKey(c);
-        if (sc && sc !== 'local') return sc;
+      const sc = normalizeScopeKey(c);
+      if (sc && sc !== 'local') return sc;
       }
       if (bn === 'local') return 'local';
       let rem = '', rc = 0, lc = 0;
       for (const [, sum] of entries || []) {
-        let rh = '', lh = false;
-        for (const u of wsUrisOf(sum)) {
-          const sc = extractScopeFromUri(u);
-          if (sc) { rh = sc; break; }
-          if (LOCAL_URI_RE.test(u)) lh = true;
-        }
-        if (rh) { if (!rem) rem = rh; rc++; } else if (lh) lc++;
+      let rh = '', lh = false;
+      for (const u of wsUrisOf(sum)) {
+        const sc = extractScopeFromUri(u);
+        if (sc) { rh = sc; break; }
+        if (LOCAL_URI_RE.test(u)) lh = true;
+      }
+      if (rh) { if (!rem) rem = rh; rc++; } else if (lh) lc++;
       }
       return rem && rc > 0 && rc >= lc ? rem : 'local';
     };
     try { const st = ensureHooks?.()?.store?.getState?.(); curScope = detectScope(st?.trajectorySummaries?.summaries ? Object.entries(st.trajectorySummaries.summaries) : null, st, ''); } catch { curScope = detectScope(null, null, ''); }
     const syncScopeAttr = (sc) => {
       try {
-        const de = getDoc()?.documentElement;
-        if (!de) return;
-        if (sc && sc !== 'local') setAttrIfChanged?.(de, 'data-ag-prism-scope', sc);
-        else de.removeAttribute?.('data-ag-prism-scope');
+      const de = getDoc()?.documentElement;
+      if (!de) return;
+      if (sc && sc !== 'local') setAttrIfChanged?.(de, 'data-ag-prism-scope', sc);
+      else de.removeAttribute?.('data-ag-prism-scope');
       } catch {}
     };
     syncScopeAttr(curScope);
@@ -194,16 +195,16 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
     const loadScopeCache = (sc) => {
       usageRecords.clear(); usageHasData = false; cacheHealed = false;
       try {
-        const ls = getLs();
-        const raw = ls && JSON.parse(ls.getItem(scopeStorageKey(sc)) || '{}');
-        if (raw && typeof raw === 'object') {
-          for (const [id, rec] of Object.entries(raw)) if (rec?.days) {
-          const cr = fixRec(id, rec);
-          if (cr !== rec) cacheHealed = true;
-          usageRecords.set(id, cr);
-          }
-          if (usageRecords.size > 0) { usageHasData = true; usageDataEpoch += 1; }
+      const ls = getLs();
+      const raw = ls && JSON.parse(ls.getItem(scopeStorageKey(sc)) || '{}');
+      if (raw && typeof raw === 'object') {
+        for (const [id, rec] of Object.entries(raw)) if (rec?.days) {
+        const cr = fixRec(id, rec);
+        if (cr !== rec) cacheHealed = true;
+        usageRecords.set(id, cr);
         }
+        if (usageRecords.size > 0) { usageHasData = true; usageDataEpoch += 1; }
+      }
       } catch {}
     };
     loadScopeCache(curScope);
@@ -220,14 +221,14 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       clearSaveTimers();
       if ((curScope === 'local' && localSaveBlocked) || (!usageRecords.size && !lastUsageFetchAt)) return;
       try {
-        const ls = getLs();
-        if (!ls) return;
-        let entries = [...usageRecords];
-        if (entries.length > 1200) {
-          entries.sort((a, b) => toNum(b[1]?.lastModifiedSec) - toNum(a[1]?.lastModifiedSec));
-          entries = entries.slice(0, 1200);
-        }
-        ls.setItem(scopeStorageKey(curScope), JSON.stringify(Object.fromEntries(entries), (_, v) => (typeof v === 'bigint' ? Number(v) : v)));
+      const ls = getLs();
+      if (!ls) return;
+      let entries = [...usageRecords];
+      if (entries.length > 1200) {
+        entries.sort((a, b) => toNum(b[1]?.lastModifiedSec) - toNum(a[1]?.lastModifiedSec));
+        entries = entries.slice(0, 1200);
+      }
+      ls.setItem(scopeStorageKey(curScope), JSON.stringify(Object.fromEntries(entries), (_, v) => (typeof v === 'bigint' ? Number(v) : v)));
       } catch {}
     };
     const saveUsageCache = () => {
@@ -235,10 +236,10 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       if (isDestroyed() || !isFn(setTimeout)) { flushUsageCacheNow(); return; }
       clearSaveTimers();
       saveUsageTimer = setTimeout(() => {
-        saveUsageTimer = 0;
-        if (isDestroyed()) return;
-        if (isFn(G.requestIdleCallback)) saveUsageIdle = G.requestIdleCallback(() => { saveUsageIdle = 0; if (!isDestroyed()) flushUsageCacheNow(); }, { timeout: 2500 });
-        else flushUsageCacheNow();
+      saveUsageTimer = 0;
+      if (isDestroyed()) return;
+      if (isFn(G.requestIdleCallback)) saveUsageIdle = G.requestIdleCallback(() => { saveUsageIdle = 0; if (!isDestroyed()) flushUsageCacheNow(); }, { timeout: 2500 });
+      else flushUsageCacheNow();
       }, 1200);
     };
     const toSec = (n, o, iso) => { const s = toNum(n || o?.seconds); if (s) return s; const t = typeof o === 'string' ? o : iso; return typeof t === 'string' ? Math.floor((Date.parse(t) || 0) / 1000) : 0; };
@@ -261,26 +262,26 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       const sec = m.lastModifiedSec || m.createdSec || 0;
       const days = {};
       if (sec > 0 && usageCore?.homeDayKey) {
-        const d = new Date(sec * 1000);
-        const hours = new Array(24).fill(0);
-        hours[d.getHours()] = 1;
-        days[usageCore.homeDayKey(d)] = { calls: 1, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0, hours, models: {} };
+      const d = new Date(sec * 1000);
+      const hours = new Array(24).fill(0);
+      hours[d.getHours()] = 1;
+      days[usageCore.homeDayKey(d)] = { calls: 1, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0, hours, models: {} };
       }
       return { cascadeId: String(id || ''), gmCount: 0, subagent: m.subagent, calls: 0, days, ...base };
     };
     const detectCurrentWorkspaceName = (entries) => {
       try {
-        const t = getDoc()?.title;
-        if (t) {
-          const cand = String(t).replace(REMOTE_TITLE_RE, ' ').split(/\s+[-—|]\s+/).map((s) => s.trim()).find((p) => p && !/antigravity/i.test(p) && p.length <= 64);
-          if (cand && /^[a-zA-Z0-9._\-\u4e00-\u9fa5]+$/.test(cand)) return cand;
-        }
+      const t = getDoc()?.title;
+      if (t) {
+        const cand = String(t).replace(REMOTE_TITLE_RE, ' ').split(/\s+[-—|]\s+/).map((s) => s.trim()).find((p) => p && !/antigravity/i.test(p) && p.length <= 64);
+        if (cand && /^[a-zA-Z0-9._\-\u4e00-\u9fa5]+$/.test(cand)) return cand;
+      }
       } catch {}
       let latestSec = 0;
       let latestWs = '';
       for (const [eid, sum] of entries || []) {
-        const m = extractMeta(sum, eid);
-        if (!m.subagent && m.workspace && m.lastModifiedSec >= latestSec) { latestSec = m.lastModifiedSec; latestWs = m.workspace; }
+      const m = extractMeta(sum, eid);
+      if (!m.subagent && m.workspace && m.lastModifiedSec >= latestSec) { latestSec = m.lastModifiedSec; latestWs = m.workspace; }
       }
       return latestWs;
     };
@@ -297,8 +298,8 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       let cb, done;
       const restore = () => { if (!done) { done = 1; if (win[k] === cb) { if (prev !== undefined) win[k] = prev; else delete win[k]; } } };
       return withTimeout(() => new Promise((res) => {
-        win[k] = cb = (id, p) => (id === reqId ? (restore(), res(p && typeof p === 'object' ? p : null)) : isFn(prev) && prev(id, p));
-        try { win.__agPrismMetricsCall(JSON.stringify({ id: reqId, input })); } catch { restore(); res(null); }
+      win[k] = cb = (id, p) => (id === reqId ? (restore(), res(p && typeof p === 'object' ? p : null)) : isFn(prev) && prev(id, p));
+      try { win.__agPrismMetricsCall(JSON.stringify({ id: reqId, input })); } catch { restore(); res(null); }
       }), 10500, restore);
     };
     const refreshLiveTelemetrySnapshot = async (force = false, opts = null) => {
@@ -312,26 +313,26 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       quotaLoading = true;
       if (activeTab === 'quotas') renderHomePanel();
       return (quotaPending = (async () => {
-        try {
-          const req = { conversationId: null, force: !!force, quotaRefresh: !!(opts?.quotaRefresh ?? force), selectLatest: false };
-          const host = win.agPulseHost, hm = host?.getMetrics, isPH = !!host?.__prismFallback, bridge = win.__agPrismMetricsBridge, tel = win.__agPrismTelemetry;
-          let snap = null;
-          const pick = (v) => { if (hasUsableQuotas(v)) snap = v; };
-          const tryPick = async (fn, ms) => pick(await withTimeout(fn, ms));
-          if (isFn(hm) && !isPH) await tryPick(() => hm.call(host, req), 3000);
-          if (!hasUsableQuotas(snap) && !telemetryOff) {
-          if (isPH && isFn(hm)) await tryPick(() => hm.call(host, req), 10500);
-          else if (isFn(bridge?.getMetrics)) await tryPick(() => bridge.getMetrics(req), 10500);
-          else if (isFn(win.__agPrismMetricsCall)) pick(await callPrismMetricsBinding(win, req));
-          else if (!hm && isFn(tel?.refresh)) await tryPick(() => tel.refresh(), 4500);
-          if (!hasUsableQuotas(snap)) pick(tel?.getLatestSnapshot?.());
-          }
-          if (hasUsableQuotas(snap)) { liveQuotaSnap = snap; lastQuotaFetchAt = Date.now(); lastQuotaFailAt = 0; quotaEpoch += 1; }
-          else lastQuotaFailAt = Date.now();
-          return liveQuotaSnap;
-        } catch {
-          lastQuotaFailAt = Date.now();
-          return liveQuotaSnap;
+      try {
+        const req = { conversationId: null, force: !!force, quotaRefresh: !!(opts?.quotaRefresh ?? force), selectLatest: false };
+        const host = win.agPulseHost, hm = host?.getMetrics, isPH = !!host?.__prismFallback, bridge = win.__agPrismMetricsBridge, tel = win.__agPrismTelemetry;
+        let snap = null;
+        const pick = (v) => { if (hasUsableQuotas(v)) snap = v; };
+        const tryPick = async (fn, ms) => pick(await withTimeout(fn, ms));
+        if (isFn(hm) && !isPH) await tryPick(() => hm.call(host, req), 3000);
+        if (!hasUsableQuotas(snap) && !telemetryOff) {
+        if (isPH && isFn(hm)) await tryPick(() => hm.call(host, req), 10500);
+        else if (isFn(bridge?.getMetrics)) await tryPick(() => bridge.getMetrics(req), 10500);
+        else if (isFn(win.__agPrismMetricsCall)) pick(await callPrismMetricsBinding(win, req));
+        else if (!hm && isFn(tel?.refresh)) await tryPick(() => tel.refresh(), 4500);
+        if (!hasUsableQuotas(snap)) pick(tel?.getLatestSnapshot?.());
+        }
+        if (hasUsableQuotas(snap)) { liveQuotaSnap = snap; lastQuotaFetchAt = Date.now(); lastQuotaFailAt = 0; quotaEpoch += 1; }
+        else lastQuotaFailAt = Date.now();
+        return liveQuotaSnap;
+      } catch {
+        lastQuotaFailAt = Date.now();
+        return liveQuotaSnap;
         } finally {
           quotaLoading = false; quotaPending = null;
           if (!isDestroyed() && activeTab === 'quotas') renderHomePanel();
@@ -743,13 +744,13 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
           const wrap = dv(HC + 'ws-wrap'), allTxt = ui.workspaceAll || 'All Projects';
           const cur = activeWorkspace !== 'all' && wsList.find((w) => w.id === activeWorkspace);
           const curLbl = cur ? `${detectedCurrentWorkspace && cur.id === detectedCurrentWorkspace ? '● ' : ''}${cur.id}` : allTxt;
-          const menu = dv(HC + 'ws-menu', { role: 'listbox', hidden: 'true' });
-          let trig; const cl = () => { menu.hidden = true; trig.setAttribute('aria-expanded', 'false'); d.removeEventListener('click', onOut, true); d.removeEventListener('keydown', onEsc, true); }; const onOut = (e) => !wrap.contains(e.target) && !menu.contains(e.target) && cl(), onEsc = (e) => e.key === 'Escape' && (cl(), trig.focus?.()); trig = bt(HC + 'ws-select ' + HC + 'ws-trigger', '', () => { const o = menu.hidden; menu.hidden = !o; trig.setAttribute('aria-expanded', String(o)); if (o) { const r = trig.getBoundingClientRect(); menu.style.cssText = 'top:' + (r.bottom + 4) + 'px;left:' + Math.max(4, r.right - (menu.offsetWidth || 200)) + 'px'; d.addEventListener('click', onOut, true); d.addEventListener('keydown', onEsc, true); } }, { 'data-ag-cs-ws-filter': '1', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': ui.workspaceFilterAria || 'Workspace filter' });
+          const menu = dv(HC + 'ws-menu ag-cs-ctx-menu', { role: 'listbox', hidden: 'true' });
+          let trig; const cl = () => { menu.hidden = true; trig.setAttribute('aria-expanded', 'false'); d.removeEventListener('click', onOut, true); d.removeEventListener('keydown', onEsc, true); }; const onOut = (e) => !wrap.contains(e.target) && cl(), onEsc = (e) => e.key === 'Escape' && (cl(), trig.focus?.()); trig = bt(HC + 'ws-select ' + HC + 'ws-trigger', '', () => { const o = menu.hidden; menu.hidden = !o; trig.setAttribute('aria-expanded', String(o)); if (o) { d.addEventListener('click', onOut, true); d.addEventListener('keydown', onEsc, true); } }, { 'data-ag-cs-ws-filter': '1', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': ui.workspaceFilterAria || 'Workspace filter' });
           const lblSp = sp(HC + 'ws-label', curLbl);
           if (cur) lblSp.title = `${curLbl} (${fmtTok(cur.tokens)})`;
           const arr = isFn(d?.createElementNS) ? ap(mkSv(d, 'svg', ['viewBox', '0 0 12 12', 'class', HC + 'ws-arrow', 'aria-hidden', 'true']), mkSv(d, 'path', ['d', 'M2.5 4.5l3.5 3.5 3.5-3.5', 'stroke-width', '1.6'])) : null;
           ap(trig, lblSp, arr);
-          const addOpt = (v, n, t, dot) => ap(menu, ap(bt(HC + 'ws-item', '', () => { activeWorkspace = v || 'all'; renderHomePanel(); }, { role: 'option', 'data-value': v, 'aria-selected': String(activeWorkspace === v) }), dot ? sp(HC + 'ws-dot', '●') : null, sp(HC + 'ws-name', n), t ? sp(HC + 'ws-tok', t) : null));
+          const addOpt = (v, n, t, dot) => ap(menu, ap(bt(HC + 'ws-item' + (activeWorkspace === v ? ' is-primary' : ''), '', () => { activeWorkspace = v || 'all'; renderHomePanel(); }, { role: 'option', 'data-value': v, 'aria-selected': String(activeWorkspace === v) }), dot ? sp(HC + 'ws-dot', '●') : null, sp(HC + 'ws-name', n), t ? sp(HC + 'ws-tok', t) : null));
           addOpt('all', allTxt, '', false);
           for (const ws of wsList) addOpt(ws.id, ws.id, fmtTok(ws.tokens), detectedCurrentWorkspace && ws.id === detectedCurrentWorkspace);
           ap(headRight, ap(wrap, trig, menu));

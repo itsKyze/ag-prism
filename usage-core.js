@@ -44,12 +44,7 @@ peter|63821|彼得·潘|小飛俠彼得潘|ピーター・パン|Peter Pan
 andersen|73931|安徒生童话|安徒生童話|アンデルセン童話集|Andersen's Fairy Tales
 worlds|80168|世界大战|世界大戰|宇宙戦争|The War of the Worlds
 beyond|89836|善恶的彼岸|善惡的彼岸|善悪の彼岸|Beyond Good and Evil
-whitefang|96418|白牙||白い牙|White Fang
-meditations|96973|沉思录|沉思錄|自省録|Meditations
-frankenstein|97886|弗兰肯斯坦|科學怪人|フランケンシュタイン|Frankenstein
 stone|100000|哈利·波特与魔法石|哈利波特：神秘的魔法石|ハリー・ポッターと賢者の石|Harry Potter and the Philosopher's Stone
-dorian|106339|道林·格雷的画像|格雷的畫像|ドリアン・グレイの肖像|The Picture of Dorian Gray
-tolive|115000|活着|活著|生きる|To Live
 hobbit|123000|霍比特人|哈比人歷險記|ホビットの冒険|The Hobbit
 grimm|132467|格林童话|格林童話|グリム童話集|Grimms' Fairy Tales
 1984|136278|一九八四||1984年|Nineteen Eighty-Four
