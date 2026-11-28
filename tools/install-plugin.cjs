@@ -1,14 +1,14 @@
 "use strict";
 
 /**
- * Obsidian Prism 原生自启动插件一键同步安装器 (tools/install-plugin.cjs)
+ * Obsidian Prism Native Autostart Plugin One-Click Sync Installer (tools/install-plugin.cjs)
  *
- * 职责：
- * 1. 将 obsidian-prism 完整同步部署至 ~/.gemini/config/plugins/obsidian-prism
- *    （含 plugin.json、assets/logo.svg、THIRD_PARTY_NOTICES.md、sidecars/daemon/sidecar.json、全部运行时与 vendor/）；
- * 2. 自动停用并清理旧临时插件目录 ~/.gemini/config/plugins/antigravity-prism（若存在用户配置则平滑迁入新目录）；
- * 3. 写入 repo-meta.json 链接本地 Git 源码目录，支持设置面板「检查 / 同步 Git 更新」；
- * 4. 通过纯 Node detached + windowsHide 脱离派生确保后台守护实例已启动并接管当前 CDP 窗口！
+ * Responsibilities:
+ * 1. Synchronize and deploy obsidian-prism completely to ~/.gemini/config/plugins/obsidian-prism
+ *    (including plugin.json, assets/logo.svg, THIRD_PARTY_NOTICES.md, sidecars/daemon/sidecar.json, full runtime & vendor/);
+ * 2. Automatically decommission and clean legacy temporary plugin directory ~/.gemini/config/plugins/antigravity-prism;
+ * 3. Write repo-meta.json linking local Git source directory, supporting "Check / Sync Git Updates" in Settings;
+ * 4. Ensure background daemon is detached and spawned via pure Node detached + windowsHide to take over CDP window.
  */
 
 const crypto = require("node:crypto");
@@ -461,7 +461,7 @@ function syncHostPluginRegistry(configDir, enable) {
 const ROOT_FILES_TO_SYNC = SYNC_ROOT_FILES;
 
 const MACOS_LAUNCHER_APP_NAME = "Antigravity Prism.app";
-const MACOS_LAUNCHER_BUNDLE_ID = "io.github.rmvdesi.obsidian-prism.launcher";
+const MACOS_LAUNCHER_BUNDLE_ID = "io.github.itskyze.obsidian-prism.launcher";
 const MACOS_LAUNCHER_MARKER_REL = path.join("Contents", "Resources", ".obsidian-prism-launcher");
 
 function escapeXmlText(str) {
@@ -645,7 +645,7 @@ function generateMacosLauncherScript(targetApp = "/Applications/Antigravity.app"
     "",
     'TARGET_APP="$(resolve_target_app || true)"',
     'if [ -z "$TARGET_APP" ]; then',
-    "  NOT_FOUND_MSG=\"$(printf 'Antigravity.app was not found in /Applications or ~/Applications.\\n\\n未在 /Applications 或 ~/Applications 中找到 Antigravity.app。')\"",
+    "  NOT_FOUND_MSG=\"$(printf 'Antigravity.app was not found in /Applications or ~/Applications.')\"",
     '  /usr/bin/osascript - "$NOT_FOUND_MSG" <<\'APPLESCRIPT\' >/dev/null 2>&1 || true',
     "on run argv",
     '  display dialog (item 1 of argv) with title "Antigravity Prism" buttons {"OK"} default button "OK"',
@@ -733,12 +733,6 @@ function generateMacosLauncherScript(targetApp = "/Applications/Antigravity.app"
     "    LOCALE_HINT=\"$(/usr/bin/defaults read -g AppleLanguages 2>/dev/null | /usr/bin/head -n 3 | /usr/bin/tr '\\n' ' ' || true)\"",
     "  fi",
     '  case "$LOCALE_HINT" in',
-    "    *zh*|*ZH*|*cn*|*CN*)",
-    '      PROMPT_BTN="立即重启并开启"',
-    '      KEEP_BTN="保持现状"',
-    '      PROMPT_TITLE="Antigravity Prism"',
-    "      PROMPT_MSG=\"$(printf '检测到 Antigravity 当前正在运行，但未开启光学桥接端口（--remote-debugging-port=0）。\\n\\n是否温和重启 Antigravity 以激活 Obsidian Prism？')\"",
-    "      ;;",
     "    *)",
     '      PROMPT_BTN="Relaunch with Prism"',
     '      KEEP_BTN="Keep Running"',
@@ -834,7 +828,7 @@ function isManagedMacosLauncherBundle(appPath) {
       if (!plistStat.isSymbolicLink() && plistStat.isFile()) {
         const rawPlist = fs.readFileSync(plistPath, "utf8");
         if (
-          /<key>\s*CFBundleIdentifier\s*<\/key>\s*<string>\s*io\.github\.rmvdesi\.obsidian-prism\.launcher\s*<\/string>/.test(
+          /<key>\s*CFBundleIdentifier\s*<\/key>\s*<string>\s*io\.github\.itskyze\.obsidian-prism\.launcher\s*<\/string>/.test(
             rawPlist
           )
         ) {
@@ -1334,7 +1328,7 @@ const DAEMON_STOP_POLL_MS = 30;
 const DAEMON_STOP_GRACEFUL_TIMEOUT_MS = 800;
 const DAEMON_STOP_SIGKILL_WAIT_MS = 200;
 
-// 发送 SIGTERM 后轮询等待守护彻底退出（超时则升级 SIGKILL 再短等），防止退出中临终 flush 复活已清理的缓存文件
+// Poll and wait for daemon to fully exit after SIGTERM (escalate to SIGKILL on timeout) to prevent late flush reviving cleaned files
 async function terminatePidAndWait(pid, opts = {}) {
   const num = Number(pid);
   if (!Number.isInteger(num) || num <= 0 || num === process.pid) {
@@ -1678,7 +1672,7 @@ async function installPlugin(opts = {}) {
     }
   }
 
-  // 默认开启 --defer-relaunch-prompt：若当前本机宿主已裸启运行，预先记入 .relaunch-prompt-state.json 避免弹窗打断正在进行的会话
+  // Enable --defer-relaunch-prompt by default: if host is already running bare, record in .relaunch-prompt-state.json to avoid intrusive popups
   const deferRelaunchPrompt = opts.deferRelaunchPrompt !== false;
   let deferredRelaunchHost = null;
   if (deferRelaunchPrompt && !cdpPort && (typeof opts.hostProbe === "function" || (isDefaultTarget && !isAutomatedTestRuntime()))) {
@@ -2147,53 +2141,32 @@ function formatInstallSelfCheckSummary(res) {
   const launcherPath = res?.launcher?.desktopPath || res?.launcher?.appPath || null;
   const lines = [
     "",
-    "================ Obsidian Prism 安装自检摘要 / Self-Check Summary ================",
-    `[中文] 插件目录: ${res?.targetDir || getDefaultPluginTargetDir()}`,
-    `[中文] 后台守护: ${daemonAlive ? "运行中 (PID " + (res?.daemon?.pid || "?") + ")" : "未启动"} | 已连接窗口: ${attachedCount} | 思考翻译模块: ${sc.hasThoughtTranslator ? "已就绪" : "缺失"} | 壁纸通道(Ch7): ${sc.hasWallpaperChannel ? "已就绪" : "缺失"} | 独立Watcher: ${sc.watcherInstalled ? "已安装" : "未安装(原生Sidecar/源码模式)"}`,
-    `[中文] 快捷方式 --remote-debugging-port=0: 本次新补齐 ${patchedCount} 个，已就绪 ${alreadySetCount} 个${shadowCount > 0 ? `（含 ${shadowCount} 个 XDG 影子覆写，零 root 权限，卸载自动撤回）` : ""}${skippedCount > 0 ? `，权限不足跳过 ${skippedCount} 个（系统目录需管理员权限或安全拦截）` : ""}。`,
+    "================ Obsidian Prism Installation Self-Check Summary ================",
+    `Plugin Dir: ${res?.targetDir || getDefaultPluginTargetDir()}`,
+    `Daemon: ${daemonAlive ? "alive (PID " + (res?.daemon?.pid || "?") + ")" : "stopped"} | Attached Windows: ${attachedCount} | ThoughtTranslator: ${sc.hasThoughtTranslator ? "ready" : "missing"} | Wallpaper(Ch7): ${sc.hasWallpaperChannel ? "ready" : "missing"} | Watcher: ${sc.watcherInstalled ? "installed" : "not-installed"}`,
+    `Shortcuts --remote-debugging-port=0: ${patchedCount} patched, ${alreadySetCount} ready${shadowCount > 0 ? ` (${shadowCount} XDG shadow overrides created, rootless)` : ""}${skippedCount > 0 ? `, ${skippedCount} skipped due to permissions` : ""}.`,
     ...(res?.registrySynced === false
-      ? ["[中文] 提示: 未能自动写入 ~/.gemini/config/config.json（目标可能为符号链接或只读），请确认 plugins[\"obsidian-prism\"].enabled 为 true。"]
+      ? ["Notice: Could not automatically update ~/.gemini/config/config.json. Ensure plugins[\"obsidian-prism\"].enabled is true."]
       : []),
     ...(res?.shortcuts?.error
-      ? [`[中文] 快捷方式维护提示（非致命）: ${res.shortcuts.error}`]
+      ? [`Shortcut maintenance notice (non-fatal): ${res.shortcuts.error}`]
       : []),
     ...(res?.launcher?.created && launcherPath
       ? [
           isLinuxLauncher
-            ? `[中文] Linux 无损桌面启动器已就绪: ${launcherPath}（可从应用菜单一键带参启动，零修改 Antigravity 本体与 app.asar）。`
-            : `[中文] macOS 无损启动器已就绪: ${launcherPath}（可拖进 Dock 一键带参启动，零修改 Antigravity.app 本体）。`,
+            ? `Linux lossless desktop launcher ready: ${launcherPath} (launch from app menu without modifying Antigravity or app.asar).`
+            : `macOS lossless launcher ready: ${launcherPath} (pin to Dock for 1-click launch without modifying Antigravity.app).`,
         ]
       : []),
     ...(res?.launcher?.error
-      ? [`[中文] ${isLinuxLauncher ? "Linux" : "macOS"} 无损启动器提示（非致命）: ${res.launcher.error}`]
+      ? [`${isLinuxLauncher ? "Linux" : "macOS"} launcher note (non-fatal): ${res.launcher.error}`]
       : []),
     thoughtMode === "off"
-      ? "[中文] 提示: 思考过程翻译默认处于关闭态 (off, 0 B 注入)，请打开 Antigravity「设置 -> 外观 -> Obsidian Prism」手动开启「机器翻译」或「AI 流式转译」。"
-      : `[中文] 思考过程翻译当前模式: ${thoughtMode}（如翻译异常，可在设置卡片点击「一键诊断」排查）。`,
+      ? "Note: Thought Translator is OFF by default (0 B injected). Enable Machine or AI streaming mode in Settings -> Appearance -> Obsidian Prism."
+      : `Thought Translator mode: ${thoughtMode} (use the 1-click Diagnose bar in Settings if translation fails).`,
     sc.bareAntigravityRunning || sc.needsHostRelaunch
-      ? "[中文] 重要提醒: 检测到当前 Antigravity 为无调试端口裸启实例（常见于客户端在线更新后），请关闭并通过已修补的桌面/应用菜单快捷方式重新打开 Antigravity 一次即可自动激活！"
-      : "[中文] 当前未检测到裸启冲突；随时可运行 `node tools/install-plugin.cjs --status` 复核插件状态。",
-    `[EN] Plugin Dir: ${res?.targetDir || getDefaultPluginTargetDir()}`,
-    `[EN] Daemon: ${daemonAlive ? "alive (PID " + (res?.daemon?.pid || "?") + ")" : "stopped"} | Attached Windows: ${attachedCount} | ThoughtTranslator: ${sc.hasThoughtTranslator ? "ready" : "missing"} | Wallpaper(Ch7): ${sc.hasWallpaperChannel ? "ready" : "missing"} | Watcher: ${sc.watcherInstalled ? "installed" : "not-installed"}`,
-    ...(shadowCount > 0
-      ? [`[EN] XDG Shadow Override: created ${shadowCount} user-level override(s) in ~/.local/share/applications (rootless, fully reverted on uninstall).`]
-      : []),
-    thoughtMode === "off"
-      ? "[EN] Note: Thought Translator is OFF by default (0 B injected). Enable Machine or AI streaming mode in Settings -> Appearance -> Obsidian Prism."
-      : `[EN] Thought Translator mode: ${thoughtMode} (use the 1-click Diagnose bar in Settings if translation fails).`,
-    sc.bareAntigravityRunning || sc.needsHostRelaunch
-      ? "[EN] Action Required: Antigravity is currently running bare without --remote-debugging-port=0 (common after an in-app update). Close and relaunch Antigravity once via a patched shortcut or launcher to activate."
-      : "[EN] Status healthy. Run `node tools/install-plugin.cjs --status` anytime to verify.",
-    ...(res?.launcher?.created && launcherPath
-      ? [
-          isLinuxLauncher
-            ? `[EN] Linux lossless launcher ready: ${launcherPath} (1-click XDG launch without modifying Antigravity or app.asar).`
-            : `[EN] macOS lossless launcher ready: ${launcherPath} (pin to Dock for 1-click launch without modifying Antigravity.app).`,
-        ]
-      : []),
-    ...(res?.launcher?.error
-      ? [`[EN] ${isLinuxLauncher ? "Linux" : "macOS"} launcher note (non-fatal): ${res.launcher.error}`]
-      : []),
+      ? "Action Required: Antigravity is currently running bare without --remote-debugging-port=0. Close and relaunch Antigravity via a patched shortcut to activate."
+      : "Status healthy. Run `node tools/install-plugin.cjs --status` anytime to verify.",
     "==================================================================================",
   ];
   return lines.join("\n");

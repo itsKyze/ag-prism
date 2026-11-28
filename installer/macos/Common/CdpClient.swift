@@ -182,7 +182,7 @@ final class CdpSession: NSObject, URLSessionWebSocketDelegate {
     private var urlSession: URLSession!
     private var wsTask: URLSessionWebSocketTask!
     private let lock = NSLock()
-    private let sendQueue = DispatchQueue(label: "io.github.rmvdesi.obsidian-prism.cdp.send")
+    private let sendQueue = DispatchQueue(label: "io.github.itskyze.obsidian-prism.cdp.send")
     private var nextId: Int = 0
     private var pending: [Int: (Result<[String: JsonValue], Error>) -> Void] = [:]
     private var listeners: [String: [([String: JsonValue]) -> Void]] = [:]
@@ -206,7 +206,7 @@ final class CdpSession: NSObject, URLSessionWebSocketDelegate {
         cfg.timeoutIntervalForRequest = max(1.0, Double(timeoutMs) / 1000.0)
         let delegateQueue = OperationQueue()
         delegateQueue.maxConcurrentOperationCount = 1
-        delegateQueue.name = "io.github.rmvdesi.obsidian-prism.cdp.ws"
+        delegateQueue.name = "io.github.itskyze.obsidian-prism.cdp.ws"
 
         let sem = DispatchSemaphore(value: 0)
         var connectErr: Error?

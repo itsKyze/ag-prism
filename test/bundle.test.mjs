@@ -498,19 +498,11 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
     const aboutBox = settingsSec.querySelector('.ag-cs-about-box');
     assert.ok(aboutBox, 'Expected .ag-cs-about-box inside About group');
     const creditLinks = aboutBox.querySelectorAll('a');
-    assert.equal(creditLinks.length, 9, 'Expected all 9 upstream credited repository links');
+    assert.equal(creditLinks.length, 1, 'Expected itsKyze repository link');
     assert.deepEqual(
       creditLinks.map((a) => a.getAttribute('href')),
       [
-        'https://github.com/0DNANCY/agy-claude-style',
-        'https://github.com/ATtacK030130/antigrative-dashboard',
-        'https://github.com/LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider',
-        'https://github.com/yiheng8023/antigravity-chinese',
-        'https://github.com/Nwflower/dsh-claude-style',
-        'https://github.com/Microqian2th/dsh-codex-effort-slider',
-        'https://github.com/mobius/dsh-performance-slider',
-        'https://github.com/claudenoshujin/claude-web',
-        'https://github.com/wp3171216237/dsh-TUI',
+        'https://github.com/itsKyze/obsidian-prism',
       ]
     );
     for (const a of creditLinks) {
@@ -519,8 +511,7 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
     }
     const licPreText = aboutBox.querySelector('details.ag-cs-about-license pre')?.textContent || '';
     assert.ok(licPreText.includes('GNU General Public License v3.0'));
-    assert.ok(licPreText.includes('RMvdesi'));
-    assert.ok(licPreText.includes('MIT License'));
+    assert.ok(licPreText.includes('itsKyze'));
     assert.ok(
       aboutBox.querySelector('.ag-cs-about-disclaimer')?.textContent?.includes('not affiliated with or endorsed by Google LLC')
     );

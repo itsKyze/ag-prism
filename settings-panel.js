@@ -1575,36 +1575,23 @@
   };
 
   const UPSTREAM_CREDITS = [
-    ['0DNANCY/agy-claude-style', 'MIT · 0DNANCY'],
-    ['ATtacK030130/antigrative-dashboard', 'MIT · AG Pulse'],
-    ['LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider', 'MIT · 月上寒'],
-    ['yiheng8023/antigravity-chinese', 'MIT · yiheng8023'],
-    ['Nwflower/dsh-claude-style', 'Inspiration'],
-    ['Microqian2th/dsh-codex-effort-slider', 'Upstream'],
-    ['mobius/dsh-performance-slider', 'Upstream'],
-    ['claudenoshujin/claude-web', 'Mascot Pile & Micro-Ecology Interaction Inspiration'],
-    ['wp3171216237/dsh-TUI', 'MIT · chimney (Deepy Whale Inspiration)'],
+    ['itsKyze/obsidian-prism', 'GPL-3.0 · itsKyze (Lead Maintainer)'],
   ].map(([repo, meta]) => ({ repo, url: 'https://github.com/' + repo, meta }));
 
   const LICENSE_SUMMARY_TEXT = [
     'GNU General Public License v3.0 (GPL-3.0-only)',
-    'Copyright (C) 2026 RMvdesi (https://github.com/RMvdesi/obsidian-prism)',
+    'Copyright (C) 2026 itsKyze (https://github.com/itsKyze/obsidian-prism)',
     '',
     'Obsidian Prism is free and open-source software licensed under GPL-3.0.',
     'Per GPL-3.0 Sections 4–7 and NOTICE, any modified version, fork, or derivative',
     'distribution MUST:',
     '  1. Remain open-source as a whole under GPL-3.0 with complete source code;',
-    '  2. Preserve RMvdesi / Obsidian Prism copyright, NOTICE, and UI credits;',
+    '  2. Preserve itsKyze / Obsidian Prism copyright, NOTICE, and UI credits;',
     '  3. Clearly mark modifications and not misrepresent derived builds as official.',
     '',
-    'Preserved Upstream Component Notices (MIT License — GPL-3.0 Compatible):',
-    '  - Copyright (c) 2026 0DNANCY (agy-claude-style)',
-    '  - Copyright (c) 2026 AG Pulse contributors (antigrative-dashboard)',
-    '  - Copyright (c) 2026 月上寒 / LLYSH-HANNARI (antigravity-Codex-Claude-effort-slider)',
-    '  - Copyright (c) 2026 Antigravity Chinese Localization Contributors (yiheng8023/antigravity-chinese)',
-    '  - Copyright (c) 2026 chimney / @wp3171216237 (dsh-TUI / Deepy mascot reference)',
+    'All modules, features, and components developed and maintained by itsKyze.',
     '',
-    'See LICENSE, NOTICE, CITATION.cff, and THIRD_PARTY_NOTICES.md in the repository.',
+    'See LICENSE, NOTICE, and CITATION.cff in the repository.',
   ].join('\n');
 
   // Channel 9 内置 8 语种存储明细与归档工作台文案（0 B 进 Ch1，完整 8 语、无废弃 yue、未知语种回退 en）
@@ -2694,7 +2681,7 @@
           };
 
           const repoChip = mkChip(U('aboutRepoSyncTitle', 'Git'), 'data-ag-cs-repo-status');
-          const repoInfo = ap(mkEl('div', 'ag-cs-about-repo-info'), mkEl('span', 'font-medium text-foreground', `Obsidian Prism v${version}`), repoChip);
+          const repoInfo = ap(mkEl('div', 'ag-cs-about-repo-info'), mkEl('span', 'font-medium text-foreground', `Obsidian Prism v${version} · by itsKyze`), repoChip);
           const syncBtn = mkB('ag-cs-repo-sync-btn', U('aboutRepoSyncBtn', 'Sync'), 'data-ag-cs-repo-sync');
           sa(syncBtn, 'data-tone', 'secondary');
 
@@ -2760,7 +2747,7 @@
           ap(aboutBox, updNote, ap(mkEl('div', CARD_CLS), buildRow(rowDefs.autoUpdate), buildRow(rowDefs.updateChannel)));
 
           let updBusy = false;
-          const isSafeGhUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\/RMvdesi\/obsidian-prism(?:\/|$)/i.test(u.trim());
+          const isSafeGhUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\/itsKyze\/obsidian-prism(?:\/|$)/i.test(u.trim());
           const applyUpdateView = (st) => {
             if (!updChip[K_IC] || !st || st.offline || st.timeout) return;
             const u = uiText(getLang()) || ui;

@@ -1,48 +1,47 @@
-# 贡献指南 / Contributing to Obsidian Prism
+# Contributing to Obsidian Prism
 
-> **架构宪法 / Architecture Constitution**：开工修改代码或提交 PR 前，请先阅读仓库最高工程规范 **[`.github/ARCHITECTURE.md`](./ARCHITECTURE.md)**（涵盖零依赖 `L0→L4` DAG、体积棘轮、单一版本源、防杀软与宿主安全红线、8 语种规范及 5 大自动化适应度门禁）。
+> **Architecture Constitution**: Before making code changes or submitting a Pull Request, please read the supreme engineering specification **[`.github/ARCHITECTURE.md`](./ARCHITECTURE.md)** (covering zero-dependency `L0->L4` DAG, module size ratchets, single version SSOT, antivirus hygiene and host security redlines, 9-locale rules, and automated fitness gates).
 
-感谢你为 **Obsidian Prism（黑曜棱镜）** 贡献代码、问题复现与改进建议！
+Thank you for contributing code, bug reproductions, and improvements to **Obsidian Prism**!
 
-## 环境要求
+## Environment Prerequisites
 
-- **Node.js >= 22.0.0**（仅使用内置 `fetch`、`WebSocket` 与 `node:test`，**保持 0 运行时 npm 依赖**）。
+- **Node.js >= 22.0.0** (using built-in `fetch`, `WebSocket`, `node:sqlite`, and `node:test` to maintain **0 runtime npm dependencies**).
 
-## 仓库目录规范（参考 RFC #69）
+## Repository Directory Conventions
 
-- **根目录**：仅保留核心元数据（`README.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md`、`CITATION.cff`、`package.json`、`plugin.json`、`config.example.json`）及待 Phase 2 迁入 `src/` 的既有核心运行时模块；**请勿向根目录新增散落文档、脚本或临时文件**。
-- **`.github/`**：GitHub 工作流、Issue/PR 模板、以及社区治理文档（`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`）。
-- **根目录英文主文档**：`README.en.md` 与 `README.md` 同留根目录作为双语主入口；
-- **`docs/`**：贡献者名录（`docs/CONTRIBUTORS.md`）与架构/衍生设计文档。
-- **`scripts/`**：打包构建脚本、测试运行器（`scripts/run-tests.mjs`）及 Windows 辅助批处理（`scripts/win/*.bat`）。
-- **`sidecars/` & `vendor/`**：原生后台守护进程与独立按需通道模块。
-- **`test/`**：
-  - `test/helpers/`：公共测试夹具（如 `test/helpers/mini-dom.mjs`，请直接复用而非复制粘贴 DOM mock）。
-  - `test/gates/`：仓库结构、链接有效性、命名与卫生门禁（`npm run test:gates`）。
-  - **测试命名约定**：新增回归测试请**优先追加到对应模块域的测试文件**，或按模块域命名（如 `settings-panel.test.mjs`）；**禁止新增 `v10x-*.test.mjs` 或 `issueXX-*.test.mjs` 按版本号命名的碎片测试文件**（CI 门禁会自动校验）。
+- **Repository Root**: Reserved strictly for core metadata (`README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `CITATION.cff`, `package.json`, `plugin.json`, `config.example.json`) and existing frozen runtime modules. **Do not add new documents, scripts, or temporary files to the repository root**.
+- **`.github/`**: GitHub Actions workflows, Issue/PR templates, and community governance (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `ARCHITECTURE.md`).
+- **`docs/`**: Contributors roster (`docs/CONTRIBUTORS.md`), architecture decision records (`docs/adr/`), and design specifications.
+- **`scripts/`**: Packaging and build scripts, test runners (`scripts/run-tests.mjs`), and Windows helper scripts (`scripts/win/*.bat`).
+- **`sidecars/` & `vendor/`**: Background daemon services and on-demand lazy channels.
+- **`test/`**:
+  - `test/helpers/`: Shared test fixtures (e.g., `test/helpers/mini-dom.mjs`; reuse existing helpers rather than copying DOM mocks).
+  - `test/gates/`: Repository structure, link validity, naming, and hygiene gates (`npm run test:gates`).
+  - **Test Naming Convention**: Append new regression tests to the corresponding domain-scoped test file, or name new test files by their domain (e.g., `settings-panel.test.mjs`). **Creating version-stamped test files like `v10x-*.test.mjs` or `issueXX-*.test.mjs` is strictly prohibited** (enforced by CI gates).
 
-## 本地开发与验证命令
+## Local Development & Verification Commands
 
 ```bash
-# 1. 秒级运行仓库结构、链接与卫生门禁
+# 1. Run instant repository structure, link, and hygiene gates
 npm run test:gates
 
-# 2. 快速开发测试循环（跳过重型安装包打包/长时沙盒用例）
+# 2. Fast development test cycle (skips heavy packaging and slow sandboxes)
 npm run test:fast
 
-# 3. 运行完整零依赖测试套件（提交 PR 前必跑）
+# 3. Run full zero-dependency test suite (required before PR submission)
 npm test
 
-# 4. 启动本地 4 主题光学调试工作台 (127.0.0.1:4321)
+# 4. Start local 4-theme optical workbench (127.0.0.1:4321)
 npm run workbench
 
-# 5. 安装并热部署至本机 Antigravity 插件目录
+# 5. Install and hot-deploy to local Antigravity plugin directory
 npm run install:plugin
 ```
 
-## Pull Request 自检清单
+## Pull Request Checklist
 
-1. 保持运行时 **0 外部依赖**（纯 Node >= 22 内置能力 + 浏览器原生 Web API）。
-2. 所有修改文件保持 **UTF-8 无 BOM + LF 换行**；`style.css` 保持 **纯 ASCII、0 `:has()`、括号配平**，且 Channel 1 全 8 语种（+ `auto`）编译体积 `< 549,500 B`。
-3. 严禁提交明文 API Key、私有内网地址、个人本机路径或编译后的 `.exe` / `.dmg` 二进制。
-4. 保留 `GPL-3.0` 协议与 `NOTICE` / `THIRD_PARTY_NOTICES.md` 完整致谢链，并确保 `npm test` 全量 `0 fail`。
+1. Maintain **0 external runtime dependencies** (pure Node >= 22 built-in APIs + browser native Web APIs).
+2. All changed files must use **UTF-8 without BOM and LF line endings**; `style.css` must remain **pure ASCII, 0 `:has()`, balanced brackets**, and Channel 1 across all 9 locales (+ `auto`) must remain `< 390,000 B`.
+3. Never commit plaintext API keys, private internal URLs, local machine file paths, or compiled `.exe` / `.dmg` binaries.
+4. Preserve the `GPL-3.0` license and attribution chains in `NOTICE` and `THIRD_PARTY_NOTICES.md`, and verify that `npm test` passes with `0 fail`.

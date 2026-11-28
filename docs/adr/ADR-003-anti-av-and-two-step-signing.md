@@ -1,15 +1,15 @@
-# ADR-003: 防杀软红线、原生 FilePicker.cs 与 SignPath 双步签名
+# ADR-003: Antivirus Redlines, Native FilePicker.cs & SignPath Two-Step Signing
 
-- **状态 / Status**: Accepted (Immutable)
-- **守护铁律**: [`.github/ARCHITECTURE.md`](../../.github/ARCHITECTURE.md) 铁律 ⑦ · **门禁**: [`security-redteam.test.mjs`](../../test/gates/security-redteam.test.mjs)
+- **Status**: Accepted (Immutable)
+- **Guarded Law**: [`.github/ARCHITECTURE.md`](../../.github/ARCHITECTURE.md) Law 7 · **Gate**: [`security-redteam.test.mjs`](../../test/gates/security-redteam.test.mjs)
 
-## 背景 / Context
-历史版本使用隐藏 PowerShell（`-WindowStyle Hidden`）、`Add-Type` 动态编译 C# 对话框、WMI 查询及内联 `node -e` 自删脚本，在 Windows Defender / 第三方杀软下高频触发启发式误报；同时 Windows 安装器 `installer.exe` 内嵌 `watcher.exe` 与 `install-manifest.json` 哈希清单，若顺序颠倒将导致子进程无签名或清单校验失配。
+## Context
+Historical setups using hidden PowerShell (`-WindowStyle Hidden`), `Add-Type` dynamic C# dialog compilation, WMI queries, and inline `node -e` self-deleting scripts triggered false-positive heuristic alerts under Windows Defender and third-party antivirus engines. Additionally, Windows `installer.exe` embeds `watcher.exe` and `install-manifest.json` SHA digests; inverting the build/sign order invalidates hashes or leaves binaries unsigned.
 
-## 决策 / Decision
-1. 全仓永久清零隐藏 PS、`-EncodedCommand`、WMI（`Win32_Process`/`Get-CimInstance`）、`Add-Type`、`WScript.Shell`、`taskkill`/`Stop-Process` 及非白名单内联 `node -e`；
-2. Windows 原生文件/目录选择统一使用静态编译的 [`installer/watcher/FilePicker.cs`](../../installer/watcher/FilePicker.cs) STA 原生 WinForms 子命令；
-3. 严格执行 [`docs/CODE_SIGNING_POLICY.md`](../CODE_SIGNING_POLICY.md) 双步顺序：**先构建并由 SignPath 签 `watcher.exe` → 再注入已签 `watcher.exe` 计算清单哈希并签 `installer.exe`**。
+## Decision
+1. Permanently eliminate hidden PowerShell, `-EncodedCommand`, WMI (`Win32_Process`, `Get-CimInstance`), `Add-Type`, `WScript.Shell`, `taskkill` / `Stop-Process`, and un-whitelisted inline `node -e`;
+2. Native file/directory selection uses statically compiled [`installer/watcher/FilePicker.cs`](../../installer/watcher/FilePicker.cs) WinForms STA subcommands;
+3. Strictly enforce the two-step signing sequence in [`docs/CODE_SIGNING_POLICY.md`](../CODE_SIGNING_POLICY.md): **first build and sign `watcher.exe` via SignPath -> embed signed `watcher.exe`, compute manifest hashes, and sign `installer.exe`**.
 
-## 为什么绝不能改回去 / Why Never Revert
-任何一条 AV 红线回潮都会导致整包被杀软拦截，颠倒双步签名顺序则会直接破坏 SignPath Authenticode 信任链与安装清单验真。
+## Why Never Revert
+Any regression in antivirus redline patterns triggers security blocks across user systems. Inverting signing order breaks Authenticode trust chains and installation manifest verification.

@@ -792,11 +792,11 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
               assets: [
                 {
                   name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
                   digest: `sha256:${expectedSha}`,
                 },
               ],
@@ -841,15 +841,15 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
               assets: [
                 {
                   name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
                 },
                 {
                   name: 'SHA256SUMS.txt',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.6/SHA256SUMS.txt',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/SHA256SUMS.txt',
                 },
               ],
             }),
@@ -883,11 +883,11 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
               assets: [
                 {
                   name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
                   digest: `sha256:${'b'.repeat(64)}`,
                 },
               ],
@@ -931,15 +931,15 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
               assets: [
                 {
                   name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
                 },
                 {
                   name: 'SHA256SUMS.txt',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.6/SHA256SUMS.txt',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/SHA256SUMS.txt',
                 },
               ],
             }),
@@ -1593,11 +1593,11 @@ test('security-sidecar 6: red-team hardening for NT device/mixed-slash UNC white
               tag_name: 'v1.0.7',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.0.7',
+              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.7',
               assets: [
                 {
                   name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/RMvdesi/obsidian-prism/releases/download/v1.0.7/obsidian-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.7/obsidian-prism-installer.exe',
                   digest: `sha256:${sha}`,
                 },
               ],

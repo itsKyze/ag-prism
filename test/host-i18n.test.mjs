@@ -413,7 +413,7 @@ test('dictionary hygiene: vendor/host-i18n/zh-CN.json has 4789 exact + 459 patte
     dict.exact["Live view of the native swarm board, roster and @mention graph for the current conversation's swarm."]?.includes('Swarm'),
     'Swarm sidecar description must be translated while preserving Swarm'
   );
-  // Antigravity v2.35.0 upstream sync spot-checks (yiheng8023/antigravity-chinese v3.3.63)
+  // Antigravity v2.35.0 upstream sync spot-checks (community-zh/antigravity-chinese v3.3.63)
   assert.equal(dict.exact['Switch to RTL text direction'], '切换为从右到左的文字方向');
   assert.equal(dict.exact['Select Environment'], '选择环境');
   assert.equal(dict.exact['Clone from Remote'], '从远程克隆');
@@ -2488,20 +2488,20 @@ test('[Coexist-13] Layer 1 detects all Top 13 external localization fingerprints
         env.win.localStorage = { getItem: (k) => (k === 'antigravityHansLang' ? 'zh-CN' : null) };
       },
     },
-    // 4. yiheng8023 (238★, v3.3.59+)
+    // 4. community-zh (238★, v3.3.59+)
     {
-      label: 'yiheng8023 __AGY_I18N_DATA__',
-      expectedProvider: 'yiheng8023',
+      label: 'community-zh __AGY_I18N_DATA__',
+      expectedProvider: 'community-zh',
       setup: (env) => { env.win.__AGY_I18N_DATA__ = {}; },
     },
     {
-      label: 'yiheng8023 __AGY_CREATE_ENGINE__',
-      expectedProvider: 'yiheng8023',
+      label: 'community-zh __AGY_CREATE_ENGINE__',
+      expectedProvider: 'community-zh',
       setup: (env) => { env.win.__AGY_CREATE_ENGINE__ = () => {}; },
     },
     {
-      label: 'yiheng8023 __AGY_SWARM_I18N__',
-      expectedProvider: 'yiheng8023',
+      label: 'community-zh __AGY_SWARM_I18N__',
+      expectedProvider: 'community-zh',
       setup: (env) => { env.win.__AGY_SWARM_I18N__ = true; },
     },
     // 5. 3169657175 (91★)

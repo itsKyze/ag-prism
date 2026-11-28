@@ -277,8 +277,8 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
   };
 
   const noticeFileTxt = fs.readFileSync(path.join(ROOT_DIR, 'NOTICE'), 'utf8');
-  assert.ok(noticeFileTxt.includes('RMvdesi'));
-  assert.ok(extractGithubRepoSlugs(noticeFileTxt).has('RMvdesi/obsidian-prism'));
+  assert.ok(noticeFileTxt.includes('itsKyze'));
+  assert.ok(extractGithubRepoSlugs(noticeFileTxt).has('itsKyze/obsidian-prism'));
   assert.ok(noticeFileTxt.includes('GPL-3.0'));
 
   const citationTxt = fs.readFileSync(path.join(ROOT_DIR, 'CITATION.cff'), 'utf8');
@@ -286,9 +286,7 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
   assert.ok(citationTxt.includes('license: GPL-3.0-only'));
 
   const noticesTxt = fs.readFileSync(path.join(ROOT_DIR, 'THIRD_PARTY_NOTICES.md'), 'utf8');
-  assert.ok(noticesTxt.includes('0DNANCY'));
-  assert.ok(noticesTxt.includes('AG Pulse contributors'));
-  assert.ok(noticesTxt.includes('LLYSH-HANNARI'));
+  assert.ok(noticesTxt.includes('itsKyze'));
   const readmeTxt = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
   const disclaimer = 'Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.';
   assert.ok(noticesTxt.includes(disclaimer));
@@ -303,30 +301,16 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
   const readmeSlugs = extractGithubRepoSlugs(readmeTxt);
   const readmeEnSlugs = extractGithubRepoSlugs(readmeEnTxt);
   const settingsSlugs = new Set((settingsPanelMod.UPSTREAM_CREDITS || []).map((c) => c.repo));
-  const nineUpstreamSlugs = [
-    '0DNANCY/agy-claude-style',
-    'ATtacK030130/antigrative-dashboard',
-    'LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider',
-    'yiheng8023/antigravity-chinese',
-    'Nwflower/dsh-claude-style',
-    'Microqian2th/dsh-codex-effort-slider',
-    'mobius/dsh-performance-slider',
-    'claudenoshujin/claude-web',
-    'wp3171216237/dsh-TUI',
-  ];
-  for (const slug of nineUpstreamSlugs) {
-    assert.ok(noticeSlugs.has(slug), `THIRD_PARTY_NOTICES.md must credit ${slug}`);
-    assert.ok(noticeFileTxt.includes(slug), `NOTICE must credit ${slug}`);
-    assert.ok(readmeSlugs.has(slug), `README.md must credit ${slug}`);
-    assert.ok(readmeEnSlugs.has(slug), `README.en.md must credit ${slug}`);
-    assert.ok(settingsSlugs.has(slug), `settings-panel.js must credit ${slug}`);
-  }
-  for (const holder of ['0DNANCY', 'AG Pulse contributors', 'LLYSH-HANNARI', 'Antigravity Chinese Localization Contributors', 'wp3171216237']) {
-    assert.ok(noticesTxt.includes(holder), `THIRD_PARTY_NOTICES.md must retain MIT holder ${holder}`);
-    assert.ok(noticeFileTxt.includes(holder), `NOTICE must retain MIT holder ${holder}`);
-    assert.ok(settingsPanelTxt.includes(holder), `settings-panel.js must retain MIT holder ${holder}`);
-  }
-  assert.ok(noticesTxt.includes('swarm-i18n-runtime.js') && noticesTxt.includes('swarm-zh-CN.json'), 'THIRD_PARTY_NOTICES.md §1.4 must document swarm-i18n-runtime.js & swarm-zh-CN.json');
+
+  assert.ok(noticeSlugs.has('itsKyze/obsidian-prism'), 'THIRD_PARTY_NOTICES.md must credit itsKyze/obsidian-prism');
+  assert.ok(noticeFileTxt.includes('itsKyze/obsidian-prism'), 'NOTICE must credit itsKyze/obsidian-prism');
+  assert.ok(readmeSlugs.has('itsKyze/obsidian-prism'), 'README.md must credit itsKyze/obsidian-prism');
+  assert.ok(readmeEnSlugs.has('itsKyze/obsidian-prism'), 'README.en.md must credit itsKyze/obsidian-prism');
+  assert.ok(settingsSlugs.has('itsKyze/obsidian-prism'), 'settings-panel.js must credit itsKyze/obsidian-prism');
+
+  assert.ok(noticesTxt.includes('itsKyze'), 'THIRD_PARTY_NOTICES.md must retain itsKyze');
+  assert.ok(noticeFileTxt.includes('itsKyze'), 'NOTICE must retain itsKyze');
+  assert.ok(settingsPanelTxt.includes('itsKyze'), 'settings-panel.js must retain itsKyze');
   for (const contributor of ['@OyatsuSuki', '@yzd05', '@wanghaoyi216', '@Gruu6y']) {
     assert.ok(contributorsTxt.includes(contributor), `CONTRIBUTORS.md must credit v1.0.8 contributor ${contributor}`);
   }

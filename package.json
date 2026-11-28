@@ -1,17 +1,17 @@
 {
   "name": "obsidian-prism",
   "version": "1.0.8-beta.5",
-  "description": "Obsidian Prism (黑曜棱镜) — Optical UI & Motion Suite for Antigravity. Unified 4-tier spring choreography, daylight crystal themes, 512K telemetry vial, reasoning effort slider, and dual-mode thought translator.",
+  "description": "Obsidian Prism — Optical UI & Motion Suite for Antigravity. Unified 4-tier spring choreography, daylight crystal themes, 512K telemetry vial, reasoning effort slider, and dual-mode thought translator.",
   "license": "GPL-3.0-only",
-  "author": "RMvdesi",
+  "author": "itsKyze",
   "private": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RMvdesi/obsidian-prism.git"
+    "url": "git+https://github.com/itsKyze/obsidian-prism.git"
   },
-  "homepage": "https://github.com/RMvdesi/obsidian-prism#readme",
+  "homepage": "https://github.com/itsKyze/obsidian-prism#readme",
   "bugs": {
-    "url": "https://github.com/RMvdesi/obsidian-prism/issues"
+    "url": "https://github.com/itsKyze/obsidian-prism/issues"
   },
   "engines": {
     "node": ">=22.0.0"

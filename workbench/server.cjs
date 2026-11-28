@@ -434,7 +434,7 @@ function createWorkbenchServer(options = {}) {
   const rootWatchers = [];
   let reloadTimer = null;
 
-  // 每实例独立随机 Token 与严格 mkdtemp 私有沙盒（绝不触碰 ~/.gemini/config）
+  // Per-instance random token and strict mkdtemp private sandbox (never touches ~/.gemini/config)
   const studioToken = crypto.randomBytes(24).toString('hex');
   let studioSandboxRoot = null;
   let studioService = null;
@@ -469,7 +469,7 @@ function createWorkbenchServer(options = {}) {
             try {
               fs.rmSync(tmpRoot, { recursive: true, force: true });
             } catch {
-              // 忽略临时目录清理异常
+              // Ignore temp directory cleanup errors
             }
           }
           throw initErr;
@@ -523,7 +523,7 @@ function createWorkbenchServer(options = {}) {
         });
         rootWatchers.push(w);
       } catch {
-        // 忽略单个文件监听失败
+        // Ignore individual file watch failure
       }
     }
   }
@@ -547,7 +547,7 @@ function createWorkbenchServer(options = {}) {
       return;
     }
 
-    // ── Studio API 路由（独立回环校验 + 每实例 Token + 隔离沙盒服务） ──
+    // -- Studio API routes (loopback validation + per-instance token + isolated sandbox service) --
     if (pathname.startsWith('/api/studio/')) {
       const isWrite = req.method === 'POST';
       const sec = verifyStudioRequestSecurity(req, server, studioToken, isWrite);
@@ -597,7 +597,7 @@ function createWorkbenchServer(options = {}) {
               sendJson(res, mapStudioErrorStatus(rstRes), buildStudioEnvelope(svc, rstRes));
               return;
             }
-            // 可信弹窗模拟专用：按 operationId 读取一次性 WSL challenge
+            // Trusted popup simulation: read one-time WSL challenge by operationId
             const opId = body && typeof body.operationId === 'string' ? body.operationId.trim() : '';
             if (!opId) {
               sendJson(res, 400, { ok: false, error: { code: 'INVALID_ARGUMENT', message: 'Missing operationId', retryable: false } });
@@ -878,7 +878,7 @@ function createWorkbenchServer(options = {}) {
           await studioService.dispose();
         }
       } catch {
-        // 忽略关闭期间排空异常
+        // Ignore drain errors during close
       }
       if (studioSandboxRoot) {
         const rootToClean = studioSandboxRoot;
@@ -886,7 +886,7 @@ function createWorkbenchServer(options = {}) {
         try {
           fs.rmSync(rootToClean, { recursive: true, force: true });
         } catch {
-          // 忽略临时目录清理异常
+          // Ignore temp directory cleanup errors
         }
       }
     };

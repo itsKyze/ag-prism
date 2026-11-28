@@ -35,7 +35,7 @@ function writeSizedFile(filePath, bytes, mtimeMs) {
 }
 
 function stripAllowedProperNouns(txt) {
-  return String(txt || '').replace(/简体中文|繁體中文|日本語|한국어|月上寒/g, '');
+  return String(txt || '').replace(/简体中文|繁體中文|日本語|한국어/g, '');
 }
 
 function createMiniDom() {

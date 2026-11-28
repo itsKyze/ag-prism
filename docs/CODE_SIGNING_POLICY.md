@@ -1,16 +1,14 @@
-# Code Signing Policy / 代码签名策略
+# Code Signing Policy
 
-> **Free Code Signing Notice / 免费开源代码签名声明**
+> **Free Code Signing Notice**
 >
 > Free code signing for official Windows release binaries of **Obsidian Prism** is planned to be provided by [SignPath.io](https://signpath.io/), using a certificate issued by the [SignPath Foundation](https://signpath.org/) (when enabled on official public release tags).
->
-> **Obsidian Prism** 官方 Windows 发版产物的免费开源代码签名计划由 [SignPath.io](https://signpath.io/) 提供，签名证书由 [SignPath Foundation](https://signpath.org/) 颁发（在官方公开标签发布流水线启用签名后生效）。
 
 ---
 
-## 1. Open Source License & Scope / 开源协议与适用范围
+## 1. Open Source License & Scope
 
-- **Project**: `RMvdesi/obsidian-prism` (**Obsidian Prism / 黑曜棱镜**)
+- **Project**: `itsKyze/obsidian-prism` (**Obsidian Prism**)
 - **License**: **GNU General Public License v3.0 only (`GPL-3.0-only`)** — see [`LICENSE`](../LICENSE).
 - **100% Open Source & Zero Runtime npm Dependencies**: All source code (JavaScript/ESM, C# Windows installer/watcher, Swift macOS installer/watcher, and Linux portable scripts) is publicly auditable in this repository with zero closed-source blobs and zero external runtime `node_modules` dependencies.
 - **Signed Artifacts Scope**:
@@ -19,13 +17,13 @@
 
 ---
 
-## 2. Reproducible Public CI & Two-Step Signing Pipeline / 公开 CI 可复现构建与双步签名
+## 2. Reproducible Public CI & Two-Step Signing Pipeline
 
 All signed release binaries **MUST** be built exclusively on public GitHub-hosted runners via [`.github/workflows/release.yml`](../.github/workflows/release.yml) from signed/protected `v*` Git tags. Developer workstations never submit ad-hoc local builds for signing.
 
-为确保每一份已签名安装包可公开溯源并复现，所有签名请求仅允许由公开仓库的 GitHub Actions CI（[`.github/workflows/release.yml`](../.github/workflows/release.yml)）在 `v*` 发版标签触发时自动提交，严禁个人开发机手工上传本地编译产物进行签名。
+To ensure every signed installation package is publicly verifiable and reproducible, all signing requests are submitted automatically by GitHub Actions CI upon release tag triggers. Personal development machines are prohibited from manually uploading binaries for signing.
 
-### Two-Step Signing Order / 严格双步签名顺序
+### Two-Step Signing Order
 
 Because `obsidian-prism-installer.exe` embeds `obsidian-prism-watcher.exe` inside its `AGY_PAYLOAD.zip` resource together with a SHA-256 `install-manifest.json`, Windows signing strictly follows a two-step order:
 
@@ -38,17 +36,17 @@ Because `obsidian-prism-installer.exe` embeds `obsidian-prism-watcher.exe` insid
 
 ---
 
-## 3. Team Roles & Governance / 团队角色与审签治理
+## 3. Team Roles & Governance
 
 In accordance with SignPath Foundation requirements, repository access and signing approval responsibilities are explicitly defined:
 
-- **Committers & Maintainers**: Project maintainer [`RMvdesi`](https://github.com/RMvdesi) and authorized collaborators listed in [`docs/CONTRIBUTORS.md`](./CONTRIBUTORS.md).
+- **Committers & Maintainers**: Project maintainer [`itsKyze`](https://github.com/itsKyze) and authorized collaborators listed in [`docs/CONTRIBUTORS.md`](./CONTRIBUTORS.md).
 - **Reviewers & Approvers**: Release commits must pass all automated architectural, bundle-budget, version-SSOT, and security red-team gates (`npm run test:gates`, `npm run version:check`, and full regression suite) before a release tag is created and approved for signing.
 - **No Unreviewed Third-Party Code**: Community Pull Requests undergo code review and CI gate verification before merge; external contributors cannot trigger production signing secrets from forks.
 
 ---
 
-## 4. Privacy & Host Safety Commitment / 隐私与宿主安全承诺
+## 4. Privacy & Host Safety Commitment
 
 As documented in [`.github/SECURITY.md`](../.github/SECURITY.md):
 
@@ -58,11 +56,9 @@ As documented in [`.github/SECURITY.md`](../.github/SECURITY.md):
 
 ---
 
-## 5. Verifying Release Integrity (`SHA256SUMS.txt`) / 发版产物验真指南
+## 5. Verifying Release Integrity (`SHA256SUMS.txt`)
 
-Every GitHub Release publishes a `SHA256SUMS.txt` file generated directly from the CI build artifacts. Users can verify both the SHA-256 digest and (when SignPath signing is active) the Authenticode digital signature before running any binary.
-
-每次 GitHub Release 均附带由 CI 自动生成的 `SHA256SUMS.txt` 校验清单，用户可在运行前通过以下命令核验文件哈希与数字签名：
+Every GitHub Release publishes a `SHA256SUMS.txt` file generated directly from the CI build artifacts. Users can verify both the SHA-256 digest and (when SignPath signing is active) the Authenticode digital signature before running any binary:
 
 ### Windows (PowerShell)
 
@@ -89,6 +85,6 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 ---
 
-## 6. Vulnerability Disclosure & Revocation / 漏洞披露与证书撤销
+## 6. Vulnerability Disclosure & Revocation
 
 If you discover a security vulnerability, compromised artifact, or unexpected signature mismatch, please report it privately via **GitHub Security Advisories** as described in [`.github/SECURITY.md`](../.github/SECURITY.md). Verified security incidents involving signed artifacts will trigger immediate release withdrawal and SignPath certificate/artifact revocation notification.

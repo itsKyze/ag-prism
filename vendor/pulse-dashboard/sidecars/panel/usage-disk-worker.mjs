@@ -1,4 +1,4 @@
-// Upstream: ATtacK030130/antigrative-dashboard v0.9.1 (MIT License — Copyright (c) 2026 AG Pulse contributors)
+// Optical Quota Telemetry for Obsidian Prism by itsKyze
 // Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
 // Only numeric usage records enter this worker. It never publishes ledger files.
 import {parentPort,workerData} from 'node:worker_threads';

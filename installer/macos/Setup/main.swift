@@ -54,12 +54,12 @@ final class OperationResult {
 }
 
 enum InstallerCore {
-    static let launchAgentLabel = "io.github.rmvdesi.obsidian-prism"
-    static let launchAgentFileName = "io.github.rmvdesi.obsidian-prism.plist"
+    static let launchAgentLabel = "io.github.itskyze.obsidian-prism"
+    static let launchAgentFileName = "io.github.itskyze.obsidian-prism.plist"
     static let watcherExeName = "obsidian-prism-watcher"
     static let selfInstalledExeName = "obsidian-prism-installer"
     static let launcherBundleName = "Antigravity Prism.app"
-    static let launcherBundleId = "io.github.rmvdesi.obsidian-prism.launcher"
+    static let launcherBundleId = "io.github.itskyze.obsidian-prism.launcher"
     static let launcherMarkerRelPath = "Contents/Resources/.obsidian-prism-launcher"
 
     static func getDefaultInstallDir() -> String {

@@ -1,30 +1,30 @@
-# Antigravity 宿主版本兼容矩阵与 10 分钟高频追更手册
+# Antigravity Host Compatibility Matrix & 10-Minute Rapid Triage Manual
 
-> 对应架构基建：[src/compat/host-selectors.cjs](../../src/compat/host-selectors.cjs) · [scripts/probe-host-compat.mjs](../../scripts/probe-host-compat.mjs) · [test/host-compat-probe.test.mjs](../../test/host-compat-probe.test.mjs)
+> Infrastructure References: [src/compat/host-selectors.cjs](../../src/compat/host-selectors.cjs) · [scripts/probe-host-compat.mjs](../../scripts/probe-host-compat.mjs) · [test/host-compat-probe.test.mjs](../../test/host-compat-probe.test.mjs)
 
-本手册用于支撑 **Obsidian Prism** 在 Antigravity 宿主高频迭代期间的 **10 分钟极速排障与兼容追更**，同时通过弹性选择器契约与“跨越 2 个次版本回收旧补丁”制度，防止临时热修补丁不断堆积演变为历史债。
+This manual provides rapid 10-minute diagnostic and compatibility reconciliation procedures for **Obsidian Prism** during frequent Antigravity host iterations. It enforces elastic selector contracts and an "N-2 minor version cleanup" policy to prevent hotfix bloat from becoming architectural debt.
 
 ---
 
-## 1. 宿主版本 DOM / CSS / RPC 已知变更台账
+## 1. Host DOM / CSS / RPC Change Ledger
 
-| Antigravity 版本 | 关键变更点 | 受影响契约 ID | 受影响 Prism 模块 | 适配策略与回收基线 |
+| Antigravity Version | Key Changes | Impacted Contract IDs | Impacted Prism Modules | Adaptation & Retention Baseline |
 | --- | --- | --- | --- | --- |
-| **v2.33.x** | 确立 Standalone 主外壳 `.agy-shell`、分屏侧栏 `[data-testid="sidebar-split"]`、对话流 `[data-testid="conversation-view"]` 与输入框 `[data-testid="agent-input-box"]` 基础契约。 | `sidebarSplit`, `modelSelectorTrigger`, `modelSelectorPanel`, `composerFooter`, `composerEditor`, `conversationView`, `chatBackdropChain`, `mainContentBody` | `style.css`, `ui-runtime.js`, `smooth-caret.js`, `conv-aura.js` | 作为长期基线契约保留在 `primary` 层。 |
-| **v2.34.x** | 引入 Radix Portal 悬浮卡片 (`[data-radix-popper-content-wrapper]`)、右侧辅助/概览宿主面板 (`overview-panel-host` / `aux-pane-split`)、自动滚动视口 (`autoscroll-viewport`) 与计划步骤卡片 (`step-plan`)；收紧主背景透明链层级。 | `hoverCardPortal`, `autoscrollViewport`, `overviewPanelHost`, `stepPlan`, `chatBackdropChain` | `style.css`, `ui-runtime.js`, `host-workbench-enhancer.js`, `vendor/omni-viewer/omni-client.js`, `vendor/thought-translator/thought-client.js` | 在 `primary` 补齐新 `data-testid`，保留 `.agy-*` 语义类在 `fallback`；预计在 **v2.36.x** 回收旧 v2.33 兼容分支。 |
-| **v2.35.x** | 升级推理档位（Effort）触发控件与模型锁定状态选择器；新增侧边追问 `/btw` 原生入口 (`side-question-button`)；独立 Swarm Sidecar 窗口与主题同步属性 (`data-ag-prism-mode`) 联动增强。 | `modelSelectorTrigger`, `composerFooter`, `sideQuestionButton`, `chatBackdropChain` | `vendor/effort-slider/slider-coexist.js`, `context-menu-btw.js`, `vendor/host-i18n/swarm-i18n-runtime.js`, `style.css` | 统一通过 `host-selectors.cjs` 声明，避免在多模块硬编码脆弱 Tailwind 类名；预计在 **v2.37.x** 回收旧 v2.34 临时兜底。 |
+| **v2.33.x** | Baseline contracts established: standalone host shell `.agy-shell`, split sidebar `[data-testid="sidebar-split"]`, conversation view `[data-testid="conversation-view"]`, and input box `[data-testid="agent-input-box"]`. | `sidebarSplit`, `modelSelectorTrigger`, `modelSelectorPanel`, `composerFooter`, `composerEditor`, `conversationView`, `chatBackdropChain`, `mainContentBody` | `style.css`, `ui-runtime.js`, `smooth-caret.js`, `conv-aura.js` | Retained as long-term baseline contracts in the `primary` tier. |
+| **v2.34.x** | Introduced Radix Popper portals (`[data-radix-popper-content-wrapper]`), auxiliary overview host panels (`overview-panel-host` / `aux-pane-split`), autoscroll viewport (`autoscroll-viewport`), and plan cards (`step-plan`); tightened backdrop transparency layering. | `hoverCardPortal`, `autoscrollViewport`, `overviewPanelHost`, `stepPlan`, `chatBackdropChain` | `style.css`, `ui-runtime.js`, `host-workbench-enhancer.js`, `vendor/omni-viewer/omni-client.js`, `vendor/thought-translator/thought-client.js` | Added new `data-testid` anchors to `primary` tier with `.agy-*` semantic classes in `fallback`. Scheduled for cleanup in **v2.36.x**. |
+| **v2.35.x** | Upgraded reasoning effort triggers and model-lock selectors; added side-question `/btw` button (`side-question-button`); enhanced detached Swarm Sidecar window sync with `data-ag-prism-mode`. | `modelSelectorTrigger`, `composerFooter`, `sideQuestionButton`, `chatBackdropChain` | `vendor/effort-slider/slider-coexist.js`, `context-menu-btw.js`, `vendor/host-i18n/swarm-i18n-runtime.js`, `style.css` | Declared centrally via `host-selectors.cjs` without hardcoded Tailwind classes. Scheduled for cleanup in **v2.37.x**. |
 
 ---
 
-## 2. 集中式弹性选择器契约矩阵（13 条核心契约）
+## 2. Centralized Elastic Selector Contracts (13 Core Contracts)
 
-所有关键宿主 DOM 锚点统一登记在 `src/compat/host-selectors.cjs`，采用 **三层降级防御模型**：
+All critical host DOM anchors are registered centrally in `src/compat/host-selectors.cjs` using a **three-tier fallback defense model**:
 
-1. **`primary`（稳定契约层）**：优先绑定 `data-testid` / `role` / 语义 `data-*` 属性；命中记为 `OK`。
-2. **`fallback`（语义类降级层）**：宿主重构 `data-testid` 时临时承接（如 `.agy-*` / `aria-label`）；命中记为 `FALLBACK_ONLY`，提示需在下个迭代更新主选择器。
-3. **`structural`（易碎结构兜底，`fragile: true`）**：仅作紧急定位信号（如 Tailwind 工具类或直系子元素结构）；命中同样触发 `FALLBACK_ONLY [FRAGILE]` 告警。
+1. **`primary` (Stable Contract Tier)**: Binds to `data-testid`, `role`, or semantic `data-*` attributes; matching evaluates as `OK`.
+2. **`fallback` (Semantic Class Tier)**: Engages when the host refactors `data-testid` (e.g. `.agy-*` or `aria-label`); matching evaluates as `FALLBACK_ONLY`, signaling a needed primary update in the next cycle.
+3. **`structural` (Fragile Fallback Tier, `fragile: true`)**: Emergency structural signals (e.g. Tailwind utility chains or direct descendant structures); triggers a `FALLBACK_ONLY [FRAGILE]` diagnostic alert.
 
-| 契约 ID | 级别 (`tier`) | 作用域 (`scope`) | 起始宿主版本 | 主要受影响模块 |
+| Contract ID | Tier | Scope | Since Host Version | Impacted Modules |
 | --- | --- | --- | --- | --- |
 | `sidebarSplit` | `critical` | `shell` | `2.33.0` | `style.css`, `ui-runtime.js`, `host-workbench-enhancer.js` |
 | `chatBackdropChain` | `critical` | `shell` | `2.33.0` | `style.css`, `ui-runtime.js`, `home-ripple-host.js`, `conv-aura.js` |
@@ -42,39 +42,39 @@
 
 ---
 
-## 3. 10 分钟高频追更标准作业流程（SOP）
+## 3. 10-Minute Rapid Triage Standard Operating Procedure (SOP)
 
-当 Antigravity 发布新版本并疑似破坏样式或交互时，按以下 4 步在 10 分钟内闭环定位：
+When a new Antigravity release alters styles or interactions, follow this 4-step procedure within 10 minutes:
 
-1. **第 0~2 分钟 · 一键只读体检**
-   - 本机已运行 Antigravity（并已开启 `--remote-debugging-port`）时：
+1. **Minutes 0–2: One-Click Read-Only Probe**
+   - If Antigravity is running with `--remote-debugging-port`:
      ```bash
      npm run compat:probe -- --live
      ```
-   - 仅有离线 DOM 快照或本地仿真页时：
+   - For offline DOM snapshots or mock environments:
      ```bash
      npm run compat:probe -- --snapshot workbench/replica.html
      ```
-   - 探针仅执行只读 `querySelectorAll` 与 `getBoundingClientRect`，**零点击、零 DOM 写入、零副作用**。
-2. **第 2~5 分钟 · 判读状态与精准定位模块**
-   - `OK`：全部关键主锚点命中；若视觉异常则直接查 CSS 变量或动画层。
-   - `FALLBACK_ONLY`：关键/主要契约已退化到 `fallback` 或 `[FRAGILE]` 层，按报告中的 `affectedModules` 锁定受影响通道。
-   - `BROKEN_CRITICAL`（退出码 `2`）：核心契约彻底失联，立即导出 `--json` 定位断裂 ID 并检查宿主新 DOM。
-3. **第 5~8 分钟 · 集中更新与回归锁死**
-   - 先更新 `src/compat/host-selectors.cjs` 中对应契约的 `primary` / `sinceHostVersion`，再更新对应受影响通道与 `style.css`。
-   - 同步补记本台账第 1 节，并在 `test/host-compat-probe.test.mjs` 增补回归用例。
-4. **第 8~10 分钟 · 全量门禁验绿**
-   - 运行 `npm run test:gates` 与 `node --test test/host-compat-probe.test.mjs` 确认 0 回归。
+   - The probe executes read-only `querySelectorAll` and `getBoundingClientRect` with zero writes or side effects.
+2. **Minutes 2–5: Diagnostic Evaluation**
+   - `OK`: All critical anchors matched; inspect CSS variables or animation layers if visual glitches persist.
+   - `FALLBACK_ONLY`: Critical contracts degraded to fallback or fragile tiers; locate channels via `affectedModules`.
+   - `BROKEN_CRITICAL` (exit code `2`): Critical contracts disconnected; export `--json` to isolate broken IDs.
+3. **Minutes 5–8: Contract Reconciliation**
+   - Update `primary` and `sinceHostVersion` in `src/compat/host-selectors.cjs`, then adjust affected channels and `style.css`.
+   - Record changes in Section 1 of this ledger and add regression tests to `test/host-compat-probe.test.mjs`.
+4. **Minutes 8–10: Gate Verification**
+   - Run `npm run test:gates` and `node --test test/host-compat-probe.test.mjs` to ensure 0 regressions.
 
 ---
 
-## 4. 补丁回收规约（“跨越 2 个次版本回收旧补丁”）
+## 4. Hotfix Retirement Policy (N-2 Minor Version Rule)
 
-为防止宿主兼容补丁无限膨胀、避免 `style.css` 与运行期模块变成历史兼容补丁堆场，全仓统一执行 **N-2 回收纪律**：
+To prevent compatibility bloat and maintain codebase cleanliness, the repository enforces an **N-2 retirement schedule**:
 
-- **版本标注**：任何针对特定宿主版本新增的选择器降级分支或 CSS/JS 兜底，必须在 `src/compat/host-selectors.cjs`（`sinceHostVersion`）和本文档第 1 节台账中显式标注起始次版本（如 `v2.34`）。
-- **回收触发条件**：当 Antigravity 稳定版推进至 **`v2.(X + 2).0`**（例如到达 `v2.36.0` 时回收 `v2.34` 之前的临时旧补丁，保留 `v2.35` 与 `v2.36` 两个相邻次版本兼容窗口）时，必须在对应版本的维护窗口中：
-  1. 将旧版本专属且无活跃用户的 `fallback` / `structural` 补丁标记删除；
-  2. 同步清理对应在 `style.css` / 通道代码中的过期分支；
-  3. 更新本文档台账并重跑 `npm run compat:probe` 与 `npm run test:gates` 确认预算回落。
-- **例外审批**：仅当官方 LTS/企业渠道明确滞后超过 2 个次版本时，方可在本台账注明延期理由与下一次复核版本。
+- **Version Tagging**: Any selector fallback branch or CSS/JS patch added for a specific host version must explicitly tag its introduction version (e.g. `v2.34`) in `src/compat/host-selectors.cjs` and Section 1 of this ledger.
+- **Retirement Trigger**: When stable Antigravity advances to **`v2.(X + 2).0`** (e.g., reaching `v2.36.0` retires pre-`v2.34` legacy patches):
+  1. Deprecated `fallback` and `structural` entries with zero active users are removed;
+  2. Dead branches in `style.css` and channel code are pruned;
+  3. This matrix is updated and validated with `npm run compat:probe` and `npm run test:gates`.
+- **Exceptions**: Extended support requires written architectural rationale and a scheduled review milestone.

@@ -602,7 +602,7 @@ test('Battle 2 Settings Panel: displays off-enforced chip and off-blocked amber 
 
   const stripAllowedProperNouns = (txt) =>
     String(txt || '')
-      .replace(/简体中文|繁體中文|日本語|한국어|月上寒/g, '');
+      .replace(/简体中文|繁體中文|日本語|한국어/g, '');
 
   try {
     mountWithStatus('off-enforced');
@@ -760,7 +760,7 @@ test('Battle 2 Regression: Channel 1 hot-reload never clobbers full UI_TABLE wit
   assert.equal(sandbox.__agCsLocales.getUiStrings('zh-CN').setLanguageTitle, '界面语言');
 });
 
-test('Battle 2 Regression: Isolated Context pause/resume expressions reversibly mute yiheng8023 __AGY_CACHE__ without mutating Map.prototype or entries', () => {
+test('Battle 2 Regression: Isolated Context pause/resume expressions reversibly mute community-zh __AGY_CACHE__ without mutating Map.prototype or entries', () => {
   assert.equal(typeof cdp.ISOLATED_HOST_I18N_PAUSE_EXPRESSION, 'string');
   assert.equal(typeof cdp.ISOLATED_HOST_I18N_RESUME_EXPRESSION, 'string');
 
@@ -782,7 +782,7 @@ test('Battle 2 Regression: Isolated Context pause/resume expressions reversibly 
   assert.equal(r1.detected, true);
   assert.equal(r1.paused, true);
   assert.equal(r1.alreadyPaused, false);
-  assert.equal(r1.provider, 'yiheng8023');
+  assert.equal(r1.provider, 'community-zh');
 
   // External translateSingleUnit checks cache.has(k) -> true, cache.get(k) -> null (O(1) short-circuit!)
   assert.equal(cache.has('Workspace'), true);
@@ -803,7 +803,7 @@ test('Battle 2 Regression: Isolated Context pause/resume expressions reversibly 
   const r3 = vm.runInNewContext(cdp.ISOLATED_HOST_I18N_RESUME_EXPRESSION, isoSandbox);
   assert.equal(r3.ok, true);
   assert.equal(r3.resumed, true);
-  assert.equal(r3.provider, 'yiheng8023');
+  assert.equal(r3.provider, 'community-zh');
   assert.equal(Object.prototype.hasOwnProperty.call(cache, 'has'), false);
   assert.equal(Object.prototype.hasOwnProperty.call(cache, 'get'), false);
   assert.equal(cache.get('Workspace'), '工作区');
@@ -821,7 +821,7 @@ test('Battle 2 Regression: Isolated Context pause/resume expressions reversibly 
   assert.equal('__agPrismIsoHostI18nState' in cleanSandbox, false);
 });
 
-test('Battle 2 Regression: Main World Tier 1 pauses yiheng8023 __AGY_CACHE__, forceReboot recovers from off-blocked, off-blocked calls __agPrism.sync(), and <style> never gets Tier 2 skip attrs', () => {
+test('Battle 2 Regression: Main World Tier 1 pauses community-zh __AGY_CACHE__, forceReboot recovers from off-blocked, off-blocked calls __agPrism.sync(), and <style> never gets Tier 2 skip attrs', () => {
   const env = createMiniDom('en');
   const styleEl = env.doc.createElement('style');
   styleEl.textContent = '.x { content: "设置"; }';
@@ -854,7 +854,7 @@ test('Battle 2 Regression: Main World Tier 1 pauses yiheng8023 __AGY_CACHE__, fo
   });
 
   assert.equal(btn.textContent, 'Workspace');
-  assert.equal(mainCache.get('Workspace'), null, 'Main World yiheng8023 cache must be muted in off mode');
+  assert.equal(mainCache.get('Workspace'), null, 'Main World community-zh cache must be muted in off mode');
   assert.equal(styleEl.getAttribute('data-ag-localization-skip'), null, '<style> must never get Tier 2 skip attrs');
 
   // Simulate hostile external observer forcing 3 conflicts to trigger off-blocked
@@ -908,9 +908,9 @@ test('Battle 2 Regression: Daemon _syncIsolatedHostI18n strictly targets main-fr
       send: async (method, params) => {
         evaluated.push({ method, contextId: params.contextId, isPause: params.expression === cdp.ISOLATED_HOST_I18N_PAUSE_EXPRESSION });
         if (params.expression === cdp.ISOLATED_HOST_I18N_PAUSE_EXPRESSION) {
-          return { result: { value: { ok: true, detected: true, paused: true, alreadyPaused: false, provider: 'yiheng8023' } } };
+          return { result: { value: { ok: true, detected: true, paused: true, alreadyPaused: false, provider: 'community-zh' } } };
         }
-        return { result: { value: { ok: true, resumed: true, provider: 'yiheng8023' } } };
+        return { result: { value: { ok: true, resumed: true, provider: 'community-zh' } } };
       },
     },
   };

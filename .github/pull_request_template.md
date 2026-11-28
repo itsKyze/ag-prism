@@ -1,9 +1,9 @@
-## Summary / 变更概述
+## Summary
 - 
 
-## Verification Checklist / 自检清单
-- [ ] `npm run test:gates` 与 `npm test` 全部通过（`0 fail`）
-- [ ] Channel 1 全 9 语种打包体积 `< 549,500 B`、`pulse-vial-bridge.js` `< 31,000 B`、`style.css` 0 `:has()` 且纯 ASCII
-- [ ] 新测试已归入对应模块域文件（无新增 `v10x-*` / `issueXX-*` 版本号测试文件）且根目录无新增散落文件
-- [ ] 零明文 API Key、私有 URL、个人本机路径或私密标识
-- [ ] 完整保留 `GPL-3.0` 协议、`NOTICE` 与 `THIRD_PARTY_NOTICES.md` 致谢链
+## Verification Checklist
+- [ ] `npm run test:gates` and `npm test` pass with 0 failures (`0 fail`)
+- [ ] Channel 1 across all 9 locales packaged size `< 390,000 B`, `pulse-vial-bridge.js < 31,000 B`, `style.css` has 0 `:has()` and pure ASCII
+- [ ] New tests are organized under domain-scoped test files (no version-stamped `v10x-*` or `issueXX-*` test files), and 0 unexpected root files
+- [ ] Zero plaintext API keys, private URLs, local paths, or confidential tokens
+- [ ] Preserves `GPL-3.0` license and attribution chains in `NOTICE` and `THIRD_PARTY_NOTICES.md`

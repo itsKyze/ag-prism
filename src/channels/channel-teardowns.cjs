@@ -50,7 +50,7 @@ const HOST_I18N_REMOVE_EXPRESSION = `(() => {
   return { ok: true, status: 'off' };
 })()`;
 
-// 主帧 Electron Isolated Context 外部汉化器（如 preload 注入版 yiheng8023/antigravity-chinese、yuexps/Antigravity-Hans）可逆协同静音表达式
+// 主帧 Electron Isolated Context 外部汉化器（如 preload 注入版社区汉化器、yuexps/Antigravity-Hans）可逆协同静音表达式
 // 零 app.asar 修改、绝不修改 Map.prototype、绝不删改词典/缓存条目，退出或切回 auto/on 时 100% 无损恢复
 const ISOLATED_HOST_I18N_PAUSE_EXPRESSION = `(() => {
   try {
@@ -87,7 +87,7 @@ const ISOLATED_HOST_I18N_PAUSE_EXPRESSION = `(() => {
       Object.defineProperty(cache, 'get', { value: () => null, configurable: true, writable: true });
       st.agyCachePaused = true;
       st.paused = true;
-      st.provider = 'yiheng8023';
+      st.provider = 'community-zh';
     }
     if (typeof g.__antigravityZhSetLang === 'function') {
       let stored = null;

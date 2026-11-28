@@ -1,4 +1,4 @@
-// Upstream: ATtacK030130/antigrative-dashboard v0.9.1 (MIT License — Copyright (c) 2026 AG Pulse contributors)
+// Optical Quota Telemetry for Obsidian Prism by itsKyze
 // Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
 // Safe, numeric collection diagnostics; never carries raw API text or credentials.
 const messages={'retained-fields':'会话统计数据超过采集上限','projected-json':'会话统计数据超过内存预算',field:'会话统计字段超过采集上限'};

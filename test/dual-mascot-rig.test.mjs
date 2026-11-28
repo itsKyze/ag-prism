@@ -2376,13 +2376,13 @@ test('Octopath HD-2D 16:9 Mascot Casting Stage sub-panel: Ch9 fallback when masc
     }
   }
 
-  // 3. Credits & third-party MIT attribution for wp3171216237/dsh-TUI
+  // 3. Credits & repository attribution for itsKyze/obsidian-prism
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const noticeTxt = fs.readFileSync(path.join(rootDir, 'NOTICE'), 'utf8');
   const thirdPartyTxt = fs.readFileSync(path.join(rootDir, 'THIRD_PARTY_NOTICES.md'), 'utf8');
-  assert.ok(noticeTxt.includes('wp3171216237/dsh-TUI'), 'NOTICE must credit wp3171216237/dsh-TUI');
-  assert.ok(thirdPartyTxt.includes('wp3171216237/dsh-TUI') && thirdPartyTxt.includes('chimney'), 'THIRD_PARTY_NOTICES.md must include wp3171216237/dsh-TUI MIT notice');
-  assert.ok(sp.UPSTREAM_CREDITS.some((c) => c.repo === 'wp3171216237/dsh-TUI'), 'settings-panel UPSTREAM_CREDITS must include wp3171216237/dsh-TUI');
+  assert.ok(noticeTxt.includes('itsKyze/obsidian-prism'), 'NOTICE must credit itsKyze/obsidian-prism');
+  assert.ok(thirdPartyTxt.includes('itsKyze/obsidian-prism'), 'THIRD_PARTY_NOTICES.md must include itsKyze/obsidian-prism');
+  assert.ok(sp.UPSTREAM_CREDITS.some((c) => c.repo === 'itsKyze/obsidian-prism'), 'settings-panel UPSTREAM_CREDITS must include itsKyze/obsidian-prism');
 
   // 4. Interactive HD-2D Stage Sub-panel E2E test starting from mascot='off' (without Ch10 loaded, and with Mock 2D Canvas falling back safely)
   const { doc, metrics } = createRigMockDom(760);

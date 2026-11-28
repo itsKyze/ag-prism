@@ -1,4 +1,3 @@
-// Sidebar Studio Channel 3 Client (Code native + Chat workspace)
 (function (root) {
   'use strict';
 
@@ -15,7 +14,6 @@
   }
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-    // Brand SVG
   const OFFICIAL_GEMINI_COLOR_SVG =
     '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gem-brand-0)"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gem-brand-1)"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gem-brand-2)"/><defs><linearGradient gradientUnits="userSpaceOnUse" id="gem-brand-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"/><stop offset="1" stop-color="#08B962" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gem-brand-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"/><stop offset="1" stop-color="#F94543" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gem-brand-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"/><stop offset=".46" stop-color="#FABC12" stop-opacity="0"/></linearGradient></defs></svg>';
 
@@ -93,7 +91,6 @@
     ':host([data-ag-chat-minimal="1"]) .pv-qt{margin-top:4px!important;padding-top:8px!important;border-top:1px solid var(--ag-chat-pulse-bd,rgba(255,255,255,.08))!important}',
   ].join('');
 
-  // 可用的 5 款 Gemini 对话模型（简洁日常说明）
   const DEFAULT_GEMINI_MODELS = [
     {
       id: 'Gemini 4 Neon',
@@ -143,7 +140,6 @@
 
   const EFFORT_RANK = { Low: 0, Medium: 1, High: 2, XHigh: 3 };
 
-  // 9 语中性双层居中问候词库
   const HERO_GREETINGS = {
     'zh-CN': { eyeUser: ['你好，{user}', '嗨，{user}', '欢迎回来，{user}', '{user}，很高兴见到你'], eyeAnon: ['你好', '欢迎回来', '随时开始'], heads: ['今天需要我为你做些什么？', '想从哪里开始探索？', '随时聊聊你的新想法。', '有什么我可以帮你的？'] },
     'zh-TW': { eyeUser: ['你好，{user}', '嗨，{user}', '歡迎回來，{user}'], eyeAnon: ['你好', '歡迎回來', '隨時開始'], heads: ['今天需要我為你做些什麼？', '想從哪裡開始探索？', '隨時聊聊你的新想法。'] },
@@ -156,7 +152,6 @@
     tr: { eyeUser: ['Merhaba, {user}', 'Tekrar hoş geldin, {user}'], eyeAnon: ['Merhaba', 'Tekrar hoş geldin', 'Hazır olduğunda başla'], heads: ['Nereden başlayalım?', 'Bugün sana nasıl yardımcı olabilirim?', 'Neyi keşfetmek istersin?'] },
   };
 
-  // M3 Expressive styles
   const CLIENT_CSS = [
     ':root{--ag-sb-font-display:"Google Sans Flex","Google Sans","SF Pro Display","Segoe UI Variable Display","PingFang SC","Microsoft YaHei UI","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;--ag-sb-spring-spatial:cubic-bezier(0.34,1.24,0.64,1);--ag-sb-spring-effect:cubic-bezier(0.2,0,0,1);--ag-sb-bg:#0e0f12;--ag-sb-canvas:#131314;--ag-sb-container:#1e1f20;--ag-sb-tray:#18191b;--ag-sb-high:#282a2c;--ag-sb-popover:rgba(30,31,32,.96);--ag-sb-hairline:rgba(255,255,255,.05);--ag-sb-specular:rgba(255,255,255,.085);--ag-sb-hover:rgba(255,255,255,.058);--ag-sb-pill-track:rgba(255,255,255,.052);--ag-sb-pill-thumb:rgba(255,255,255,.13);--ag-sb-active-pill:rgba(168,199,250,.12);--ag-sb-active-anchor:#8ab4f8;--ag-sb-active-text:#e8f0fe;--ag-sb-fg:#e3e3e3;--ag-sb-muted:#c4c7c5;--ag-sb-dim:#8e918f;--ag-sb-send-idle-bg:rgba(255,255,255,.08);--ag-sb-send-idle-fg:rgba(227,227,227,.36);--ag-sb-send-ready-bg:#e3e3e3;--ag-sb-send-ready-fg:#131314;--ag-sb-shadow:0 14px 40px rgba(0,0,0,.34),0 2px 10px rgba(0,0,0,.20);--ag-sb-focus-shadow:0 12px 36px rgba(0,0,0,.32)}',
     'html[data-ag-cs-palette="warm"]{--ag-sb-bg:#110f0e;--ag-sb-canvas:#161412;--ag-sb-container:#211e1b;--ag-sb-tray:#1b1917;--ag-sb-high:#2c2824;--ag-sb-popover:rgba(33,30,27,.96);--ag-sb-hairline:rgba(255,245,235,.06);--ag-sb-active-pill:rgba(232,199,165,.12);--ag-sb-active-anchor:#e6b88a;--ag-sb-active-text:#f5efe8;--ag-sb-fg:#efece7;--ag-sb-muted:#bdb6ae;--ag-sb-dim:#8d867e;--ag-sb-send-ready-bg:#efece7;--ag-sb-send-ready-fg:#161412}',
@@ -344,7 +339,7 @@
     ':is(html.light,html[data-theme="light"],html[data-ag-cs-theme="light"],body:is(.theme-light,.light-theme,.light)) .ag-prism-modal-btn[data-variant="danger"]{background:rgba(179,38,30,.10);color:#b3261e}',
     '.ag-prism-modal-btn[data-variant="ghost"]{background:transparent;color:var(--ag-sb-dim)}',
     '.ag-prism-modal-btn[data-variant="ghost"]:hover{background:var(--ag-sb-hover);color:var(--ag-sb-fg)}',
-    '/* Chat mode layout */',
+    '',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] [data-ag-cs-conv-seat="1"]:not([data-has-browser-hole="true"]){background-color:var(--ag-sb-canvas)!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] [data-testid="conversation-view"]::before{display:none!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] .ag-cs-conv-aura-host,html[data-ag-cs-style][data-ag-prism-mode="chat"] .ag-cs-dual-stage,html[data-ag-cs-style][data-ag-prism-mode="chat"] .ag-cs-crab,html[data-ag-cs-style][data-ag-prism-mode="chat"] .ag-cs-prism-rim-cv{display:none!important}',
@@ -736,7 +731,6 @@
       return normalizeLang((typeof navigator !== 'undefined' && navigator.language) || 'zh-CN');
     }
 
-    // 读取可见 Gemini 模型清单
     function refreshLiveGeminiModels() {
       if (!host.store || typeof host.store.getState !== 'function') return;
       try {
@@ -838,7 +832,6 @@
       return num;
     }
 
-    // 只读探测上下文与项目级 psp
     function discoverHostContexts() {
       if (destroyed || currentCfg.sidebarStudio !== 'on') return false;
       const rootEl = document.getElementById('root') || (document.body && document.body.firstElementChild) || null;
@@ -933,7 +926,6 @@
                 }
               }
             }
-            // 路由切换落地后始终同步 Chat 首页容器与运行会话页微标
             renderChatHome();
             syncChatComposerChrome(true);
           });
@@ -961,7 +953,6 @@
       const tt = summary.trajectoryType;
       if (tt === 'SIDE_QUESTION' || tt === 'COMMIT_MESSAGE_GENERATION' || tt === 2 || tt === 3) return false;
       if (summary.annotations && summary.annotations.archived === true) {
-        // 仅对明确归属于 Chat 的会话保留归档项，以便 Chat 侧栏“已归档”抽屉展示与恢复；Code 列表仍严格隐藏归档项
         return Boolean(cascadeId && snapshot && snapshot.assignments && Object.prototype.hasOwnProperty.call(snapshot.assignments, cascadeId));
       }
       return true;
@@ -1118,7 +1109,6 @@
       return hostCapabilities.loading;
     }
 
-    // 构造 Chat 专属单会话原生隔离配置（0 全局修改，严格仅作用于 Pure / Spark 会话）
     function buildChatIsolationBundle(kind, modelEnum, basePlanner, opts) {
       const isPure = kind !== 'spark';
       const policy = getEffectiveChatPolicy();
@@ -1727,7 +1717,6 @@
       };
     }
 
-    // 注册受控宿主原语供 Daemon live-host-adapter 安全调用（严格仅操作项目级 projectSettingsProvider 或单会话 lsClient）
     function registerHostOps() {
       if (destroyed || currentCfg.sidebarStudio !== 'on') return;
       const invokePspSetter = async (methodName, args) => {
@@ -2052,7 +2041,6 @@
               const msg = String(err && err.message ? err.message : err);
               const code = err && (err.code ?? err.rawCode);
               W.__agPrismSidebarLastSendError = `sendUserCascadeMessage:${code ?? ''}:${msg}`;
-              // 仅明确前置参数/不存在错误返回 not-received，网络或未知异常保守返回 ambiguous 严禁盲目重发
               if (code === 3 || code === 5 || code === 'invalid_argument' || code === 'not_found') {
                 return { status: 'not-received', cascadeId };
               }
@@ -2289,11 +2277,9 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       let headerSlot = null;
       let codeBodySlots = [];
 
-      // 真实宿主布局：6 块（顶栏 40px、导航按钮区、上分割线、列表滚动区、下分割线、底栏 Customizations）
       if (rawChildren.length >= 4 && rawChildren[0] && !rawChildren[0].contains(nativeList)) {
         headerSlot = rawChildren[0];
         let endIdx = rawChildren.length;
-        // 保留原生底栏（Customizations 按钮及紧邻其上的 1px 分割线）
         const last = rawChildren[endIdx - 1];
         if (last && !last.contains(nativeList)) {
           const lr = last.getBoundingClientRect();
@@ -2308,7 +2294,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         }
         codeBodySlots = rawChildren.slice(1, endIdx);
       } else {
-        // 兜底结构（例如轻 DOM 测试环境）
         codeBodySlots = [nativeList];
       }
 
@@ -2332,7 +2317,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       const slots = resolveNativeSidebarSlots();
       if (!slots) return false;
 
-      // 防空屏硬熔断：仅在无法读到目录且原生有行时，若切到 Chat 模式保护不盲隐藏
       if (snapshot.activeMode === 'code') {
         const nativeRows = slots.nativeList.querySelectorAll('[data-testid="conversation-row-sidebar"], button[data-cascade-id], a[href^="/c/"]');
         if (nativeRows.length > 0 && catalogItems.length === 0) {
@@ -2630,7 +2614,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         } else if (st.textContent !== CHAT_PULSE_MINIMAL_SHADOW_CSS) {
           st.textContent = CHAT_PULSE_MINIMAL_SHADOW_CSS;
         }
-        // 确保 Chat 极简卡内始终展示 Gemini 额度，不停留在 Claude 标签
         try {
           const qtabs = pulse.shadowRoot.querySelector('[data-ag-pulse-qtabs]');
           if (qtabs) {
@@ -3126,7 +3109,7 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
           close();
           if (r && r.ok) {
             syncChatComposerChrome(false);
-            showToast('已保存设置，将在新建与后续对话中生效');
+            showToast('Settings saved');
           }
         });
         foot.appendChild(resetBtn);
@@ -3150,13 +3133,13 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
           'div',
           'ag-prism-menu-note',
           proj && proj.sharedWithCode
-            ? '共享目录 · 已保护：该文件夹与当前编程项目共用，已自动采用兼容保护，不会影响正在进行的编程任务。'
-            : 'Spark 安全保护：仅在选定的工作文件夹内协助整理文档与日程，高风险操作前需经你确认。'
+            ? 'Shared folder protected: compatible protection active.'
+            : 'Spark safety: files confined to selected workspace.'
         )
       );
       pop.appendChild(el('div', 'ag-prism-menu-sep'));
       pop.appendChild(
-        makeMenuItem('sliders', '管理 Spark 能力与扩展…', () => {
+        makeMenuItem('sliders', 'Spark capabilities…', () => {
           openChatPolicyModal('spark');
         })
       );
@@ -3403,7 +3386,7 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
             e.stopPropagation();
             closePopover();
             if (host.chatHomeEl && host.chatHomeEl._refs && host.chatHomeEl.getAttribute('data-visible') === '1') {
-              composerText = composerText ? `${composerText} @${f.name} ` : `请查看并处理 @${f.name}：`;
+              composerText = composerText ? `${composerText} @${f.name} ` : `@${f.name}: `;
               host.chatHomeEl._refs.input.textContent = composerText;
               renderChatHome();
               try { host.chatHomeEl._refs.input.focus(); } catch {}
@@ -3411,7 +3394,7 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
               if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
                 void navigator.clipboard.writeText(`@${f.name}`).catch(() => {});
               }
-              showToast(`已复制文件名引用 @${f.name}`);
+              showToast(`Copied @${f.name}`);
             }
           });
           listWrap.appendChild(row);
@@ -3422,20 +3405,20 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
     function openChatPlusPopover(anchorEl) {
       const pop = el('div', 'ag-prism-sidebar-popover');
       pop.appendChild(
-        makeMenuItem('paperclip', '上传图片 / 文件（随首条消息发送）', () => {
+        makeMenuItem('paperclip', 'Upload file/image', () => {
           openChatFilePicker(null);
         })
       );
       if (snapshot?.chatDraft?.kind === 'spark' && snapshot?.chatDraft?.sparkProjectId) {
         pop.appendChild(
-          makeMenuItem('upload', '导入本地文件到当前 Spark 文件夹…', () => {
+          makeMenuItem('upload', 'Import local file to Spark…', () => {
             openChatFilePicker(snapshot.chatDraft.sparkProjectId);
           })
         );
       }
       pop.appendChild(el('div', 'ag-prism-menu-sep'));
       pop.appendChild(
-        makeMenuItem('sliders', 'Chat 能力与扩展…', () => {
+        makeMenuItem('sliders', 'Chat policy & extensions…', () => {
           openChatPolicyModal(resolveActiveChatKind());
         })
       );
@@ -3485,7 +3468,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       }
     }
 
-    // 持久化顶栏 [ </> Code | ○ Chat ] 切换胶囊（绝不重建，保证失重弹簧横滑 100% 流畅触发）
     function ensureModeDock(slots) {
       const { nav, headerSlot } = slots;
       const insertBeforeNode = headerSlot ? headerSlot.nextSibling : nav.firstChild;
@@ -3568,7 +3550,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       updateDot(r.chatDot, 'chat', 'Chat');
     }
 
-    // 持久化 Chat 侧栏容器（头部与搜索框永不销毁，仅局部更新 list 区）
     function ensureChatPane(slots) {
       const { nav } = slots;
       const anchorAfterDock = host.modeDockEl ? host.modeDockEl.nextSibling : nav.firstChild;
@@ -3791,11 +3772,12 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
           else if (e.key === 'Escape') { e.preventDefault(); close(); }
         });
         const row = el('div', 'ag-prism-modal-actions-row');
-        const cancelBtn = el('button', 'ag-prism-modal-btn', '取消');
+        const isEn = getCurrentLang() === 'en';
+        const cancelBtn = el('button', 'ag-prism-modal-btn', isEn ? 'Cancel' : '取消');
         cancelBtn.type = 'button';
         cancelBtn.setAttribute('data-variant', 'ghost');
         cancelBtn.addEventListener('click', () => close());
-        const okBtn = el('button', 'ag-prism-modal-btn', '保存');
+        const okBtn = el('button', 'ag-prism-modal-btn', isEn ? 'Save' : '保存');
         okBtn.type = 'button';
         okBtn.setAttribute('data-variant', 'primary');
         okBtn.addEventListener('click', submit);
@@ -3820,49 +3802,33 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       return btn;
     }
 
-    function openDeleteSessionModal(item) {
+    function openDeleteSessionModal(item, anchorEl) {
+      const isEn = getCurrentLang() === 'en';
       openModal((box, close) => {
-        box.appendChild(el('h3', 'ag-prism-modal-title', '永久删除对话？'));
-        box.appendChild(
-          el(
-            'p',
-            'ag-prism-modal-body',
-            `确认彻底删除「${item.title || item.cascadeId}」吗？删除后无法恢复；若只是暂时收起，建议改为“归档”。`
-          )
-        );
+        box.appendChild(el('h3', 'ag-prism-modal-title', isEn ? 'Delete Permanently?' : '永久删除对话？'));
+        box.appendChild(el('p', 'ag-prism-modal-body', isEn ? `Permanently delete "${item.title || item.cascadeId}"? This cannot be undone.` : `确认彻底删除「${item.title || item.cascadeId}」吗？`));
         const actions = el('div', 'ag-prism-modal-actions');
         if (!item.archived) {
-          actions.appendChild(
-            buildModalBtn('改为归档（可随时恢复）', {
-              variant: 'primary',
-              icon: 'archive',
-              onClick: async () => {
-                close();
-                const r = await callDaemonRpc('archive-chat-session', { cascadeId: item.cascadeId, archived: true });
-                if (r && r.ok) {
-                  if (r.result?.navigatedFallback) navigateHostRoute('/');
-                  showToast('已归档该对话');
-                }
-              },
-            })
-          );
-        }
-        actions.appendChild(
-          buildModalBtn('永久删除对话', {
-            variant: 'danger',
-            icon: 'trash',
-            onClick: async () => {
+          actions.appendChild(buildModalBtn(isEn ? 'Archive Instead' : '改为归档', {
+            variant: 'primary', icon: 'archive', onClick: async () => {
               close();
-              const r = await callDaemonRpc('delete-chat-session', { cascadeId: item.cascadeId });
-              if (r && r.ok) {
-                if (r.result?.navigatedFallback) navigateHostRoute('/');
-                showToast('已永久删除对话');
-                scheduleCatalogSync();
-              }
+              const r = await callDaemonRpc('archive-chat-session', { cascadeId: item.cascadeId, archived: true });
+              if (r && r.ok) { if (r.result?.navigatedFallback) navigateHostRoute('/'); showToast(isEn ? 'Archived' : '已归档该对话'); }
+              const btn = anchorEl?.querySelector?.('[data-testid="conversation-archive-button"]');
+              if (btn) btn.click();
             },
-          })
-        );
-        actions.appendChild(buildModalBtn('取消', { variant: 'ghost', onClick: () => close() }));
+          }));
+        }
+        actions.appendChild(buildModalBtn(isEn ? 'Delete Permanently' : '永久删除', {
+          variant: 'danger', icon: 'trash', onClick: async () => {
+            close();
+            const r = await callDaemonRpc('delete-chat-session', { cascadeId: item.cascadeId });
+            if (r && r.ok) { if (r.result?.navigatedFallback) navigateHostRoute('/'); showToast(isEn ? 'Deleted' : '已永久删除对话'); scheduleCatalogSync(); }
+            const btn = anchorEl?.querySelector?.('[data-testid="conversation-delete-button"]');
+            if (btn) btn.click();
+          },
+        }));
+        actions.appendChild(buildModalBtn(isEn ? 'Cancel' : '取消', { variant: 'ghost', onClick: () => close() }));
         box.appendChild(actions);
       });
     }
@@ -4047,84 +4013,72 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       }
     }
 
+    function resolveItemForConversationRow(row) {
+      const cid = row?.getAttribute?.('data-cascade-id') || '';
+      const it = cid && catalogItems?.find((x) => x.cascadeId === cid);
+      if (it) return it;
+      const t = row?.querySelector?.('[data-testid="conversation-title"],.truncate,a,span')?.textContent?.trim() || cid || 'Conversation';
+      const pin = Boolean(row?.querySelector?.('[data-testid="conversation-pin-indicator"],svg.lucide-pin,[data-pinned="true"]'));
+      const run = Boolean(row?.querySelector?.('[data-testid="running-indicator"],.animate-spin,[data-status="running"]'));
+      return { cascadeId: cid, title: t, pinned: pin, status: run ? 'running' : 'idle', archived: false, placement: { kind: 'knowledge', folderId: null } };
+    }
+
     function openChatSessionMenu(item, anchorEl) {
+      const isEn = getCurrentLang() === 'en';
       const pop = el('div', 'ag-prism-sidebar-popover');
       if (item.status === 'running') {
-        pop.appendChild(
-          makeMenuItem('stop', '停止运行', () => {
-            void callDaemonRpc('cancel-chat-session', { cascadeId: item.cascadeId }).then((r) => {
-              if (r && r.ok) showToast('已请求停止对话');
-            });
-          })
-        );
+        pop.appendChild(makeMenuItem('stop', isEn ? 'Stop Running' : '停止运行', () => {
+          void callDaemonRpc('cancel-chat-session', { cascadeId: item.cascadeId }).then((r) => {
+            if (r && r.ok) showToast(isEn ? 'Stop requested' : '已请求停止对话');
+          });
+        }));
         pop.appendChild(el('div', 'ag-prism-menu-sep'));
       }
       if (!item.archived) {
-        pop.appendChild(
-          makeMenuItem('pin', item.pinned ? '取消置顶' : '置顶对话', () => {
-            void callDaemonRpc('pin-chat-session', { cascadeId: item.cascadeId, pinned: !item.pinned });
-          })
-        );
+        pop.appendChild(makeMenuItem('pin', item.pinned ? (isEn ? 'Unpin' : '取消置顶') : (isEn ? 'Pin' : '置顶对话'), () => {
+          void callDaemonRpc('pin-chat-session', { cascadeId: item.cascadeId, pinned: !item.pinned });
+          const btn = anchorEl?.querySelector?.('[data-testid="conversation-pin-button"]');
+          if (btn) btn.click();
+        }));
       }
-      pop.appendChild(
-        makeMenuItem('edit', '重命名对话', () => {
-          openRenameModal('重命名对话', item.title || '', '输入新对话标题…', (newTitle) => {
-            void callDaemonRpc('rename-chat-session', { cascadeId: item.cascadeId, title: newTitle });
-          });
-        })
-      );
+      pop.appendChild(makeMenuItem('edit', isEn ? 'Rename' : '重命名对话', () => {
+        openRenameModal(isEn ? 'Rename Conversation' : '重命名对话', item.title || '', isEn ? 'Enter new title…' : '输入新对话标题…', (newTitle) => {
+          void callDaemonRpc('rename-chat-session', { cascadeId: item.cascadeId, title: newTitle });
+          const btn = anchorEl?.querySelector?.('[data-testid="conversation-rename-button"]');
+          if (btn) btn.click();
+        });
+      }));
       if (!item.archived && item.placement?.kind === 'knowledge') {
         const folders = (snapshot && snapshot.knowledgeFolders) || [];
         if (folders.length > 0 || item.placement?.folderId) {
           pop.appendChild(el('div', 'ag-prism-menu-sep'));
           if (item.placement?.folderId) {
-            pop.appendChild(
-              makeMenuItem('folderMove', '移回 Pure 根目录', () => {
-                void callDaemonRpc('move-chat-session', {
-                  cascadeId: item.cascadeId,
-                  placement: { kind: 'knowledge', folderId: null },
-                });
-              })
-            );
+            pop.appendChild(makeMenuItem('folderMove', isEn ? 'Move to Root' : '移回 Pure 根目录', () => {
+              void callDaemonRpc('move-chat-session', { cascadeId: item.cascadeId, placement: { kind: 'knowledge', folderId: null } });
+            }));
           }
           for (let i = 0; i < folders.length; i++) {
             const f = folders[i];
             if (item.placement?.folderId === f.id) continue;
-            pop.appendChild(
-              makeMenuItem('folder', `移入：${f.name}`, () => {
-                void callDaemonRpc('move-chat-session', {
-                  cascadeId: item.cascadeId,
-                  placement: { kind: 'knowledge', folderId: f.id },
-                });
-              })
-            );
+            pop.appendChild(makeMenuItem('folder', isEn ? `Move to: ${f.name}` : `移入：${f.name}`, () => {
+              void callDaemonRpc('move-chat-session', { cascadeId: item.cascadeId, placement: { kind: 'knowledge', folderId: f.id } });
+            }));
           }
         }
       }
       pop.appendChild(el('div', 'ag-prism-menu-sep'));
-      pop.appendChild(
-        makeMenuItem('download', '导出为 Markdown', () => {
-          void exportChatMarkdown(item);
-        })
-      );
-      pop.appendChild(
-        makeMenuItem(item.archived ? 'restore' : 'archive', item.archived ? '从归档恢复' : '归档对话', () => {
-          void callDaemonRpc('archive-chat-session', {
-            cascadeId: item.cascadeId,
-            archived: !item.archived,
-          }).then((r) => {
-            if (r && r.ok) {
-              if (r.result?.navigatedFallback) navigateHostRoute('/');
-              showToast(item.archived ? '已恢复该对话' : '已归档该对话');
-            }
-          });
-        })
-      );
-      pop.appendChild(
-        makeMenuItem('trash', '永久删除', () => {
-          openDeleteSessionModal(item);
-        }, true)
-      );
+      pop.appendChild(makeMenuItem('download', isEn ? 'Export Markdown' : '导出为 Markdown', () => { void exportChatMarkdown(item); }));
+      pop.appendChild(makeMenuItem(item.archived ? 'restore' : 'archive', item.archived ? (isEn ? 'Restore from Archive' : '从归档恢复') : (isEn ? 'Archive' : '归档对话'), () => {
+        void callDaemonRpc('archive-chat-session', { cascadeId: item.cascadeId, archived: !item.archived }).then((r) => {
+          if (r && r.ok) {
+            if (r.result?.navigatedFallback) navigateHostRoute('/');
+            showToast(item.archived ? (isEn ? 'Restored' : '已恢复该对话') : (isEn ? 'Archived' : '已归档该对话'));
+          }
+        });
+        const btn = anchorEl?.querySelector?.('[data-testid="conversation-archive-button"]');
+        if (btn) btn.click();
+      }));
+      pop.appendChild(makeMenuItem('trash', isEn ? 'Delete Permanently' : '永久删除', () => { openDeleteSessionModal(item, anchorEl); }, true));
       mountPopover(pop, anchorEl, false);
     }
 
@@ -4423,7 +4377,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         });
         list.appendChild(kSec);
 
-        // 拖拽时浮现的快捷置顶落点区
         const pinDropEl = el('div', 'ag-prism-sb-pin-drop');
         pinDropEl.style.display = draggingCid ? 'flex' : 'none';
         pinDropEl.appendChild(makeMonoSvg('pin', 11));
@@ -4725,7 +4678,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
     }
 
     function resolveMainCanvasHost() {
-      // 优先挂到 [data-testid="sidebar-split"] 的右侧常驻主内容面板：它在 '/' <-> '/c/xxx' 路由切换时永远不会被 React 卸载！
       const split = document.querySelector('[data-testid="sidebar-split"]');
       if (split && split.children && split.children.length >= 2) {
         const rightPane = split.children[split.children.length - 1];
@@ -4935,7 +4887,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
           bar.appendChild(right);
           vessel.appendChild(bar);
 
-          // Spark 一体延展底座（0px 垂直跳动）
           const trayGrid = el('div', 'ag-prism-tray-grid');
           const trayOver = el('div', 'ag-prism-tray-over');
           const trayBar = el('div', 'ag-prism-tray-bar');
@@ -5021,7 +4972,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
           return;
         }
 
-        // 原地增量热更（保证 Knowledge <-> Spark 切换 0px 跳动且所有 CSS 过渡自然执行）
         const isSpark = snapshot.chatDraft && snapshot.chatDraft.kind === 'spark';
         const paused = document.hidden || currentCfg.motionLevel === 'off';
         host.chatHomeEl.setAttribute('data-visible', '1');
@@ -5065,7 +5015,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         refs.projLbl.textContent = proj ? proj.name : '工作文件夹';
         refs.fenceLbl.textContent = proj && proj.sharedWithCode ? '共享目录 · 已保护' : '安全保护';
 
-        // 淡雅起手灵感胶囊（按 Pure / Spark 切换，可一键关闭持久化）
         const policy = getEffectiveChatPolicy();
         const showChips = Boolean(policy.showStarterChips && !composerText.trim() && pendingAttachments.length === 0);
         refs.starterRow.setAttribute('data-hidden', showChips ? '0' : '1');
@@ -5148,7 +5097,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
           if (modeJustChanged) {
             try { W.__agPrism?.suppressEntryMotion?.(950); } catch {}
           }
-          // Code 模式：100% 原封不动释放原生侧边栏（保留全部工作区分组、运行态动画、Swarm 与子代理标识）
           const returningNodes = host.parkedNativeNodes.slice();
           restoreNativeSidebarVisibility();
           if (modeJustChanged && currentCfg.motionLevel !== 'off') {
@@ -5171,7 +5119,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
             host.chatPaneEl.setAttribute('data-entering', '0');
           }
         } else {
-          // Chat 模式：仅柔和收起原生列表区（保留原生顶栏与底栏），平滑展开 Chat 面板
           const nextParked = [];
           for (let i = 0; i < slots.codeBodySlots.length; i++) {
             const node = slots.codeBodySlots[i];
@@ -5233,7 +5180,6 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
     const onDocModelPointerCapture = (e) => {
       const hit = matchChatRunningModelTrigger(e);
       if (!hit) return;
-      // Radix DropdownMenu 在 pointerdown/mousedown 阶段就会打开原生菜单，必须在捕获阶段直接拦截
       e.preventDefault();
       e.stopPropagation();
       if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
@@ -5283,6 +5229,35 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       }
     };
     let globalListenersBound = false;
+    function triggerHostKebab(btn) {
+      if (!btn) return false;
+      const k = Object.keys(btn).find(p => p.startsWith('__reactProps$') || p.startsWith('__reactEventHandlers$'));
+      const props = k ? btn[k] : null;
+      if (props && typeof props.onClick === 'function') {
+        try {
+          props.onClick({
+            preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() {},
+            currentTarget: btn, target: btn, pointerType: 'mouse', button: 0,
+            nativeEvent: { pointerType: 'mouse', button: 0 }
+          });
+          return true;
+        } catch {}
+      }
+      try { btn.click(); return true; } catch {}
+      return false;
+    }
+    function onDocContextMenuCapture(e) {
+      if (destroyed) return;
+      const row = e.target?.closest?.('[data-testid="conversation-row-sidebar"]');
+      if (!row) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
+      const kebab = row.querySelector('[data-testid="conversation-kebab"]') ||
+                    row.querySelector('button[aria-label="More options"]') ||
+                    row.querySelector('button[aria-haspopup="menu"]');
+      if (kebab && triggerHostKebab(kebab)) return;
+      openChatSessionMenu(resolveItemForConversationRow(row), row);
+    }
+
     function bindGlobalListeners() {
       if (destroyed || globalListenersBound) return;
       globalListenersBound = true;
@@ -5291,6 +5266,7 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       document.addEventListener('pointerup', onDocModelPointerCapture, true);
       document.addEventListener('click', onDocModelTriggerCapture, true);
       document.addEventListener('keydown', onDocModelKeyCapture, true);
+      document.addEventListener('contextmenu', onDocContextMenuCapture, true);
       document.addEventListener('click', onDocClick);
       document.addEventListener('keydown', onDocKeydown);
       document.addEventListener('visibilitychange', onVisChange);
@@ -5307,6 +5283,7 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       document.removeEventListener('pointerup', onDocModelPointerCapture, true);
       document.removeEventListener('click', onDocModelTriggerCapture, true);
       document.removeEventListener('keydown', onDocModelKeyCapture, true);
+      document.removeEventListener('contextmenu', onDocContextMenuCapture, true);
       document.removeEventListener('click', onDocClick);
       document.removeEventListener('keydown', onDocKeydown);
       document.removeEventListener('visibilitychange', onVisChange);

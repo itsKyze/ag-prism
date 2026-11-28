@@ -955,7 +955,7 @@ test('Main bundle budget <= 704,000 B (< 690 KiB / 706,560 B CI hard limit), sid
 
   const wbApp = fs.readFileSync(path.join(ROOT, 'workbench/app.js'), 'utf8');
   assert.ok(
-    wbApp.includes(`Obsidian Prism v${pkgVersion}`) && wbApp.includes('GPL-3.0 · 7 CREDITS'),
+    wbApp.includes(`Obsidian Prism v${pkgVersion}`) && wbApp.includes('GPL-3.0 · itsKyze'),
     `workbench/app.js must reflect v${pkgVersion} and GPL-3.0`
   );
   assert.equal(wbApp.includes('Obsidian Prism v1.0.0'), false);

@@ -230,5 +230,5 @@ test('scripts/probe-host-compat.mjs CLI 对 workbench/replica.html 与破损快�
   assert.equal(pkg.scripts['compat:probe'], 'node scripts/probe-host-compat.mjs');
   const matrixDoc = fs.readFileSync(path.join(ROOT_DIR, 'docs', 'host-compat', 'matrix.md'), 'utf8');
   assert.ok(matrixDoc.includes('v2.33') && matrixDoc.includes('v2.34') && matrixDoc.includes('v2.35'));
-  assert.ok(matrixDoc.includes('2 个次版本'));
+  assert.ok(matrixDoc.includes('N-2') || matrixDoc.includes('2 个次版本'));
 });

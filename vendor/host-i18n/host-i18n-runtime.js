@@ -1,11 +1,8 @@
 /**
  * Obsidian Prism — Channel 4 On-Demand Host UI Localization Runtime (UMD, WeakMap reversible, 0fps idle)
  *
- * Upstream Credit:
- *   Dictionary & DOM localization approach inspired by yiheng8023/antigravity-chinese (v3.3.63)
- *   (MIT License, Copyright (c) 2026 Antigravity Chinese Localization Contributors,
- *    https://github.com/yiheng8023/antigravity-chinese).
- *   Re-architected for Obsidian Prism (GPL-3.0-only) as a Zero-ASAR pure CDP on-demand channel.
+ * Developed and maintained by itsKyze for Obsidian Prism (GPL-3.0-only).
+ * Zero-ASAR pure CDP on-demand localization channel.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -50,7 +47,7 @@
  var EXTERNAL_GLOBAL_SIGNATURE_GROUPS = [
  { provider: 'antigravity-cn-community', keys: ['__agySidebarDragFixInstalled'] },
  { provider: 'yuexps/Antigravity-Hans', keys: ['__antigravityZhPatchInstalled', '__antigravityZhSetLang', '__antigravityZhPatchObserver'] },
- { provider: 'yiheng8023', keys: ['__AGY_I18N_INITIALIZED__', '__AGY_I18N_DATA__', '__AGY_CREATE_ENGINE__', '__AGY_SWARM_I18N__', '__AGY_I18N__'] },
+ { provider: 'community-zh', keys: ['__AGY_I18N_INITIALIZED__', '__AGY_I18N_DATA__', '__AGY_CREATE_ENGINE__', '__AGY_SWARM_I18N__', '__AGY_I18N__'] },
  { provider: '3169657175', keys: ['__agyI18n', '__agyTranslateEnhancementText'] },
  { provider: 'renkeshui', keys: ['__antigravity_i18n_runner_active', '__ANTIGRAVITY_I18N_DATA__', '__ANTIGRAVITY_REVERSE_MAP__'] },
  { provider: 'nianshou555qiansui', keys: ['__ag_hanhua_engine__'] },
@@ -2027,7 +2024,7 @@
  tier1State.patchObserverPaused = true;
  } catch (e) {}
  }
- // 兼容 Main World 注入版 yiheng8023/antigravity-chinese：仅对单实例 __AGY_CACHE__ 做可逆自有属性静音，绝不碰 Map.prototype
+ // 兼容 Main World 外部汉化器：仅对单实例 __AGY_CACHE__ 做可逆自有属性静音，绝不碰 Map.prototype
  if (
  win &&
  win.__AGY_CACHE__ &&

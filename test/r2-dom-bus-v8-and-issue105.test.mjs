@@ -680,7 +680,7 @@ test('V8 hot-path: omni-client BARE_TOKEN_RE O(n) pre-check prunes pure prose & 
 
   // Valid URLs & file paths -> still pass pre-check and match BARE_TOKEN_RE
   for (const valid of [
-    'Open https://github.com/RMvdesi/obsidian-prism/issues/105 now',
+    'Open https://github.com/itsKyze/obsidian-prism/issues/105 now',
     'Preview at localhost:3773/api/health',
     'Edit C:\\workspace\\src\\app.ts#L10-L20',
     'Check ./src/runtime/dom-bus.js:12 and vendor/omni-viewer/omni-client.js',
