@@ -129,20 +129,9 @@ losttime|1647000|追忆似水年华|追憶似水年華|失われた時を求め�
     return homeDayKey(start);
   }
 
-  function formatHomeCount(count) {
-    const value = Math.round(toNum(count));
-    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  }
+  function formatHomeCount(n){return String(Math.round(toNum(n))).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 
-  function formatCompactTokens(count) {
-    const value = toNum(count);
-    const units = [[1e9, 'B'], [1e6, 'M'], [1e3, 'k']];
-    for (let u = 0; u < units.length; u++) {
-      const scaled = Math.round((value / units[u][0]) * 10) / 10;
-      if (scaled >= 1) return String(scaled) + units[u][1];
-    }
-    return String(Math.round(value));
-  }
+  function formatCompactTokens(n){const v=toNum(n);for(const[d,s]of[[1e9,'B'],[1e6,'M'],[1e3,'k']]){const r=Math.round(v/d*10)/10;if(r>=1)return String(r)+s;}return String(Math.round(v));}
 
   function formatHomeHour(hour, langOrZh) {
     const h = ((Math.floor(toNum(hour)) % 24) + 24) % 24;
@@ -247,7 +236,7 @@ losttime|1647000|追忆似水年华|追憶似水年華|失われた時を求め�
       if (!val) continue;
       const u = val.usage || val.retryInfos?.[val.retryInfos.length - 1]?.usage || gmList[i]?.usage;
       if (!u) continue;
-      const [input, cacheRead, cacheWrite, output] = [u.inputTokens, u.cacheReadTokens, u.cacheWriteTokens, u.outputTokens].map(toNum);
+      const input = toNum(u.inputTokens), cacheRead = toNum(u.cacheReadTokens), cacheWrite = toNum(u.cacheWriteTokens), output = toNum(u.outputTokens);
       const total = input + cacheRead + cacheWrite + output;
       if (total <= 0 && !input && !output) continue;
 
@@ -597,12 +586,7 @@ losttime|1647000|追忆似水年华|追憶似水年華|失われた時を求め�
     return d > 0 ? `${d}${u[0]}${u[4]}${h}${u[1]}` : h > 0 ? `${h}${u[1]}${u[4]}${m}${u[2]}` : `${Math.max(1, m)}${u[3]}`;
   }
 
-  function shortEta(ms, langOrZh) {
-    const l = resolveLang(langOrZh);
-    const v = numOr(ms);
-    if (!(v > 0) || !Number.isFinite(v)) return pick8(REFRESHING_L, l);
-    return fmtEtaSec(Math.max(1, Math.round(v / 1000)), l);
-  }
+  function shortEta(ms,langOrZh){const l=resolveLang(langOrZh),v=numOr(ms);return(!(v>0)||!Number.isFinite(v))?pick8(REFRESHING_L,l):fmtEtaSec(Math.max(1,Math.round(v/1000)),l);}
 
   function quotaForecast(bucket, windowKey, nowMs = Date.now()) {
     const rem = quotaRemaining(bucket);
@@ -681,10 +665,8 @@ losttime|1647000|追忆似水年华|追憶似水年華|失われた時を求め�
   function axisMax(peak) {
     const p = numOr(peak);
     if (!(p > 0)) return 0;
-    const magnitude = Math.pow(10, Math.floor(Math.log(p) / Math.LN10));
-    const scaled = p / magnitude;
-    const step = scaled <= 1 ? 1 : scaled <= 2 ? 2 : scaled <= 2.5 ? 2.5 : scaled <= 5 ? 5 : 10;
-    return step * magnitude;
+    const mag = Math.pow(10, Math.floor(Math.log10(p))), s = p / mag;
+    return (s <= 1 ? 1 : s <= 2 ? 2 : s <= 2.5 ? 2.5 : s <= 5 ? 5 : 10) * mag;
   }
 
   function homeChartTicks(widths, axisWidth, gap = 8, columnGap = 2) {
@@ -694,8 +676,7 @@ losttime|1647000|追忆似水年华|追憶似水年華|失われた時を求め�
     if (!(col > 0)) return [];
     const widest = Math.max(0, ...widths);
     const need = widest + gap + Math.max(0, (widest - col) / 2);
-    let step = 1;
-    while (step < n && step * (col + columnGap) < need) step += 1;
+    const step = Math.min(n, Math.max(1, Math.ceil(need / (col + columnGap))));
     const boxes = [];
     for (let i = n - 1; i >= 0; i -= step) {
       const w = widths[i];
@@ -726,38 +707,13 @@ losttime|1647000|追忆似水年华|追憶似水年華|失われた時を求め�
     };
   }
 
-  function durSec(d) {
-    return !d ? 0 : typeof d === 'object' ? toNum(d.seconds) + toNum(d.nanos) / 1e9 : toNum(d);
-  }
+  function durSec(d){return !d?0:typeof d==='object'?toNum(d.seconds)+toNum(d.nanos)/1e9:toNum(d);}
+  function tsSec(t){if(!t)return 0;if(typeof t==='string'){const ms=Date.parse(t);return Number.isFinite(ms)?ms/1000:toNum(t);}return durSec(t);}
 
-  function tsSec(ts) {
-    if (!ts) return 0;
-    if (typeof ts === 'string') { const ms = Date.parse(ts); return Number.isFinite(ms) ? ms / 1000 : toNum(ts); }
-    return durSec(ts);
-  }
-
-  function fmtK(n) {
-    const v = toNum(n);
-    if (v >= 1000000) return (v / 1000000).toFixed(2) + 'M';
-    if (v >= 1000) return (v / 1000).toFixed(1) + 'K';
-    return String(Math.round(v));
-  }
-
-  function fmtInt(n) {
-    return toNum(n).toLocaleString();
-  }
-
-  function fmtPct(p, digits = 1) {
-    const v = toNum(p);
-    return v.toFixed(digits) + '%';
-  }
-
-  function fmtSec(s) {
-    const v = toNum(s);
-    if (v <= 0) return '—';
-    if (v < 1) return Math.round(v * 1000) + 'ms';
-    return v.toFixed(1) + 's';
-  }
+  function fmtK(n){const v=toNum(n);return v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(Math.round(v));}
+  function fmtInt(n){return toNum(n).toLocaleString();}
+  function fmtPct(p,d=1){return toNum(p).toFixed(d)+'%';}
+  function fmtSec(s){const v=toNum(s);return v<=0?'—':v<1?Math.round(v*1000)+'ms':v.toFixed(1)+'s';}
 
   function fmtResetTime(tsSeconds, langOrZh, nowSec) {
     const n0 = numOr(nowSec);

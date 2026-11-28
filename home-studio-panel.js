@@ -1,4 +1,3 @@
-// Obsidian Prism Home Studio Panel
 (function (root) {
   'use strict';
   const G = root || (typeof globalThis !== 'undefined' ? globalThis : window);
@@ -8,7 +7,7 @@
   const isFn = (v) => typeof v === 'function';
   const isFin = (v) => typeof v === 'number' && Number.isFinite(v);
   const toNum = (v) => { const t = typeof v, n = t === 'number' || t === 'bigint' || t === 'string' ? Number(v) : 0; return isFin(n) ? n : 0; };
-  function markNoTr(e) {
+  function markNoTr(e){
     if (e?.setAttribute) for (const s of 'translate=no,data-no-translate=true,data-ag-localization-skip=true,data-agy-no-translate=true,data-antigravity-zh-skip=1,data-ag-no-i18n='.split(',')) { const p = s.split('='); e.setAttribute(p[0], p[1]); }
     return e;
   }
@@ -16,23 +15,24 @@
   const STUDIO_EXTRA_CSS =
     '.ag-cs-home-panel-body{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;flex:auto;min-height:0;padding:14px;overflow:hidden auto}' +
     '.ag-cs-home-panel-head{flex-wrap:wrap;row-gap:8px}' +
-    '.ag-cs-home-tab,.ag-cs-home-range{white-space:nowrap}.ag-cs-home-ws-select{color-scheme:inherit}.ag-cs-home-ws-select option{background:var(--card,#141418);color:var(--foreground,#F2F2F5);}.agy-home{--_a:var(--ag-cs-accent);--_b:1px solid var(--_kb)}.ag-cs-hs-tg,.ag-cs-home-local-note{font-size:11px}.ag-cs-hs-tg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:var(--_b);border-radius:6px;background:var(--_tb);color:var(--foreground);font-family:inherit;font-weight:500;white-space:nowrap;cursor:pointer;&:hover{background:var(--ag-cs-hover-wash)}&[aria-pressed="true"]{color:var(--_a);border-color:color-mix(in srgb,currentColor 32%,#0000);background:color-mix(in srgb,currentColor 11%,#0000)}& svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}:is(.ag-cs-home-ws-select,.ag-cs-hs-tg,.ag-cs-quota-refresh):focus-visible{outline:2px solid var(--_a);outline-offset:1px}.ag-cs-home-local-note{line-height:1.4;color:var(--muted-foreground);opacity:.86;padding-top:8px;border-top:var(--_b)}' +
+    '.ag-cs-home-tab,.ag-cs-home-range{white-space:nowrap}.ag-cs-home-ws-select{color-scheme:inherit}.ag-cs-home-ws-select option{background:var(--card,#141418);color:var(--foreground,#F2F2F5);}:focus-visible{outline:2px solid var(--_a);outline-offset:1px}' +
     'html :is(.ag-cs-home-chart-seg,.ag-cs-home-model-swatch)[data-ag-mc]{background-color:var(--_mc-d);}:is(html[data-ag-cs-theme="light"],html>body:is(.theme-light,.light-theme,.light)) :is(.ag-cs-home-chart-seg,.ag-cs-home-model-swatch)[data-ag-mc]{background-color:var(--_mc-l);}';
 
+  const _pk = (s) => s.split(' ').map((p) => p.split(',').map((c) => '#' + c));
   const MODEL_CAMP_PALETTES = {
-    gemini: [['#4F8BFF', '#2563EB'], ['#22D3EE', '#0891B2'], ['#818CF8', '#4F46E5'], ['#2DD4BF', '#0D9488'], ['#93C5FD', '#1E40AF']],
-    claude: [['#F59E0B', '#D97706'], ['#FB7185', '#E11D48'], ['#F97316', '#C2410C'], ['#FBBF24', '#B45309'], ['#F43F5E', '#BE123C']],
-    gpt: [['#34D399', '#059669'], ['#A3E635', '#65A30D'], ['#4ADE80', '#16A34A'], ['#5EEAD4', '#0F766E']],
-    deepseek: [['#A78BFA', '#7C3AED'], ['#E879F9', '#C026D3'], ['#C084FC', '#9333EA'], ['#F472B6', '#DB2777']],
+    gemini: _pk('4F8BFF,2563EB 22D3EE,0891B2 818CF8,4F46E5 2DD4BF,0D9488 93C5FD,1E40AF'),
+    claude: _pk('F59E0B,D97706 FB7185,E11D48 F97316,C2410C FBBF24,B45309 F43F5E,BE123C'),
+    gpt: _pk('34D399,059669 A3E635,65A30D 4ADE80,16A34A 5EEAD4,0F766E'),
+    deepseek: _pk('A78BFA,7C3AED E879F9,C026D3 C084FC,9333EA F472B6,DB2777'),
   };
-  const MODEL_OVERFLOW_PALETTE = [['#38BDF8', '#0284C7'], ['#EC4899', '#BE185D'], ['#84CC16', '#4D7C0F'], ['#FB923C', '#EA580C'], ['#C4B5FD', '#6D28D9'], ['#FACC15', '#CA8A04'], ['#14B8A6', '#115E59'], ['#94A3B8', '#475569']];
+  const MODEL_OVERFLOW_PALETTE = _pk('38BDF8,0284C7 EC4899,BE185D 84CC16,4D7C0F FB923C,EA580C C4B5FD,6D28D9 FACC15,CA8A04 14B8A6,115E59 94A3B8,475569');
   const MODEL_ALL_FALLBACKS = [...MODEL_OVERFLOW_PALETTE, ...Object.values(MODEL_CAMP_PALETTES).flat()];
   const detectModelCamp = (id) => { const s = String(id || '').toLowerCase(); return /gemini|palm|bard/.test(s) ? 'gemini' : /claude|anthropic|opus|sonnet|haiku/.test(s) ? 'claude' : /gpt|openai|codex|chatgpt|\bo[134](?:-|\b)/.test(s) ? 'gpt' : /deepseek/.test(s) ? 'deepseek' : 'other'; };
-  const hslToHex = (hDeg, sPct, lPct) => {
-    const h = (((hDeg % 360) + 360) % 360) / 360, s = sPct / 100, l = lPct / 100;
+  const hslToHex = (hDeg, s, l) => {
+    const h = (((hDeg % 360) + 360) % 360) / 360; s /= 100; l /= 100;
     const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
-    const ch = (t) => { const k = t < 0 ? t + 1 : t > 1 ? t - 1 : t; const v = k < 1 / 6 ? p + (q - p) * 6 * k : k < 0.5 ? q : k < 2 / 3 ? p + (q - p) * (2 / 3 - k) * 6 : p; return Math.round(v * 255).toString(16).padStart(2, '0').toUpperCase(); };
-    return '#' + ch(h + 1 / 3) + ch(h) + ch(h - 1 / 3);
+    const f = (t) => { t = t < 0 ? t + 1 : t > 1 ? t - 1 : t; const v = t < 1/6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2/3 ? p + (q - p) * (2/3 - t) * 6 : p; return Math.round(v * 255).toString(16).padStart(2, '0').toUpperCase(); };
+    return '#' + f(h + 1/3) + f(h) + f(h - 1/3);
   };
   const fnv1aHash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619); return h >>> 0; };
   function resolveHomeModelColours(ids, fallbackIndices) {
@@ -44,9 +44,9 @@
       let picked = [...(MODEL_CAMP_PALETTES[camp] || []), ...MODEL_ALL_FALLBACKS].find((p) => !usedDark.has(p[0]) && !usedLight.has(p[1])) || null;
       if (!picked) {
         const baseHue = fnv1aHash(id) % 360;
-        for (let step = 0; step < 360; step++) {
-          const hue = (baseHue + step * 137.508) % 360;
-          const dHex = hslToHex(hue, 76, step % 2 === 0 ? 64 : 54), lHex = hslToHex(hue, 72, step % 2 === 0 ? 42 : 34);
+        for (let s = 0; s < 360; s++) {
+          
+          const dHex = hslToHex((baseHue + s * 137.508) % 360, 76, s % 2 === 0 ? 64 : 54), lHex = hslToHex((baseHue + s * 137.508) % 360, 72, s % 2 === 0 ? 42 : 34);
           if (!usedDark.has(dHex) && !usedLight.has(lHex)) { picked = [dHex, lHex]; break; }
         }
       }
@@ -56,7 +56,7 @@
     }
     return out;
   }
-  const isLightHomeTheme = (d) => d?.documentElement?.getAttribute?.('data-ag-cs-theme') === 'light' || /(?:^|\s)(?:theme-light|light-theme|light)(?:\s|$)/.test(String(d?.body?.className || ''));
+  const isLightHomeTheme = (d) => d?.documentElement?.getAttribute?.('data-ag-cs-theme') === 'light' || /(?:^|\s)(theme-light|light-theme|light)(?:\s|$)/.test(String(d?.body?.className || ''));
   const applyModelSwatchColor = (el, spec, lightNow) => {
     if (!el || !spec) return el;
     el.setAttribute('data-color', String(spec.idx ?? 0));
@@ -74,14 +74,12 @@
   };
   const mkRem = (k, v) => (/^ssh(?:-remote)?$/i.test(k) ? packScope('ssh', v) : packScope('remote', `${k.toLowerCase()}-${v}`));
   const extractScopeFromUri = (u) => {
-    const s = decUri(u);
-    const m = s && (s.match(/[?&#]remoteAuthority=([^&#\s]+)/i)?.[1] || s).match(/(?:^|vscode-remote:\/\/)([a-z0-9_-]+)\+([^/&#?\s]+)/i);
+    const s = decUri(u), m = s && (s.match(/[?&#]remoteAuthority=([^&#\s]+)/i)?.[1] || s).match(/(?:^|vscode-remote:\/\/)([a-z0-9_-]+)\+([^/&#?\s]+)/i);
     return m ? mkRem(m[1], m[2]) : '';
   };
   const normalizeScopeKey = (raw) => {
     const s = String(raw || '').trim();
-    if (!s) return '';
-    if (/^local$/i.test(s)) return 'local';
+    if (!s || /^local$/i.test(s)) return s ? 'local' : '';
     const pm = s.match(/^(ssh|remote):(.+)$/i);
     if (pm) return packScope(pm[1].toLowerCase(), pm[2]);
     const tm = s.match(REMOTE_TITLE_RE);
@@ -144,15 +142,15 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       const e = getDoc().createElement(tag);
       if (cls) e.className = cls;
       if (txt != null) e.textContent = txt;
-      if (attrs) for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
       return e;
     };
     const sp = (c, t, a) => mk('span', c, t, a);
     const dv = (c, t, a) => mk('div', c, t, a);
     const HC = 'ag-cs-home-';
     const QC = 'ag-cs-quota-';
-    const bt = (c, t, fn, a) => { const e = mk('button', c, t, a); e.type = 'button'; e.addEventListener('click', fn); return e; };
-    const ap = (p, ...cs) => { for (const c of cs) if (c) p.appendChild(c); return p; };
+    const bt = (c, t, fn, a) => { const e = mk('button', c, t, a); e.type = 'button'; fn && e.addEventListener('click', fn); return e; };
+    const ap = (p, ...cs) => { for (const c of cs) c && p.appendChild(c); return p; };
     const mkSv = (d, t, a) => { const n = d.createElementNS('http://www.w3.org/2000/svg', t); for (let i = 0; i < a.length; i += 2) n.setAttribute(a[i], a[i + 1]); return n; };
     const setArch = (r, on) => { const o = { ...r }; if (on) o.archived = true; else delete o.archived; return o; };
     const scopeStorageKey = (sc) => (sc && sc !== 'local' ? `${storageUsageCacheKey}:${sc}` : storageUsageCacheKey);
@@ -161,8 +159,7 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       if (saveUsageIdle) { try { if (isFn(G.cancelIdleCallback)) G.cancelIdleCallback(saveUsageIdle); } catch {} saveUsageIdle = 0; }
     };
     const wsUrisOf = (s) => {
-      const o = [];
-      const tm = s?.trajectoryMetadata;
+      const o = [], tm = s?.trajectoryMetadata;
       for (const w of [...(s?.workspaces || tm?.workspaces || []), s?.workspaceUri, s?.workspacePath, tm?.workspaceUri]) {
         const u = String(typeof w === 'string' ? w : w?.workspaceFolderAbsoluteUri || w?.gitRootAbsoluteUri || w?.uri || w?.path || '').trim();
         if (u && !o.includes(u) && o.length < 4) o.push(u);
@@ -170,20 +167,15 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
       return o;
     };
     const detectScope = (entries, st, bScope) => {
-      const w = getWin();
-      const d = getDoc() || w?.document || null;
-      const bn = normalizeScopeKey(bScope);
+      const w = getWin(), d = getDoc() || w?.document || null, bn = normalizeScopeKey(bScope);
       for (const c of [scOpt, w?.__agPrismScopeKey, bn, w?.location?.href, d?.title, st?.remoteAuthority, st?.workspace?.uri, st?.workspaceUri]) {
         const sc = normalizeScopeKey(c);
         if (sc && sc !== 'local') return sc;
       }
       if (bn === 'local') return 'local';
-      let rem = '';
-      let rc = 0;
-      let lc = 0;
+      let rem = '', rc = 0, lc = 0;
       for (const [, sum] of entries || []) {
-        let rh = '';
-        let lh = false;
+        let rh = '', lh = false;
         for (const u of wsUrisOf(sum)) {
           const sc = extractScopeFromUri(u);
           if (sc) { rh = sc; break; }
@@ -783,13 +775,24 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
         const headRight = dv(HC + 'head-right');
         if (!isQuotasTab) {
           if (wsList.length > 0) {
-            const sel = mk('select', HC + 'ws-select', { 'data-ag-cs-ws-filter': '1', 'aria-label': ui.workspaceFilterAria || 'Workspace filter' });
-            const addOpt = (v, t) => { const o = mk('option', '', t); o.value = v; ap(sel, o); };
-            addOpt('all', ui.workspaceAll || 'All Projects');
-            for (const ws of wsList) addOpt(ws.id, `${detectedCurrentWorkspace && ws.id === detectedCurrentWorkspace ? '● ' : ''}${ws.id} (${fmtTok(ws.tokens)})`);
-            sel.value = activeWorkspace;
-            sel.addEventListener('change', () => { activeWorkspace = sel.value || 'all'; renderHomePanel(); });
-            ap(headRight, sel);
+            const wrap = dv(HC + 'ws-wrap'), allTxt = ui.workspaceAll || 'All Projects';
+            const cur = activeWorkspace !== 'all' && wsList.find((w) => w.id === activeWorkspace);
+            const curLbl = cur ? `${detectedCurrentWorkspace && cur.id === detectedCurrentWorkspace ? '● ' : ''}${cur.id}` : allTxt;
+            const menu = dv(HC + 'ws-menu', { role: 'listbox', hidden: 'true' });
+            const close = () => { menu.hidden = true; trig.setAttribute('aria-expanded', 'false'); d.removeEventListener('click', onOut, true); d.removeEventListener('keydown', onEsc, true); };
+            const onOut = (e) => !wrap.contains(e.target) && close(), onEsc = (e) => e.key === 'Escape' && (close(), trig.focus?.());
+            const trig = bt(HC + 'ws-select ' + HC + 'ws-trigger', '', () => {
+              const o = menu.hidden; menu.hidden = !o; trig.setAttribute('aria-expanded', String(o));
+              if (o) { d.addEventListener('click', onOut, true); d.addEventListener('keydown', onEsc, true); }
+            }, { 'data-ag-cs-ws-filter': '1', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': ui.workspaceFilterAria || 'Workspace filter' });
+            const lblSp = sp(HC + 'ws-label', curLbl);
+            if (cur) lblSp.title = `${curLbl} (${fmtTok(cur.tokens)})`;
+            const arr = isFn(d?.createElementNS) ? ap(mkSv(d, 'svg', ['viewBox', '0 0 12 12', 'class', HC + 'ws-arrow', 'aria-hidden', 'true']), mkSv(d, 'path', ['d', 'M2.5 4.5l3.5 3.5 3.5-3.5', 'stroke-width', '1.6'])) : null;
+            ap(trig, lblSp, arr);
+            const addOpt = (v, n, t, dot) => ap(menu, ap(bt(HC + 'ws-item', '', () => { activeWorkspace = v || 'all'; renderHomePanel(); }, { role: 'option', 'data-value': v, 'aria-selected': String(activeWorkspace === v) }), dot ? sp(HC + 'ws-dot', '●') : null, sp(HC + 'ws-name', n), t ? sp(HC + 'ws-tok', t) : null));
+            addOpt('all', allTxt, '', false);
+            for (const ws of wsList) addOpt(ws.id, ws.id, fmtTok(ws.tokens), detectedCurrentWorkspace && ws.id === detectedCurrentWorkspace);
+            ap(headRight, ap(wrap, trig, menu));
           }
           if (!skeleton && (hasArch || !includeArchived)) {
             const tTip = `${allLbl} / ${actLbl}`;
