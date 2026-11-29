@@ -3911,32 +3911,24 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         const r = await callDaemonRpc('unlink-spark-project', { sparkProjectId: project.id, childAction: act });
         if (r && r.ok) {
           if (r.result?.navigatedFallback) navigateHostRoute('/');
-          showToast(act === 'delete' ? Workspace removed.  deleted. : act === 'archive' ? ${count} archived. Workspace removed. : 'Workspace removed.');
+          showToast(act === 'delete' ? `Deleted ${count} chats & unlinked` : act === 'archive' ? `Archived ${count} chats & unlinked` : 'Unlinked workspace');
           scheduleCatalogSync();
         }
       };
       openModal((box, close) => {
-        const n = project.name;
-        box.appendChild(el('h3', 'ag-prism-modal-title', Remove workspace """"?));
-        if (count === 0) {
-          box.appendChild(el('p', 'ag-prism-modal-body', 'No conversations. Remove?'));
-          box.appendChild(el('div', 'ag-prism-modal-note', 'Unlinks workspace. Local files stay.'));
-          const row = el('div', 'ag-prism-modal-actions-row');
-          row.appendChild(buildModalBtn('Cancel', { variant: 'ghost', onClick: () => close() }));
-          row.appendChild(buildModalBtn('Remove', { variant: 'danger', onClick: () => { close(); void runUnlink('unbind'); } }));
-          box.appendChild(row);
-          return;
+        box.appendChild(el('h3', 'ag-prism-modal-title', `Delete Workspace "${project.name}"`));
+        box.appendChild(el('p', 'ag-prism-modal-body', count === 0 ? 'No chats linked. Remove workspace?' : `Contains ${count} chats. Choose action:`));
+        const actions = el('div', 'ag-prism-modal-actions');
+        actions.appendChild(buildModalBtn(count === 0 ? 'Remove' : `Unlink (${count} chats to Pure)`, { variant: 'primary', onClick: () => { close(); void runUnlink('unbind'); } }));
+        if (count > 0) {
+          actions.appendChild(buildModalBtn(`Archive all ${count}`, { icon: 'archive', onClick: () => { close(); void runUnlink('archive'); } }));
+          actions.appendChild(buildModalBtn(`Delete all ${count}`, { variant: 'danger', icon: 'trash', onClick: () => { close(); void runUnlink('delete'); } }));
         }
-        box.appendChild(el('p', 'ag-prism-modal-body', ${count} conversation(s) here. Handle them:));
-        box.appendChild(el('div', 'ag-prism-modal-note', 'Local files unchanged.'));
-        const acts = el('div', 'ag-prism-modal-actions');
-        acts.appendChild(buildModalBtn(Unlink (keep  in Pure), { variant: 'primary', icon: 'folderMove', onClick: () => { close(); void runUnlink('unbind'); } }));
-        acts.appendChild(buildModalBtn(Archive all , { icon: 'archive', onClick: () => { close(); void runUnlink('archive'); } }));
-        acts.appendChild(buildModalBtn(Delete all , { variant: 'danger', icon: 'trash', onClick: () => { close(); void runUnlink('delete'); } }));
-        acts.appendChild(buildModalBtn('Cancel', { variant: 'ghost', onClick: () => close() }));
-        box.appendChild(acts);
+        actions.appendChild(buildModalBtn('Cancel', { variant: 'ghost', onClick: () => close() }));
+        box.appendChild(actions);
       });
     }
+
     async function exportChatMarkdown(item) {
       const ls = getHostLsClient();
       const wrap = host.lsWrapper;
@@ -4042,7 +4034,7 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
 
     function openKnowledgeFolderMenu(folder, anchorEl) {
       const pop = el('div', 'ag-prism-sidebar-popover');
-      pop.appendChild(makeMenuItem('plus', 'New Conversation', () => {
+      pop.appendChild(makeMenuItem('plus', 'New Chat Here', () => {
         greetingSeed = Math.floor(Math.random() * 100);
         void callDaemonRpc('navigate', { mode: 'chat', view: '/', navRev: snapshot.navRev }).then(() => {
           void callDaemonRpc('set-chat-draft', { draft: { kind: 'knowledge', folderId: folder.id, sparkProjectId: null }, navRev: snapshot.navRev, draftRev: snapshot.draftRev });
@@ -4058,9 +4050,10 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       pop.appendChild(makeMenuItem('trash', 'Delete Folder...', () => { openDeleteFolderModal(folder); }, true));
       mountPopover(pop, anchorEl, false);
     }
+
     function openSparkWorkspaceMenu(project, anchorEl) {
       const pop = el('div', 'ag-prism-sidebar-popover');
-      pop.appendChild(makeMenuItem('plus', 'New Conversation', () => {
+      pop.appendChild(makeMenuItem('plus', 'New Chat Here', () => {
         greetingSeed = Math.floor(Math.random() * 100);
         void callDaemonRpc('navigate', { mode: 'chat', view: '/', navRev: snapshot.navRev }).then(() => {
           void callDaemonRpc('set-chat-draft', { draft: { kind: 'spark', folderId: null, sparkProjectId: project.id }, navRev: snapshot.navRev, draftRev: snapshot.draftRev });
@@ -4068,16 +4061,17 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         navigateHostRoute('/');
       }));
       pop.appendChild(makeMenuItem('edit', 'Rename Workspace', () => {
-        openRenameModal('Rename Workspace', project.name, 'Name...', (newName) => {
+        openRenameModal('Rename Workspace', project.name, 'Workspace name...', (newName) => {
           void callDaemonRpc('rename-spark-project', { sparkProjectId: project.id, name: newName });
         });
       }));
-      pop.appendChild(makeMenuItem('file', 'Browse / Import Files', () => { openSparkFilesPopover(anchorEl, project.id); }));
+      pop.appendChild(makeMenuItem('file', 'Browse Files...', () => { openSparkFilesPopover(anchorEl, project.id); }));
       pop.appendChild(makeMenuItem('external', 'Open in Folder', () => { void callDaemonRpc('reveal-spark-project', { sparkProjectId: project.id }); }));
       pop.appendChild(el('div', 'ag-prism-menu-sep'));
-      pop.appendChild(makeMenuItem('trash', 'Delete / Unlink Workspace', () => { openDeleteSparkModal(project); }, true));
+      pop.appendChild(makeMenuItem('trash', 'Delete Workspace...', () => { openDeleteSparkModal(project); }, true));
       mountPopover(pop, anchorEl, false);
     }
+
     async function runBatchChatOp(op, ids, extra) {
       const r = await callDaemonRpc('batch-chat-sessions', {
         op,
@@ -5172,38 +5166,31 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
     }
     function onDocContextMenuCapture(e) {
       if (destroyed) return;
-      const stop = () => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.(); };
       const row = e.target?.closest?.('[data-testid="conversation-row-sidebar"]');
       if (row) {
-        stop();
-        const kb = row.querySelector('[data-testid="conversation-kebab"],button[aria-label="More options"],button[aria-haspopup="menu"]');
-        if (kb && triggerHostKebab(kb)) return;
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
+        const kebab = row.querySelector('[data-testid="conversation-kebab"]') ||
+                      row.querySelector('button[aria-label="More options"]') ||
+                      row.querySelector('button[aria-haspopup="menu"]');
+        if (kebab && triggerHostKebab(kebab)) return;
         openChatSessionMenu(resolveItemForConversationRow(row), row);
         return;
       }
-      const inView = e.target?.closest?.('[data-testid="conversation-view"]');
-      const proj = !inView && (
+      const proj = !e.target?.closest?.('[data-testid="conversation-view"]') && (
         e.target?.closest?.('[data-testid="project-header-container"]') ||
-        e.target?.closest?.('[data-testid="project-header"]') ||
-        e.target?.closest?.('[data-ag-project-id]')
+        e.target?.closest?.('[data-testid="project-header"]')
       );
       if (proj) {
-          const nameEl = proj.querySelector?.('[data-testid="project-header"]') || proj;
-        const name = nameEl?.textContent?.trim() || ';
-          const pid = proj.getAttribute?.( 'data-ag-project-id') || proj.closest?.('[data-ag-project-id]')?.getAttribute?.('data-ag-project-id') || ';
-        const rp = (snapshot?.sparkProjects || []).find((p) => p.id === pid || p.name === name) || { id: pid || name, name, items: [] };
-        stop();
-        openSparkWorkspaceMenu(rp, proj);
-        return;
-      }
-      const folder = !inView && e.target?.closest?.('[data-testid*="folder"],[class*="folder-item"],[data-folder-id]');
-      if (folder) {
-        const name = (folder.querySelector?.('[class*="title"],[class*="name"],span') || folder)?.textContent?.trim() || ';
-        const fid = folder.getAttribute?.( 'data-folder-id') || ';
-        const rf = (snapshot?.knowledgeFolders || []).find((f) => f.id === fid || f.name === name);
-        if (rf) { stop(); openKnowledgeFolderMenu(rf, folder); }
+        const container = proj.closest?.('[data-testid="project-header-container"]') || proj;
+        const pkebab = container.querySelector?.('button[aria-label="Project options"]') ||
+                       container.querySelector?.('button[aria-haspopup="menu"]') ||
+                       container.querySelector?.('[data-testid="project-header-actions"] button');
+        if (pkebab && triggerHostKebab(pkebab)) {
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
+        }
       }
     }
+
     function bindGlobalListeners() {
       if (destroyed || globalListenersBound) return;
       globalListenersBound = true;
