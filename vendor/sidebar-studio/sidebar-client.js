@@ -5182,19 +5182,24 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
         return;
       }
       const inView = e.target?.closest?.('[data-testid="conversation-view"]');
-      const proj = !inView && e.target?.closest?.('[data-testid*="project"],[class*="project-item"],[class*="workspace-item"],[data-ag-project-id]');
+      const proj = !inView && (
+        e.target?.closest?.('[data-testid="project-header-container"]') ||
+        e.target?.closest?.('[data-testid="project-header"]') ||
+        e.target?.closest?.('[data-ag-project-id]')
+      );
       if (proj) {
-        const name = (proj.querySelector?.('[class*="title"],[class*="name"],span') || proj)?.textContent?.trim() || '';
-        const pid = proj.getAttribute?.('data-ag-project-id') || proj.getAttribute?.('data-project-id') || proj.getAttribute?.('data-testid')?.replace?.(/^project-/, '') || '';
-        const rp = (snapshot?.sparkProjects || []).find((p) => p.id === pid || p.name === name) || (pid ? { id: pid, name, items: [] } : null);
-        if (rp) { stop(); openSparkWorkspaceMenu(rp, proj); return; }
-        const mb = proj.querySelector?.('button[aria-label="More options"],button[aria-haspopup="menu"],[class*="kebab"]');
-        if (mb && triggerHostKebab(mb)) { stop(); return; }
+          const nameEl = proj.querySelector?.('[data-testid="project-header"]') || proj;
+        const name = nameEl?.textContent?.trim() || ';
+          const pid = proj.getAttribute?.( 'data-ag-project-id') || proj.closest?.('[data-ag-project-id]')?.getAttribute?.('data-ag-project-id') || ';
+        const rp = (snapshot?.sparkProjects || []).find((p) => p.id === pid || p.name === name) || { id: pid || name, name, items: [] };
+        stop();
+        openSparkWorkspaceMenu(rp, proj);
+        return;
       }
       const folder = !inView && e.target?.closest?.('[data-testid*="folder"],[class*="folder-item"],[data-folder-id]');
       if (folder) {
-        const name = (folder.querySelector?.('[class*="title"],[class*="name"],span') || folder)?.textContent?.trim() || '';
-        const fid = folder.getAttribute?.('data-folder-id') || '';
+        const name = (folder.querySelector?.('[class*="title"],[class*="name"],span') || folder)?.textContent?.trim() || ';
+        const fid = folder.getAttribute?.( 'data-folder-id') || ';
         const rf = (snapshot?.knowledgeFolders || []).find((f) => f.id === fid || f.name === name);
         if (rf) { stop(); openKnowledgeFolderMenu(rf, folder); }
       }
