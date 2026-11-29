@@ -5169,25 +5169,19 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       const row = e.target?.closest?.('[data-testid="conversation-row-sidebar"]');
       if (row) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
-        const kebab = row.querySelector('[data-testid="conversation-kebab"]') ||
-                      row.querySelector('button[aria-label="More options"]') ||
-                      row.querySelector('button[aria-haspopup="menu"]');
-        if (kebab && triggerHostKebab(kebab)) return;
         openChatSessionMenu(resolveItemForConversationRow(row), row);
         return;
       }
       const proj = !e.target?.closest?.('[data-testid="conversation-view"]') && (
+        e.target?.closest?.('[data-testid*="project"],[class*="project-item"],[class*="workspace-item"],div[role="treeitem"]') ||
         e.target?.closest?.('[data-testid="project-header-container"]') ||
         e.target?.closest?.('[data-testid="project-header"]')
       );
       if (proj) {
-        const container = proj.closest?.('[data-testid="project-header-container"]') || proj;
-        const pkebab = container.querySelector?.('button[aria-label="Project options"]') ||
-                       container.querySelector?.('button[aria-haspopup="menu"]') ||
-                       container.querySelector?.('[data-testid="project-header-actions"] button');
-        if (pkebab && triggerHostKebab(pkebab)) {
-          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
-        }
+        const nameEl = proj.querySelector?.('[class*="title"],[class*="name"],span,div') || proj;
+        const name = nameEl?.textContent?.trim() || 'Project';
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
+        openSparkWorkspaceMenu({ id: name, name: name }, proj);
       }
     }
 
