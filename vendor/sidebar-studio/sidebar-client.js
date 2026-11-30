@@ -3907,24 +3907,74 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
 
     function openDeleteSparkModal(project) {
       const count = Array.isArray(project.items) ? project.items.length : 0;
-      const runUnlink = async (act) => {
-        const r = await callDaemonRpc('unlink-spark-project', { sparkProjectId: project.id, childAction: act });
+      const runUnlink = async (childAction) => {
+        const r = await callDaemonRpc('unlink-spark-project', { sparkProjectId: project.id, childAction });
         if (r && r.ok) {
           if (r.result?.navigatedFallback) navigateHostRoute('/');
-          showToast(act === 'delete' ? `Deleted ${count} chats & unlinked` : act === 'archive' ? `Archived ${count} chats & unlinked` : 'Unlinked workspace');
+          showToast(
+            childAction === 'delete'
+              ? `已移除工作区并永久删除 ${count} 条对话`
+              : childAction === 'archive'
+              ? `已归档 ${count} 条对话并移除工作区`
+              : '已移除 Spark 工作区'
+          );
           scheduleCatalogSync();
         }
       };
       openModal((box, close) => {
-        box.appendChild(el('h3', 'ag-prism-modal-title', `Delete Workspace "${project.name}"`));
-        box.appendChild(el('p', 'ag-prism-modal-body', count === 0 ? 'No chats linked. Remove workspace?' : `Contains ${count} chats. Choose action:`));
-        const actions = el('div', 'ag-prism-modal-actions');
-        actions.appendChild(buildModalBtn(count === 0 ? 'Remove' : `Unlink (${count} chats to Pure)`, { variant: 'primary', onClick: () => { close(); void runUnlink('unbind'); } }));
-        if (count > 0) {
-          actions.appendChild(buildModalBtn(`Archive all ${count}`, { icon: 'archive', onClick: () => { close(); void runUnlink('archive'); } }));
-          actions.appendChild(buildModalBtn(`Delete all ${count}`, { variant: 'danger', icon: 'trash', onClick: () => { close(); void runUnlink('delete'); } }));
+        box.appendChild(el('h3', 'ag-prism-modal-title', `删除 Spark 工作区「${project.name}」`));
+        if (count === 0) {
+          box.appendChild(el('p', 'ag-prism-modal-body', '该工作区目前没有关联对话，确认从 Spark 移除吗？'));
+          box.appendChild(el('div', 'ag-prism-modal-note', '安全提示：仅解除工作区绑定，绝不会删除你本地磁盘上的原始文件。'));
+          const row = el('div', 'ag-prism-modal-actions-row');
+          row.appendChild(buildModalBtn('取消', { variant: 'ghost', onClick: () => close() }));
+          row.appendChild(
+            buildModalBtn('确认移除', {
+              variant: 'danger',
+              onClick: () => {
+                close();
+                void runUnlink('unbind');
+              },
+            })
+          );
+          box.appendChild(row);
+          return;
         }
-        actions.appendChild(buildModalBtn('Cancel', { variant: 'ghost', onClick: () => close() }));
+        box.appendChild(
+          el('p', 'ag-prism-modal-body', `该工作区内包含 ${count} 条对话，请选择如何处理这些对话：`)
+        );
+        box.appendChild(el('div', 'ag-prism-modal-note', '安全提示：所有选项均仅处理对话记录与绑定关系，绝不会删除本地磁盘文件夹中的文件。'));
+        const actions = el('div', 'ag-prism-modal-actions');
+        actions.appendChild(
+          buildModalBtn(`解绑工作区（${count} 条对话移回 Pure）`, {
+            variant: 'primary',
+            icon: 'folderMove',
+            onClick: () => {
+              close();
+              void runUnlink('unbind');
+            },
+          })
+        );
+        actions.appendChild(
+          buildModalBtn(`归档全部 ${count} 条对话并移除工作区`, {
+            icon: 'archive',
+            onClick: () => {
+              close();
+              void runUnlink('archive');
+            },
+          })
+        );
+        actions.appendChild(
+          buildModalBtn(`永久删除全部 ${count} 条对话并移除工作区`, {
+            variant: 'danger',
+            icon: 'trash',
+            onClick: () => {
+              close();
+              void runUnlink('delete');
+            },
+          })
+        );
+        actions.appendChild(buildModalBtn('取消', { variant: 'ghost', onClick: () => close() }));
         box.appendChild(actions);
       });
     }
@@ -4034,41 +4084,73 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
 
     function openKnowledgeFolderMenu(folder, anchorEl) {
       const pop = el('div', 'ag-prism-sidebar-popover');
-      pop.appendChild(makeMenuItem('plus', 'New Chat Here', () => {
-        greetingSeed = Math.floor(Math.random() * 100);
-        void callDaemonRpc('navigate', { mode: 'chat', view: '/', navRev: snapshot.navRev }).then(() => {
-          void callDaemonRpc('set-chat-draft', { draft: { kind: 'knowledge', folderId: folder.id, sparkProjectId: null }, navRev: snapshot.navRev, draftRev: snapshot.draftRev });
-        });
-        navigateHostRoute('/');
-      }));
-      pop.appendChild(makeMenuItem('edit', 'Rename Folder', () => {
-        openRenameModal('Rename Folder', folder.name, 'Folder name...', (newName) => {
-          void callDaemonRpc('rename-knowledge-folder', { folderId: folder.id, name: newName });
-        });
-      }));
+      pop.appendChild(
+        makeMenuItem('plus', '在此文件夹新建对话', () => {
+          greetingSeed = Math.floor(Math.random() * 100);
+          void callDaemonRpc('navigate', { mode: 'chat', view: '/', navRev: snapshot.navRev }).then(() => {
+            void callDaemonRpc('set-chat-draft', {
+              draft: { kind: 'knowledge', folderId: folder.id, sparkProjectId: null },
+              navRev: snapshot.navRev,
+              draftRev: snapshot.draftRev,
+            });
+          });
+          navigateHostRoute('/');
+        })
+      );
+      pop.appendChild(
+        makeMenuItem('edit', '重命名文件夹', () => {
+          openRenameModal('重命名文件夹', folder.name, '输入新文件夹名…', (newName) => {
+            void callDaemonRpc('rename-knowledge-folder', { folderId: folder.id, name: newName });
+          });
+        })
+      );
       pop.appendChild(el('div', 'ag-prism-menu-sep'));
-      pop.appendChild(makeMenuItem('trash', 'Delete Folder...', () => { openDeleteFolderModal(folder); }, true));
+      pop.appendChild(
+        makeMenuItem('trash', '删除文件夹…', () => {
+          openDeleteFolderModal(folder);
+        }, true)
+      );
       mountPopover(pop, anchorEl, false);
     }
 
     function openSparkWorkspaceMenu(project, anchorEl) {
       const pop = el('div', 'ag-prism-sidebar-popover');
-      pop.appendChild(makeMenuItem('plus', 'New Chat Here', () => {
-        greetingSeed = Math.floor(Math.random() * 100);
-        void callDaemonRpc('navigate', { mode: 'chat', view: '/', navRev: snapshot.navRev }).then(() => {
-          void callDaemonRpc('set-chat-draft', { draft: { kind: 'spark', folderId: null, sparkProjectId: project.id }, navRev: snapshot.navRev, draftRev: snapshot.draftRev });
-        });
-        navigateHostRoute('/');
-      }));
-      pop.appendChild(makeMenuItem('edit', 'Rename Workspace', () => {
-        openRenameModal('Rename Workspace', project.name, 'Workspace name...', (newName) => {
-          void callDaemonRpc('rename-spark-project', { sparkProjectId: project.id, name: newName });
-        });
-      }));
-      pop.appendChild(makeMenuItem('file', 'Browse Files...', () => { openSparkFilesPopover(anchorEl, project.id); }));
-      pop.appendChild(makeMenuItem('external', 'Open in Folder', () => { void callDaemonRpc('reveal-spark-project', { sparkProjectId: project.id }); }));
+      pop.appendChild(
+        makeMenuItem('plus', '在此工作区新建对话', () => {
+          greetingSeed = Math.floor(Math.random() * 100);
+          void callDaemonRpc('navigate', { mode: 'chat', view: '/', navRev: snapshot.navRev }).then(() => {
+            void callDaemonRpc('set-chat-draft', {
+              draft: { kind: 'spark', folderId: null, sparkProjectId: project.id },
+              navRev: snapshot.navRev,
+              draftRev: snapshot.draftRev,
+            });
+          });
+          navigateHostRoute('/');
+        })
+      );
+      pop.appendChild(
+        makeMenuItem('edit', '重命名工作区', () => {
+          openRenameModal('重命名工作区显示名', project.name, '输入工作区显示名…', (newName) => {
+            void callDaemonRpc('rename-spark-project', { sparkProjectId: project.id, name: newName });
+          });
+        })
+      );
+      pop.appendChild(
+        makeMenuItem('file', '预览 / 导入目录文件…', () => {
+          openSparkFilesPopover(anchorEl, project.id);
+        })
+      );
+      pop.appendChild(
+        makeMenuItem('external', '在文件夹中打开', () => {
+          void callDaemonRpc('reveal-spark-project', { sparkProjectId: project.id });
+        })
+      );
       pop.appendChild(el('div', 'ag-prism-menu-sep'));
-      pop.appendChild(makeMenuItem('trash', 'Delete Workspace...', () => { openDeleteSparkModal(project); }, true));
+      pop.appendChild(
+        makeMenuItem('trash', '删除 / 解绑工作区…', () => {
+          openDeleteSparkModal(project);
+        }, true)
+      );
       mountPopover(pop, anchorEl, false);
     }
 
@@ -5167,22 +5249,13 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
     function onDocContextMenuCapture(e) {
       if (destroyed) return;
       const row = e.target?.closest?.('[data-testid="conversation-row-sidebar"]');
-      if (row) {
-        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
-        openChatSessionMenu(resolveItemForConversationRow(row), row);
-        return;
-      }
-      const proj = !e.target?.closest?.('[data-testid="conversation-view"]') && (
-        e.target?.closest?.('[data-testid*="project"],[class*="project-item"],[class*="workspace-item"],div[role="treeitem"]') ||
-        e.target?.closest?.('[data-testid="project-header-container"]') ||
-        e.target?.closest?.('[data-testid="project-header"]')
-      );
-      if (proj) {
-        const nameEl = proj.querySelector?.('[class*="title"],[class*="name"],span,div') || proj;
-        const name = nameEl?.textContent?.trim() || 'Project';
-        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
-        openSparkWorkspaceMenu({ id: name, name: name }, proj);
-      }
+      if (!row) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation?.();
+      const kebab = row.querySelector('[data-testid="conversation-kebab"]') ||
+                    row.querySelector('button[aria-label="More options"]') ||
+                    row.querySelector('button[aria-haspopup="menu"]');
+      if (kebab && triggerHostKebab(kebab)) return;
+      openChatSessionMenu(resolveItemForConversationRow(row), row);
     }
 
     function bindGlobalListeners() {
