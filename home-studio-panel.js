@@ -15,7 +15,7 @@
 
   const STUDIO_EXTRA_CSS =
     '.ag-cs-home-panel-body{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;flex:auto;min-height:0;padding:14px;overflow:hidden auto}' +
-    '.ag-cs-home-panel-head{flex-wrap:nowrap;overflow:hidden}.ag-cs-home-head-right{flex-wrap:nowrap;flex-shrink:0}.ag-cs-home-ws-select{max-width:110px;min-width:60px;text-overflow:ellipsis}.ag-cs-home-ranges{flex-shrink:0}.ag-cs-hs-tg{flex-shrink:0;order:1}' +
+    '.ag-cs-home-panel-head{flex-wrap:nowrap;overflow:hidden}.ag-cs-home-head-right{flex-wrap:nowrap;flex-shrink:0}.ag-cs-home-ws-select{max-width:110px;min-width:60px;text-overflow:ellipsis}.ag-cs-home-ranges{flex-shrink:0}.ag-cs-hs-tg{flex-shrink:0}' +
     '.ag-cs-home-tab,.ag-cs-home-range{white-space:nowrap}.ag-cs-home-ws-select{color-scheme:inherit}.ag-cs-home-ws-select option{background:var(--card,#141418);color:var(--foreground,#F2F2F5);}.agy-home{--_a:var(--ag-cs-accent);--_b:1px solid var(--_kb)}.ag-cs-hs-tg,.ag-cs-home-local-note{font-size:11px}.ag-cs-hs-tg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:var(--_b);border-radius:6px;background:var(--_tb);color:var(--foreground);font-family:inherit;font-weight:500;white-space:nowrap;cursor:pointer;&:hover{background:var(--ag-cs-hover-wash)}&[aria-pressed="true"]{color:var(--_a);border-color:color-mix(in srgb,currentColor 32%,#0000);background:color-mix(in srgb,currentColor 11%,#0000)}& svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}:is(.ag-cs-home-ws-select,.ag-cs-hs-tg,.ag-cs-quota-refresh):focus-visible{outline:2px solid var(--_a);outline-offset:1px}.ag-cs-home-local-note{line-height:1.4;color:var(--muted-foreground);opacity:.86;padding-top:8px;border-top:var(--_b)}' +
     'html :is(.ag-cs-home-chart-seg,.ag-cs-home-model-swatch)[data-ag-mc]{background-color:var(--_mc-d);}:is(html[data-ag-cs-theme="light"],html>body:is(.theme-light,.light-theme,.light)) :is(.ag-cs-home-chart-seg,.ag-cs-home-model-swatch)[data-ag-mc]{background-color:var(--_mc-l);}';
 
@@ -791,6 +791,11 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
             sel.addEventListener('change', () => { activeWorkspace = sel.value || 'all'; renderHomePanel(); });
             ap(headRight, sel);
           }
+          const ranges = dv(HC + 'ranges');
+          for (const r of usageCore.HOME_RANGES) {
+            ap(ranges, bt(HC + 'range', usageCore.homeRangeLabel?.(r, lang) || r.labelEn, () => { activeRange = r.id; renderHomePanel(); }, dAct('data-range', r.id, activeRange === r.id)));
+          }
+          ap(headRight, ranges);
           if (!skeleton && (hasArch || !includeArchived)) {
             const tTip = `${allLbl} / ${actLbl}`;
             const sv = isFn(d?.createElementNS) ? ap(mkSv(d, 'svg', ['viewBox', '0 0 24 24', 'aria-hidden', 'true', 'focusable', 'false']), mkSv(d, 'path', ['d', 'M7 10h14l-4-4m0 8H3l4 4'])) : null;
@@ -798,11 +803,6 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
             tg.title = tTip;
             ap(headRight, tg);
           }
-          const ranges = dv(HC + 'ranges');
-          for (const r of usageCore.HOME_RANGES) {
-            ap(ranges, bt(HC + 'range', usageCore.homeRangeLabel?.(r, lang) || r.labelEn, () => { activeRange = r.id; renderHomePanel(); }, dAct('data-range', r.id, activeRange === r.id)));
-          }
-          ap(headRight, ranges);
         }
         ap(panel, ap(dv(HC + 'panel-head'), headLeft, headRight));
 
