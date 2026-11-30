@@ -13,7 +13,7 @@
   const STUDIO_EXTRA_CSS =
     '.ag-cs-home-head-right{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}' +
     '.ag-cs-home-ws-wrap{position:relative;display:inline-flex}' +
-    '.ag-cs-home-ws-menu{position:absolute;top:calc(100% + 4px);right:0;max-height:240px;overflow-y:auto;z-index:9999}' +
+    '.ag-cs-home-ws-menu{position:absolute;top:calc(100% + 4px);right:0;max-height:240px;overflow-y:auto;z-index:9999}.ag-cs-home-ws-menu[hidden]{display:none}' +
     '.ag-cs-home-ws-tok{margin-left:auto;padding-left:8px;font-size:10px;color:var(--muted-foreground)}' +
     '.ag-cs-home-ws-arrow{flex:none;width:10px;height:10px;stroke:currentColor;fill:none;transition:transform .14s ease}' +
     '.ag-cs-home-ws-select[aria-expanded="true"] .ag-cs-home-ws-arrow{transform:rotate(180deg)}' +
@@ -748,7 +748,7 @@ tr|alt ajan|token||giriş|çıkış|Düşük Kota|Azalıyor|Yeterli|Sırada ne v
           const wrap = dv(HC + 'ws-wrap'), allTxt = ui.workspaceAll || 'All Projects';
           const cur = activeWorkspace !== 'all' && wsList.find((w) => w.id === activeWorkspace);
           const curLbl = cur ? `${detectedCurrentWorkspace && cur.id === detectedCurrentWorkspace ? '● ' : ''}${cur.id}` : allTxt;
-          const menu = dv(HC + 'ws-menu ag-cs-ctx-menu', { role: 'listbox', hidden: 'true' });
+          const menu = dv(HC + 'ws-menu', { role: 'listbox', hidden: 'true' });
           let trig; const cl = () => { menu.hidden = true; trig.setAttribute('aria-expanded', 'false'); d.removeEventListener('click', onOut); d.removeEventListener('keydown', onEsc); }; const onOut = (e) => { if (!wrap.contains(e.target)) cl(); }, onEsc = (e) => { if (e.key === 'Escape') { cl(); trig.focus?.(); } }; trig = bt(HC + 'ws-select ' + HC + 'ws-trigger', '', () => { const o = menu.hidden; menu.hidden = !o; trig.setAttribute('aria-expanded', String(o)); if (o) { setTimeout(() => { d.addEventListener('click', onOut); d.addEventListener('keydown', onEsc); }, 0); } else { d.removeEventListener('click', onOut); d.removeEventListener('keydown', onEsc); } }, { 'data-ag-cs-ws-filter': '1', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': ui.workspaceFilterAria || 'Workspace filter' });
           const lblSp = sp(HC + 'ws-label', curLbl);
           if (cur) lblSp.title = `${curLbl} (${fmtTok(cur.tokens)})`;
