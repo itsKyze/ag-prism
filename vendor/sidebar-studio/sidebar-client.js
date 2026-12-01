@@ -353,6 +353,7 @@
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] #antigravity\\.agentSidePanelInputBox .surface-composer-card::before{display:none!important;content:none!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] #antigravity\\.agentSidePanelInputBox .surface-composer-card:focus-within{border-color:color-mix(in srgb,var(--ag-sb-active-anchor) 42%,transparent)!important;box-shadow:var(--ag-sb-focus-shadow),0 0 0 1px color-mix(in srgb,var(--ag-sb-active-anchor) 20%,transparent),inset 0 1px 0 var(--ag-sb-specular)!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] #antigravity\\.agentSidePanelInputBox .surface-composer-card [data-lexical-editor="true"]{min-height:44px!important;font-size:15px!important;line-height:1.56!important;padding-top:2px!important}',
+    'html[data-ag-cs-style][data-ag-prism-mode="chat"] [data-ag-prism-chat-slash="1"]{position:fixed!important;top:auto!important;transform:none!important;z-index:80!important;overflow-y:auto!important;box-sizing:border-box!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] #antigravity\\.agentSidePanelInputBox .surface-composer-card p[data-ag-cs-placeholder]::before{content:"问点什么…"!important;color:var(--ag-sb-dim)!important;font-size:15px!important;font-family:var(--ag-sb-font-display)!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"][data-ag-prism-chat-kind="spark"] #antigravity\\.agentSidePanelInputBox .surface-composer-card p[data-ag-cs-placeholder]::before{content:"交给我一件要处理的事务…"!important}',
     'html[data-ag-cs-style][data-ag-prism-mode="chat"] #antigravity\\.agentSidePanelInputBox .surface-composer-card p.pointer-events-none.absolute:not([data-ag-cs-placeholder]){color:transparent!important}',
@@ -5225,14 +5226,82 @@ return { nav: cachedSidebarSlots.nav, nativeList: cachedSidebarSlots.nativeList,
       }
     }
 
+    let slashObs = null;
+    let slashRaf = 0;
+
+    function syncChatSlashMenu() {
+      slashRaf = 0;
+      if (destroyed) return;
+      const isChat = D.documentElement.getAttribute('data-ag-prism-mode') === 'chat';
+      const activeMenus = D.querySelectorAll('[data-ag-prism-chat-slash="1"]');
+      if (!isChat) {
+        activeMenus.forEach((el) => {
+          el.removeAttribute('data-ag-prism-chat-slash');
+          el.style.removeProperty('bottom');
+          el.style.removeProperty('left');
+          el.style.removeProperty('width');
+          el.style.removeProperty('max-height');
+        });
+        return;
+      }
+      const box = D.getElementById('antigravity.agentSidePanelInputBox');
+      const card = box ? (box.querySelector('.surface-composer-card') || box) : null;
+      const boxRect = card ? card.getBoundingClientRect() : null;
+      const candidates = D.querySelectorAll('[role="listbox"], [data-testid="slash-command-menu"]');
+      const matched = new Set();
+      candidates.forEach((menu) => {
+        if (!menu || !menu.isConnected) return;
+        const hasOpts = Boolean(menu.querySelector('[id^="typeahead-item-"], [role="option"]'));
+        if (!hasOpts || !boxRect || boxRect.width <= 0) return;
+        matched.add(menu);
+        menu.setAttribute('data-ag-prism-chat-slash', '1');
+        const bottomPx = Math.max(16, Math.round(W.innerHeight - boxRect.top + 10));
+        const maxH = Math.max(160, Math.min(360, Math.round(boxRect.top - 72)));
+        menu.style.setProperty('bottom', `${bottomPx}px`, 'important');
+        menu.style.setProperty('left', `${Math.round(boxRect.left)}px`, 'important');
+        menu.style.setProperty('width', `${Math.round(boxRect.width)}px`, 'important');
+        menu.style.setProperty('max-height', `${maxH}px`, 'important');
+      });
+      activeMenus.forEach((el) => {
+        if (!matched.has(el)) {
+          el.removeAttribute('data-ag-prism-chat-slash');
+          el.style.removeProperty('bottom');
+          el.style.removeProperty('left');
+          el.style.removeProperty('width');
+          el.style.removeProperty('max-height');
+        }
+      });
+    }
+
+    function scheduleChatSlashSync() {
+      if (destroyed || slashRaf) return;
+      slashRaf = W.requestAnimationFrame(syncChatSlashMenu);
+    }
+
     function activateRuntime() {
       if (destroyed || currentCfg.sidebarStudio !== 'on') return;
       bindGlobalListeners();
       registerHostOps();
       scheduleDiscovery();
+      if (!slashObs && typeof MutationObserver === 'function' && D.body) {
+        slashObs = new MutationObserver(() => {
+          if (D.documentElement.getAttribute('data-ag-prism-mode') === 'chat') {
+            scheduleChatSlashSync();
+          }
+        });
+        slashObs.observe(D.body, { childList: true, subtree: true });
+      }
     }
 
     function deactivateRuntime() {
+      if (slashObs) {
+        slashObs.disconnect();
+        slashObs = null;
+      }
+      if (slashRaf) {
+        W.cancelAnimationFrame(slashRaf);
+        slashRaf = 0;
+      }
       closePopover();
       closeModal();
       uninstallChatSendGuard();

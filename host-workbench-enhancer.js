@@ -1908,9 +1908,37 @@ if (jumpUserTurn(ev.key === 'ArrowUp' ? -1 : 1, ev.target)) ev.preventDefault?.(
 }
 } catch {}
 }
+const SLASH_GLOW_STYLE_ID = 'ag-prism-slash-glow-css';
+const SLASH_GLOW_CSS =
+'@keyframes agPrismSlashIn{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"]{position:relative!important;padding:8px!important;border-radius:18px!important;outline:none!important;backdrop-filter:blur(20px) saturate(150%)!important;animation:agPrismSlashIn .16s cubic-bezier(.16,1,.3,1)!important}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--ag-sx,50%) var(--ag-sy,50%),color-mix(in srgb,var(--primary) 16%,transparent),transparent 70%);opacity:.9;transition:opacity .18s ease}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"]>div{max-height:240px!important;scrollbar-width:thin;outline:none!important}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"] [role="option"]{position:relative;padding:8px 14px!important;min-height:36px!important;border-radius:999px!important;outline:none!important;transition:background .15s ease,box-shadow .15s ease,transform .14s ease!important}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"] [role="option"]::before{display:none!important}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"] [role="option"]:is(:hover,[aria-selected="true"],[data-selected="true"]){background:color-mix(in srgb,var(--primary) 14%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 34%,transparent),0 0 16px -4px color-mix(in srgb,var(--primary) 26%,transparent)!important}';
+function ensureSlashGlowStyle() {
+if (!doc?.head || doc.getElementById(SLASH_GLOW_STYLE_ID)) return;
+mut(() => {
+const st = doc.createElement('style');
+st.id = SLASH_GLOW_STYLE_ID;
+st.setAttribute('data-ag-owned', '1');
+st.textContent = SLASH_GLOW_CSS;
+doc.head.appendChild(st);
+});
+}
+function onSlashPointerMove(ev) {
+const box = ev?.target?.closest?.('.surface-composer [role="listbox"]');
+if (!box || !box.getBoundingClientRect) return;
+const r = box.getBoundingClientRect();
+box.style.setProperty('--ag-sx', `${Math.round(ev.clientX - r.left)}px`);
+box.style.setProperty('--ag-sy', `${Math.round(ev.clientY - r.top)}px`);
+}
+ensureSlashGlowStyle();
 if (win && typeof win.addEventListener === 'function') {
 win.addEventListener('click', onDocClickCapture, true);
 win.addEventListener('keydown', onWinKeyDown);
+win.addEventListener('pointermove', onSlashPointerMove, { passive: true });
 }
 // ── Public Lifecycle API ───────────────────────────────────────────────
 function sync(flags = null) {
@@ -1968,7 +1996,7 @@ ovSecAnimRafs.clear();
 try { win?.__agPrismInlineDiff?.unbindHooks?.(); } catch {}
 ambientThrottleTimer = 0;
 if (win && typeof win.removeEventListener === 'function') {
-try { win.removeEventListener('click', onDocClickCapture, true); win.removeEventListener('keydown', onWinKeyDown); } catch {}
+try { win.removeEventListener('click', onDocClickCapture, true); win.removeEventListener('keydown', onWinKeyDown); win.removeEventListener('pointermove', onSlashPointerMove, { passive: true }); } catch {}
 }
 pruneUnsubs(iframeUnsubscribers, true, boundIframes);
 iframeSizeCache = new WeakMap();
@@ -1981,7 +2009,7 @@ activeOutlineBtn = null;
 outlineItemBtnByIdx.clear();
 if (doc && typeof doc.querySelectorAll === 'function') {
 mut(() => {
-for (const sel of ['.ag-cs-code-fold-btn', '.ag-cs-nav-outline-popover', '.ag-cs-nav-outline-trigger', '.ag-cs-sb-more-wrap']) {
+for (const sel of ['.ag-cs-code-fold-btn', '.ag-cs-nav-outline-popover', '.ag-cs-nav-outline-trigger', '.ag-cs-sb-more-wrap', '#' + SLASH_GLOW_STYLE_ID]) {
 qa(doc, sel).forEach((n) => n.remove());
 }
 for (const k of 'cs-code-folded|cs-code-sticky|perm-selected|perm-sandbox-sep|sub-running|sub-sec-running|overview-running|sp-running|sb-more-hidden|sb-more-item|scrolling|ov-sec-anim|cs-settings-dlg|cs-settings-nav|cs-nav-active'.split(
