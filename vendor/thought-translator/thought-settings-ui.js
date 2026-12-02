@@ -1786,7 +1786,7 @@
         });
     });
 
-    // 通知同窗口已挂载的提示词建议设置卡片同步最新共享渠道列表，防止陈旧凭据覆写
+    // comment
     const notifyPeerSuggesterUi = () => {
       try {
         const sgUi =

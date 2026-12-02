@@ -213,7 +213,7 @@ export async function discoverWindowsPorts(pids, { run = exec, expectedPorts = n
   });
   if (!missing.length) return ports;
 
-  // 零 PowerShell / 零 WMI 回环探测恢复（处理 TUN 环境下 netstat 未呈现预期监听端口的 State-0 场景）
+  // PowerShell / WMI TUN netstat State-0 
   const deadline = performance.now() + 1500;
   let probed = 0;
   for (const pid of missing) {
@@ -292,7 +292,7 @@ export async function discoverProcesses({ platform = process.platform, run = exe
   const hasCdpHint = validPort(targetCdpPort);
 
   if (platform === 'win32') {
-    // 纯原生 Windows 探测：零 PowerShell、零 WMI、零动态编译、零跨进程句柄读取
+    // Windows PowerShell WMI 
     const [{ stdout: taskOut }, { stdout: netOut }] = await Promise.all([
       run('tasklist.exe', ['/FO', 'CSV', '/NH'], { windowsHide: true, timeout: 5000, maxBuffer: 4194304 }).catch(() => ({ stdout: '' })),
       run('netstat.exe', ['-ano', '-p', 'tcp'], { windowsHide: true, timeout: 4000, maxBuffer: 4194304 }).catch(() => ({ stdout: '' })),

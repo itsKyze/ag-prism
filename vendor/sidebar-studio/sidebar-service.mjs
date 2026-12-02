@@ -1,9 +1,9 @@
-// Obsidian Prism v1.0.2 — Sidebar Studio v2 后端持久化、单写者事务与宿主权限服务
-// - 唯一纯状态机逻辑源：./state-machine.mjs（SCHEMA_VERSION = 2，Code / Chat 双极工作台）
-// - 持久化路径：~/.gemini/config/obsidian-prism-sidebar.json（独占写锁 + 0600 原子提交 + v1 原始备份与无损迁移）
-// - 沙盒模式（sandboxMode: true）：供 Workbench /studio 预览台使用，严格隔离临时目录与假宿主，绝不触碰真实配置
-// - 零全局 Code 权限写入：仅允许经 projectSettingsProvider 4 个项目级 setter 执行项目级权限隔离
-// - 零外部依赖，全部系统命令使用 execFile 参数数组（静态脚本 + 环境变量传参，满足 CodeQL 零告警）
+// Obsidian Prism v1.0.2 — Sidebar Studio v2 
+// - ./state-machine.mjs SCHEMA_VERSION = 2 Code / Chat 
+// - ~/.gemini/config/obsidian-prism-sidebar.json + 0600 + v1 
+// - sandboxMode: true Workbench /studio 
+// - Code projectSettingsProvider 4 setter 
+// - execFile + CodeQL 
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -49,7 +49,7 @@ const RESERVED_WIN_NAMES = new Set([
   'LPT1', 'LPT2', 'LPT3', 'LPT4', 'LPT5', 'LPT6', 'LPT7', 'LPT8', 'LPT9',
 ]);
 
-// 旧 v1 三空间与全局权限写入动作在 v2 服务统一返回版本错误（严禁触发旧三空间全局权限切换）
+// v1 v2 
 const LEGACY_V1_UNSUPPORTED_ACTIONS = new Set([
   'set-active-space',
   'set-assignment',
@@ -80,7 +80,7 @@ const MAX_LIVE_RECEIPTS = LIMITS.MAX_RECEIPTS - 1;
 const MAX_EVICTED_RECEIPT_KEYS = 512;
 const KNOWLEDGE_SCOPE_REF = 'scope-knowledge-default';
 
-// macOS 选目录静态 AppleScript（通过 system attribute 读取环境变量）
+// macOS AppleScript system attribute 
 const MAC_PICK_FOLDER_AS = [
   'set pTitle to system attribute "AG_PRISM_PICK_TITLE"',
   'if pTitle is "" then set pTitle to "选择文件夹"',
@@ -150,8 +150,7 @@ function normalizePathForCompare(p) {
 }
 
 /**
- * 拦截远程 Windows UNC / SMB / NT 设备路径（独立纯函数，消除对 omni-viewer 的跨频道耦合）
- */
+ * Windows UNC / SMB / NT omni-viewer */
 export function isBlockedUncPath(rawInput) {
   if (!rawInput || typeof rawInput !== 'string') return false;
   let s = rawInput.trim();
@@ -211,8 +210,7 @@ function makeScopeRefFromPath(realDirPath) {
 }
 
 /**
- * 严格判定 targetPath 是否位于 baseDir 内部（允许等于 baseDir 仅当 allowEqual 为 true）
- */
+ * targetPath baseDir baseDir allowEqual true */
 export function isPathInsideDir(baseDir, targetPath, allowEqual = false) {
   if (typeof baseDir !== 'string' || typeof targetPath !== 'string') return false;
   if (!baseDir.trim() || !targetPath.trim()) return false;
@@ -227,8 +225,7 @@ export function isPathInsideDir(baseDir, targetPath, allowEqual = false) {
 }
 
 /**
- * 校验并清洗 Spark 沙盒目录名（严防路径穿越、分隔符、保留字与控制字符）
- */
+ * Spark */
 export function validateSparkBoxName(rawName) {
   if (typeof rawName !== 'string') {
     return { ok: false, error: '文件夹名称必须为字符串' };
@@ -346,23 +343,22 @@ function makeDefaultSandboxCatalog() {
 }
 
 /**
- * 为 sandboxMode / Workbench `/studio` 构建严格隔离的假宿主适配器。
- * - 维护独立的项目级权限表与只读全局 Code TURBO 权限对照；
- * - 完整记录所有项目级权限审计条目，并断言 globalPermissionWrites 恒为 0；
- * - 支持通过 applyFixture 注入权限冲突、沙箱降级、WSL 确认、部分失败、崩溃点等场景。
- */
+ * sandboxMode / Workbench `/studio` 
+ * - Code TURBO 
+ * - globalPermissionWrites 0 
+ * - applyFixture WSL */
 export function createSandboxHostAdapter(sandboxRoot, opts = {}) {
   const projectsRoot = path.join(sandboxRoot, 'projects');
   fs.mkdirSync(projectsRoot, { recursive: true, mode: 0o700 });
 
-  // 预置一个与 Code 共享物理路径的沙盒演示目录（严格位于沙盒根内，供预览台演示“同目录双栖 · 非破坏保护”）
+  // Code “ · ” 
   const sharedCodeRepoName = 'obsidian-prism';
   const sharedCodeRepoDir = path.join(projectsRoot, sharedCodeRepoName);
   fs.mkdirSync(sharedCodeRepoDir, { recursive: true, mode: 0o700 });
   const sharedCodeRealDir = fs.realpathSync(sharedCodeRepoDir);
   const sharedCodeDirKeys = new Set([normalizePathForCompare(sharedCodeRealDir)]);
 
-  // 只读全局 Code 权限快照（本适配器不提供任何全局 setter，恒定为 TURBO 且写入次数为 0）
+  // Code setter TURBO 0 
   const globalCodeSettings = Object.freeze({
     autoExecutionPolicy: 'turbo',
     fileAccessPolicy: 'allow-all',
@@ -766,8 +762,7 @@ export function createSandboxHostAdapter(sandboxRoot, opts = {}) {
 }
 
 /**
- * 脱敏操作记录投影：严格剔除内部路径、权限基线与 WSL challenge 令牌。
- */
+ * WSL challenge */
 function sanitizePublicOperation(operationId, op) {
   if (!isPlainObject(op)) return null;
   const out = {
@@ -819,7 +814,7 @@ export class SidebarStudioService {
     this._bootDiagnostic = null;
 
     if (this.sandboxMode) {
-      // 沙盒模式严禁读取真实 ~/.gemini/config 或环境覆盖变量
+      // ~/.gemini/config 
       const sbRoot = options.sandboxRoot
         ? path.resolve(options.sandboxRoot)
         : fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-studio-sb-'));
@@ -907,7 +902,7 @@ export class SidebarStudioService {
       }
     }
 
-    // 检测到已有锁文件：若持有进程已退出则回收陈旧锁；若同进程存活则直接报 BUSY
+    // BUSY
     let existing = null;
     try {
       existing = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
@@ -918,7 +913,7 @@ export class SidebarStudioService {
     const busy = () => Object.assign(new Error('Sidebar state already has a writer or its lock cannot be verified'), {
       code: ERROR_CODES.BUSY,
     });
-    // 不把另一个实例尚未写完的锁当成陈旧锁。
+    // comment
     if (!Number.isSafeInteger(existing?.pid) || existing.pid <= 0 || !existing.token || isPidAlive(existing.pid)) throw busy();
     const recoveryPath = `${lockPath}.recovery`;
     const acquireRecoveryDir = () => {
@@ -928,7 +923,7 @@ export class SidebarStudioService {
       } catch (err) {
         if (err?.code !== 'EEXIST') throw err;
       }
-      // 检测到残留 .lock.recovery：若已过期且确为非符号链接目录，安全回收后原子重抢，防崩溃导致永久 BUSY 死锁
+      // .lock.recovery BUSY 
       let st;
       try {
         st = fs.lstatSync(recoveryPath);
@@ -981,7 +976,7 @@ export class SidebarStudioService {
         fs.unlinkSync(lp);
       }
     } catch {
-      // 若已被外部清理则静默忽略
+      // comment
     }
   }
 
@@ -1001,7 +996,7 @@ export class SidebarStudioService {
     try {
       fs.chmodSync(bakPath, 0o600);
     } catch {
-      // Windows NTFS 忽略 POSIX mode
+      // Windows NTFS POSIX mode
     }
     this._lastV1BackupPath = bakPath;
     return bakPath;
@@ -1036,7 +1031,7 @@ export class SidebarStudioService {
 
     const rawText = rawBuf.toString('utf8').replace(/^\uFEFF/, '').trim();
     if (!rawText) {
-      // 0-byte 空文件：保留诊断并不盲覆盖，或安全重建仅当显式无内容
+      // 0-byte 
       this._bootDiagnostic = makeRpcError(
         ERROR_CODES.MIGRATION_FAILED,
         'Persisted sidebar state file is empty; original file preserved for inspection',
@@ -1053,7 +1048,7 @@ export class SidebarStudioService {
     try {
       parsed = JSON.parse(rawText);
     } catch (err) {
-      // 损坏 JSON：必须保留原文件不覆盖，返回诊断
+      // JSON 
       this._bootDiagnostic = makeRpcError(
         ERROR_CODES.MIGRATION_FAILED,
         'Corrupt JSON in sidebar state file (original file preserved)',
@@ -1066,7 +1061,7 @@ export class SidebarStudioService {
       });
     }
 
-    // 严格版本字段校验：任何非法类型、冲突版本、未来版本或缺少显式 schemaVersion=2 的 v2 结构，一律拒载并保留原文件
+    // schemaVersion=2 v2 
     const hasSchemaField = isPlainObject(parsed) && Object.prototype.hasOwnProperty.call(parsed, 'schemaVersion');
     const hasLegacyVerField = isPlainObject(parsed) && Object.prototype.hasOwnProperty.call(parsed, 'version');
     const rawSv = hasSchemaField ? parsed.schemaVersion : undefined;
@@ -1103,7 +1098,7 @@ export class SidebarStudioService {
       });
     }
 
-    // 存在任何 v2 专有结构键时，必须显式声明 schemaVersion === 2，绝不宽容落入 v1 迁移
+    // v2 schemaVersion === 2 v1 
     const hasV2ShapeKeys =
       isPlainObject(parsed) &&
       (
@@ -1144,7 +1139,7 @@ export class SidebarStudioService {
       return checked.state;
     }
 
-    // v1 无损迁移：先完整备份原始 v1 字节，再调用 migrateV1，最后原子落盘 v2
+    // v1 v1 migrateV1 v2
     const migrated = migrateV1(parsed, {
       storeId: randomId('store', 8),
       sparkRoot: this.defaultSparkRoot,
@@ -1195,11 +1190,11 @@ export class SidebarStudioService {
     try {
       fs.chmodSync(tmpPath, 0o600);
     } catch {
-      // Windows NTFS 忽略 POSIX mode
+      // Windows NTFS POSIX mode
     }
 
     try {
-      // Windows 短暂占用只重试原子替换，不截断最后一份有效状态。
+      // Windows 
       for (let attempt = 0; ; attempt++) {
         try {
           fs.renameSync(tmpPath, this.statePath);
@@ -1219,17 +1214,17 @@ export class SidebarStudioService {
     try {
       fs.chmodSync(this.statePath, 0o600);
     } catch {
-      // Windows NTFS 忽略 POSIX mode
+      // Windows NTFS POSIX mode
     }
 
-    // POSIX 平台对父目录 fsync 确保目录项持久化（Windows 安全忽略）
+    // POSIX fsync Windows 
     if (process.platform !== 'win32') {
       let dirFd = null;
       try {
         dirFd = fs.openSync(dir, 'r');
         fs.fsyncSync(dirFd);
       } catch {
-        // 部分文件系统不支持目录 fsync，忽略
+        // fsync 
       } finally {
         if (dirFd !== null) {
           try { fs.closeSync(dirFd); } catch {}
@@ -1285,7 +1280,7 @@ export class SidebarStudioService {
       if (!isPlainObject(op)) continue;
       if (op.kind === 'send-chat-first' && op.status === 'pending') {
         if (op.phase === 'applying-permissions') {
-          // 宿主可能只完成部分写入，保留原基线并阻止自动重新应用。
+          // comment
           op.status = 'needs-reconciliation';
           op.updatedAt = now;
           op.error = makeRpcError(ERROR_CODES.NEEDS_RECONCILIATION, 'Project permission application was interrupted');
@@ -1293,7 +1288,7 @@ export class SidebarStudioService {
           if (scope) scope.permissionStatus = 'needs-reconciliation';
           changed = true;
         } else if (op.phase === 'delivering-message') {
-          // 投递阶段崩溃：无法确认宿主是否已接收，禁止盲目重放，进入核对态
+          // comment
           op.status = 'needs-reconciliation';
           op.updatedAt = now;
           op.error = makeRpcError(
@@ -1303,7 +1298,7 @@ export class SidebarStudioService {
           );
           changed = true;
         } else if (op.phase === 'message-confirmed') {
-          // 消息已确认送达但在提交完成态前崩溃：启动即自动补完归属
+          // comment
           const completed = reduce(
             this._state,
             {
@@ -1339,7 +1334,7 @@ export class SidebarStudioService {
           }
           changed = true;
         } else {
-          // 创建/权限/预留会话阶段重启且内存正文不可用：标记 needs-input，等待补交原消息复用同一操作
+          // / / needs-input 
           op.status = 'needs-input';
           op.updatedAt = now;
           op.error = makeRpcError(
@@ -1352,7 +1347,7 @@ export class SidebarStudioService {
       }
     }
 
-    // 真机安全自愈：若历史未写过任何宿主项目权限（applied 为空、无 baseline）且无任何已预留会话或中断写权限操作，清除陈旧的零写入 needs-reconciliation 死锁
+    // applied baseline needs-reconciliation 
     if (!this.sandboxMode) {
       const blockedScopes = new Set();
       for (const op of Object.values(this._state.operations || {})) {
@@ -1463,9 +1458,8 @@ export class SidebarStudioService {
   }
 
   /**
-   * 仅限可信宿主确认弹窗（或测试/Workbench 假宿主）获取指定暂停操作的 WSL 一次性 challenge。
-   * 严禁通过 get-state / get-operation 等普通公开 RPC 暴露！
-   */
+ * /Workbench WSL challenge 
+ * get-state / get-operation RPC */
   getTrustedWslChallenge(operationId) {
     const entry = this._wslChallenges.get(operationId);
     if (!entry) return null;
@@ -1482,8 +1476,7 @@ export class SidebarStudioService {
   }
 
   /**
-   * 将任意任务串行排入单写者队列，杜绝并发读改写竞态。
-   */
+ * */
   _enqueue(fn) {
     const next = this._queue.then(fn, fn);
     this._queue = next.catch(() => {});
@@ -1491,8 +1484,7 @@ export class SidebarStudioService {
   }
 
   /**
-   * 统一更新运行时宿主目录镜像（通过同一单写者队列提交，支持自动核对归属与视图回退）。
-   */
+ * */
   updateCatalog(catalogPayload) {
     return this._enqueue(async () => {
       if (this._disposed) {
@@ -1518,8 +1510,7 @@ export class SidebarStudioService {
   }
 
   /**
-   * 仅 sandboxMode 可用：从固定 fixture 更新假目录、状态、能力或故障注入点（走同一单写者队列）。
-   */
+ * sandboxMode fixture */
   applyFixture(fixture = {}) {
     return this._enqueue(async () => {
       if (!this.sandboxMode || !this.hostAdapter) {
@@ -1554,7 +1545,7 @@ export class SidebarStudioService {
         this.hostAdapter.setCatalog(fixture.catalog);
       }
 
-      // 若显式要求同步重建某些测试归属（仅沙盒 fixture 场景），先校验再原子提交
+      // fixture 
       if (fixture.preset === 'dual-active-background') {
         const now = this._now();
         this.hostAdapter.setCatalog({
@@ -1610,8 +1601,7 @@ export class SidebarStudioService {
   }
 
   /**
-   * 仅 sandboxMode 可用：排空队列并生成全新临时状态与全新 storeId（旧 storeId 请求将触发 STALE_STATE）。
-   */
+ * sandboxMode storeId storeId STALE_STATE */
   resetSandbox() {
     return this._enqueue(async () => {
       if (!this.sandboxMode || !this.hostAdapter) {
@@ -1671,7 +1661,7 @@ export class SidebarStudioService {
         };
       }
     }
-    // 首发先持久化操作记录，进程可能在生成最终回执之前停止。
+    // comment
     const op = Object.values(this._state.operations).find((item) => item.requestId === requestId);
     if (op) {
       if (op.requestFingerprint !== fingerprint) return { hit: true, conflict: true };
@@ -1690,7 +1680,7 @@ export class SidebarStudioService {
 
     const liveKeys = Object.keys(stateObj.receipts).filter((k) => k !== EVICTED_RECEIPT_BUCKET_KEY);
     if (liveKeys.length >= MAX_LIVE_RECEIPTS && !Object.prototype.hasOwnProperty.call(stateObj.receipts, requestId)) {
-      // 按时间升序淘汰最旧回执，并将其指纹压缩归档，持续保留拒绝旧键重放/冲突的依据
+      // / 
       liveKeys.sort((a, b) => (stateObj.receipts[a]?.ts || 0) - (stateObj.receipts[b]?.ts || 0));
       const evictKey = liveKeys[0];
       const evicted = stateObj.receipts[evictKey];
@@ -1711,7 +1701,7 @@ export class SidebarStudioService {
       }
     }
 
-    // 回执不重复存完整 snapshot（体积膨胀），仅保留结果/错误与 rev；读取时补最新 snapshot
+    // snapshot / rev snapshot
     const slimResponse = response.ok
       ? { ok: true, rev: response.rev, result: cloneJson(response.result) }
       : { ok: false, rev: response.rev, error: cloneJson(response.error) };
@@ -2051,7 +2041,7 @@ export class SidebarStudioService {
       return { ok: false, rev: this._state.rev, error: op.error };
     }
 
-    // 阶段 1：项目级零干扰权限隔离（严格仅写 projectSettingsProvider 4 个项目级 setter，0 次全局权限修改；同目录双栖走非破坏保护；无独立宿主 Project 的 Knowledge/轻量 Spark 走单会话 cascadeConfig 零写入隔离）
+    // 1 projectSettingsProvider 4 setter 0 Project Knowledge/ Spark cascadeConfig 
     let permRes;
     if (usesPerCascade) {
       if (typeof this.hostAdapter?.recordPerCascadeIsolationAudit === 'function') {
@@ -2164,7 +2154,7 @@ export class SidebarStudioService {
     op.updatedAt = this._now();
     this._saveStateAtomic(this._state);
 
-    // 故障注入点：权限应用后崩溃模拟（便于单测验证崩溃恢复）
+    // comment
     const faults = this.hostAdapter && typeof this.hostAdapter.getFaults === 'function' ? this.hostAdapter.getFaults() : {};
     if (faults.crashAfter === 'permission-applied') {
       return {
@@ -2179,7 +2169,7 @@ export class SidebarStudioService {
       };
     }
 
-    // 阶段 2：幂等预留隐藏空会话
+    // 2 
     if (!op.cascadeId) {
       if (typeof this.hostAdapter.reserveSession !== 'function') {
         op.status = 'failed';
@@ -2200,7 +2190,7 @@ export class SidebarStudioService {
           effort: op.effort || null,
         });
       } catch {
-        // 预留失败可补交原正文；恢复时继续使用同一宿主幂等键。
+        // comment
         op.status = 'needs-input';
         op.updatedAt = this._now();
         op.error = makeRpcError(ERROR_CODES.CAPABILITY_UNAVAILABLE, 'Host reservation unavailable; resubmit the original message', true);
@@ -2234,7 +2224,7 @@ export class SidebarStudioService {
       };
     }
 
-    // 阶段 3：按幂等键交付首条消息
+    // 3 
     op.phase = 'delivering-message';
     op.updatedAt = this._now();
     this._saveStateAtomic(this._state);
@@ -2273,7 +2263,7 @@ export class SidebarStudioService {
         effort: op.effort || null,
       });
     } catch {
-      // 传输抛错不能证明宿主没收到消息，禁止自动重投。
+      // comment
     }
     this._pendingMessageBodies.delete(opId);
     const deliveryMatches = delivered?.cascadeId === op.cascadeId;
@@ -2319,7 +2309,7 @@ export class SidebarStudioService {
       };
     }
 
-    // 阶段 4：确认交付后，调用纯状态机 complete-chat-first 原子提交归属、条件清草稿与条件切路由
+    // 4 complete-chat-first 
     const catalog = this._getRuntimeCatalog();
     const completed = reduce(
       this._state,
@@ -2395,7 +2385,7 @@ export class SidebarStudioService {
 
     if (!this._bootDiagnostic) this._expireWslConfirmations();
 
-    // 1. 查询在同一队列中观察已清理的操作状态
+    // 1. 
     if (action === 'get-state') {
       return this.getState();
     }
@@ -2438,7 +2428,7 @@ export class SidebarStudioService {
       };
     }
 
-    // 2. 旧 v1 三空间与全局权限写入 action 在 v2 服务统一返回版本错误
+    // 2. v1 action v2 
     if (LEGACY_V1_UNSUPPORTED_ACTIONS.has(action)) {
       return {
         ok: false,
@@ -2451,7 +2441,7 @@ export class SidebarStudioService {
       };
     }
 
-    // 3. 幂等回执优先检查（同一请求重试先查持久化回执，再做版本校验）
+    // 3. 
     const requestId = envelope.requestId;
     const fingerprint = requestId
       ? sha256Hex(canonicalStringify({ action, payload: envelope.payload }))
@@ -2480,7 +2470,7 @@ export class SidebarStudioService {
       }
     }
 
-    // 4. 持久化状态写前版本门禁（storeId / baseRev）
+    // 4. storeId / baseRev 
     const isStateMutatingAction = action !== 'pick-project-directory' && action !== 'create-spark-box' && action !== 'pick-folder' && action !== 'reveal-folder';
     if (isStateMutatingAction) {
       const verErr = this._checkVersionGuard(envelope, { requireStore: true, requireBaseRev: true });
@@ -2492,7 +2482,7 @@ export class SidebarStudioService {
     const payload = envelope.payload || {};
     const catalog = this._getRuntimeCatalog();
 
-    // 5. 纯状态机规约类动作统一提交 helper
+    // 5. helper
     const commitPureEvent = (eventObj, extraFacts = {}) => {
       const res = reduce(this._state, eventObj, { catalog, ...extraFacts });
       if (!res.ok) {
@@ -2624,7 +2614,7 @@ export class SidebarStudioService {
 
       case 'set-prefs': {
         const patch = isPlainObject(payload.patch) ? payload.patch : payload;
-        // 严禁在 v2 写入旧版全局权限快照字段
+        // v2 
         if (Object.prototype.hasOwnProperty.call(patch, 'savedCodePermissionSnapshot')) {
           return {
             ok: false,
@@ -2719,7 +2709,7 @@ export class SidebarStudioService {
         }
         const nextState = res.nextState;
         if (!isPlainObject(nextState.projectScopes[scopeRef])) {
-          // 为固定 Knowledge 作用域保留一个槽位；不淘汰仍需人工核对的权限证据。
+          // Knowledge 
           const maxScopes = LIMITS.MAX_PROJECT_SCOPES - (Object.hasOwn(nextState.projectScopes, KNOWLEDGE_SCOPE_REF) ? 0 : 1);
           if (Object.keys(nextState.projectScopes).length >= maxScopes) {
             const active = new Set(nextState.sparkProjects.map((project) => project.scopeRef));
@@ -2949,7 +2939,7 @@ export class SidebarStudioService {
             snapshot: this._buildSnapshot(),
           };
         }
-        // 在 Buffer.from 前预检 Base64 长度上限、合法字符集与解码大小，防内存放大与畸形编码
+        // Buffer.from Base64 
         const rawB64 = payload.base64Data.trim();
         if (rawB64.length > MAX_SPARK_IMPORT_BASE64_CHARS) {
           return {
@@ -3177,7 +3167,7 @@ export class SidebarStudioService {
         const opId = randomId('op', 6);
         const now = this._now();
         const nextState = preview.nextState;
-        // 在任何宿主写之前检查容量，避免落盘生成下次无法加载的状态。
+        // comment
         nextState.operations[opId] = { status: 'pending', updatedAt: now };
         this._pruneOperations(nextState);
         if (Object.keys(nextState.operations).length > LIMITS.MAX_OPERATIONS) {
@@ -3296,7 +3286,7 @@ export class SidebarStudioService {
           prev.kind !== targetPlacement.kind ||
           (targetPlacement.kind === 'spark' && prev.sparkProjectId !== targetPlacement.sparkProjectId);
 
-        // 跨项目/跨 kind 移入先通过宿主空闲与重绑能力核验；同一 Knowledge 内拖拽/整理子文件夹直接原子提交不阻塞运行态
+        // / kind Knowledge / 
         if (crossProjectMove && this.hostAdapter && typeof this.hostAdapter.validateSessionRebind === 'function') {
           const rebindCheck = await this.hostAdapter.validateSessionRebind({
             cascadeId: cid,
@@ -3640,7 +3630,7 @@ export class SidebarStudioService {
           };
         }
 
-        // 从已提交归属推导目标作用域并核验项目级权限
+        // comment
         let targetScopeRef = KNOWLEDGE_SCOPE_REF;
         if (assign.placement.kind === 'knowledge') {
           this._ensureKnowledgeScopeRecord(this._state);
@@ -3728,7 +3718,7 @@ export class SidebarStudioService {
         try {
           rebound = await this.hostAdapter.rebindSession({ cascadeId: cid, scopeRef: targetScopeRef, placement: assign.placement });
         } catch {
-          // 不能把未确认的宿主重绑标记为可续聊。
+          // comment
         }
         if (rebound?.ok !== true || rebound.cascadeId !== cid || rebound.scopeRef !== targetScopeRef) {
           this._saveStateAtomic(this._state);
@@ -3749,7 +3739,7 @@ export class SidebarStudioService {
           };
         }
 
-        // 支持重启后对 needs-input 操作补交原消息复用同一操作
+        // needs-input 
         if (payload.resumeOperationId !== undefined) {
           const resumeId = payload.resumeOperationId;
           if (!isSafeIdentifier(resumeId)) {
@@ -3793,7 +3783,7 @@ export class SidebarStudioService {
           return { ...execRes, snapshot: this._buildSnapshot() };
         }
 
-        // 常规首发校验：必须在 Chat `/`、校验 navRev & draftRev
+        // Chat `/` navRev & draftRev
         if (payload.navRev !== undefined && payload.navRev !== this._state.navRev) {
           return {
             ok: false,
@@ -3819,7 +3809,7 @@ export class SidebarStudioService {
           };
         }
 
-        // 一次只允许一个未完成的首发占用同一草稿版本
+        // comment
         for (const op of Object.values(this._state.operations || {})) {
           if (
             op &&
@@ -3900,7 +3890,7 @@ export class SidebarStudioService {
           updatedAt: now,
         };
 
-        // 等待确认也是初始事务的一部分，不能先落盘一个可直接恢复的 created 状态。
+        // created 
         const requiresWsl = await this.hostAdapter?.requiresWslConfirmation?.(draft.kind, scopeRef);
         const next = cloneJson(this._state);
         next.operations[opId] = opRecord;
@@ -3984,7 +3974,7 @@ export class SidebarStudioService {
             snapshot: this._buildSnapshot(),
           };
         }
-        // 使用常量时间比较校验一次性 challenge
+        // challenge
         const aBuf = Buffer.from(entry.challenge, 'utf8');
         const bBuf = Buffer.from(challenge.trim(), 'utf8');
         if (aBuf.length !== bBuf.length || !crypto.timingSafeEqual(aBuf, bBuf)) {
@@ -3995,10 +3985,10 @@ export class SidebarStudioService {
             snapshot: this._buildSnapshot(),
           };
         }
-        // 一次性消耗 challenge
+        // challenge
         this._wslChallenges.delete(opId);
 
-        // 恢复前重新核验 WSL 环境与必需策略
+        // WSL 
         let wslOk = false;
         try { wslOk = await this.hostAdapter?.verifyWslEnvironment?.(op.scopeRef) === true; } catch {}
         if (!wslOk) {
@@ -4064,8 +4054,7 @@ export class SidebarStudioService {
   }
 
   /**
-   * 统一 v2 RPC 入口：接收 `{ version: 2, action, requestId, storeId, baseRev, payload }`。
-   */
+ * v2 RPC `{ version: 2, action, requestId, storeId, baseRev, payload }` */
   async handleRpc(request) {
     if (!isPlainObject(request)) {
       return {
@@ -4079,8 +4068,7 @@ export class SidebarStudioService {
   }
 
   /**
-   * 兼容 sidecars/daemon/main.mjs 的分派入口（同时支持平铺参数与 v2 RpcRequest envelope）。
-   */
+ * sidecars/daemon/main.mjs v2 RpcRequest envelope */
   async handleRpcAction(action, params = {}) {
     const normalized = this._normalizeEnvelope(action, params);
     if (!normalized.ok) {
@@ -4241,11 +4229,11 @@ export class SidebarStudioService {
 
   async dispose() {
     this._disposed = true;
-    // 排空单写者队列后再释放锁与沙盒临时目录
+    // comment
     try {
       await this._queue;
     } catch {
-      // 忽略已排空任务的尾部异常
+      // comment
     }
     this._selectionTokens.clear();
     this._wslChallenges.clear();
@@ -4257,7 +4245,7 @@ export class SidebarStudioService {
       try {
         fs.rmSync(owned, { recursive: true, force: true });
       } catch {
-        // 忽略临时目录清理异常
+        // comment
       }
     }
   }

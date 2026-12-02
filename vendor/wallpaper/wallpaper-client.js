@@ -407,7 +407,7 @@
         }
         const blob = new BlobCtor([bytes], { type: res.mimeType });
         const nextUrl = urlApi.createObjectURL(blob);
-        // 撤销旧 ObjectURL 防内存泄漏
+        // ObjectURL 
         revokeActiveObjectUrl();
         activeObjectUrl = nextUrl;
         activeSrc = nextUrl;
@@ -727,7 +727,7 @@
         } catch {}
       }
       unmountRootLayer();
-      // 兜底再次查询 DOM 中的视频节点并释放硬件解码管线
+      // DOM 
       try {
         const orphanRoot = doc.getElementById ? doc.getElementById(WALLPAPER_ROOT_ID) : null;
         if (orphanRoot) {

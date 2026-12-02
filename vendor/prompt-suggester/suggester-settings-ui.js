@@ -7,7 +7,7 @@
   const NO_TR_ATTRS = [['translate', 'no'], ['data-no-translate', 'true'], ['data-ag-localization-skip', 'true'], ['data-agy-no-translate', 'true'], ['data-antigravity-zh-skip', '1'], ['data-ag-no-i18n', '']];
   const I18N_KEYS = 'title|desc|on|off|profilesLabel|defaultProfName|customProfPrefix|addProfile|delProfile|fieldName|fieldNamePh|fieldBaseUrl|fieldApiKey|fieldModel|fetchModels|saveBtn|testBtn|clearCacheBtn|clearKeyBtn|keyClearedBadge|keylessPh|keylessBadge|savedKeyPh|quickSelect|cacheBadge|fetchingModels|fetchOk|fetchErr|savingCfg|saveOk|saveErr|testingConn|testOk|testErr|clearOk|shareHint|ttlLabel|ttlFmt'.split('|');
 
-  // 9 语词典（含 tr）
+  // 9 tr 
   const I18N_ROWS = {
     'zh-CN':
       '建议下一条提示词 (Beta)|实验性功能，默认关闭。开启后每轮回复完成时（含后台完成的会话），结合上下文在空输入框中预测下一条消息，按 Tab 使用它。|开启|关闭|OpenAI 兼容渠道预设|OpenAI 兼容主力渠道|自定义渠道|+ 新增渠道|删除当前|渠道名称|例如：Gemini AI Studio / 主力网关|接口地址 (Base URL)|接口密钥 (API Key)|模型 ID (Model)|拉取模型列表|保存渠道配置|发送测试消息|清空缓存|清除密钥|待保存清除|本地渠道可留空免密|本地免密|已保存 {0}（留空保持不变）|▾ 从已拉取的 {0} 个上游模型中快速选择…|缓存 {0} 条|正在拉取上游模型列表…|✓ 成功拉取 {0} 个模型 · {1}ms|拉取模型失败|正在保存配置…|✓ 已保存（{0} · {1}）|保存失败|正在保存并发送测试消息…|✓ 连通正常 · {0}ms · {1} 回复: 「{2}」|测试连接失败|✓ 已清空提示词建议缓存|仅同步渠道提供商（名称、地址、API 密钥）；同一渠道下选择的「模型 ID」与「思考转译」完全独立保存，互不覆盖。|有效时长限制|{0} 分钟',
@@ -234,7 +234,7 @@
     card.setAttribute('data-ag-cs-lang', curLang);
     markNoTrOwned(card);
 
-    // 1) 头部行：标题、说明与 Beta 总开关
+    // 1) Beta 
     const headRow = mk('div', 'ag-prism-sg-row');
     const headMeta = mk('div', 'ag-prism-sg-meta');
     const titleEl = mk('span', 'ag-prism-sg-title', pack.title);
@@ -256,7 +256,7 @@
     headRow.appendChild(headMeta);
     headRow.appendChild(enableGrp);
 
-    // 2) 与思考转译视觉对齐的渠道配置工作台（.ag-cs-thought-cfg-box）
+    // 2) .ag-cs-thought-cfg-box 
     const cfgBox = mk('div', 'ag-cs-thought-cfg-box');
     cfgBox.setAttribute('data-testid', 'prism-sg-ai-config');
 
@@ -578,7 +578,7 @@
             closeModelMenu();
             modelSelectWrap.hidden = true;
             renderProfilePillsAndForm();
-            // 立即持久化提示词建议独立选中的渠道标签页
+            // comment
             const bridge = resolveBridge();
             if (bridge && !bridge.isDisposed?.()) {
               void bridge.call('save-config', { activeProfileId: p.id }, 6000).then((res) => {
@@ -681,7 +681,7 @@
       if (cfg.activeProfileId && state.profiles.some((p) => p.id === cfg.activeProfileId)) {
         state.activeProfileId = cfg.activeProfileId;
       } else if (state.activeProfileId && state.profiles.some((p) => p.id === state.activeProfileId)) {
-        // 保留当前仍然存在的渠道选择
+        // comment
       } else if (state.profiles.length > 0) {
         state.activeProfileId = state.profiles[0].id;
       }

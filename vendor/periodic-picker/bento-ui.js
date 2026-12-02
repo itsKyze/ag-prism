@@ -1858,7 +1858,7 @@
       var specCard = mkEl(doc, 'section', 'ag-pp-bento-card ag-pp-spec-card');
       specCard.setAttribute('data-testid', 'ag-pp-bento-spec-card');
       specCard.setAttribute('data-known-benchmark', '1');
-      // 独立零子节点倒角高光层，隔离光标 CSS 变量写入避免卡片子树样式重算
+      // CSS 
       var specCardRim = mkEl(doc, 'div', 'ag-pp-card-rim ag-pp-spec-rim');
       specCardRim.setAttribute('aria-hidden', 'true');
       specCard.appendChild(specCardRim);

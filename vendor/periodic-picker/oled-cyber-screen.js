@@ -29,7 +29,7 @@
     var ANIM_STALE_GUARD_MS = 650;
     var MAX_WALLPAPER_CACHE = 24;
 
-    /* 满幅海报构图锚点 */
+    /* */
     var SCULPT_SHIFT_X = -46;
     var SCULPT_SHIFT_LIGHT_NEON = -64;
     var SCULPT_AURA_CX = 236;
@@ -44,7 +44,7 @@
     var RIGHT_ZONE_END = 1548;
     var RIGHT_ZONE_W = RIGHT_ZONE_END - RIGHT_ZONE_X; /* 866 */
 
-    /* 思考档位胶囊热区 */
+    /* */
     var WELL_X = 682;
     var WELL_RIGHT = 1504;
     var WELL_W = WELL_RIGHT - WELL_X; /* 822 */
@@ -56,7 +56,7 @@
 
     var ALL_WALLPAPER_KEYS = ['1', '6', '10', '18', 'claude', 'flash', 'gpt', 'orchestrator', 'standby'];
 
-    /* V14 Google DeepMind 官方四大元素模型光谱（彻底告别苍白死灰 6C 与泥棕 10Ne） */
+    /* V14 Google DeepMind 6C 10Ne */
     var ELEMENT_OPTIC_THEMES = {
       1: {
         sculptKey: '1',
@@ -144,7 +144,7 @@
       },
     };
 
-    /* V14 右侧 2x3 AUX-06 副盘品牌专属光谱与高精玻璃底图映射（全员 0 几何多边形回退） */
+    /* V14 2x3 AUX-06 0 */
     var AUX_OPTIC_THEMES = {
       orchestrator: {
         sculptKey: 'orchestrator',
@@ -263,7 +263,7 @@
       },
     };
 
-    /* V14.1 盲键中性光谱 */
+    /* V14.1 */
     var STANDBY_OPTIC_THEME = {
       sculptKey: 'standby',
       watermark: 'Au',
@@ -416,8 +416,8 @@
     }
 
     /* ============================================================================
-     * 1. 基础数学、弹簧曲线与色彩工具
-     * ============================================================================ */
+ * 1. 
+ * ============================================================================ */
     function clamp(v, lo, hi) {
       return v < lo ? lo : v > hi ? hi : v;
     }
@@ -821,8 +821,8 @@
     }
 
     /* ============================================================================
-     * 2. 安全 Canvas 2D 原语（100% 兼容真实浏览器与单测 Mock 2D Context）
-     * ============================================================================ */
+ * 2. Canvas 2D 100% Mock 2D Context 
+ * ============================================================================ */
     function createOffscreenSurface(doc, externalCanvas, w, h) {
       var c = externalCanvas || null;
       var owned = false;
@@ -910,8 +910,8 @@
     }
 
     /* ============================================================================
-     * 3. 思考档位毛玻璃胶囊热区几何计算器（x: 656..1504, y: 296..388 零死区契约）
-     * ============================================================================ */
+ * 3. x: 656..1504, y: 296..388 
+ * ============================================================================ */
     function computeQuartzFaderWellLayout(width, height, rawLevels, deckInfo, blendState) {
       var W = width > 0 ? width : DEFAULT_WIDTH;
       var H = height > 0 ? height : DEFAULT_HEIGHT;
@@ -927,7 +927,7 @@
       var wellX = WELL_X;
       var wellY = WELL_Y;
       var wellH = WELL_H;
-      var wellR = 46; /* 圆润毛玻璃胶囊端头 */
+      var wellR = 46; /* */
       var insetPad = 6;
       var blockH = wellH - insetPad * 2;
       var blockR = 40;
@@ -1034,8 +1034,8 @@
     }
 
     /* ============================================================================
-     * 4. 矢量星芒徽标、锁扣图标与 #0 Orch 星云紫金双环光学柔晕
-     * ============================================================================ */
+ * 4. #0 Orch 
+ * ============================================================================ */
     function drawGeminiSparkleGlyph(ctx, cx, cy, r, fillStyle) {
       ctx.save();
       ctx.beginPath();
@@ -1089,7 +1089,7 @@
       ctx.restore();
     }
 
-    /* #0 Orch 双核锁存态：柔和叠印在规划主核官方玻璃海报外围的 Gemini 星云紫金光学双环（isMono 下严格退回零色度银灰单色环） */
+    /* #0 Orch Gemini isMono */
     function drawSubtleOrchDualRingAura(ctx, cx, cy, tokens, alpha) {
       if (alpha <= 0.01) return;
       var isLight = tokens.isLight;
@@ -1164,8 +1164,8 @@
     }
 
     /* ============================================================================
-     * 5. 满幅深浅官方海报背景绘制器（支持 200ms 叠化 + 微妙视差平移 + ~8% 切档辉度微涌 + V14.1 原石晶坯 & 重度冰封雾化）
-     * ============================================================================ */
+ * 5. 200ms + + ~8% + V14.1 & 
+ * ============================================================================ */
     function buildFrostedDownsampleCanvas(doc, wpEntry, isLight, isMono) {
       if (!doc || typeof doc.createElement !== 'function' || !wpEntry || !wpEntry.img) return null;
       try {
@@ -1184,7 +1184,7 @@
         var g2 = c2.getContext('2d');
         if (!g1 || !g2) return null;
 
-        /* 离屏降采预烘焙冰封磨砂底图：零 getImageData/putImageData 同步回读，仅在首次命中该壁纸时烘焙并缓存复用 */
+        /* getImageData/putImageData */
         g1.imageSmoothingEnabled = true;
         g1.imageSmoothingQuality = 'high';
         var filterDone = false;
@@ -1204,7 +1204,7 @@
           } catch (_e1r) {}
         }
 
-        /* 纯 Canvas2D 合成冷石板灰雾面纱（替代逐像素 getImageData CPU 读回，零 GPU→CPU 同步栅栏） */
+        /* Canvas2D getImageData CPU GPU→CPU */
         if (!filterDone) {
           g1.save();
           setCompositeSafe(g1, 'saturation');
@@ -1252,7 +1252,7 @@
       ctx.save();
       ctx.globalAlpha = clamp(alpha, 0, 1);
 
-      /* 1) 满幅流体大气渐变底色（确保即使异步贴图未就绪也 100% 呈现深/浅官方色韵，零黑砖！） */
+      /* 1) 100% / */
       ctx.fillStyle = makeLinearGrad(
         ctx, 0, 0, W, H * 0.9,
         [
@@ -1264,7 +1264,7 @@
       );
       ctx.fillRect(0, 0, W, H);
 
-      /* 2) 绘制预烘焙 960x288 (10:3) 满幅雕塑或未雕琢原石晶坯 WebP（盲键固定走 standby，严格零 '6' 盗用回退！） */
+      /* 2) 960x288 (10:3) WebP standby '6' */
       var modeTag = tokens.isLight ? 'light' : 'dark';
       var wpDict = tokens.isLight
         ? (grainPkg && grainPkg.OLED_WALLPAPERS_LIGHT ? grainPkg.OLED_WALLPAPERS_LIGHT : (grainPkg && grainPkg.OLED_WALLPAPERS))
@@ -1292,7 +1292,7 @@
 
         if (tokens.isMono || isOrchUnsupported) {
           var filterApplied = false;
-          /* 已命中离屏预烘焙冰封缓存时，直接零滤镜贴图，彻底避免热路径大画布 ctx.filter='blur(...)' */
+          /* ctx.filter='blur(...)' */
           if (!usingOffscreenFrosted && supportsFilterProp) {
             try {
               if (tokens.isMono && isOrchUnsupported) {
@@ -1320,7 +1320,7 @@
           }
         }
 
-        /* 雕塑视口左移 (-46px / 浅色10Ne -64px)，右侧等量延展铺满至 W；冰封模糊强制开启四边 overscan 防漏底边 */
+        /* (-46px / 10Ne -64px) W overscan */
         var isLightNeonSculpt = Boolean(tokens.isLight && String(lookupKey) === '10');
         var baseShiftX = isLightNeonSculpt ? SCULPT_SHIFT_LIGHT_NEON : SCULPT_SHIFT_X;
         var baseDrawW = W - baseShiftX;
@@ -1349,7 +1349,7 @@
         }
         ctx.restore();
 
-        /* 2b) V14.1 NON-PLANNER 重度冰封磨砂毛玻璃结霜面纱（向右平滑无痕消融至 0 alpha，零中部竖缝、左区零圆形锁贴纸） */
+        /* 2b) V14.1 NON-PLANNER 0 alpha */
         if (isOrchUnsupported) {
           ctx.save();
           ctx.globalAlpha = clamp(alpha, 0, 1);
@@ -1393,7 +1393,7 @@
         }
       }
 
-      /* 3) 雕塑右翼干净分离的半透明元素符号水印（对标概念图 C：H / C / Ne / Ar / Op / Au，双字符饱满清晰，三字符防越界） */
+      /* 3) C H / C / Ne / Ar / Op / Au */
       var wmText = String(bgState.watermark || tokens.watermark || 'C');
       if (wmText) {
         ctx.save();
@@ -1430,7 +1430,7 @@
         ctx.restore();
       }
 
-      /* 4) 切档位瞬间克制辅助动效：雕塑区柔和 ~8% 环境亮度微涌（静止时 effortSwell === 0） */
+      /* 4) ~8% effortSwell === 0 */
       if (effortSwell > 0.002 && isAvail) {
         ctx.save();
         setCompositeSafe(ctx, tokens.isLight ? 'source-over' : 'screen');
@@ -1450,7 +1450,7 @@
         ctx.restore();
       }
 
-      /* 5) #0 Orch 锁存叠合态：不替换主核玻璃雕塑，仅在雕塑周围柔和叠印星云紫金双环光晕 */
+      /* 5) #0 Orch */
       if (isOrchActive && bgState.auxKind !== 'orchestrator') {
         drawSubtleOrchDualRingAura(ctx, SCULPT_AURA_CX + parX * 0.7, SCULPT_AURA_CY + parY * 0.7, tokens, 1.0);
       }
@@ -1459,8 +1459,8 @@
     }
 
     /* ============================================================================
-     * 6. 右侧 ~58% Google DeepMind 纯净社论级标题栏（x: 656..1548）
-     * ============================================================================ */
+ * 6. ~58% Google DeepMind x: 656..1548 
+ * ============================================================================ */
     function drawEditorialHeroHeader(ctx, info, optic, tokens, upperEnName) {
       var kickerText = resolveEditorialKickerText(info, optic, upperEnName);
       var roleTag = resolveTopRightRoleTag(info, optic, upperEnName);
@@ -1472,7 +1472,7 @@
 
       ctx.save();
 
-      /* Row 1 左侧：✦ 星芒微标 + Google DeepMind 无边框高雅大写微题头 */
+      /* Row 1 ✦ + Google DeepMind */
       var kickerY = 82;
       var starCx = RIGHT_ZONE_X + 13;
       var starGrad = isOrchActive && !tokens.isMono
@@ -1492,7 +1492,7 @@
       ctx.fillText(drawnKicker, RIGHT_ZONE_X + 36, kickerY + 1);
       setLetterSpacingSafe(ctx, '0px');
 
-      /* Row 1 右上角：轻透精致状态胶囊（保留 DUAL-CORE · +1H / STANDBY 等语义，宽容上限确保零省略号截断） */
+      /* Row 1 DUAL-CORE · +1H / STANDBY */
       ctx.font = '700 21px ' + MONO_STACK;
       setLetterSpacingSafe(ctx, '0.045em');
       var fitRole = truncateText(ctx, roleTag, 320);
@@ -1528,7 +1528,7 @@
       ctx.fillText(fitRole, pillX + 31, kickerY + 1);
       setLetterSpacingSafe(ctx, '0px');
 
-      /* Row 2 主视觉：高对比大号无衬线标题（Dark 纯白 / Light 深炭墨，零泛灰零截断） */
+      /* Row 2 Dark / Light */
       setLetterSpacingSafe(ctx, '-0.025em');
       var maxHeroPx = isOrchActive ? 82 : 84;
       var titlePx = fitSingleLineFontSize(ctx, heroTitle, '700', SANS_STACK, maxHeroPx, 64, RIGHT_ZONE_W);
@@ -1540,7 +1540,7 @@
 
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      /* 消除高开销 Canvas2D shadowBlur：高对比暗色底板已确保标题极度锐利，无多余离屏模糊图层分配 */
+      /* Canvas2D shadowBlur */
       ctx.fillStyle = isOrchUnsupported
         ? tokens.lockedTitleHex
         : (isAvail ? tokens.titleHex : (tokens.standbyTitleHex || tokens.titleHex));
@@ -1551,8 +1551,8 @@
     }
 
     /* ============================================================================
-     * 7. 通透磨砂毛玻璃胶囊档位条 `[ Low | Medium | High | Extra ]`（y: 296..388）
-     * ============================================================================ */
+ * 7. `[ Low | Medium | High | Extra ]` y: 296..388 
+ * ============================================================================ */
     function drawFrostedEffortCapsuleBar(ctx, wellLayout, info, tokens, sliderPos) {
       var wl = wellLayout.well;
       var items = wellLayout.items;
@@ -1563,7 +1563,7 @@
       var wellY = wl.ly; /* 296 */
       var wellW = wl.lw; /* 848 -> 1504 */
       var wellH = wl.lh; /* 92 -> 388 */
-      var wellR = wl.lr; /* 46 胶囊圆角 */
+      var wellR = wl.lr; /* 46 */
       var wellCy = wl.cy;
       var innerX = wl.innerX;
       var innerY = wl.innerY;
@@ -1583,7 +1583,7 @@
 
       ctx.save();
 
-      /* 1) 通透磨砂毛玻璃外胶囊底座（以轻量偏移暗底圆角替代高耗 shadowBlur，零离屏高斯模糊分配） */
+      /* 1) shadowBlur */
       drawRoundRectPath(ctx, wellX, wellY + 3, wellW, wellH, wellR);
       ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.055)' : 'rgba(0, 0, 0, 0.22)';
       ctx.fill();
@@ -1605,7 +1605,7 @@
         : tokens.wellOutlineCss;
       ctx.stroke();
 
-      /* 2) 相邻槽位柔和分隔细竖线 `|` 与未激活档位文字 */
+      /* 2) `|` */
       for (var di = 1; di < n; di++) {
         var divX = innerX + di * slotW;
         var touchingActive = divX >= curBlockBaseX - 8 && divX <= curBlockRightX + 8;
@@ -1642,7 +1642,7 @@
         ctx.restore();
       }
 
-      /* 3) 激活档位官方双色渐变水晶毛玻璃滑块胶囊 */
+      /* 3) */
       var actPrs = activeItem ? activeItem.press : 0;
       var pressInset = actPrs * 1.4;
       var bx = curBlockBaseX + pressInset;
@@ -1654,7 +1654,7 @@
       var blockCy = by + bh * 0.5;
 
       ctx.save();
-      /* 以轻量外扩辉光描边/底晕替代高开销 shadowBlur=16，零离屏阴影图层分配 */
+      /* / shadowBlur=16 */
       ctx.save();
       ctx.globalAlpha = 0.28;
       drawRoundRectPath(ctx, bx - 3, by - 1, bw + 6, bh + 4, br + 2);
@@ -1672,7 +1672,7 @@
       );
       ctx.fill();
 
-      /* 顶部玻璃高光微折射层 */
+      /* */
       drawRoundRectPath(ctx, bx, by, bw, bh, br);
       ctx.clip();
       ctx.fillStyle = makeLinearGrad(
@@ -1716,7 +1716,7 @@
       ctx.restore();
     }
 
-    /* 单档位、盲键 1s 化学快闪（含原子质量 STANDBY）或 Orchestrator 非编排主核锁定（NON-PLANNER）胶囊 —— 深浅双模通透适配 */
+    /* 1s STANDBY Orchestrator NON-PLANNER —— */
     function drawSingleModeStatusCapsule(ctx, info, tokens, upperEnName, oledPack) {
       var pack = (typeof oledPack === 'object' && oledPack) ? oledPack : (oledPack ? OLED_I18N['zh-CN'] : OLED_I18N.en);
       var capX = WELL_X;
@@ -1804,7 +1804,7 @@
       ctx.restore();
     }
 
-    /* 细腻光学玻璃表面微掠光（静止态 0 白雾污染防止浅色屏竖切泛白；gpuSheenHandled=true 时由 GPU SCREEN_FS 零成本接管动态掠光） */
+    /* 0 gpuSheenHandled=true GPU SCREEN_FS */
     function drawEditorialGlassSheenOverlay(ctx, W, H, isLight, orbitYaw, orbitPitch, pointerSweepX, gpuSheenHandled) {
       ctx.save();
       var hasExplicitSweep = typeof pointerSweepX === 'number' && isFinite(pointerSweepX);
@@ -1835,7 +1835,7 @@
       ctx.restore();
     }
 
-    /* 1.2s 轻盈克制「已同步会话 / SYNCED」左上角胶囊微标（结束自动收敛回 0fps） */
+    /* 1.2s / SYNCED 0fps */
     function drawSessionSyncedBadgeOverlay(ctx, labelText, alpha, slideY, tokens) {
       if (!labelText || alpha <= 0.005) return;
       var isLight = Boolean(tokens && tokens.isLight);
@@ -1888,8 +1888,8 @@
     }
 
     /* ============================================================================
-     * 8. V14.1 按需共享海报解码池（支持 120ms 长按静默预热 + 90s 空闲自动瘦身回收 + 0 冷启动解码）
-     * ============================================================================ */
+ * 8. V14.1 120ms + 90s + 0 
+ * ============================================================================ */
     var sharedPoolsByRoot = typeof WeakMap === 'function' ? new WeakMap() : null;
     var fallbackSharedPool = null;
 
@@ -2048,8 +2048,8 @@
     }
 
     /* ============================================================================
-     * 9. 主工厂函数 createOledScreenPainter
-     * ============================================================================ */
+ * 9. createOledScreenPainter
+ * ============================================================================ */
     function createOledScreenPainter(options) {
       var opts = options || {};
       var width = Math.max(320, Math.round(Number(opts.width) || DEFAULT_WIDTH));
@@ -2058,7 +2058,7 @@
       var doc = opts.doc || (root && root.document) || (typeof document !== 'undefined' ? document : null);
       var onAsyncAssetReady = typeof opts.onAsyncAssetReady === 'function' ? opts.onAsyncAssetReady : null;
       var useLazySharedPool = Boolean(opts.lazyWallpapers === true);
-      /* 降采热路径（如 800x240 WebGL 纹理）默认启用离屏预烘焙模糊缓存，彻底消除热路径大画布 ctx.filter='blur(16px)' */
+      /* 800x240 WebGL ctx.filter='blur(16px)' */
       var defaultPreferOffscreenBlur = opts.preferOffscreenBlur !== undefined
         ? Boolean(opts.preferOffscreenBlur)
         : (width < DEFAULT_WIDTH);
@@ -2087,14 +2087,14 @@
         sharedPool.listeners.add(sharedListener);
       }
 
-      /* 200ms 跨模型 / 跨深浅主题柔焦视差叠化状态机 */
+      /* 200ms / */
       var currentBgState = null;
       var fromBgState = null;
       var fadeStartMs = 0;
       var fadeUsesCustomClock = false;
       var crossFadeActive = false;
 
-      /* 220ms 毛玻璃胶囊滑块阻尼平移 + ~8% 环境亮度微涌状态机 */
+      /* 220ms + ~8% */
       var sliderTrackIdentity = '';
       var sliderCurrentPos = 0;
       var sliderFromPos = 0;
@@ -2104,7 +2104,7 @@
       var sliderAnimActive = false;
       var wasDraggingSlider = false;
 
-      /* 1.2s 轻盈「已同步会话 / SYNCED」角落胶囊微标状态机 */
+      /* 1.2s / SYNCED */
       var syncBadgeActive = false;
       var syncBadgeCustomLabel = '';
       var syncBadgeDurationMs = SYNC_BADGE_DEFAULT_DURATION_MS;
@@ -2582,7 +2582,7 @@
           ? ('aux:' + info.auxKind + ':' + (info.auxId || info.badgeText || info.title))
           : ('elem:' + info.z);
 
-        /* 1) 220ms 毛玻璃滑块弹簧与 ~8% 切档辉度微涌包络 */
+        /* 1) 220ms ~8% */
         var effortSwell = 0;
         if (nLevels > 0) {
           var nextTrackId = modelIdentity + ':' + nLevels;
@@ -2659,7 +2659,7 @@
 
         computeContinuousEffortEnergy(info.levels, sliderCurrentPos, bs.effortEnergy);
 
-        /* 2) 200ms 跨模型 / 跨深浅主题柔焦视差叠化状态机 */
+        /* 2) 200ms / */
         var stateModeTag = info.orchUnsupported
           ? ('orch-locked:' + modelIdentity)
           : (info.isAvailable
@@ -2744,7 +2744,7 @@
           }
         }
 
-        /* 3) 1.2s 轻盈「已同步会话 / SYNCED」角落胶囊微标包络 */
+        /* 3) 1.2s / SYNCED */
         var syncBadgeAlpha = 0;
         var syncBadgeSlideY = 0;
         var syncBadgeDrawLabel = '';
@@ -2781,7 +2781,7 @@
           return null;
         }
 
-        /* 动态高刷限帧：仅对同状态连续动画推进帧限流，内容变化帧即时绘制；gpuSheenHandled 时忽略视角/扫键微光以杜绝无意义重绘 */
+        /* gpuSheenHandled / */
         var staticRenderKey = [
           nextBgKey,
           info.title,
@@ -2838,7 +2838,7 @@
         setCompositeSafe(ctx, 'source-over');
         ctx.globalAlpha = 1.0;
 
-        /* Layer 1: 满幅深浅官方海报底图（gpuSheenHandled 下视差交由 GPU 透视自然表现，避免纯旋转触发整幅 Canvas2D 重绘） */
+        /* Layer 1: gpuSheenHandled GPU Canvas2D */
         var drawParYaw = gpuSheenHandled ? 0 : orbitYaw;
         var drawParPitch = gpuSheenHandled ? 0 : orbitPitch;
         if (crossFadeActive && fromBgState && fadeAlpha < 0.999) {
@@ -2850,7 +2850,7 @@
 
         var upperEnName = extractElementUpperName(info);
 
-        /* Layer 2: 右侧社论级微标 + 主标题 + 毛玻璃胶囊档位条 / 状态胶囊（左区玻璃雕塑 100% 净空无圆形锁贴纸） */
+        /* Layer 2: + + / 100% */
         drawEditorialHeroHeader(ctx, info, optic, tokens, upperEnName);
 
         if (info.blindFlash) {
@@ -2861,12 +2861,12 @@
           drawSingleModeStatusCapsule(ctx, info, tokens, upperEnName, oledPack);
         }
 
-        /* Layer 3: 1.2s 轻盈「已同步会话 / SYNCED」角落胶囊微标 */
+        /* Layer 3: 1.2s / SYNCED */
         if (syncBadgeAlpha > 0.005 && syncBadgeDrawLabel) {
           drawSessionSyncedBadgeOverlay(ctx, syncBadgeDrawLabel, syncBadgeAlpha, syncBadgeSlideY, tokens);
         }
 
-        /* Layer 4: 清透斜向玻璃镜面微掠光（零黑色扫描网；3D 模式下动态掠光由 GPU SCREEN_FS 零成本渲染） */
+        /* Layer 4: 3D GPU SCREEN_FS */
         drawEditorialGlassSheenOverlay(ctx, LW, LH, tokens.isLight, orbitYaw, orbitPitch, pointerSweepX, gpuSheenHandled);
 
         ctx.restore();

@@ -436,21 +436,21 @@ export function isAlreadyTargetLang(text, targetLang = 'zh-CN') {
   }
 
   if (tl === 'es' || tl === 'fr' || tl === 'de') {
-    // 欧洲拉丁语系与英文共享字母表，避免将英文思考误判为已翻译，交给 AI/机翻准确处理
+    // AI/ 
     return false;
   }
 
-  // 中文系：zh-CN / zh-TW
+  // zh-CN / zh-TW
   if (latinWords >= 8 || kana >= 6 || hangul >= 6 || hasForeignProseParagraph(prose, tl)) {
     return false;
   }
 
-  // zh-TW 面对简体中文思考链时允许 AI 简转繁，或机翻转繁，不当作 zh-CN 草率跳过
+  // zh-TW AI zh-CN 
   if (tl === 'zh-TW') {
     return false;
   }
 
-  // zh-CN：仅当几乎全为中文且几乎无外语正文时跳过
+  // zh-CN 
   if (latinWords < 6 && kana < 4 && hangul < 4 && cjk >= 6) return true;
   return false;
 }
@@ -695,7 +695,7 @@ export function validateProxyUrl(rawProxy) {
       return { ok: false, reason: 'unsupported-protocol', error: 'Unsupported proxy protocol (use http://, https://, socks5://, or socks5h://)' };
     }
   } else if (s.includes('=') || /^[a-zA-Z][a-zA-Z0-9+.-]*:(?!\d+$)/.test(s)) {
-    // 排除未拆分的协议前缀（如 socks=127.0.0.1:1080 或 socks5:host:port）
+    // socks=127.0.0.1:1080 socks5:host:port 
     return { ok: false, reason: 'invalid-format', error: 'Invalid proxy URL format (expected scheme://host:port)' };
   }
   const withScheme = /^(?:https?|socks5h?):\/\//i.test(s) ? s : `http://${s}`;
@@ -937,7 +937,7 @@ export function parseWindowsRegProxyOutput(stdout) {
         const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(addr);
         socksProxy = parseProxyUrl(hasScheme ? addr : `socks5h://${addr}`);
       }
-      // socks4 / ftp 等不支持协议安全忽略不崩溃
+      // socks4 / ftp 
     }
   } else {
     const shared = parseProxyUrl(proxyServerRaw);
@@ -1777,7 +1777,7 @@ export class ThoughtTranslatorService {
       }
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
 
-      // 优先命中环境变量代理，无需拉起 OS 系统代理探测
+      // OS 
       const envHit = resolveSystemProxy(parsed, { env, osConfig: null });
       if (envHit) return envHit;
 
@@ -2473,7 +2473,7 @@ export class ThoughtTranslatorService {
 
       try {
         if (isHttpsTarget) {
-          // 注意：不得传 agent: false，否则 Node ClientRequest 会创建默认 Agent 并忽略 createConnection！
+          // agent: false Node ClientRequest Agent createConnection 
           activeReq = http.request(
             {
               host: targetHost,
@@ -2532,8 +2532,8 @@ export class ThoughtTranslatorService {
               agent: false,
               ...(proxyInfo.protocol === 'https:'
                 ? {
-                    // Node https.request 在 servername 为 undefined 时会回退取 headers.Host（即目标 HTTP 域名）；
-                    // 代理为 IP 时传入空串 '' 以禁发 SNI 并按 options.host 校验证书，域名代理则显式绑定 proxyInfo.hostname。
+                    // Node https.request servername undefined headers.Host HTTP 
+                    // IP '' SNI options.host proxyInfo.hostname 
                     servername: net.isIP(proxyInfo.hostname) ? '' : proxyInfo.hostname,
                     ...(this._proxyTlsOptions || {}),
                   }
@@ -3230,7 +3230,7 @@ export class ThoughtTranslatorService {
         if (this._cacheLoaded || epoch !== this._cacheEpoch) return;
         this._ingestDiskCacheText(raw);
       } catch {
-        // 文件不存在或 JSON 损坏时静默降级为空缓存
+        // JSON 
       } finally {
         if (epoch === this._cacheEpoch) {
           this._cacheLoaded = true;
@@ -3560,7 +3560,7 @@ export class ThoughtTranslatorService {
     if (!prose) return true;
     const tl = normalizeTargetLang(targetLang);
     if (tl === 'zh-TW' || tl === 'es' || tl === 'fr' || tl === 'de' || tl === 'tr') {
-      // 繁中及西/法/德/土语机翻需经过 GTX 完整转换，仅纯符号/无正文跳过
+      // / / / GTX / 
       return false;
     }
     const latinWords = (prose.match(/[A-Za-z]{3,}/g) || []).length;
@@ -3576,7 +3576,7 @@ export class ThoughtTranslatorService {
     if (tl === 'ko') {
       return latinWords < 6 && hangul >= 4 && cjk < 6 && kana === 0;
     }
-    // zh-CN：单段全中文（无英文词且无假名/韩文）原样保留
+    // zh-CN / 
     if (cjk >= 2 && latinWords === 0 && kana === 0 && hangul === 0) return true;
     return isAlreadyTargetLang(p, 'zh-CN');
   }
@@ -3597,7 +3597,7 @@ export class ThoughtTranslatorService {
     const text = String(rawText || '').trim();
     if (!text) return '';
 
-    // 拆分围栏代码块与正文块，确保围栏代码块不送机翻，正文按 \n\n 段落级保护
+    // \n\n 
     const segments = [];
     const fenceRe = /(```[\s\S]*?```)/g;
     let lastIdx = 0;

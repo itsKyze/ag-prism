@@ -1,4 +1,4 @@
-// Obsidian Prism 双极工作台共享纯状态机（零 DOM/IO 纯函数）
+// Obsidian Prism DOM/IO 
 import { TR_GREETING_POOL, TR_HERO_GREETING_POOL } from './greetings-tr.mjs';
 
 export const SCHEMA_VERSION = 2;
@@ -89,8 +89,7 @@ export const DEFAULT_CHAT_POLICY = Object.freeze({
 });
 
 /**
- * 8 语随机问候词库（带用户名与无用户名兜底，绝不硬编码特定人名）
- */
+ * 8 */
 export const GREETING_POOLS = Object.freeze({
   'zh-CN': Object.freeze({
     withUser: Object.freeze([
@@ -225,9 +224,8 @@ export function formatGreeting(lang = 'zh-CN', userName = '', seedIndex = 0) {
 }
 
 /**
- * Gemini 官方双层居中问候语池（第一行：图标 + 轻柔副标；第二行：轻字重主问候）。
- * 100% 开源中性，支持 8 语言按种子随机组合，零私密硬编码、采用中性自然表达。
- */
+ * Gemini + 
+ * 100% 8 */
 export const HERO_GREETING_POOLS = Object.freeze({
   'zh-CN': Object.freeze({
     eyebrowWithUser: Object.freeze([
@@ -606,9 +604,8 @@ export function createDefaultStateV2(opts = {}) {
 }
 
 /**
- * 严格解析视图路径：仅接受 `/` 与单段规范 `/c/<id>`。
- * ID 仅解码一次，拒绝分隔符、控制字符、保留键与非规范/双重编码。
- */
+ * `/` `/c/<id>` 
+ * ID / */
 export function parseView(rawPath) {
   if (typeof rawPath !== 'string') {
     return fail(ERROR_CODES.INVALID_ARGUMENT, 'View path must be a string');
@@ -645,7 +642,7 @@ export function parseView(rawPath) {
     return fail(ERROR_CODES.INVALID_ARGUMENT, 'Malformed UTF-16 sequence in view');
   }
 
-  // 拒绝非规范编码（例如把普通字符或 `%` 二次编码成 `%25...`、或将 `/` 编码为 `%2F` 等）
+  // `%` `%25...` `/` `%2F` 
   if (rawSeg.includes('%')) {
     if (decoded !== rawSeg && rawSeg !== canonical) {
       return fail(ERROR_CODES.INVALID_ARGUMENT, 'Non-canonical percent-encoding in view');
@@ -653,7 +650,7 @@ export function parseView(rawPath) {
     if (decoded === rawSeg) {
       return fail(ERROR_CODES.INVALID_ARGUMENT, 'Ambiguous percent-encoding in view');
     }
-    // 禁止对已允许直接书写的 ASCII 字母/数字/._-~ 做冗余百分号编码
+    // ASCII / /._-~ 
     if (canonical === decoded) {
       return fail(ERROR_CODES.INVALID_ARGUMENT, 'Unnecessary percent-encoding in view');
     }
@@ -761,10 +758,9 @@ function isPendingReservedSession(state, cascadeId) {
 }
 
 /**
- * 在指定模式下解析记忆或目标视图：
- * - 非法视图、归属模式已变更、或目录已就绪且确认删除 -> 回退 `/`
- * - 目录加载中或暂时断连 -> 保留原记忆等待确认
- */
+ * 
+ * - -> `/`
+ * - -> */
 export function resolveView(state, catalog, mode, rawView) {
   if (!MODES.includes(mode)) {
     return { view: '/', cascadeId: null, fallback: true, pendingConfirmation: false, reason: 'invalid-mode' };
@@ -803,8 +799,7 @@ export function resolveView(state, catalog, mode, rawView) {
 }
 
 /**
- * 全字段白名单、限额与引用完整性校验。
- */
+ * */
 export function validateState(raw) {
   const diagnostics = [];
   if (!isPlainObject(raw)) {
@@ -861,7 +856,7 @@ export function validateState(raw) {
     }
   }
 
-  // 校验 knowledgeFolders
+  // knowledgeFolders
   const knowledgeFolders = [];
   const folderIdSet = new Set();
   if (!Array.isArray(raw.knowledgeFolders)) {
@@ -884,7 +879,7 @@ export function validateState(raw) {
     }
   }
 
-  // 校验 sparkProjects
+  // sparkProjects
   const sparkProjects = [];
   const projectIdSet = new Set();
   if (!Array.isArray(raw.sparkProjects)) {
@@ -913,7 +908,7 @@ export function validateState(raw) {
     }
   }
 
-  // 校验 chatDraft 引用完整性
+  // chatDraft 
   let chatDraft = createDefaultChatDraft();
   if (!isPlainObject(raw.chatDraft) || !CHAT_KINDS.includes(raw.chatDraft.kind)) {
     diagnostics.push('invalid-chatDraft');
@@ -939,7 +934,7 @@ export function validateState(raw) {
     }
   }
 
-  // 校验稀疏 assignments 引用完整性
+  // assignments 
   const assignments = {};
   if (!isPlainObject(raw.assignments)) {
     diagnostics.push('invalid-assignments');
@@ -1058,12 +1053,11 @@ export function validateState(raw) {
 }
 
 /**
- * v1 -> v2 无损迁移纯函数：
- * - 全部 v1 字段（含旧 assignments / pinnedIds / savedCodePermissionSnapshot）原样归档至 legacyV1；
- * - v2 assignments 严格从空 `{}` 开始（极简隔离）；
- * - 经白名单校验且仍适用的主题、偏好与 sparkRoot 映射至 V2Prefs；
- * - 损坏结构或未知未来版本返回显式诊断失败。
- */
+ * v1 -> v2 
+ * - v1 assignments / pinnedIds / savedCodePermissionSnapshot legacyV1 
+ * - v2 assignments `{}` 
+ * - sparkRoot V2Prefs 
+ * - */
 export function migrateV1(raw, opts = {}) {
   if (!isPlainObject(raw)) {
     return {
@@ -1125,7 +1119,7 @@ export function migrateV1(raw, opts = {}) {
     storeId: opts.storeId || 'studio-migrated',
     prefs: mappedPrefs,
   });
-  // v2 assignments 明确从空开始；完整 v1 数据无损归档（含 savedCodePermissionSnapshot）
+  // v2 assignments v1 savedCodePermissionSnapshot 
   next.legacyV1 = cloneJsonSafe(raw);
 
   const verified = validateState(next);
@@ -1148,9 +1142,8 @@ function compareSidebarItems(a, b) {
 }
 
 /**
- * 将显式 Chat 归属投影到 Knowledge（固定第一组：根目录 + 单层子文件夹）、Spark（固定第二组：按项目分组）与已归档列表。
- * 目录未就绪时保留最后已知数据并标记 loading 态。
- */
+ * Chat Knowledge + Spark 
+ * loading */
 export function selectChatSidebar(state, catalog = null) {
   const idx = buildCatalogIndex(catalog);
   const catalogReady = idx.health === 'ready';
@@ -1268,11 +1261,10 @@ function statusPriority(status) {
 }
 
 /**
- * 从非激活模式筛选 blocked 与 running 会话，生成确定性后台任务角标：
- * - status 取最高优先级（blocked > running）
- * - count 为两者总数
- * - 主会话按（状态优先级 -> 状态开始时间从早到晚 -> ID 字典序）确定
- */
+ * blocked running 
+ * - status blocked > running 
+ * - count 
+ * - -> -> ID */
 export function selectBackgroundBadge(state, catalog = null) {
   const idx = buildCatalogIndex(catalog);
   if (idx.health !== 'ready') return null;
@@ -1329,9 +1321,8 @@ export function selectBackgroundBadge(state, catalog = null) {
 }
 
 /**
- * 统一 RPC 与 Workbench `/studio` 的公开状态快照投影：
- * 严格省略权限基线、内部路径、确认令牌、回执表与 legacyV1。
- */
+ * RPC Workbench `/studio` 
+ * legacyV1 */
 export function selectSnapshot(state, runtime = {}) {
   const catalog = runtime && runtime.catalog ? runtime.catalog : null;
   const idx = buildCatalogIndex(catalog);
@@ -1511,9 +1502,8 @@ function isPlacementValidForState(state, placement) {
 }
 
 /**
- * 共享纯状态机规约函数：
- * 输入 `(state, event, facts)`，永不原地修改 `state`，返回 `{ ok, nextState, result, intents, error? }`。
- */
+ * 
+ * `(state, event, facts)` `state` `{ ok, nextState, result, intents, error? }` */
 export function reduce(state, event, facts = {}) {
   if (!isPlainObject(state) || state.schemaVersion !== SCHEMA_VERSION) {
     return {
@@ -2233,7 +2223,7 @@ export function reduce(state, event, facts = {}) {
         };
       }
 
-      // 同一 Knowledge 空间内移动/拖拽子文件夹仅变更侧栏归类引用，不阻塞运行中会话；跨项目/跨 kind 移入需空闲屏障
+      // Knowledge / / kind 
       const crossProjectMove =
         !prev ||
         prev.kind !== normPlacement.kind ||
@@ -2317,7 +2307,7 @@ export function reduce(state, event, facts = {}) {
         continuation: 'ready',
       };
 
-      // 仅当 draftRev 仍匹配发起时的草稿版本，才恢复默认 Knowledge 根草稿
+      // draftRev Knowledge 
       let draftCleared = false;
       if (event.originDraftRev === state.draftRev) {
         next.chatDraft = createDefaultChatDraft();
@@ -2325,7 +2315,7 @@ export function reduce(state, event, facts = {}) {
         draftCleared = true;
       }
 
-      // 仅当仍停留在发起那次 Chat `/` 访问，才把路由切到 `/c/<newUuid>`
+      // Chat `/` `/c/<newUuid>`
       const newView = `/c/${encodeURIComponent(cid)}`;
       let navigated = false;
       const intents = [];
@@ -2377,7 +2367,7 @@ export function reduce(state, event, facts = {}) {
             curPolicy
           )
         : curPolicy;
-      // 分模式主题仅保留迁移兼容数据。实际主题由宿主全局设置管理。
+      // comment
       next.prefs = sanitizePrefsV2(
         {
           ...next.prefs,
@@ -2415,7 +2405,7 @@ export function reduce(state, event, facts = {}) {
         };
       }
       const next = cloneState(state);
-      // 目录是可见性镜像，不是会话所有权来源；缺项不等于永久删除。
+      // comment
       const removedIds = [];
       let changed = false;
       const intents = [];
@@ -2453,14 +2443,13 @@ export function reduce(state, event, facts = {}) {
 }
 
 /**
- * 项目级零干扰权限适配器（严格限定 4 个项目级 setter，绝不触碰全局 Code 权限）。
+ * 4 setter Code 
  *
- * 允许写入面：
+ * 
  * - projectSettingsProvider.setProjectAutoExecutionPolicy(scopeRef, policy)
  * - projectSettingsProvider.setProjectFileAccessPolicy(scopeRef, policy)
  * - projectSettingsProvider.setProjectInternetPolicy(scopeRef, policy)
- * - projectSettingsProvider.setProjectSandboxMode(scopeRef, mode)
- */
+ * - projectSettingsProvider.setProjectSandboxMode(scopeRef, mode) */
 const PROJECT_PERMISSION_FIELDS = Object.freeze({
   autoExecutionPolicy: { setter: 'setProjectAutoExecutionPolicy', values: ['unspecified', 'off', 'ask', 'auto', 'eager', 'turbo', 'sandbox'] },
   fileAccessPolicy: { setter: 'setProjectFileAccessPolicy', values: ['unspecified', 'deny', 'ask', 'allow', 'deny-outside', 'ask-outside', 'allow-workspace', 'allow-all'] },
@@ -2528,7 +2517,7 @@ export async function applyProjectPermissionIsolation({
     };
   }
 
-  // 预检 policyValues 结构与枚举值合法性（零宿主写入前即拦截非法枚举）
+  // policyValues 
   if (policyValues !== null && policyValues !== undefined && !isPlainObject(policyValues)) {
     return {
       ok: false,
@@ -2570,7 +2559,7 @@ export async function applyProjectPermissionIsolation({
     }
   }
 
-  // 同目录双栖非破坏兼容模式：凡 sharedWithCode===true 或共享非破坏模式，无条件短路 0 写入（即便宿主误报 scopeIsolated=true）
+  // sharedWithCode===true 0 scopeIsolated=true 
   if (sharedWithCode === true || (scopeIsolated === false && allowSharedNonDestructive === true)) {
     return {
       ok: true,
@@ -2590,7 +2579,7 @@ export async function applyProjectPermissionIsolation({
     };
   }
 
-  // Code 零干扰硬门禁：未启用同目录双栖且无法证明项目作用域独立于 Code，则 0 次写入直接拒绝
+  // Code Code 0 
   if (scopeIsolated !== true) {
     return {
       ok: false,
@@ -2660,7 +2649,7 @@ export async function applyProjectPermissionIsolation({
     }
   }
 
-  // 1. 先采集并固化项目级基线，再执行任何写入
+  // 1. 
   let baseline = null;
   try {
     if (typeof psp.getProjectPermissionGrants === 'function') {
@@ -2729,7 +2718,7 @@ export async function applyProjectPermissionIsolation({
         try {
           await onFieldApplied(fieldKey, val, { ...applied });
         } catch {
-          // 持久化追踪回调异常不得掩盖实际已发生的宿主写入状态
+          // comment
         }
       }
       return true;
@@ -2810,10 +2799,9 @@ export async function applyProjectPermissionIsolation({
 }
 
 /**
- * 解绑项目作用域时安全恢复项目级基线：
- * 仅在作用域仍受控制且当前项目值与本次 applied 匹配时恢复 baseline；外部已改值则进入 needs-reconciliation。
- * 支持部分写入失败后对已生效子集逐项回滚，防止半写状态死锁不可恢复。
- */
+ * 
+ * applied baseline needs-reconciliation 
+ * */
 export async function restoreProjectPermissionBaseline({
   scopeRef,
   projectSettingsProvider,
@@ -2837,7 +2825,7 @@ export async function restoreProjectPermissionBaseline({
     return rejectRestore('Project permission baseline scopeRef does not match target scope');
   }
   const fields = Object.keys(applied);
-  // 先核验全部已生效字段与能力，禁止恢复到一半才发现缺失或损坏；允许部分写入后的已生效子集回滚。
+  // comment
   if (fields.length === 0 ||
       !fields.every((field) => Object.hasOwn(PROJECT_PERMISSION_FIELDS, field) &&
         hasProjectPermissionValue(baseline, field) && hasProjectPermissionValue(applied, field) &&

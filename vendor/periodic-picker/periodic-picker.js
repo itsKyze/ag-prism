@@ -4901,7 +4901,7 @@
         attachOpenSessionSyncWatchers();
 
         if (!reusedShell) {
-          /* 阻止容器内指针/悬停事件冒泡泄漏至宿主 document/window（规避宿主 main.js 全页 UpdateLayoutTree 与底层光环误触发） */
+          /* / document/window main.js UpdateLayoutTree */
           var stopHoverBubbleToHost = function (ev) {
             if (!ev) return;
             if (ev.type === 'mouseout' && !ev.relatedTarget && !ev.toElement) return;
@@ -5337,7 +5337,7 @@
           openRafId = reqRaf(function () {
             openRafId = 0;
             if (overlayEl && !isDrawerClosing) {
-              /* 单帧内 Read-then-Write：先合并测量（16ms 内复用缓存），再统一写 data-open / canvas / scrollTop */
+              /* Read-then-Write 16ms data-open / canvas / scrollTop */
               refreshCachedLayoutRects();
               var pinnedScrollH = 0;
               if (pinnedScrollEl) {

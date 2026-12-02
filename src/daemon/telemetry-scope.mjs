@@ -349,7 +349,7 @@ export async function invokeRendererLsRpc(tel, method, body = {}, opts = null) {
   const routeOpts = opts || (asyncCtx && asyncCtx.owner === tel ? asyncCtx : null);
   const candidates = tel.getRendererRpcCandidates(routeOpts);
   if (!candidates.length) {
-    throw new Error('等待 Antigravity 主窗口连接');
+    throw new Error('Waiting for the Antigravity main window to connect');
   }
   const timeoutMs = method === 'Probe' ? 2600 : 12000;
   let lastErr = null;
@@ -410,5 +410,5 @@ export async function invokeRendererLsRpc(tel, method, body = {}, opts = null) {
       lastErr = err;
     }
   }
-  throw lastErr || new Error('Antigravity 渲染器遥测通道暂不可用');
+  throw lastErr || new Error('Antigravity Renderer telemetry channel is currently unavailable');
 }

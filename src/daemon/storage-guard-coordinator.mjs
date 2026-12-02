@@ -39,7 +39,7 @@ export async function handleRestoreArchiveAction(upd, rawInput = {}, _testOverri
       return { ok: false, action: 'restore-archive', error: 'confirmation_required', batches };
     }
     if (upd._archiveActionInFlight || (!_testOverrides && upd._archiveScheduledAt > 0 && Date.now() - upd._archiveScheduledAt < 15000)) {
-      return { ok: false, action: 'restore-archive', code: 'ARCHIVE_IN_PROGRESS', error: '已有归档或还原任务正在执行，请勿重复触发。', batches };
+      return { ok: false, action: 'restore-archive', code: 'ARCHIVE_IN_PROGRESS', error: 'An archive or restore task is already in progress. Please do not trigger it again.', batches };
     }
     upd._archiveActionInFlight = true;
     try {
@@ -50,14 +50,14 @@ export async function handleRestoreArchiveAction(upd, rawInput = {}, _testOverri
             ok: false,
             action: 'restore-archive',
             code: 'HOST_BUSY',
-            error: '检测到 AI 正在生成或 Swarm 任务运行中，请等待空闲后再执行无损还原并重启。',
+            error: 'AI generation or a Swarm task is currently running. Please wait until idle before restoring and restarting.',
             idleState,
             batches,
           };
         }
       }
       if (batches.length === 0) {
-        return { ok: false, action: 'restore-archive', code: 'NO_BATCH', error: '未找到任何历史归档批次。', batches: [] };
+        return { ok: false, action: 'restore-archive', code: 'NO_BATCH', error: 'No historical archive batches found.', batches: [] };
       }
       const rawBatch =
         typeof rawInput?.batchName === 'string' && rawInput.batchName.trim()

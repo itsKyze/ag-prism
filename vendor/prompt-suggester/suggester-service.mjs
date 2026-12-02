@@ -40,15 +40,15 @@ const SYCOPHANTIC_PREFIX_RE =
 const BRACKET_PLACEHOLDER_RE =
   /\[[^\]\n]{1,24}(?:数据|结果|输出|日志|内容|路径|代码|data|result|output|log|path|here)[^\]\n]*\]/i;
 
-// 拦截用户自言自语式独白（例如“我先去看看”），仅保留面向 AI 的明确指令
+// “ ” AI 
 const SELF_NARRATION_RE =
   /^(?:我(?:先|去|先去|现在去|去打开|去看看|去看下|去试下|去试试|自己去)|让我(?:先)?(?:去|自己去)|(?:let\s+me|i\s+will|i'll)\s+go\s+(?:check|look|test|try|open)\b)/i;
 
-// 严格互斥的简/繁高频特征字集合（不含简繁共用字）
+// / 
 const SIMP_ONLY_RE = /[这们个说请让给对发会时过还开关验证设档实际显处点线与为么仅没记认种现动页选闭体国语]/g;
 const TRAD_ONLY_RE = /[這們個說請讓給對發會時過還開關驗證設檔實際顯處點線與為麼僅沒記認種現動頁選閉體國語]/g;
 
-// 西/法/德拉丁语系特征字符与常用词，避免西/法/德对话被误判覆写为英文
+// / / / / 
 const DE_DIACRITIC_RE = /[äöüßÄÖÜ]/g;
 const DE_WORD_RE =
   /\b(?:der|die|das|und|oder|nicht|bitte|für|mit|von|den|dem|ein|eine|einen|ist|sind|wir|ich|kann|prüfe|prüfen|führe|ausführen|behebe|beheben|fehler|datei|änderungen|weiter)\b/gi;
@@ -59,7 +59,7 @@ const ES_DIACRITIC_RE = /[¿¡ñÑáéíóúÁÉÍÓÚ]/g;
 const ES_WORD_RE =
   /\b(?:el|la|los|las|del|una|para|por|con|sin|pero|que|qué|cómo|esto|esta|este|favor|ejecuta|ejecutar|revisa|revisar|corrige|corregir|archivo|pruebas|prueba|código|errores|continúa|continuar)\b/gi;
 
-// 过滤非对话专用模型（嵌入、语音、图像/视频生成、审核等），并优先排序低延迟轻量对话模型
+// / 
 const NON_CHAT_MODEL_RE = new RegExp(
   [
     '(?:^|[-_/:.])(?:embedding|embeddings|rerank|moderation|whisper|tts|transcribe|imagen|dall-e|veo|sora|lyria|aqa)(?:$|[-_/:.\\d])',
@@ -76,7 +76,7 @@ const NON_CHAT_MODEL_RE = new RegExp(
 );
 const FAST_CHAT_MODEL_RE = /(?:^|[-_/:.])(?:flash|mini|nano|haiku|deepseek-chat|turbo|lite)(?:$|[-_/:.\d])/i;
 
-// 规范 9 语语言码（zh-CN/zh-TW/en/ja/ko/es/fr/de/tr）
+// 9 zh-CN/zh-TW/en/ja/ko/es/fr/de/tr 
 function normalizeSuggesterLang(raw, defaultLang = 'en') {
   const s = String(raw || '').trim().toLowerCase().replace(/_/g, '-');
   if (!s || s === 'auto') return defaultLang;
@@ -121,7 +121,7 @@ function assertNoSymlinkSync(targetPath, label = 'path') {
   }
 }
 
-// 使用随机临时文件与 Windows 锁冲突退避重试实现原子写盘（对齐 translator-service.mjs）
+// Windows translator-service.mjs 
 function atomicWriteJsonSync(filePath, dataObj) {
   const dir = path.dirname(filePath);
   if (!fs.existsSync(dir)) {
@@ -166,7 +166,7 @@ function sameUrlOrigin(u1, u2) {
   }
 }
 
-// 联合脱敏所有已知密钥与内置凭据正则，避免任意已保存渠道的 API Key 外泄
+// API Key 
 function redactWithKeys(text, keys = []) {
   const list = Array.isArray(keys)
     ? Array.from(new Set(keys.map((k) => String(k || '').trim()).filter(Boolean)))
@@ -182,7 +182,7 @@ function redactWithKeys(text, keys = []) {
 
 export function sanitizeSuggesterConfig(raw = {}) {
   const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
-  // Beta 功能严格 Fail-Closed：缺失 enabled 字段时一律默认为 false，杜绝残缺配置静默耗配额
+  // Beta Fail-Closed enabled false 
   const enabled = Boolean(src.enabled);
   const rawTtl = Number(src.ttlMinutes);
   const ttlMinutes = Number.isFinite(rawTtl)
@@ -227,15 +227,15 @@ export function detectConversationLang(turns = [], fallbackLang = 'en') {
       .trim();
     if (!s) continue;
 
-    // 1) 日文假名检测
+    // 1) 
     const kana = (s.match(/[\u3040-\u30ff]/g) || []).length;
     if (kana >= 2) return 'ja';
 
-    // 2) 韩文谚文检测
+    // 2) 
     const hangul = (s.match(/[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]/g) || []).length;
     if (hangul >= 2) return 'ko';
 
-    // 3) 汉字简繁检测（不返回 yue）
+    // 3) yue 
     const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
     if (cjk >= 2) {
       const simpHits = (s.match(SIMP_ONLY_RE) || []).length;
@@ -246,7 +246,7 @@ export function detectConversationLang(turns = [], fallbackLang = 'en') {
       return 'zh-CN';
     }
 
-    // 4) 拉丁语系检测：识别西/法/德特征，并避免把 es/fr/de 兜底强行覆写为 en
+    // 4) / / es/fr/de en
     const latinWords = (s.match(/[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff]{2,}/g) || []).length;
     if (latinWords >= 2) {
       const deScore = (s.match(DE_DIACRITIC_RE) || []).length * 2 + (s.match(DE_WORD_RE) || []).length;
@@ -537,7 +537,7 @@ export class PromptSuggesterService {
             maskedKey: '',
           }));
 
-      // 覆盖叠加提示词建议自身按渠道独立的模型选择（凭据共享，模型 ID 相互独立）
+      // ID 
       const suggesterProfiles = baseSanitizedProfiles.map((p) => ({
         ...p,
         model: this._resolveSuggesterModelForProfile(p, cfg),
@@ -580,7 +580,7 @@ export class PromptSuggesterService {
         targetProfile?.id || cfg.activeProfileId || store?.activeProfileId || ''
       ).trim();
 
-      // 汇总全部已保存渠道的非空 API Key，用于统一脱敏对话与错误文本
+      // API Key 
       const allApiKeys = Array.from(
         new Set(
           rawProfiles
@@ -667,7 +667,7 @@ export class PromptSuggesterService {
           }
         }
 
-        // 仅同步渠道基础凭据字段（id、name、baseUrl、apiKey）至共享配置，保留思考转译已选 model
+        // id name baseUrl apiKey model
         const preservedThoughtModel = existingThoughtProf
           ? existingThoughtProf.model
           : suggesterModel || 'gpt-4o-mini';
@@ -682,7 +682,7 @@ export class PromptSuggesterService {
         };
       });
 
-      // 清理已被删除的渠道对应的独立模型记录
+      // comment
       for (const oldId of Object.keys(nextModelsByProfile)) {
         if (!validIds.has(oldId)) delete nextModelsByProfile[oldId];
       }

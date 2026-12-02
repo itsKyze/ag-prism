@@ -1942,7 +1942,7 @@
  function isWinBlurAttrSet() {
  return Boolean(doc && doc.documentElement && getAttr(doc.documentElement, 'data-ag-cs-win-blur') === '1');
  }
- // 元素周期表 3D 键盘打开期间进入休眠，避免高频扫键触发宿主 i18n 扫描与 hover 拦截
+ // 3D i18n hover 
  function isPeriodicPickerOpen() {
  return Boolean(doc && doc.documentElement && getAttr(doc.documentElement, 'data-ag-pp-open') === '1');
  }
@@ -2024,7 +2024,7 @@
  tier1State.patchObserverPaused = true;
  } catch (e) {}
  }
- // 兼容 Main World 外部汉化器：仅对单实例 __AGY_CACHE__ 做可逆自有属性静音，绝不碰 Map.prototype
+ // Main World __AGY_CACHE__ Map.prototype
  if (
  win &&
  win.__AGY_CACHE__ &&
@@ -2331,7 +2331,7 @@
  modifiedAttrElements.clear();
  tier2MarkedElements.forEachAll(rollbackTier2Element);
  tier2MarkedElements.clear();
- // DOM 兜底扫回：防止节点曾因暂时脱离 DOM 被 prune 剪枝后又被 React 复用回挂导致漏回滚
+ // DOM DOM prune React 
  var rootEl = doc && (doc.body || doc.documentElement);
  if (rootEl) {
  try {
@@ -2969,7 +2969,7 @@
  }
  }
  }
- // 侧栏固定 UI 骨架选择器（on/auto 正向汉化 + off 反向还原共享，严格豁免会话标题行、项目名与工作区切换器）
+ // UI on/auto + off 
  var SIDEBAR_LIST_SEL = '[data-testid="conversation-list-sidebar"]';
  var SIDEBAR_CTRL_SEL = 'button, [role="button"], h1, h2, h3';
  var SIDEBAR_HEADER_SEL = '[data-testid="pinned-section-header"], [data-testid="section-header"], [data-testid="coordinator-section-header"]';
@@ -3664,13 +3664,13 @@ doc.addEventListener('contentvisibilityautostatechange', cvRevealHandler, { capt
 if (!isPaused()) {
 safeBudgetedScan();
  } else if (state.mode === 'off' && !isDocHidden()) {
-// 窗口可见但暂时失焦（如热切换配置/外部改 config.json）时，off 模式先同步执行一次全量还原，随后保持 0fps 休眠
+// / config.json off 0fps 
  safeFullScan();
  disconnectObserver();
 hibernating = true;
  missedWhilePaused = true;
  } else if (state.mode !== 'off' && canDrainVisibleBlur()) {
-// 默认 balanced/quality 档下，可见但失焦的主窗热注入/冷启动需先完成一次性首扫与 pendingNodes 排空，再进入 0fps 休眠
+// balanced/quality / pendingNodes 0fps 
 hibernating = false;
 safeBudgetedScan();
 if (pendingNodes.length === 0 && isPaused()) {
@@ -3738,7 +3738,7 @@ layer2bTimers.push(tid);
 })(checkDelays[d]);
  }
  }
-// 单趟 O(1) 判定侧栏点击目标（off 模式或非侧栏区域秒退，避免 300Hz 点击卡顿）
+// O(1) off 300Hz 
 function classifySidebarClickTarget(target) {
 var inRow = false;
 var inSidebar = false;

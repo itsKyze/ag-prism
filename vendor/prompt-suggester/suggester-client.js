@@ -1,4 +1,4 @@
-// Obsidian Prism — Ch11 Ghost Suggester Client (按 cascadeId 隔离，关闭态 0 MO/0 监听/0 样式)
+// Obsidian Prism — Ch11 Ghost Suggester Client ( cascadeId 0 MO/0 /0 )
 
 (function (root) {
   'use strict';
@@ -17,14 +17,14 @@
   const AUTO_SETTLE_MS = 750;
   const MAX_SESSION_ENTRIES = 24;
 
-  // 严格排除 /btw 侧边问答面板与子智能体对话页签
+  // /btw 
   const EXCLUDED_PANE_SEL =
     '[data-side-panel-focus-scope="true"], [data-testid="side-question-panel"], [data-testid="subagent-tab-conversation"]';
 
   const RUNNING_SEL =
     '[data-testid="input-cancel-button"], [data-testid="stop-button"], [data-testid="cancel-button"], [data-testid="agent-loading"], [data-testid="thinking-collapsible-trigger"][data-op-thought-state="streaming"]';
 
-  // 浮层与阻断式交互面板选择器（严格排除周期表、模型菜单、全能菜单、右键菜单、侧栏弹窗、对话框与设置面板）
+  // comment
   const BLOCKING_UI_SEL = [
     '[data-testid="interaction-takeover-card"]',
     '[data-testid="slash-command-menu"]',
@@ -61,7 +61,7 @@
     ['data-ag-no-i18n', ''],
   ];
 
-  // 完整 8 语无障碍标签（去 yue，en/es/fr/de 严格 0 CJK）
+  // 8 yue en/es/fr/de 0 CJK 
   const ARIA_LABELS = {
     'zh-CN': { accept: '使用建议的提示词' },
     'zh-TW': { accept: '使用建議的提示詞' },
@@ -74,7 +74,7 @@
     tr: { accept: 'Önerilen istemi kullan' },
   };
 
-  // 运行时高频幽灵建议样式：严格纯 ASCII、0 :has()、行高对齐主输入框 22px，仅在 enabled === true 时注入
+  // ASCII 0 :has() 22px enabled === true 
   const SUGGESTER_CSS = [
     '[data-ag-prism-ghost-active="1"]{position:relative !important;min-height:var(--ag-prism-ghost-min-h,40px);}',
     '[data-ag-prism-ghost-active="1"]>p,[data-ag-prism-ghost-active="1"]>[data-ag-cs-placeholder]{opacity:0 !important;visibility:hidden !important;}',
@@ -96,7 +96,7 @@
     return el;
   }
 
-  // 对齐全仓 8 语规范（yue -> zh-CN，zh-HK/MO -> zh-TW，未知返回空字符串交由调用方兜底 en）
+  // 8 yue -> zh-CN zh-HK/MO -> zh-TW en 
   function normalizeLang(raw) {
     const s = String(raw || '').trim().toLowerCase().replace(/_/g, '-');
     if (!s || s === 'auto') return '';
@@ -198,7 +198,7 @@
     return Boolean(el && typeof el.closest === 'function' && el.closest(BLOCKING_CONTAINER_SEL));
   }
 
-  // 解析当前可见的主对话容器及其唯一 cascadeId
+  // cascadeId
   function getActiveMainCascade(doc) {
     if (!doc || typeof doc.querySelectorAll !== 'function') {
       return { view: null, composerRoot: null, cascadeId: '', editor: null };
@@ -315,7 +315,7 @@
     return false;
   }
 
-  // 检测周期表（Ch8）、模型菜单、全能菜单、右键菜单、弹窗、设置面板等阻断式浮层是否处于打开状态
+  // Ch8 
   function hasBlockingUiOpen(doc) {
     if (!doc) return false;
     const de = doc.documentElement;
@@ -429,7 +429,7 @@
     let mountRaf = 0;
     let mountRafUsesTimeout = false;
 
-    // 按 cascadeId 隔离的内存态存储
+    // cascadeId 
     const sessionStore = new Map();
     const runningByCascade = new Map();
     const sidebarRunningByCascade = new Map();
@@ -654,7 +654,7 @@
       drainMutObserver();
     };
 
-    // 仅解析严格属于当前可见 cascadeId 且对应最新轮次的建议
+    // cascadeId 
     const getOfferedSuggestionForActiveCascade = () => {
       if (destroyed || !config.enabled || isComposing) return null;
       if (suppressUntilMs > 0 && nowMs() < suppressUntilMs) return null;
@@ -769,7 +769,7 @@
       }
       acceptingNow = true;
       try {
-        // 保留在有效 TTL 内的缓存建议，用户若清空未发送草稿可无损恢复
+        // TTL 
         suppressUntilMs = nowMs() + 80;
         removeOverlayDom();
         return insertTextIntoComposer(doc, offered.editor, offered.suggestion);
@@ -840,7 +840,7 @@
         return { ok: false, error: res?.error || res?.reason || 'suggest-failed' };
       }
 
-      // 严格落盘在目标 targetCascadeId + sigNow 下，切走后绝不串写到其他会话
+      // targetCascadeId + sigNow 
       const originTs = Number(opts.completedAt) > 0 ? Number(opts.completedAt) : nowMs();
       touchSessionEntry(targetCascadeId, {
         turnSig: sigNow,
@@ -1003,7 +1003,7 @@
 
       const runningNow = isSnapRunning(snap);
 
-      // 会话切换检测
+      // comment
       if (cid !== currentCascadeId) {
         currentCascadeId = cid;
         clearSettleTimer();
@@ -1042,14 +1042,14 @@
         return;
       }
 
-      // 同一会话从运行态（true）过渡至完成态（false）
+      // true false 
       if (wasRunning && !runningNow && config.enabled) {
         bgCompletedAtByCascade.delete(cid);
         scheduleSettleForCascade(cid, AUTO_SETTLE_MS, nowMs(), 4);
         return;
       }
 
-      // 切回后台已完成会话后异步 DOM 水合补偿
+      // DOM 
       const pendingBgDoneAt = bgCompletedAtByCascade.get(cid) || 0;
       if (pendingBgDoneAt > 0 && config.enabled && !settleTimer && !inflightByCascade.has(cid)) {
         const ageMs = nowMs() - pendingBgDoneAt;
@@ -1060,7 +1060,7 @@
         bgCompletedAtByCascade.delete(cid);
       }
 
-      // 历史静止对话异步水合时补登 sampledSig
+      // sampledSig
       if (!sessionStore.has(cid) && !settleTimer && !inflightByCascade.has(cid)) {
         const existingSig = computeTurnSig(extractTurnsFromView(snap.view));
         if (existingSig) {
@@ -1298,7 +1298,7 @@ cancelMountRaf();
       };
     };
 
-    // 默认关闭态：严禁注入运行时样式、严禁启动 MutationObserver、严禁绑定捕获监听，仅拉取配置
+    // MutationObserver 
     removeLegacyButtons();
     void refresh();
 

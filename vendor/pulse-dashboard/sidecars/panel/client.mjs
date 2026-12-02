@@ -198,7 +198,7 @@ export class AntigravityClient {
     const prevServer = slot.server;
     slot.server = null;
     const cdpPort = this._resolveCdpPort();
-    // 远程/独立 scope 严禁扫描本机日志或连接本机 HTTP LS，仅通过对应渲染器通道探测
+    // / scope HTTP LS 
     if (scope && scope !== 'local') {
       if (typeof this.rendererRpc === 'function') {
         try {
@@ -212,7 +212,7 @@ export class AntigravityClient {
       }
       throw new Error(`远程窗口 ${scope} 渲染器通道暂不可用`);
     }
-    // 120s TTL 到期后优先用轻量 Probe 复用既有 renderer-proxy，满 15m 再重扫 OS 进程表
+    // 120s TTL Probe renderer-proxy 15m OS 
     const nowTs = this.now();
     if (!force && prevServer?.mode === 'renderer-proxy' && typeof this.rendererRpc === 'function' && (slot._proxyCdpPort ?? null) === (cdpPort ?? null) && slot._lastOsDiscoveryAt > 0 && nowTs - slot._lastOsDiscoveryAt < 900000) {
       try {
@@ -370,7 +370,7 @@ export class AntigravityClient {
 
   _resolveProxyTrajectoryTtl(cached, sumStamp) {
     if (this._isProxySettled(cached.data)) return sumStamp && cached.sumStamp && sumStamp === cached.sumStamp ? 60000 : 20000;
-    // 运行中对话按轨迹体量动态拉长全量 GetCascadeTrajectory TTL（12s~20s），避免长对话每 4s 触发 LS 整树反序列化
+    // GetCascadeTrajectory TTL 12s~20s 4s LS 
     const steps = Number(cached.ctxSig?.steps ?? cached.data?.numTotalSteps ?? 0) || 0;
     const bytes = Number(cached.bytes || 0) || 0;
     if (steps >= 200 || bytes >= 768 * 1024) return 20000;
@@ -411,7 +411,7 @@ export class AntigravityClient {
                 const hasPeekSteps = peek.stepCount !== undefined && peek.stepCount !== null;
                 const hasAnySignal = Boolean(hasPeekSteps || pSig.cwu || pSig.compact || peekMod || peek.status !== undefined);
                 if (canSettledPeek) {
-                  // 1) 已结束会话：用零 LS-RPC 内存态探针秒级感知 /compact 变化；freshContext 绕过 3.5s 门禁
+                  // 1) LS-RPC /compact freshContext 3.5s 
                   const stepsChanged = hasPeekSteps && (pSig.steps !== cSig.steps || (cached.peekSteps !== undefined && pSig.steps !== cached.peekSteps));
                   const modAdvanced = Boolean(peekMod && ((cached.peekMod && peekMod !== cached.peekMod) || (!cached.peekMod && cached.lastStepMs > 0 && peekModMs > cached.lastStepMs + 1000)));
                   const becameRunning = peek.status !== undefined && !this._isProxySettled(peek);
@@ -422,7 +422,7 @@ export class AntigravityClient {
                     if (peekMod && !cached.peekMod) cached.peekMod = peekMod;
                   }
                 } else {
-                  // 2) 运行中会话：优先原地刷新水位；遇压缩完成/水位骤降/结束态/freshContext 变化立即击穿 12s~20s TTL
+                  // 2) / / /freshContext 12s~20s TTL
                   const becameSettled = peek.status !== undefined && this._isProxySettled(peek);
                   const compactedChanged = Boolean(pSig.compact && pSig.compact !== cSig.compact);
                   const afterCompactHit = Boolean(pSig.afterCompact && pSig.cwu && pSig.cwu !== cSig.cwu);

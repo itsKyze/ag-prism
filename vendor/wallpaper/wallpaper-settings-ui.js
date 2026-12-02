@@ -193,7 +193,7 @@
         setBtnPressed(enableOnBtn, lastState.enabled);
         setBtnPressed(enableOffBtn, !lastState.enabled);
 
-        // 仅当输入框未聚焦时同步后端路径，防止打断用户输入
+        // comment
         if (doc.activeElement !== pathInput && pathInput.value !== (lastState.mediaPath || '')) {
           pathInput.value = lastState.mediaPath || '';
         }
@@ -428,7 +428,7 @@
     });
     renderUiFromState();
 
-    // 初次挂载时若在线且尚未拉过配置，静默同步一次后端配置
+    // comment
     const bridge = resolveBridge();
     if (bridge && bridge.isOnline() && !lastState.mediaPath && !lastState.enabled) {
       void bridge.getConfig().then((res) => {

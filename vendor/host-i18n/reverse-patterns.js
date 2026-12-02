@@ -490,12 +490,11 @@
   ];
 
   /**
-   * Declarative cross-TextNode reverse restoration rules mirroring the forward cross-node
-   * transformations in host-i18n-runtime.js:
-   *   1. plan-command-fyi-alert: "输入 " + <code>/plan</code> -> "Type " + <code>/plan</code>
-   *   2. also-includes-when-working: "在此项目中工作时，也包含" + <el> + "。" -> "Also includes " + <el> + " when working in this project."
-   *   3. trailing-zh-period-after-en: <English sibling> + "。" -> <English sibling> + "."
-   */
+ * Declarative cross-TextNode reverse restoration rules mirroring the forward cross-node
+ * transformations in host-i18n-runtime.js:
+ * 1. plan-command-fyi-alert: " " + <code>/plan</code> -> "Type " + <code>/plan</code>
+ * 2. also-includes-when-working: " " + <el> + " " -> "Also includes " + <el> + " when working in this project."
+ * 3. trailing-zh-period-after-en: <English sibling> + " " -> <English sibling> + "." */
   var REVERSE_CROSS_NODE_RULES = [
     {
       id: 'plan-command-fyi-alert-type',

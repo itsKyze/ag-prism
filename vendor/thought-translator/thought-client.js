@@ -2790,7 +2790,7 @@ trackedWaitPanels.delete(panel);
  const step = () => {
  hydrateHandle = null;
  if (currentMode === 'off') return clearHydrateQueue();
- // 两阶段读写分离：先批量读取可见性/视口位置，再统一写入 DOM，消除多帧 Layout Thrashing
+ // / DOM Layout Thrashing
  const ready = [];
  while (hydrateQueue.length && ready.length < 3) {
  const it = hydrateQueue.shift();
@@ -2840,7 +2840,7 @@ trackedWaitPanels.delete(panel);
  const inf = extractPanelInfo(panel);
  if (!inf.t || inf.z) {
  const prevMeta = panelMeta.get(panel);
- // 防止 React 重绘期间短暂空文本把正在收束的思考块静默清掉并污染缓存签名
+ // React 
  if (!inf.t && prevMeta && prevMeta.h && prevMeta.m && nowMs() - prevMeta.c < 2500) {
  scheduleScan(180);
  return;
@@ -2928,7 +2928,7 @@ trackedWaitPanels.delete(panel);
  const runWaitCallback = (graceAttempt) => {
  if (currentMode === 'off') return;
  if (!isConn(btn)) {
- // React 可能在静默等待窗口内重建了触发按钮节点，主动补扫而非静默放弃
+ // React 
  scheduleScan(75);
  return;
  }
@@ -2939,7 +2939,7 @@ trackedWaitPanels.delete(panel);
  liveAllowPreload = Boolean(allBtns.length > 0 && allBtns[allBtns.length - 1] === btn);
  }
  if (!liveExpanded && !liveAllowPreload) {
- // 展开态若在 QUIET_GATE 期间短暂抖动为未展开，给 1 次短宽限复核，避免误清 pending 静默丢翻
+ // QUIET_GATE 1 pending 
  if (startedExpanded && graceAttempt === 0 && isConn(panel)) {
  setPanelWaitTimer(panel, btn, () => runWaitCallback(1), 160);
  return;
@@ -3473,7 +3473,7 @@ const { containers, thoughtPanelSet } = preRead || collectToolSummaryTargets(rea
  else if (isSafeTitleObserverRoot(parEl(el))) desired.add(parEl(el));
  else if (isSafeTitleObserverRoot(el)) desired.add(el);
  } else {
- // 如果已在 conversation-list-sidebar 内就无需重复挂到行级
+ // conversation-list-sidebar 
  let covered = false;
  for (const root of desired) {
  try {

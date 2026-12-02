@@ -2058,7 +2058,7 @@ function bootPrismWorkbench(INIT_STATE, I18N_TABLE) {
   }
 
   // ── Engine 3: HTML Responsive Sandbox & PDF Native Stream ─────────────────
-  // 严格核验目标资源确实为真实 PDF（文件后缀 .pdf 或后端确认 application/pdf），严禁显式 kind=pdf 绕过沙盒加载 HTML/SVG
+  // PDF .pdf application/pdf kind=pdf HTML/SVG
   function isVerifiedPdfResource() {
     const cleanPath = String(state.path || '').split(/[?#]/)[0].trim().toLowerCase();
     if (/\.(?:html?|xhtml|svg)$/i.test(cleanPath)) return false;
