@@ -139,7 +139,7 @@ function createCh1Templates({
   }
 
   function loadLocalesModuleFresh() {
-    const locPath = path.join(rootDir, 'i18n-locales.js');
+    const locPath = path.join(rootDir, 'runtime', 'i18n-locales.js');
     if (!fs.existsSync(locPath)) return null;
     try {
       const sig = getFileSig(locPath);

@@ -33,7 +33,7 @@ const {
 
 // /channel(cdp.js + /config + src/compiler + src/channels)
 function listSelfFingerprintFiles(rootDir) {
-  const files = [{ rel: 'cdp.js', fullPath: path.join(rootDir, 'cdp.js'), optional: false }];
+  const files = [{ rel: 'runtime/cdp.js', fullPath: path.join(rootDir, 'runtime', 'cdp.js'), optional: false }];
   const fixedSrc = [
     'src/utils/fs-safe.cjs',
     'src/config/schema.cjs',
@@ -139,9 +139,9 @@ function createBundleCacheIo({ rootDir, pluginVersion, templates }) {
   function getBundleSourceFiles() {
     const files = [
       ...getCachedSelfFingerprintFiles(),
-      { rel: 'style.css', fullPath: path.join(rootDir, 'style.css'), optional: false },
+      { rel: 'styles/style.css', fullPath: path.join(rootDir, 'styles', 'style.css'), optional: false },
       // i18n-locales.js Channel 1 bootCfg.__uiSlice, cache
-      { rel: 'i18n-locales.js', fullPath: path.join(rootDir, 'i18n-locales.js'), optional: true },
+      { rel: 'runtime/i18n-locales.js', fullPath: path.join(rootDir, 'runtime', 'i18n-locales.js'), optional: true },
     ];
     for (const partName of RUNTIME_PARTS) {
       files.push({ rel: partName, fullPath: path.join(rootDir, partName), optional: false });

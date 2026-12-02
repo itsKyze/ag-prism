@@ -4,38 +4,38 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, '..');
 const PID_FILE = path.join(ROOT_DIR, '.daemon.pid');
 
-const fsSafe = require('./src/utils/fs-safe.cjs');
-const schema = require('./src/config/schema.cjs');
-const { createConfigStore } = require('./src/config/store.cjs');
-const transport = require('./src/cdp/transport.cjs');
-const shortcutFlags = require('./src/platform/shortcut-flags.cjs');
-const { createProcessProbe } = require('./src/platform/process-probe.cjs');
-const winLnk = require('./src/platform/win-lnk.cjs');
-const linuxDesktop = require('./src/platform/linux-desktop.cjs');
-const shortcutGuard = require('./src/platform/shortcut-guard.cjs');
-const { createLocaleDialog } = require('./src/platform/locale-dialog.cjs');
-const { createHostRelaunch } = require('./src/platform/host-relaunch.cjs');
-const { createRelaunchHelper } = require('./src/platform/relaunch-helper.cjs');
-const { minifyCss } = require('./src/compiler/css-pack.cjs');
-const { minifyGlsl } = require('./src/compiler/glsl-minifier.cjs');
-const { minifyJs } = require('./src/compiler/js-string-pool.cjs');
-const partPreprocess = require('./src/compiler/part-preprocess.cjs');
-const { createCh1Templates } = require('./src/compiler/ch1-templates.cjs');
-const { createCh1Compiler } = require('./src/compiler/ch1-bundle.cjs');
+const fsSafe = require('../src/utils/fs-safe.cjs');
+const schema = require('../src/config/schema.cjs');
+const { createConfigStore } = require('../src/config/store.cjs');
+const transport = require('../src/cdp/transport.cjs');
+const shortcutFlags = require('../src/platform/shortcut-flags.cjs');
+const { createProcessProbe } = require('../src/platform/process-probe.cjs');
+const winLnk = require('../src/platform/win-lnk.cjs');
+const linuxDesktop = require('../src/platform/linux-desktop.cjs');
+const shortcutGuard = require('../src/platform/shortcut-guard.cjs');
+const { createLocaleDialog } = require('../src/platform/locale-dialog.cjs');
+const { createHostRelaunch } = require('../src/platform/host-relaunch.cjs');
+const { createRelaunchHelper } = require('../src/platform/relaunch-helper.cjs');
+const { minifyCss } = require('../src/compiler/css-pack.cjs');
+const { minifyGlsl } = require('../src/compiler/glsl-minifier.cjs');
+const { minifyJs } = require('../src/compiler/js-string-pool.cjs');
+const partPreprocess = require('../src/compiler/part-preprocess.cjs');
+const { createCh1Templates } = require('../src/compiler/ch1-templates.cjs');
+const { createCh1Compiler } = require('../src/compiler/ch1-bundle.cjs');
 const {
   createInitialBundleCacheStats,
   createBundleCache,
-} = require('./src/compiler/bundle-cache.cjs');
-const teardown = require('./src/channels/teardown.cjs');
-const { createCoreChannelBuilders } = require('./src/channels/builders-core.cjs');
-const { createI18nChannelBuilders } = require('./src/channels/builders-i18n.cjs');
-const { createStudioChannelBuilders } = require('./src/channels/builders-studio.cjs');
-const { createAddonChannelBuilders } = require('./src/channels/builders-addons.cjs');
-const { createRuntimeChannelBuilders } = require('./src/channels/builders-runtime.cjs');
-const { createChannelRegistry } = require('./src/channels/registry.cjs');
+} = require('../src/compiler/bundle-cache.cjs');
+const teardown = require('../src/channels/teardown.cjs');
+const { createCoreChannelBuilders } = require('../src/channels/builders-core.cjs');
+const { createI18nChannelBuilders } = require('../src/channels/builders-i18n.cjs');
+const { createStudioChannelBuilders } = require('../src/channels/builders-studio.cjs');
+const { createAddonChannelBuilders } = require('../src/channels/builders-addons.cjs');
+const { createRuntimeChannelBuilders } = require('../src/channels/builders-runtime.cjs');
+const { createChannelRegistry } = require('../src/channels/registry.cjs');
 
 const PLUGIN_VERSION = fsSafe.readPkgVersionSafe(ROOT_DIR);
 

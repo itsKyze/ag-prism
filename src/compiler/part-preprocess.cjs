@@ -23,15 +23,15 @@ const {
 
 // standalone channel(Channel 1 < 390 KB,  SYNC_ROOT_FILES install/updatesync)
 const DEFERRED_ROOT_MODULES = [
-  'i18n-locales.js',
-  'dual-mascot-rig.js',
-  'settings-panel.js',
-  'usage-core.js',
-  'home-studio-panel.js',
-  'vial-core.js',
-  'pulse-vial-bridge.js',
-  'host-workbench-enhancer.js',
-  'context-menu-btw.js',
+  'runtime/i18n-locales.js',
+  'runtime/dual-mascot-rig.js',
+  'runtime/settings-panel.js',
+  'runtime/usage-core.js',
+  'runtime/home-studio-panel.js',
+  'runtime/vial-core.js',
+  'runtime/pulse-vial-bridge.js',
+  'runtime/host-workbench-enhancer.js',
+  'runtime/context-menu-btw.js',
 ];
 
 const RUNTIME_PARTS = [
@@ -39,18 +39,18 @@ const RUNTIME_PARTS = [
   'src/runtime/reduced-motion-guard.js',
   'src/runtime/font-customizer.js',
   'src/runtime/ripple-worker.js',
-  'i18n-core.js',
-  'crystal-prism-core.js',
-  'animated-icons.js',
-  'motion-engine.js',
-  'ripple-core.js',
-  'conv-aura.js',
-  'smooth-caret.js',
-  'home-ripple-host.js',
-  'model-glyph-crystal.js',
-  'stream-choreography.js',
-  'prism-rim-canvas.js',
-  'ui-runtime.js',
+  'runtime/i18n-core.js',
+  'runtime/crystal-prism-core.js',
+  'runtime/animated-icons.js',
+  'runtime/motion-engine.js',
+  'runtime/ripple-core.js',
+  'runtime/conv-aura.js',
+  'runtime/smooth-caret.js',
+  'runtime/home-ripple-host.js',
+  'runtime/model-glyph-crystal.js',
+  'runtime/stream-choreography.js',
+  'runtime/prism-rim-canvas.js',
+  'runtime/ui-runtime.js',
 ];
 
 const REPO_ROOT_DIR = path.resolve(__dirname, '..', '..');
@@ -66,10 +66,10 @@ const BASE_SYNC_ROOT_FILES = Object.freeze([
   'LICENSE',
   'THIRD_PARTY_NOTICES.md',
   'config.example.json',
-  'cdp.js',
-  'inject.js',
-  'remove.js',
-  'style.css',
+  'runtime/cdp.js',
+  'cli/inject.js',
+  'cli/remove.js',
+  'styles/style.css',
   'tools/install-plugin.cjs',
   'workbench/app.js',
   ...DEFERRED_ROOT_MODULES,
@@ -213,14 +213,14 @@ function stripUnusedUpstreamMenuObserver(src) {
 function preprocessPartToUnits(partName, rawSource, rootDir = path.resolve(__dirname, '..', '..')) {
   const glslCleaned = minifyEmbeddedGlslTemplates(rawSource);
   if (
-    partName === 'pulse-vial-bridge.js' ||
-    partName === 'settings-panel.js' ||
-    partName === 'home-studio-panel.js' ||
+    partName === 'runtime/pulse-vial-bridge.js' ||
+    partName === 'runtime/settings-panel.js' ||
+    partName === 'runtime/home-studio-panel.js' ||
     partName === 'vendor/pulse-dashboard/inline-fallback.js'
   ) {
     return [{ key: partName, src: minifyEmbeddedCssTemplate(glslCleaned), prefix: '' }];
   }
-  if (partName === 'i18n-locales.js') {
+  if (partName === 'runtime/i18n-locales.js') {
     return [{ key: partName, src: compactStaticStringArrayMap(glslCleaned, 'UI_TABLE'), prefix: '' }];
   }
   if (partName === 'vendor/effort-slider/slider-coexist.js') {

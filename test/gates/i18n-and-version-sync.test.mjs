@@ -14,8 +14,8 @@ import {
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+const i18nCore = require(path.join(ROOT, 'runtime/i18n-core.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime/i18n-locales.js'));
 
 const CANONICAL_9_LOCALES = ['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'tr'];
 const NON_CJK_LOCALES = ['en', 'ko', 'es', 'fr', 'de', 'tr'];
@@ -120,12 +120,12 @@ test('Law 9b: Zero forbidden third-party game terms across all user-facing docs,
     'CITATION.cff',
     'package.json',
     'plugin.json',
-    'i18n-core.js',
-    'i18n-locales.js',
-    'settings-panel.js',
-    'ui-runtime.js',
-    'home-studio-panel.js',
-    'context-menu-btw.js',
+    'runtime/i18n-core.js',
+    'runtime/i18n-locales.js',
+    'runtime/settings-panel.js',
+    'runtime/ui-runtime.js',
+    'runtime/home-studio-panel.js',
+    'runtime/context-menu-btw.js',
     'vendor/omni-viewer/workbench-page.mjs',
     'vendor/sidebar-studio/state-machine.mjs',
     'vendor/sidebar-studio/sidebar-client.js',

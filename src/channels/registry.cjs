@@ -230,9 +230,9 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
     label: 'Settings Panel & Full Locales',
     configKeys: ['language', 'performanceMode', 'ignoreReducedMotion', 'chatFont', 'chatFontCustom', 'codeFont', 'codeFontCustom', 'telemetryQuotaMode'],
     files: [
-      'src/runtime/i18n-tr-locale.js', 'i18n-locales.js', 'assets/brand-mark-svg.js', 'vendor/clawd-mascot/tavern-atlas-data.js',
+      'src/runtime/i18n-tr-locale.js', 'runtime/i18n-locales.js', 'assets/brand-mark-svg.js', 'vendor/clawd-mascot/tavern-atlas-data.js',
       'vendor/clawd-mascot/octopath-stage-webgl.js', 'src/runtime/i18n-ext-beta4.js',
-      'settings-panel.js', 'src/runtime/settings-ext-beta4.js',
+      'runtime/settings-panel.js', 'src/runtime/settings-ext-beta4.js',
     ],
     mountGlobal: '__agPrismSettingsPanel', probeKey: 'hasSettingsPanel',
     probeExtraKeys: ['needsSettingsChannel'], budgetBytes: 500 * 1024,
@@ -252,7 +252,7 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
   }),
   defineSpec({
     id: 'mascot', channelNumber: 10, order: 100, tier: 'addon',
-    label: 'Dual Mascot Rig', configKeys: ['mascot'], files: ['src/runtime/mascot-hop-transition.js', 'dual-mascot-rig.js'],
+    label: 'Dual Mascot Rig', configKeys: ['mascot'], files: ['src/runtime/mascot-hop-transition.js', 'runtime/dual-mascot-rig.js'],
     mountGlobal: '__agDualMascotRig', budgetBytes: 128 * 1024,
     probeLines: [
       'hasMascot: Boolean(window.__agDualMascotRig || globalThis.__agDualMascotRig)',
@@ -285,7 +285,7 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
   }),
   defineSpec({
     id: 'homeStudio', channelNumber: 12, order: 120, tier: 'studio',
-    label: 'Home Studio Dashboard', configKeys: ['homeLayout'], files: ['usage-core.js', 'home-studio-panel.js'],
+    label: 'Home Studio Dashboard', configKeys: ['homeLayout'], files: ['runtime/usage-core.js', 'runtime/home-studio-panel.js'],
     mountGlobal: '__agPrismHomeStudioPanel', probeExtraKeys: ['needsHomeStudioChannel'],
     respectSkippedByLiveCfg: true, budgetBytes: 56 * 1024,
     probeLines: [
@@ -303,7 +303,7 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
   defineSpec({
     id: 'telemetry', channelNumber: 13, order: 130, tier: 'runtime', topLevelPack: true, staticRuntimePack: true,
     label: 'Telemetry Bar & Physical Vial', configKeys: ['telemetryModule', 'telemetryQuotaMode', 'language'],
-    files: ['vial-core.js', 'pulse-vial-bridge.js', 'vendor/pulse-dashboard/inline-fallback.js'],
+    files: ['runtime/vial-core.js', 'runtime/pulse-vial-bridge.js', 'vendor/pulse-dashboard/inline-fallback.js'],
     mountGlobal: '__agPrismTelemetry', respectSkippedByLiveCfg: true, budgetBytes: 128 * 1024,
     probeLines: [
       'hasTelemetry: Boolean((window.__agPrismTelemetry || globalThis.__agPrismTelemetry) && (window.__agVialCore || globalThis.__agVialCore) && (window.__agCsPulseVialBridge || globalThis.__agCsPulseVialBridge))',
@@ -336,7 +336,7 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
     id: 'workbenchEnhancer', channelNumber: 15, order: 150, tier: 'runtime', topLevelPack: true, staticRuntimePack: true,
     label: 'Workbench Deep-Surface Enhancer',
     configKeys: ['sidebarNavFold', 'scrollBottomMotion', 'sidebarRestyle', 'motionLevel'],
-    files: ['host-workbench-enhancer.js'], mountGlobal: '__agPrismHostEnhancer',
+    files: ['runtime/host-workbench-enhancer.js'], mountGlobal: '__agPrismHostEnhancer',
     respectSkippedByLiveCfg: true, budgetBytes: 56 * 1024,
     probeLines: [
       'hasWorkbenchEnhancer: Boolean(window.__agPrismHostEnhancer || globalThis.__agPrismHostEnhancer)',
@@ -364,7 +364,7 @@ const CHANNEL_STATIC_SPECS = Object.freeze([
   defineSpec({
     id: 'contextMenu', channelNumber: 16, order: 160, tier: 'runtime', topLevelPack: true, staticRuntimePack: true,
     label: 'Context Menu & /btw Side Chat', configKeys: ['contextMenu', 'language', 'motionLevel'],
-    files: ['context-menu-btw.js'], mountGlobal: '__agPrismContextMenu',
+    files: ['runtime/context-menu-btw.js'], mountGlobal: '__agPrismContextMenu',
     respectSkippedByLiveCfg: true, budgetBytes: 28 * 1024,
     probeLines: [
       'hasContextMenu: Boolean((window.__agPrismContextMenu || globalThis.__agPrismContextMenu) && !(window.__agPrismContextMenu || globalThis.__agPrismContextMenu).getState?.()?.destroyed)',

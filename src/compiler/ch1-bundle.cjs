@@ -29,8 +29,8 @@ const {
 // Ch1 DOM (.prop / ?.prop), restore V8 Monomorphic IC
 const CH1_NO_MEMBER_PROP_POOL_PARTS = new Set([
   'src/runtime/dom-bus.js',
-  'stream-choreography.js',
-  'ui-runtime.js',
+  'runtime/stream-choreography.js',
+  'runtime/ui-runtime.js',
 ]);
 
 function createCh1Compiler({
@@ -53,7 +53,7 @@ function createCh1Compiler({
   }
 
   function readCss() {
-    const p = path.join(rootDir, 'style.css');
+    const p = path.join(rootDir, 'styles', 'style.css');
     const sig = getFileSig(p);
     if (_cssCache.sig !== sig) {
       if (stats) stats.cssMinifyRuns += 1;
@@ -258,9 +258,9 @@ function createCh1Compiler({
     }
 
     let prepped = rawSource;
-    if (normName === 'pulse-vial-bridge.js' || normName === 'vendor/pulse-dashboard/inline-fallback.js') {
+    if (normName === 'runtime/pulse-vial-bridge.js' || normName === 'vendor/pulse-dashboard/inline-fallback.js') {
       prepped = minifyEmbeddedCssTemplate(prepped);
-    } else if (normName === 'i18n-locales.js') {
+    } else if (normName === 'runtime/i18n-locales.js') {
       prepped = compactStaticStringArrayMap(prepped, 'UI_TABLE');
     } else if (normName === 'vendor/effort-slider/slider-coexist.js') {
       const upstreamPath = path.join(rootDir, 'vendor', 'effort-slider', 'upstream-client.js');

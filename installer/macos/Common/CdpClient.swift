@@ -2201,7 +2201,7 @@ enum CdpHelper {
 
     static func buildInjectExpression(baseDir: String, manifest: PluginManifest) throws -> String {
         let config = readConfig(baseDir: baseDir, manifest: manifest)
-        let cssPath = (baseDir as NSString).appendingPathComponent("style.css")
+        let cssPath = ((baseDir as NSString).appendingPathComponent("styles") as NSString).appendingPathComponent("style.css")
         let css = try String(contentsOfFile: cssPath, encoding: .utf8)
         let bundle = try readRuntimeBundle(baseDir: baseDir, manifest: manifest)
         let codeHash = computeHash(bundle)

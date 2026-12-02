@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const DEFAULT_ROOT_DIR = path.resolve(__dirname, '..', '..');
-export const defaultCdp = require(path.join(DEFAULT_ROOT_DIR, 'cdp.js'));
+export const defaultCdp = require(path.join(DEFAULT_ROOT_DIR, 'runtime', 'cdp.js'));
 
 export const PKG_VERSION = (() => {
   try {

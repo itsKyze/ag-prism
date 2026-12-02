@@ -519,8 +519,8 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
   }
 
   function readCompiledHomeStudioAssets(opts = null) {
-    const studioPath = path.join(rootDir, 'home-studio-panel.js');
-    const usagePath = path.join(rootDir, 'usage-core.js');
+    const studioPath = path.join(rootDir, 'runtime', 'home-studio-panel.js');
+    const usagePath = path.join(rootDir, 'runtime', 'usage-core.js');
     if (!fs.existsSync(studioPath)) {
       return { sig: '', minRuntime: '', codeHash: '' };
     }
@@ -533,10 +533,10 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     }
     const fileEntries = hasUsage
       ? [
-          { rel: 'usage-core.js', fullPath: usagePath },
-          { rel: 'home-studio-panel.js', fullPath: studioPath },
+          { rel: 'runtime/usage-core.js', fullPath: usagePath },
+          { rel: 'runtime/home-studio-panel.js', fullPath: studioPath },
         ]
-      : [{ rel: 'home-studio-panel.js', fullPath: studioPath }];
+      : [{ rel: 'runtime/home-studio-panel.js', fullPath: studioPath }];
     return bundleCache.resolveChannelAssetsWithDiskCache({
       channelName: 'homeStudio',
       sig,

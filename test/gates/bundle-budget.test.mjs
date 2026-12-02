@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 const CH1_HARD_LIMIT = 390000;
 const BRIDGE_HARD_LIMIT = 31000;
@@ -58,7 +58,7 @@ test('Law 4: Channel 1 (auto + 9 locales) < 390,000 B, pulse-vial-bridge.js < 31
     );
   }
 
-  const bridgeBytes = fs.statSync(path.join(ROOT, 'pulse-vial-bridge.js')).size;
+  const bridgeBytes = fs.statSync(path.join(ROOT, 'runtime/pulse-vial-bridge.js')).size;
   assert.ok(
     bridgeBytes < BRIDGE_HARD_LIMIT,
     `pulse-vial-bridge.js ${bridgeBytes} B exceeds hard limit ${BRIDGE_HARD_LIMIT} B`

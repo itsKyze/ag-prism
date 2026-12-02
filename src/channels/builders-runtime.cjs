@@ -42,8 +42,8 @@ function createRuntimeChannelBuilders({ rootDir, readConfig, bundleCache }) {
 
   function readCompiledTelemetryAssets(opts = null) {
     const rels = [
-      'vial-core.js',
-      'pulse-vial-bridge.js',
+      'runtime/vial-core.js',
+      'runtime/pulse-vial-bridge.js',
       'vendor/pulse-dashboard/inline-fallback.js',
     ];
     const absPaths = rels.map((rel) => path.join(rootDir, ...rel.split('/')));
@@ -325,7 +325,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
   }
 
   function readCompiledWorkbenchEnhancerAssets(opts = null) {
-    const filePath = path.join(rootDir, 'host-workbench-enhancer.js');
+    const filePath = path.join(rootDir, 'runtime', 'host-workbench-enhancer.js');
     if (!fs.existsSync(filePath)) {
       return { sig: '', minRuntime: '', codeHash: '' };
     }
@@ -338,7 +338,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     return bundleCache.resolveChannelAssetsWithDiskCache({
       channelName: 'workbenchEnhancer',
       sig,
-      fileEntries: [{ rel: 'host-workbench-enhancer.js', fullPath: filePath }],
+      fileEntries: [{ rel: 'runtime/host-workbench-enhancer.js', fullPath: filePath }],
       opts,
       compileFn: () => {
         const minRuntime = minifySingleSource(fs.readFileSync(filePath, 'utf8'), { allowMemberProps: false });
@@ -445,7 +445,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
   }
 
   function readCompiledContextMenuAssets(opts = null) {
-    const filePath = path.join(rootDir, 'context-menu-btw.js');
+    const filePath = path.join(rootDir, 'runtime', 'context-menu-btw.js');
     if (!fs.existsSync(filePath)) {
       return { sig: '', minRuntime: '', codeHash: '' };
     }
@@ -458,7 +458,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     return bundleCache.resolveChannelAssetsWithDiskCache({
       channelName: 'contextMenu',
       sig,
-      fileEntries: [{ rel: 'context-menu-btw.js', fullPath: filePath }],
+      fileEntries: [{ rel: 'runtime/context-menu-btw.js', fullPath: filePath }],
       opts,
       compileFn: () => {
         const minRuntime = minifySingleSource(fs.readFileSync(filePath, 'utf8'), { allowMemberProps: false });

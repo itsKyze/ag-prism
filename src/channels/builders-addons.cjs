@@ -198,8 +198,8 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
   }
 
   function readCompiledSettingsChannelAssets(opts = null) {
-    const locPath = path.join(rootDir, 'i18n-locales.js');
-    const setPath = path.join(rootDir, 'settings-panel.js');
+    const locPath = path.join(rootDir, 'runtime', 'i18n-locales.js');
+    const setPath = path.join(rootDir, 'runtime', 'settings-panel.js');
     if (!fs.existsSync(locPath) || !fs.existsSync(setPath)) {
       return { sig: '', minRuntime: '', codeHash: '' };
     }
@@ -223,12 +223,12 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     }
     const fileEntries = [];
     if (hasLocTr) fileEntries.push({ rel: 'src/runtime/i18n-tr-locale.js', fullPath: locTrPath });
-    fileEntries.push({ rel: 'i18n-locales.js', fullPath: locPath });
+    fileEntries.push({ rel: 'runtime/i18n-locales.js', fullPath: locPath });
     if (hasBrand) fileEntries.push({ rel: 'assets/brand-mark-svg.js', fullPath: brandPath });
     if (hasAtlas) fileEntries.push({ rel: 'vendor/clawd-mascot/tavern-atlas-data.js', fullPath: atlasPath });
     if (hasStageGl) fileEntries.push({ rel: 'vendor/clawd-mascot/octopath-stage-webgl.js', fullPath: stageGlPath });
     if (hasI18nExt) fileEntries.push({ rel: 'src/runtime/i18n-ext-beta4.js', fullPath: i18nExtPath });
-    fileEntries.push({ rel: 'settings-panel.js', fullPath: setPath });
+    fileEntries.push({ rel: 'runtime/settings-panel.js', fullPath: setPath });
     if (hasSetExt) fileEntries.push({ rel: 'src/runtime/settings-ext-beta4.js', fullPath: setExtPath });
     return bundleCache.resolveChannelAssetsWithDiskCache({
       channelName: 'settings',
@@ -335,7 +335,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
 
   function readCompiledMascotAssets(opts = null) {
     const hopPath = path.join(rootDir, 'src', 'runtime', 'mascot-hop-transition.js');
-    const mascotPath = path.join(rootDir, 'dual-mascot-rig.js');
+    const mascotPath = path.join(rootDir, 'runtime', 'dual-mascot-rig.js');
     if (!fs.existsSync(mascotPath)) {
       return { sig: '', minRuntime: '', codeHash: '' };
     }
@@ -348,7 +348,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
     }
     const fileEntries = [];
     if (hasHop) fileEntries.push({ rel: 'src/runtime/mascot-hop-transition.js', fullPath: hopPath });
-    fileEntries.push({ rel: 'dual-mascot-rig.js', fullPath: mascotPath });
+    fileEntries.push({ rel: 'runtime/dual-mascot-rig.js', fullPath: mascotPath });
     return bundleCache.resolveChannelAssetsWithDiskCache({
       channelName: 'mascot',
       sig,

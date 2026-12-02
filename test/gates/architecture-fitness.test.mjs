@@ -76,33 +76,33 @@ const NEW_FILE_MAX_BYTES = 40960;
 const VERSION_LEN_SLACK_BYTES = 16;
 
 const LEGACY_SIZE_RATCHET = Object.freeze({
-  'cdp.js': { maxLines: 300, maxBytes: 15360 },
-  'conv-aura.js': { maxLines: 1269, maxBytes: 49696 },
-  'crystal-prism-core.js': { maxLines: 1203, maxBytes: 46570 },
-  'dual-mascot-rig.js': { maxLines: 5460, maxBytes: 230380 },
-  'home-ripple-host.js': { maxLines: 851, maxBytes: 33715 },
-  'home-studio-panel.js': { maxLines: 1112, maxBytes: 63268 },
-  'host-workbench-enhancer.js': { maxLines: 2136, maxBytes: 84614 },
-  'i18n-locales.js': { maxLines: 1890, maxBytes: 125941 },
-  'inject.js': { maxLines: 1359, maxBytes: 63566 },
+  'runtime/cdp.js': { maxLines: 300, maxBytes: 15360 },
+  'runtime/conv-aura.js': { maxLines: 1269, maxBytes: 49696 },
+  'runtime/crystal-prism-core.js': { maxLines: 1203, maxBytes: 46570 },
+  'runtime/dual-mascot-rig.js': { maxLines: 5460, maxBytes: 230380 },
+  'runtime/home-ripple-host.js': { maxLines: 851, maxBytes: 33715 },
+  'runtime/home-studio-panel.js': { maxLines: 1112, maxBytes: 63268 },
+  'runtime/host-workbench-enhancer.js': { maxLines: 2136, maxBytes: 84614 },
+  'runtime/i18n-locales.js': { maxLines: 1890, maxBytes: 125941 },
+  'cli/inject.js': { maxLines: 1359, maxBytes: 63566 },
   'installer/common/CdpClient.cs': { maxLines: 4819, maxBytes: 230283 },
   'installer/macos/Common/CdpClient.swift': { maxLines: 2418, maxBytes: 121111 },
   'installer/macos/Setup/main.swift': { maxLines: 3216, maxBytes: 154603 },
   'installer/macos/Watcher/main.swift': { maxLines: 1556, maxBytes: 73129 },
   'installer/setup/Program.cs': { maxLines: 3787, maxBytes: 185248 },
   'installer/watcher/Program.cs': { maxLines: 1843, maxBytes: 99905 },
-  'ripple-core.js': { maxLines: 2540, maxBytes: 110141 },
-  'settings-panel.js': { maxLines: 3709, maxBytes: 187138 },
+  'runtime/ripple-core.js': { maxLines: 2540, maxBytes: 110141 },
+  'runtime/settings-panel.js': { maxLines: 3709, maxBytes: 187138 },
   'sidecars/daemon/addon-registry.mjs': { maxLines: 1247, maxBytes: 44160 },
   'sidecars/daemon/conversation-archive.mjs': { maxLines: 3618, maxBytes: 139431 },
   'sidecars/daemon/main.mjs': { maxLines: 180, maxBytes: 10240 },
   'sidecars/daemon/update-service.mjs': { maxLines: 821, maxBytes: 27675 },
-  'stream-choreography.js': { maxLines: 1775, maxBytes: 67500 },
-  'style.css': { maxLines: 860, maxBytes: 209554 },
+  'runtime/stream-choreography.js': { maxLines: 1775, maxBytes: 67500 },
+  'styles/style.css': { maxLines: 860, maxBytes: 209554 },
   'tools/install-plugin.cjs': { maxLines: 2395, maxBytes: 91058 },
   'tools/patch-asar.cjs': { maxLines: 1402, maxBytes: 44329 },
-  'ui-runtime.js': { maxLines: 3125, maxBytes: 151637 },
-  'usage-core.js': { maxLines: 832, maxBytes: 38862 },
+  'runtime/ui-runtime.js': { maxLines: 3125, maxBytes: 151637 },
+  'runtime/usage-core.js': { maxLines: 832, maxBytes: 38862 },
   'vendor/clawd-mascot/octopath-stage-webgl.js': { maxLines: 1920, maxBytes: 83926 },
   'vendor/clawd-mascot/tavern-atlas-data.js': { maxLines: 39, maxBytes: 236452 },
   'vendor/effort-slider/upstream-client.js': { maxLines: 2525, maxBytes: 139337 },
@@ -135,7 +135,7 @@ const LEGACY_SIZE_RATCHET = Object.freeze({
   'vendor/thought-translator/translator-service.mjs': { maxLines: 4453, maxBytes: 176883 },
   'vendor/wallpaper/wallpaper-client.js': { maxLines: 855, maxBytes: 36850 },
   'vendor/wallpaper/wallpaper-service.mjs': { maxLines: 1791, maxBytes: 58950 },
-  'vial-core.js': { maxLines: 1776, maxBytes: 74852 },
+  'runtime/vial-core.js': { maxLines: 1776, maxBytes: 74852 },
   'workbench/app.js': { maxLines: 4832, maxBytes: 224677 },
   'workbench/replica.js': { maxLines: 1803, maxBytes: 95421 },
   'workbench/server.cjs': { maxLines: 924, maxBytes: 32965 },
@@ -165,7 +165,7 @@ const LEGACY_SHORT_OR_UNDERSCORE_CSS_VARS = new Set([
 const LEGACY_NON_EMPTY_HTML_WRITES = Object.freeze({});
 const LEGACY_EMPTY_HTML_CLEARS = Object.freeze({});
 
-const ROOT_NODE_SCRIPTS = new Set(['cdp.js', 'inject.js', 'remove.js']);
+const ROOT_NODE_SCRIPTS = new Set(['runtime/cdp.js', 'cli/inject.js', 'cli/remove.js']);
 
 function getSrcInternalLayer(rel) {
   if (/^src\/(?:config|utils)\//.test(rel)) return 0;
@@ -327,7 +327,7 @@ test('Law 2: Module size & monolith ratchet (new files <= 800 lines / 40 KB; leg
 });
 
 test('Law 6a: style.css anti-rot gate (0 :has(, 100% ASCII, balanced delimiters, non-growing --_* / short CSS vars)', () => {
-  const cssPath = path.join(ROOT, 'style.css');
+  const cssPath = path.join(ROOT, 'styles/style.css');
   assertCssHygiene(cssPath);
 
   const cssText = fs.readFileSync(cssPath, 'utf8');
@@ -412,7 +412,7 @@ test('Law 12: Unique Channel SSOT (0 parallel channel tables; cache/stats/health
   // 2) Forbid re-introducing parallel hardcoded channel tables in daemon / inject / packaging scripts
   const guardedFiles = [
     ...ALL_FILES.filter((f) => /^src\/daemon\/.+\.mjs$/.test(f)),
-    'inject.js',
+    'cli/inject.js',
     'scripts/build-common.mjs',
   ];
   const forbiddenPatterns = [
@@ -433,7 +433,7 @@ test('Law 12: Unique Channel SSOT (0 parallel channel tables; cache/stats/health
   assert.deepEqual(symbolViolations, [], `Parallel channel table regressions:\n${symbolViolations.join('\n')}`);
 
   // 3) CHANNEL_CACHE_NAMES, channelHitsByName, and PAGE_HEALTH_PROBE_EXPRESSION strictly derive from CHANNEL_REGISTRY
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const cacheValidate = require(path.join(ROOT, 'src', 'compiler', 'cache-validate.cjs'));
   const { PAGE_HEALTH_PROBE_EXPRESSION } = await import('../../src/daemon/session-heal-channels.mjs');
 
@@ -465,7 +465,7 @@ test('Law 12: Unique Channel SSOT (0 parallel channel tables; cache/stats/health
 });
 
 test('Law 13: config.example.json 100% aligned with CONFIG_SCHEMA (all non-optional keys, defaults & validators)', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const exampleCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.example.json'), 'utf8'));
   const exampleKeys = Object.keys(exampleCfg).sort();
   const defaultKeys = Object.keys(cdp.DEFAULT_CONFIG).sort();

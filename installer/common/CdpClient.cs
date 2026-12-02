@@ -3894,7 +3894,7 @@ namespace AgyClaudeStyle
         public static string BuildInjectExpression(string baseDir, PluginManifest manifest)
         {
             Dictionary<string, object> initCfg = new Dictionary<string, object>(ReadConfig(baseDir, manifest), StringComparer.Ordinal);
-            string css = File.ReadAllText(Path.Combine(baseDir, "style.css"), Encoding.UTF8);
+            string css = File.ReadAllText(Path.Combine(baseDir, "styles", "style.css"), Encoding.UTF8);
             string bundle = ReadRuntimeBundle(baseDir, manifest);
             string codeHash = ComputeHash(bundle);
             initCfg["binding"] = manifest.SettingBinding;
