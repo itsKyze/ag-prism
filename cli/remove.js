@@ -14,7 +14,7 @@ const {
   CdpSession,
   readPidFromLockFile,
   isExpectedDaemonProcess,
-} = require('./cdp');
+} = require('../cdp');
 
 const USAGE_ROLLUP_CACHE_FILENAME = 'obsidian-prism-usage-rollup-cache.json';
 const REDLINE_DIR_SEGMENTS = new Set([

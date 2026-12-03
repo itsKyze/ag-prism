@@ -492,7 +492,17 @@
       try {
         if (destroyed || !enabled || !ev || ev.shiftKey === true || ev.defaultPrevented) return;
         const el = toEl(ev.target);
-        if (!el || el.isContentEditable === true || !el.closest?.(CONV) || el.closest?.(EXCL)) return;
+        if (!el || el.isContentEditable === true || el.closest?.(EXCL)) return;
+        if (!el.closest?.(CONV)) {
+          const row = el.closest?.('[role="treeitem"], [role="listitem"], [data-testid*="conversation"], [data-testid*="project"], .group, li, a, button')?.parentElement || el.closest?.('[role="treeitem"], [role="listitem"], .group, li');
+          const moreBtn = row?.querySelector?.('button[aria-haspopup="menu"], button[aria-label*="More" i], button[title*="More" i]');
+          if (moreBtn) {
+            stop(ev);
+            moreBtn.dispatchEvent?.(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 }));
+            moreBtn.click?.();
+          }
+          return;
+        }
         if (el.closest?.('.ag-cs-inline-diff-box')) {
           const s = getSel();
           const selTxt = !s || s.isCollapsed === true ? '' : clip(s.toString?.());

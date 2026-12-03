@@ -1952,6 +1952,31 @@ if (hb) dirtyAddedRoots.add(el);
     if (cl(t, '[data-testid="worked-for-collapsible"]') && isCompOn()) streamChoreoCtl.scheduleWorkedForClickSync();
   });
 
+  // @host-compat: redirect right-click on sidebar conversation/project rows to their styled three-dots menu
+  const onDocContextMenu = (ev) => safe(() => {
+    const t = ev?.target;
+    if (!t?.closest) return;
+    const convRow = cl(t, '[data-testid="conversation-row-sidebar"]');
+    const projRow = !convRow && cl(t, '[data-testid="project-header-container"]');
+    const row = convRow || projRow;
+    if (!row) return;
+    const btn = convRow
+      ? qs(row, 'button[data-testid="conversation-kebab"]')
+      : qs(row, '[data-testid="project-header-actions"] button[aria-label="Project options"], [data-testid="project-header-actions"] button');
+    if (!btn) return;
+    ev.preventDefault?.();
+    ev.stopPropagation?.();
+    ev.stopImmediatePropagation?.();
+    if (isMotionStandardOrUltra() && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY)) {
+      streamChoreoCtl.heroState.lastTriggerOrigin = { el: btn, x: ev.clientX, y: ev.clientY, at: performance.now() };
+    }
+    const o = { bubbles: true, cancelable: true, view: W, button: 0, buttons: 1, clientX: ev.clientX, clientY: ev.clientY };
+    ST(() => safe(() => {
+      btn.dispatchEvent(new MouseEvent('mousedown', o));
+      btn.dispatchEvent(new MouseEvent('mouseup', { ...o, buttons: 0 }));
+      btn.dispatchEvent(new MouseEvent('click', { ...o, buttons: 0 }));
+    }), 0);
+  });
   const onWinFocusIn = (ev) => safe(() => { if (!destroyed) trackActivePaneFromTarget(ev?.target, true); });
   const onDocPointerDown = (ev) => safe(() => {
     wakeWinBlur();
@@ -2155,6 +2180,7 @@ const WIN_LISTENERS = [
 ['pointerup', onWinPointerUp, { passive: true }],
 ['pointercancel', onWinPointerUp, { passive: true }],
 ['focusin', onWinFocusIn, CAP_PASSIVE],
+['contextmenu', onDocContextMenu, true],
 ['resize', onWinResize, { passive: true }],
 ['keydown', onWinKeyDown, true],
 ['click', onWinClick, true],
