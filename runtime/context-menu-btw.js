@@ -20,7 +20,7 @@
   const SEND = '[data-testid="input-send-button"],[data-testid="send-button"],' + BOX + ' button[type="submit"]';
   const PO_ID = 'ag-prism-overlay-portal';
 
-  // [copy, btw, plan, compact, learn, grill-me, cut, paste, selectAll]
+  // [copy, btw, plan, compact, learn, grill-me, cut, paste, selectAll, link, openLink]
   const ICONS = [
     'M5 5h8v9H5zM3 11V3h8',
     'M2 3h12v8H6l-3 3v-3H2zM10 3v8',
@@ -31,19 +31,21 @@
     'M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm1.5-2.5L13 12M6.5 9.5L13 4',
     'M6 2h4v2H6zM4 3H3v11h10V3h-1',
     'M3 3h3M10 3h3M3 13h3M10 13h3M3 6v4M13 6v4M6 6h4v4H6z',
+    'M6.5 9.5l3-3M5 7l-1.5 1.5a2.5 2.5 0 0 0 3.5 3.5L8.5 10.5M7.5 5.5L9 4a2.5 2.5 0 0 1 3.5 3.5L11 9',
+    'M6 3h7v7M13 3L6 10M11 9v4H3V5h4',
   ];
 
-  // 9 Locales: [copy, copied, btwPlain, btwSel, planSel, compact, learn, grill, draftBusy, noConv, noComposer, hintSuffix, cut, paste, selectAll]
+  // 9 Locales: [copy, copied, btwPlain, btwSel, planSel, compact, learn, grill, draftBusy, noConv, noComposer, hintSuffix, cut, paste, selectAll, copyLink, openLink]
   const I18N = {
-    'zh-CN': '复制|已复制|打开侧边会话|侧边追问选区|基于选区规划|压缩上下文|沉淀经验规则|对齐访谈|主框有草稿，请先发送或清空|请先打开会话|未找到主框|右键：原生菜单|剪切|粘贴|全选',
-    'zh-TW': '複製|已複製|開啟側邊會話|側邊追問選區|依選區規劃|壓縮上下文|沉澱經驗規則|對齊訪談|主框有草稿，請先送出或清空|請先開啟會話|找不到主框|右鍵：原生選單|剪下|貼上|全選',
-    en: 'Copy|Copied|Open side chat|Ask /btw on selection|Plan selection|Compact context|Capture learnings|Grill-me alignment|Draft in composer; send or clear first|Open a conversation first|Composer not found|Right-click: native|Cut|Paste|Select All',
-    ja: 'コピー|コピー済|サイド会話を開く|選択をサイド質問|選択から計画|コンテキスト圧縮|学び・ルール保存|対話アライメント|下書きあり。先に送信か消去を|先に会話を開いてください|入力欄が見つかりません|右クリック：標準|切り取り|貼り付け|すべて選択',
-    ko: '복사|복사됨|사이드 채팅 열기|선택 영역 /btw 질문|선택 영역 계획|컨텍스트 압축|학습 규칙 저장|인터뷰 정렬|입력창에 초안이 있습니다. 먼저 전송하거나 비우세요|먼저 대화를 여세요|입력창을 찾을 수 없습니다|우클릭: 기본 메뉴|잘라내기|붙여넣기|모두 선택',
-    es: 'Copiar|Copiado|Abrir chat lateral|Preguntar /btw sobre selección|Planificar selección|Compactar contexto|Guardar aprendizajes|Alineación grill-me|Hay un borrador; envía o limpia primero|Abre una conversación primero|No se encontró el editor|Clic derecho: menú nativo|Cortar|Pegar|Seleccionar todo',
-    fr: 'Copier|Copié|Ouvrir le chat latéral|Demander /btw sur la sélection|Planifier la sélection|Compacter le contexte|Enregistrer les acquis|Alignement grill-me|Brouillon en cours ; envoyez ou effacez d’abord|Ouvrez d’abord une conversation|Zone de saisie introuvable|Clic droit : menu nativo|Couper|Coller|Tout sélectionner',
-    de: 'Kopieren|Kopiert|Seitenchat öffnen|/btw zur Auswahl fragen|Auswahl planen|Kontext komprimieren|Erkenntnisse speichern|Grill-me-Abgleich|Entwurf vorhanden; zuerst senden oder leeren|Bitte zuerst ein Gespräch öffnen|Eingabefeld nicht gefunden|Rechtsklick: Nativ|Ausschneiden|Einfügen|Alles auswählen',
-    tr: 'Kopyala|Kopyalandı|Yan sohbeti aç|Seçim için /btw sor|Seçimi planla|Bağlamı sıkıştır|Öğrenimleri kaydet|Grill-me hizalaması|Taslak var; önce gönderin veya temizleyin|Önce bir sohbet açın|Giriş kutusu bulunamadı|Sağ tık: yerel|Kes|Yapıştır|Tümünü seç',
+    'zh-CN': '复制|已复制|打开侧边会话|侧边追问选区|基于选区规划|压缩上下文|沉淀经验规则|对齐访谈|主框有草稿，请先发送或清空|请先打开会话|未找到主框|右键：原生菜单|剪切|粘贴|全选|复制链接|打开链接',
+    'zh-TW': '複製|已複製|開啟側邊會話|側邊追問選區|依選區規劃|壓縮上下文|沉澱經驗規則|對齊訪談|主框有草稿，請先送出或清空|請先開啟會話|找不到主框|右鍵：原生選單|剪下|貼上|全選|複製連結|開啟連結',
+    en: 'Copy|Copied|Open side chat|Ask /btw on selection|Plan selection|Compact context|Capture learnings|Grill-me alignment|Draft in composer; send or clear first|Open a conversation first|Composer not found|Right-click: native|Cut|Paste|Select All|Copy link|Open link',
+    ja: 'コピー|コピー済|サイド会話を開く|選択をサイド質問|選択から計画|コンテキスト圧縮|学び・ルール保存|対話アライメント|下書きあり。先に送信か消去を|先に会話を開いてください|入力欄が見つかりません|右クリック：標準|切り取り|貼り付け|すべて選択|リンクをコピー|リンクを開く',
+    ko: '복사|복사됨|사이드 채팅 열기|선택 영역 /btw 질문|선택 영역 계획|컨텍스트 압축|학습 규칙 저장|인터뷰 정렬|입력창에 초안이 있습니다. 먼저 전송하거나 비우세요|먼저 대화를 여세요|입력창을 찾을 수 없습니다|우클릭: 기본 메뉴|잘라내기|붙여넣기|모두 선택|링크 복사|링크 열기',
+    es: 'Copiar|Copiado|Abrir chat lateral|Preguntar /btw sobre selección|Planificar selección|Compactar contexto|Guardar aprendizajes|Alineación grill-me|Hay un borrador; envía o limpia primero|Abre una conversación primero|No se encontró el editor|Clic derecho: menú nativo|Cortar|Pegar|Seleccionar todo|Copiar enlace|Abrir enlace',
+    fr: 'Copier|Copié|Ouvrir le chat latéral|Demander /btw sur la sélection|Planifier la sélection|Compacter le contexte|Enregistrer les acquis|Alignement grill-me|Brouillon en cours ; envoyez ou effacez d’abord|Ouvrez d’abord une conversation|Zone de saisie introuvable|Clic droit : menu nativo|Couper|Coller|Tout sélectionner|Copier le lien|Ouvrir le lien',
+    de: 'Kopieren|Kopiert|Seitenchat öffnen|/btw zur Auswahl fragen|Auswahl planen|Kontext komprimieren|Erkenntnisse speichern|Grill-me-Abgleich|Entwurf vorhanden; zuerst senden oder leeren|Bitte zuerst ein Gespräch öffnen|Eingabefeld nicht gefunden|Rechtsklick: Nativ|Ausschneiden|Einfügen|Alles auswählen|Link kopieren|Link öffnen',
+    tr: 'Kopyala|Kopyalandı|Yan sohbeti aç|Seçim için /btw sor|Seçimi planla|Bağlamı sıkıştır|Öğrenimleri kaydet|Grill-me hizalaması|Taslak var; önce gönderin veya temizleyin|Önce bir sohbet açın|Giriş kutusu bulunamadı|Sağ tık: yerel|Kes|Yapıştır|Tümünü seç|Bağlantıyı kopyala|Bağlantıyı aç',
   };
   for (const k in I18N) I18N[k] = I18N[k].split('|');
 
@@ -408,7 +410,8 @@
       const target = editTarget;
       close();
       const r = safe(() => (
-        id === 'copy' ? copySelection(sel)
+        id === 'copy' || id === 'copyLink' ? copySelection(sel)
+          : id === 'openLink' ? (target?.tagName === 'A' ? target.click?.() : sel && W.open?.(sel, '_blank', 'noopener'))
           : id === 'cut' || id === 'paste' || id === 'selectAll' ? runEditAction(id, target)
           : id === 'btw' ? triggerBtw(sel)
           : triggerSlashCommand('/' + id, id === 'compact' ? '' : sel)
@@ -473,7 +476,7 @@
       const el = sa(noTr(mk('div')), { class: 'ag-cs-ctx-menu', role: 'menu', tabindex: '-1', 'data-ag-cs-ctx-mode': mode || (hasSel ? 'selection' : 'plain'), 'data-ag-cs-ctx-lang': lang });
       el.addEventListener('mousedown', (e) => e.preventDefault?.());
 
-      if (hasSel && mode !== 'edit') {
+      if (hasSel && mode !== 'edit' && mode !== 'link') {
         const f = sel.replace(/\s+/g, ' ');
         el.appendChild(sa(mk('p', '“' + (f.length > 46 ? f.slice(0, 45) + '…' : f) + '”'), { 'data-ctx-quote': '1' }));
       }
@@ -484,6 +487,8 @@
             ['paste', 13, 7, 'Ctrl+V'],
             ['selectAll', 14, 8, 'Ctrl+A'],
           ]
+        : mode === 'link'
+          ? [['copyLink', 15, 9, ' '], ['openLink', 16, 10, ' ']]
         : mode === 'copy'
           ? [['copy', 0, 0, 'Ctrl+C']]
           : [
@@ -503,8 +508,8 @@
         svg.appendChild(sa(mkS('path'), { d: ICONS[ii] }));
         btn.appendChild(svg);
         btn.appendChild(mk('span', p[li]));
-        if (hint) btn.appendChild(mk('kbd', hint));
-        else if (id !== 'copy') btn.appendChild(mk('kbd', '/' + id));
+        if (hint && hint.trim()) btn.appendChild(mk('kbd', hint));
+        else if (!hint && id !== 'copy') btn.appendChild(mk('kbd', '/' + id));
         btn.onmouseenter = () => setActive(idx);
         btn.addEventListener('click', (e) => { stop(e); runAction(id); });
         items.push({ id, el: btn });
@@ -544,8 +549,18 @@
           openAt(ev.clientX, ev.clientY, { mode: 'edit', editTarget: editEl, selectedText: selTxt });
           return;
         }
+        const linkEl = el.closest?.('a[href]');
+        if (linkEl && !linkEl.closest?.('[data-testid="conversation-row-sidebar"]')) {
+          const href = linkEl.href || linkEl.getAttribute?.('href') || '';
+          if (href) { stop(ev); openAt(ev.clientX, ev.clientY, { mode: 'link', editTarget: linkEl, selectedText: href }); return; }
+        }
+        const imgEl = el.closest?.('img[src]:not([aria-hidden="true"])');
+        if (imgEl && !imgEl.closest?.('button,[role="button"]')) {
+          const src = imgEl.currentSrc || imgEl.src || '';
+          if (src) { stop(ev); openAt(ev.clientX, ev.clientY, { mode: 'link', editTarget: imgEl, selectedText: src }); return; }
+        }
         if (el.closest?.(EXCL)) {
-          if (!el.closest?.('a[href],img,video,audio')) stop(ev);
+          if (!el.closest?.('video,audio')) stop(ev);
           return;
         }
         if (!el.closest?.(CONV)) {

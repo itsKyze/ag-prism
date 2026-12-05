@@ -2711,7 +2711,7 @@
         var cssW = sBounds.valid ? sBounds.width : (isDr ? drawerEstStageW : 1280);
         var cssH = overrideH > 60 ? overrideH : (sBounds.valid ? sBounds.height : (isDr ? drawerEstStageH : 680));
         var bArg = (overrideH > 60 || (!sBounds.valid && isDr)) ? { left: sBounds.valid ? sBounds.left : 0, top: sBounds.valid ? sBounds.top : 0, width: cssW, height: cssH, valid: true } : (sBounds.valid ? sBounds : null);
-        var dpr = Math.min(2, Math.max(1, Number(root && root.devicePixelRatio) || 1));
+        var dpr = Math.min(2.25, Math.max(1.5, Number(root && root.devicePixelRatio) || 1));
         if (activeRenderer && isFn(activeRenderer.resize)) {
           try { activeRenderer.resize(cssW, cssH, dpr, bArg, deferRender ? { deferRender: true } : undefined); } catch (e) {}
         }
