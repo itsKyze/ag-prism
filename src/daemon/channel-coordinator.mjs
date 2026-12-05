@@ -62,6 +62,7 @@ export function readCdpTreeSig(rootDir) {
       if (!st.isSymbolicLink() && st.isFile()) parts.push(`${rel}:${st.mtimeMs}:${st.size}`);
     } catch {}
   };
+  recordFile('runtime/cdp.js', path.join(rootDir, 'runtime', 'cdp.js'));
   recordFile('cdp.js', path.join(rootDir, 'cdp.js'));
   const walkCjs = (dirAbs, relPrefix) => {
     let ents = [];

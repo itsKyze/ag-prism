@@ -106,7 +106,7 @@ body {
   flex-shrink: 0;
 }
 
-/* Topbar debug shell badge: minimalist monochrome silver-white official double-star (quiet, unobtrusive) */
+/* Topbar debug shell badge: minimalist monochrome double-star */
 .wb-brand-mark {
   width: 16px;
   height: 16px;
@@ -256,7 +256,7 @@ body {
   overflow: clip;
 }
 
-/* Move Split badge below the title bar so it no longer overlaps the conversation title */
+/* Move Split badge below title bar so it does not overlap title */
 .wb-split-badge {
   position: absolute;
   top: 50px;

@@ -278,7 +278,7 @@ function fetchLoopbackJson(port, urlPath, timeoutMs = 2500) {
 }
 
 export async function runLiveProbe(opts = {}) {
-  const cdp = require(path.join(ROOT_DIR, 'cdp.js'));
+  const cdp = require(path.join(ROOT_DIR, 'runtime', 'cdp.js'));
   const port = opts.port || cdp.readPort();
   if (!port) throw new Error(`Antigravity CDP debug port not found (check ${cdp.PORT_FILE})`);
   const versionInfo = await fetchLoopbackJson(port, '/json/version');

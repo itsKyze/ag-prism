@@ -468,7 +468,8 @@ export class ChannelOrchestrator {
 
   rebuildBundle({ forceReloadCdp = false, deferDiskCacheWrite = false } = {}) {
     this._clientFileExistsCache?.clear?.();
-    const cdpPath = path.join(this._rootDir, 'cdp.js');
+    const runtimeCdp = path.join(this._rootDir, 'runtime', 'cdp.js');
+    const cdpPath = fs.existsSync(runtimeCdp) ? runtimeCdp : path.join(this._rootDir, 'cdp.js');
     const nextSig = this.readCdpFileSig();
     if (forceReloadCdp || !this.getCdp() || (nextSig && nextSig !== this._cdpFileSig)) {
       this.clearFlushTimer();

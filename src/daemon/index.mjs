@@ -128,7 +128,8 @@ export class PrismDaemon extends PrismDaemonCompatBase {
     this._gitRepoDir = gitRepoDir ? path.resolve(gitRepoDir) : null;
     this._overridePort = overridePort;
     this._portFile = portFile;
-    this._cdp = require(path.join(this._rootDir, 'cdp.js'));
+    const runtimeCdp = path.join(this._rootDir, 'runtime', 'cdp.js');
+    this._cdp = require(fs.existsSync(runtimeCdp) ? runtimeCdp : path.join(this._rootDir, 'cdp.js'));
 
     const ownerToken = `${process.pid}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     const getCdp = () => this._cdp;
