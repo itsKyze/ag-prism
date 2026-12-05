@@ -1954,7 +1954,8 @@ if (hb) dirtyAddedRoots.add(el);
 
   // @host-compat: redirect right-click on sidebar conversation/project rows to their styled three-dots menu
   const onDocContextMenu = (ev) => safe(() => {
-    const t = ev?.target;
+    const rawT = ev?.target;
+    const t = rawT?.nodeType === 3 ? rawT.parentElement : rawT;
     if (!t?.closest) return;
     const convRow = cl(t, '[data-testid="conversation-row-sidebar"]');
     const projRow = !convRow && cl(t, '[data-testid="project-header-container"]');

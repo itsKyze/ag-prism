@@ -20,7 +20,7 @@
   const SEND = '[data-testid="input-send-button"],[data-testid="send-button"],' + BOX + ' button[type="submit"]';
   const PO_ID = 'ag-prism-overlay-portal';
 
-  // [copy, btw, plan, compact, learn, grill-me]
+  // [copy, btw, plan, compact, learn, grill-me, cut, paste, selectAll]
   const ICONS = [
     'M5 5h8v9H5zM3 11V3h8',
     'M2 3h12v8H6l-3 3v-3H2zM10 3v8',
@@ -28,19 +28,22 @@
     'M3 8h10M8 2v4L6 4m2 2 2-2M8 14v-4l-2 2m2-2 2 2',
     'M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z',
     'M2 3h8v6H5l-2 2V9H2zM10 6h4v6h-1v2l-2-2H7v-1',
+    'M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm1.5-2.5L13 12M6.5 9.5L13 4',
+    'M6 2h4v2H6zM4 3H3v11h10V3h-1',
+    'M3 3h3M10 3h3M3 13h3M10 13h3M3 6v4M13 6v4M6 6h4v4H6z',
   ];
 
-  // 8 Locales: [copy, copied, btwPlain, btwSel, planSel, compact, learn, grill, draftBusy, noConv, noComposer, hintSuffix]
+  // 9 Locales: [copy, copied, btwPlain, btwSel, planSel, compact, learn, grill, draftBusy, noConv, noComposer, hintSuffix, cut, paste, selectAll]
   const I18N = {
-    'zh-CN': '复制|已复制|打开侧边会话|侧边追问选区|基于选区规划|压缩上下文|沉淀经验规则|对齐访谈|主框有草稿，请先发送或清空|请先打开会话|未找到主框|右键：原生菜单',
-    'zh-TW': '複製|已複製|開啟側邊會話|側邊追問選區|依選區規劃|壓縮上下文|沉澱經驗規則|對齊訪談|主框有草稿，請先送出或清空|請先開啟會話|找不到主框|右鍵：原生選單',
-    en: 'Copy|Copied|Open side chat|Ask /btw on selection|Plan selection|Compact context|Capture learnings|Grill-me alignment|Draft in composer; send or clear first|Open a conversation first|Composer not found|Right-click: native',
-    ja: 'コピー|コピー済|サイド会話を開く|選択をサイド質問|選択から計画|コンテキスト圧縮|学び・ルール保存|対話アライメント|下書きあり。先に送信か消去を|先に会話を開いてください|入力欄が見つかりません|右クリック：標準',
-    ko: '복사|복사됨|사이드 채팅 열기|선택 영역 /btw 질문|선택 영역 계획|컨텍스트 압축|학습 규칙 저장|인터뷰 정렬|입력창에 초안이 있습니다. 먼저 전송하거나 비우세요|먼저 대화를 여세요|입력창을 찾을 수 없습니다|우클릭: 기본 메뉴',
-    es: 'Copiar|Copiado|Abrir chat lateral|Preguntar /btw sobre selección|Planificar selección|Compactar contexto|Guardar aprendizajes|Alineación grill-me|Hay un borrador; envía o limpia primero|Abre una conversación primero|No se encontró el editor|Clic derecho: menú nativo',
-    fr: 'Copier|Copié|Ouvrir le chat latéral|Demander /btw sur la sélection|Planifier la sélection|Compacter le contexte|Enregistrer les acquis|Alignement grill-me|Brouillon en cours ; envoyez ou effacez d’abord|Ouvrez d’abord une conversation|Zone de saisie introuvable|Clic droit : menu natif',
-    de: 'Kopieren|Kopiert|Seitenchat öffnen|/btw zur Auswahl fragen|Auswahl planen|Kontext komprimieren|Erkenntnisse speichern|Grill-me-Abgleich|Entwurf vorhanden; zuerst senden oder leeren|Bitte zuerst ein Gespräch öffnen|Eingabefeld nicht gefunden|Rechtsklick: Nativ',
-    tr: 'Kopyala|Kopyalandı|Yan sohbeti aç|Seçim için /btw sor|Seçimi planla|Bağlamı sıkıştır|Öğrenimleri kaydet|Grill-me hizalaması|Taslak var; önce gönderin veya temizleyin|Önce bir sohbet açın|Giriş kutusu bulunamadı|Sağ tık: yerel',
+    'zh-CN': '复制|已复制|打开侧边会话|侧边追问选区|基于选区规划|压缩上下文|沉淀经验规则|对齐访谈|主框有草稿，请先发送或清空|请先打开会话|未找到主框|右键：原生菜单|剪切|粘贴|全选',
+    'zh-TW': '複製|已複製|開啟側邊會話|側邊追問選區|依選區規劃|壓縮上下文|沉澱經驗規則|對齊訪談|主框有草稿，請先送出或清空|請先開啟會話|找不到主框|右鍵：原生選單|剪下|貼上|全選',
+    en: 'Copy|Copied|Open side chat|Ask /btw on selection|Plan selection|Compact context|Capture learnings|Grill-me alignment|Draft in composer; send or clear first|Open a conversation first|Composer not found|Right-click: native|Cut|Paste|Select All',
+    ja: 'コピー|コピー済|サイド会話を開く|選択をサイド質問|選択から計画|コンテキスト圧縮|学び・ルール保存|対話アライメント|下書きあり。先に送信か消去を|先に会話を開いてください|入力欄が見つかりません|右クリック：標準|切り取り|貼り付け|すべて選択',
+    ko: '복사|복사됨|사이드 채팅 열기|선택 영역 /btw 질문|선택 영역 계획|컨텍스트 압축|학습 규칙 저장|인터뷰 정렬|입력창에 초안이 있습니다. 먼저 전송하거나 비우세요|먼저 대화를 여세요|입력창을 찾을 수 없습니다|우클릭: 기본 메뉴|잘라내기|붙여넣기|모두 선택',
+    es: 'Copiar|Copiado|Abrir chat lateral|Preguntar /btw sobre selección|Planificar selección|Compactar contexto|Guardar aprendizajes|Alineación grill-me|Hay un borrador; envía o limpia primero|Abre una conversación primero|No se encontró el editor|Clic derecho: menú nativo|Cortar|Pegar|Seleccionar todo',
+    fr: 'Copier|Copié|Ouvrir le chat latéral|Demander /btw sur la sélection|Planifier la sélection|Compacter le contexte|Enregistrer les acquis|Alignement grill-me|Brouillon en cours ; envoyez ou effacez d’abord|Ouvrez d’abord une conversation|Zone de saisie introuvable|Clic droit : menu nativo|Couper|Coller|Tout sélectionner',
+    de: 'Kopieren|Kopiert|Seitenchat öffnen|/btw zur Auswahl fragen|Auswahl planen|Kontext komprimieren|Erkenntnisse speichern|Grill-me-Abgleich|Entwurf vorhanden; zuerst senden oder leeren|Bitte zuerst ein Gespräch öffnen|Eingabefeld nicht gefunden|Rechtsklick: Nativ|Ausschneiden|Einfügen|Alles auswählen',
+    tr: 'Kopyala|Kopyalandı|Yan sohbeti aç|Seçim için /btw sor|Seçimi planla|Bağlamı sıkıştır|Öğrenimleri kaydet|Grill-me hizalaması|Taslak var; önce gönderin veya temizleyin|Önce bir sohbet açın|Giriş kutusu bulunamadı|Sağ tık: yerel|Kes|Yapıştır|Tümünü seç',
   };
   for (const k in I18N) I18N[k] = I18N[k].split('|');
 
@@ -108,6 +111,7 @@
     let activeIdx = -1;
     let lastPos = null;
     let rawPos = null;
+    let editTarget = null;
     const clean = new Set();
 
     const P = () => I18N[lang] || I18N.en;
@@ -381,10 +385,34 @@
       });
     };
 
+    const runEditAction = async (id, target) => {
+      if (target?.focus) safe(() => target.focus());
+      if (id === 'selectAll') {
+        if (isFld(target) && target.select) target.select();
+        else doc.execCommand?.('selectAll');
+        return true;
+      }
+      if (id === 'cut') return !!doc.execCommand?.('cut');
+      if (id === 'paste') {
+        try {
+          const txt = await nav?.clipboard?.readText?.();
+          if (typeof txt === 'string' && txt.length && doc.execCommand?.('insertText', false, txt)) return true;
+        } catch {}
+        return !!doc.execCommand?.('paste');
+      }
+      return false;
+    };
+
     const runAction = (id) => {
       const sel = curSel;
+      const target = editTarget;
       close();
-      const r = safe(() => (id === 'copy' ? copySelection(sel) : id === 'btw' ? triggerBtw(sel) : triggerSlashCommand('/' + id, id === 'compact' ? '' : sel)));
+      const r = safe(() => (
+        id === 'copy' ? copySelection(sel)
+          : id === 'cut' || id === 'paste' || id === 'selectAll' ? runEditAction(id, target)
+          : id === 'btw' ? triggerBtw(sel)
+          : triggerSlashCommand('/' + id, id === 'compact' ? '' : sel)
+      ));
       if (typeof r?.catch === 'function') r.catch(() => {});
       return r;
     };
@@ -424,6 +452,7 @@
       curSel = '';
       lastPos = null;
       rawPos = null;
+      editTarget = null;
     };
 
     const openAt = (x, y, opts = {}) => {
@@ -431,6 +460,8 @@
       close();
       emitCtxOpen();
       if (opts.lang) lang = opts.lang === 'auto' ? autoLang('en') : rLang(opts.lang);
+      const mode = opts.mode || '';
+      editTarget = opts.editTarget || null;
       const s = getSel();
       const autoSel = !s || s.isCollapsed === true || toEl(s.anchorNode)?.closest?.(EDIT) ? '' : clip(s.toString?.());
       const sel = opts.selectedText !== undefined ? clip(opts.selectedText) : autoSel;
@@ -439,24 +470,32 @@
       curSel = sel;
       rawPos = [x, y];
       const mkS = (t) => (doc.createElementNS ? doc.createElementNS(NS, t) : mk(t));
-      const el = sa(noTr(mk('div')), { class: 'ag-cs-ctx-menu', role: 'menu', tabindex: '-1', 'data-ag-cs-ctx-mode': hasSel ? 'selection' : 'plain', 'data-ag-cs-ctx-lang': lang });
+      const el = sa(noTr(mk('div')), { class: 'ag-cs-ctx-menu', role: 'menu', tabindex: '-1', 'data-ag-cs-ctx-mode': mode || (hasSel ? 'selection' : 'plain'), 'data-ag-cs-ctx-lang': lang });
       el.addEventListener('mousedown', (e) => e.preventDefault?.());
 
-      if (hasSel) {
+      if (hasSel && mode !== 'edit') {
         const f = sel.replace(/\s+/g, ' ');
         el.appendChild(sa(mk('p', '“' + (f.length > 46 ? f.slice(0, 45) + '…' : f) + '”'), { 'data-ctx-quote': '1' }));
       }
 
-      const spec = [
-        ...(hasSel ? [['copy', 0, 0], 0] : []),
-        ['btw', hasSel ? 3 : 2, 1],
-        ...(hasSel ? [['plan', 4, 2]] : []),
-        0, ['compact', 5, 3], ['learn', 6, 4], ['grill-me', 7, 5],
-      ];
+      const spec = mode === 'edit'
+        ? [
+            ...(hasSel ? [['cut', 12, 6, 'Ctrl+X'], ['copy', 0, 0, 'Ctrl+C'], 0] : []),
+            ['paste', 13, 7, 'Ctrl+V'],
+            ['selectAll', 14, 8, 'Ctrl+A'],
+          ]
+        : mode === 'copy'
+          ? [['copy', 0, 0, 'Ctrl+C']]
+          : [
+              ...(hasSel ? [['copy', 0, 0], 0] : []),
+              ['btw', hasSel ? 3 : 2, 1],
+              ...(hasSel ? [['plan', 4, 2]] : []),
+              0, ['compact', 5, 3], ['learn', 6, 4], ['grill-me', 7, 5],
+            ];
       items = [];
       for (const row of spec) {
         if (!row) { el.appendChild(sa(mk('div'), { role: 'separator' })); continue; }
-        const [id, li, ii] = row;
+        const [id, li, ii, hint] = row;
         const btn = sa(mk('button'), { role: 'menuitem', 'data-ctx-action': id, type: 'button' });
         const idx = items.length;
         btn.className = id === 'btw' ? 'ag-cs-ctx-item is-primary' : 'ag-cs-ctx-item';
@@ -464,7 +503,8 @@
         svg.appendChild(sa(mkS('path'), { d: ICONS[ii] }));
         btn.appendChild(svg);
         btn.appendChild(mk('span', p[li]));
-        if (id !== 'copy') btn.appendChild(mk('kbd', '/' + id));
+        if (hint) btn.appendChild(mk('kbd', hint));
+        else if (id !== 'copy') btn.appendChild(mk('kbd', '/' + id));
         btn.onmouseenter = () => setActive(idx);
         btn.addEventListener('click', (e) => { stop(e); runAction(id); });
         items.push({ id, el: btn });
@@ -492,7 +532,22 @@
       try {
         if (destroyed || !enabled || !ev || ev.shiftKey === true || ev.defaultPrevented) return;
         const el = toEl(ev.target);
-        if (!el || el.isContentEditable === true || el.closest?.(EXCL)) return;
+        if (!el) return;
+        if (el.closest?.('.monaco-editor,.cm-editor,select,[role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu')) return;
+        const editEl = el.isContentEditable === true || isFld(el) ? el : el.closest?.(CE + ',input,textarea,[role="textbox"]');
+        if (editEl) {
+          stop(ev);
+          const s = getSel();
+          const selTxt = isFld(editEl)
+            ? clip(String(editEl.value || '').slice(editEl.selectionStart || 0, editEl.selectionEnd || 0))
+            : !s || s.isCollapsed === true ? '' : clip(s.toString?.());
+          openAt(ev.clientX, ev.clientY, { mode: 'edit', editTarget: editEl, selectedText: selTxt });
+          return;
+        }
+        if (el.closest?.(EXCL)) {
+          if (!el.closest?.('a[href],img,video,audio')) stop(ev);
+          return;
+        }
         if (!el.closest?.(CONV)) {
           const row = el.closest?.('[role="treeitem"], [role="listitem"], [data-testid*="conversation"], [data-testid*="project"], .group, li, a, button')?.parentElement || el.closest?.('[role="treeitem"], [role="listitem"], .group, li');
           const moreBtn = row?.querySelector?.('button[aria-haspopup="menu"], button[aria-label*="More" i], button[title*="More" i]');
@@ -500,7 +555,12 @@
             stop(ev);
             moreBtn.dispatchEvent?.(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 }));
             moreBtn.click?.();
+            return;
           }
+          const s = getSel();
+          const selTxt = !s || s.isCollapsed === true ? '' : clip(s.toString?.());
+          stop(ev);
+          if (selTxt) openAt(ev.clientX, ev.clientY, { mode: 'copy', selectedText: selTxt });
           return;
         }
         if (el.closest?.('.ag-cs-inline-diff-box')) {

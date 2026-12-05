@@ -13,7 +13,7 @@
 **Every modification must strictly differentiate across the following 4 stages. Never report "Completed" to maintainers without passing all applicable stages**:
 
 1. **Merged to Repo**: Code is cleanly merged into the primary integration repository, passing `npm run test:gates` (28/28) and all unit tests (`0 fail`).
-2. **Hot-Synced to Host Machine**: Complete **0-DIFF sync** to the live machine via [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs) or full directory scan (handwritten omission-prone allowlists strictly forbidden; dead files eliminated; 100% verification that protected user configurations and wallpapers retain identical SHA-256 digests), `.bundle-cache` purged, and `.daemon.pid` restarted.
+2. **Hot-Synced to Host Machine**: Complete **0-DIFF sync** to the **active plugin root** (on Windows, check the running `obsidian-prism-watcher.exe --plugin-dir` target, e.g. `~/.gemini/config/plugins/obsidian-prism`, not just `%LOCALAPPDATA%\obsidian-prism`) via `copyUpdatedRuntimeFromRepo` / [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs) (handwritten omission-prone allowlists strictly forbidden; dead files eliminated; 100% verification that protected user configurations and wallpapers retain identical SHA-256 digests), `.bundle-cache` purged, and the `PrismDaemon` process restarted (parsing the `pid` field from JSON `.daemon.pid`).
 3. **Native Binaries Recompiled**: Any modifications to C# / Swift source files under `installer/` (Watcher / Installer) require recompilation and binary replacement on the target machine before taking effect; otherwise, state explicitly: "**Inactive on host (stale binary)**".
 4. **Verified Live on Host**: Verify visual polish and behavior inside a live Antigravity window via CDP DOM/CSSOM inspection and visual/2x screenshots (`profile-live-perf.mjs` must report `HEALTHY` and `probe-host-compat.mjs --live` must report `brokenCritical=0`).
 
@@ -42,6 +42,7 @@
 ### 2) Host Compatibility Fixes
 - Before modifying selectors, run `node scripts/probe-host-compat.mjs --live` (or `--snapshot`) to locate real DOM anchors; **never write selectors based on guesswork**.
 - Consolidate cross-module host UI selectors inside [`src/compat/host-selectors.cjs`](./src/compat/host-selectors.cjs) and tag call sites with `@host-compat` to prevent fragmented, brittle hardcoding.
+- Preserve host-compat UI invariants on Antigravity v2.38.0+: skip injecting `.ag-cs-model-glyph` when a native `[data-testid="model-selector-icon"]` / `img[data-icon]` already exists, and keep `.surface-composer [role="listbox"]` `position: absolute; bottom: 100%; top: auto` (never `position: relative`, which stretches `.surface-composer` and flips the `/` menu below the Home composer).
 
 ### 3) Atomic Disk Writes & Hot Sync
 - Installation, upgrades, and hot sync must strictly follow the atomic transaction specifications in [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs). Direct overwrites or accidental deletion of protected user assets (`config.json`, `obsidian-prism-*.json`, `custom.css`, `vendor/wallpaper/*` media, `backups/`) are strictly forbidden.

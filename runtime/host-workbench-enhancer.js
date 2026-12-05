@@ -1911,7 +1911,7 @@ if (jumpUserTurn(ev.key === 'ArrowUp' ? -1 : 1, ev.target)) ev.preventDefault?.(
 const SLASH_GLOW_STYLE_ID = 'ag-prism-slash-glow-css';
 const SLASH_GLOW_CSS =
 '@keyframes agPrismSlashIn{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}' +
-'html[data-ag-cs-style] .surface-composer [role="listbox"]{position:relative!important;padding:8px!important;border-radius:18px!important;outline:none!important;backdrop-filter:blur(20px) saturate(150%)!important;animation:agPrismSlashIn .16s cubic-bezier(.16,1,.3,1)!important}' +
+'html[data-ag-cs-style] .surface-composer [role="listbox"]{position:absolute!important;left:0!important;right:0!important;width:100%!important;bottom:100%!important;top:auto!important;margin:0 0 8px!important;z-index:60!important;padding:8px!important;border-radius:18px!important;outline:none!important;backdrop-filter:blur(20px) saturate(150%)!important;animation:agPrismSlashIn .16s cubic-bezier(.16,1,.3,1)!important}' +
 'html[data-ag-cs-style] .surface-composer [role="listbox"]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--ag-sx,50%) var(--ag-sy,50%),color-mix(in srgb,var(--primary) 16%,transparent),transparent 70%);opacity:.9;transition:opacity .18s ease}' +
 'html[data-ag-cs-style] .surface-composer [role="listbox"]>div{max-height:240px!important;scrollbar-width:thin;outline:none!important}' +
 'html[data-ag-cs-style] .surface-composer [role="listbox"] [role="option"]{position:relative;padding:8px 14px!important;min-height:36px!important;border-radius:999px!important;outline:none!important;transition:background .15s ease,box-shadow .15s ease,transform .14s ease!important}' +
