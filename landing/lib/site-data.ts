@@ -18,7 +18,7 @@ export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 export const GITHUB_RELEASES_URL = `${GITHUB_URL}/releases`;
 export const GITHUB_LATEST_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const GITHUB_RELEASES_API = `https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=8`;
-export const CURRENT_VERSION = 'v1.0.8-beta.5';
+export const CURRENT_VERSION = 'v1.0.8';
 
 export const THEMES: ThemeOption[] = [
   {
