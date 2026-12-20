@@ -58,7 +58,7 @@ async function createIsolatedPlugin(prefix) {
     syncShortcuts: false,
   });
   assert.equal(res.ok, true);
-  const cdpPath = path.join(pluginDir, 'cdp.js');
+  const cdpPath = path.join(pluginDir, 'runtime', 'cdp.js');
   return {
     rootTmp,
     pluginDir,
