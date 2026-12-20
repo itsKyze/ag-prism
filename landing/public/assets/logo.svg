@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <!-- Obsidian Squircle Background -->
+    <radialGradient id="bg" cx="50%" cy="18%" r="82%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="52%" stop-color="#0D121E"/>
+      <stop offset="100%" stop-color="#06080E"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="16" y1="8" x2="240" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.6"/>
+      <stop offset="48%" stop-color="#334155" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <!-- Optical Prism Gradient mapped to the Antigravity arch -->
+    <linearGradient id="ag-prism" x1="56" y1="196" x2="200" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="32%" stop-color="#60A5FA"/>
+      <stop offset="62%" stop-color="#818CF8"/>
+      <stop offset="86%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+
+    <!-- Top-left icy crystal sheen -->
+    <radialGradient id="ag-sheen" cx="38%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="38%" stop-color="#BAE6FD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Inner edge glow along the arch belly -->
+    <radialGradient id="belly-glow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Ambient aura behind the arch -->
+    <radialGradient id="aura" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gemini 4-point star -->
+    <linearGradient id="star-fill" x1="108" y1="146" x2="148" y2="194" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#DDD6FE"/>
+    </linearGradient>
+    <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#7DD3FC" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Faithful smooth Antigravity arch silhouette -->
+    <path id="ag-shape" d="M 128 42 C 150 42, 166 64, 178 106 C 188 140, 200 168, 214 186 C 220 194, 216 204, 205 204 C 194 204, 184 192, 171 172 C 158 152, 145 130, 128 130 C 111 130, 98 152, 85 172 C 72 192, 62 204, 51 204 C 40 204, 36 194, 42 186 C 56 168, 68 140, 78 106 C 90 64, 106 42, 128 42 Z"/>
+
+    <clipPath id="ag-clip">
+      <use href="#ag-shape"/>
+    </clipPath>
+
+    <linearGradient id="ag-stroke" x1="128" y1="42" x2="128" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#BAE6FD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Squircle Container -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="55.25" stroke="url(#rim)" stroke-width="1.5"/>
+
+  <!-- Soft ambient prism aura -->
+  <circle cx="128" cy="128" r="88" fill="url(#aura)"/>
+
+  <!-- Sculpted Antigravity Prism Arch -->
+  <use href="#ag-shape" fill="url(#ag-prism)"/>
+  <g clip-path="url(#ag-clip)">
+    <!-- Soft crystal highlight from upper left -->
+    <rect x="30" y="34" width="196" height="180" fill="url(#ag-sheen)"/>
+    <!-- Subtle diagonal optical prism facet -->
+    <polygon points="128,36 32,210 128,132" fill="#FFFFFF" opacity="0.14"/>
+    <polygon points="128,36 224,210 128,132" fill="#0F172A" opacity="0.12"/>
+    <!-- Inner belly glow -->
+    <ellipse cx="128" cy="130" rx="56" ry="34" fill="url(#belly-glow)"/>
+  </g>
+  <!-- Crisp glass rim stroke -->
+  <use href="#ag-shape" stroke="url(#ag-stroke)" stroke-width="1.75"/>
+
+  <!-- Glowing Gemini 4-point star nestled inside the arch curve -->
+  <circle cx="128" cy="176" r="30" fill="url(#star-glow)"/>
+  <path d="M 128 148 C 130.5 165, 138 173.5, 156 176 C 138 178.5, 130.5 187, 128 204 C 125.5 187, 118 178.5, 100 176 C 118 173.5, 125.5 165, 128 148 Z" fill="url(#star-fill)"/>
+</svg>
