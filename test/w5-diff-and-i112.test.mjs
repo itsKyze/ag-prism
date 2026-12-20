@@ -15,7 +15,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const hostI18n = require(path.join(ROOT, 'vendor', 'host-i18n', 'host-i18n-runtime.js'));
 const hostDict = require(path.join(ROOT, 'vendor', 'host-i18n', 'zh-CN.json'));
 const inlineDiff = require(path.join(ROOT, 'vendor', 'inline-diff', 'inline-diff-client.js'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 function createI18nMiniEnv() {
   const makeText = (val) => ({

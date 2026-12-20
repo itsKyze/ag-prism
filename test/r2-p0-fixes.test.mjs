@@ -24,7 +24,7 @@ const { tokenizeJs } = require(path.join(ROOT, 'src', 'compiler', 'js-tokenizer.
 const { mangleSafeLocals } = require(path.join(ROOT, 'src', 'compiler', 'js-mangler.cjs'));
 const { serializeTokens } = require(path.join(ROOT, 'src', 'compiler', 'js-serializer.cjs'));
 const vialCore = require(path.join(ROOT, 'vial-core.js'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 function makeMockBox({ ariaLabel = '', disabled = false, attrs = {}, className = '', withCancelBtn = true, cancelHidden = false } = {}) {
   const attrMap = new Map(Object.entries(attrs));

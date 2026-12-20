@@ -11,7 +11,7 @@ import { collectNativePluginEntries } from '../scripts/build-common.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const rmGuard = require(path.join(ROOT, 'src', 'runtime', 'reduced-motion-guard.js'));
 const fontCustomizer = require(path.join(ROOT, 'src', 'runtime', 'font-customizer.js'));
 const i18nExt = require(path.join(ROOT, 'src', 'runtime', 'i18n-ext-beta4.js'));

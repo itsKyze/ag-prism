@@ -11,7 +11,7 @@ import { collectNativePluginEntries, createInstallManifestPayload } from '../scr
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 const LEGACY_CDP_EXPORTS = [
   'STYLE_ID', 'LEGACY_STYLE_ID', 'PLUGIN_VERSION',
@@ -304,7 +304,7 @@ test('PURGE_DATA_FILES aligns 100% with src/platform/install-manifest.cjs and cd
   assert.equal(LEGACY_CDP_EXPORTS.length, 151);
 
   // Re-requiring cdp.js yields an isolated stateful instance
-  const cdpPath = require.resolve(path.join(ROOT, 'cdp.js'));
+  const cdpPath = require.resolve(path.join(ROOT, 'runtime/cdp.js'));
   delete require.cache[cdpPath];
   const freshCdp = require(cdpPath);
   assert.notEqual(freshCdp, cdp);
@@ -340,7 +340,7 @@ test('Bundle source hash and channel cache automatically invalidate on 1-byte ed
   const cachePath = path.join(tmpDir, '.bundle-cache.json');
 
   try {
-    fs.copyFileSync(path.join(ROOT, 'cdp.js'), isoCdpPath);
+    fs.copyFileSync(path.join(ROOT, 'runtime/cdp.js'), isoCdpPath);
     fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(tmpDir, 'package.json'));
     fs.copyFileSync(path.join(ROOT, 'config.example.json'), path.join(tmpDir, 'config.example.json'));
     fs.copyFileSync(path.join(ROOT, 'style.css'), path.join(tmpDir, 'style.css'));

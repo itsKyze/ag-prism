@@ -245,7 +245,7 @@ function matchesSelectorList(el, selector) {
 }
 
 function bootUiRuntime(initialCfg = {}, opts = {}) {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
   const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
   const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
@@ -884,7 +884,7 @@ test('CSS hygiene, dual-split :not([data-split-overlaid]), dead brand SVG CSS re
   assert.ok(locales.getUiStrings('de').setTargetFpsDesc.includes('Phiole'));
 
   // Channel 1 budget check (< 550,000 B after Ch9/Ch10 split)
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
   assert.ok(bytes < 550000, `Channel 1 bundle must stay < 550,000 B, got ${bytes} B`);

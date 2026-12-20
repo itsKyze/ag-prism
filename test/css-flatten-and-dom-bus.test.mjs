@@ -11,7 +11,7 @@ import { createSettingsMiniDom } from './helpers/mini-dom.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const cssFlatten = require(path.join(ROOT, 'src', 'compiler', 'css-flatten.cjs'));
 const cssPack = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const domBusMod = require(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'));

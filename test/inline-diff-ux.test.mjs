@@ -13,7 +13,7 @@ import { readSafeInlineDiff } from '../src/daemon/inline-diff-service.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const inlineDiff = require(path.join(ROOT, 'vendor', 'inline-diff', 'inline-diff-client.js'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 function createInlineDiffTestDom(lang = 'zh-CN', { deferRaf = false } = {}) {
   const winListeners = new Map();

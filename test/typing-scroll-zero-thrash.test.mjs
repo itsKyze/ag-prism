@@ -442,7 +442,7 @@ test('1) dual-mascot-rig: typing keeps Canvas rc frame cache 100% hit (0 redraws
 // ── 2: ui-runtime 打字 0 读整段 ed.textContent + 输入框内纯打字 0 触发 measureCrabClearanceAll ──
 test('2) ui-runtime: typing reads <=4 tail chars with 0 full ed.textContent reads, and pure editor text mutations skip measureCrabClearanceAll', () => {
   const env = createMiniDom();
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
 
   const conv = env.makeEl('div', { attrs: { 'data-testid': 'conversation-view' } });
@@ -677,7 +677,7 @@ test('4) prism-rim-canvas: scrolling unrelated chat/sidebar containers and unrel
 // ── 5: 静默 discardMutations + 共享 IO 离屏暂停 + streamMutating 真置位 + 侧栏批量扫描 ──
 test('5) ui-runtime & stream-choreography: runGuardedMut prefers discardMutations(), shared IO toggles data-ag-offscreen="1", streamMutating sets true, and sidebar snapshot avoids per-row qsa(button)', () => {
   const env = createMiniDom();
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
   const scSrc = fs.readFileSync(path.join(ROOT, 'stream-choreography.js'), 'utf8');
 
@@ -898,7 +898,7 @@ test('6) host-workbench-enhancer & inline-diff-client: passive scroll never sets
 // ── 7: ui-runtime 彻底静音 7 份重复 alert.css <style> 且不破坏 React 协调，destroy 100% 复原 ──
 test('7) ui-runtime: silences 7 duplicate alert.css <style> tags (empty textContent + media=not all + disabled=true) in place without DOM removal and restores 100% on destroy', () => {
   const env = createMiniDom();
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
   const alertCss = '/* remark-github-blockquote-alert/alert.css */\n.markdown-alert{padding:8px}' + ' /*x*/'.repeat(1000);
 

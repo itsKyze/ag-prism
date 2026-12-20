@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CSS_PATH = path.join(ROOT, 'style.css');
 const { minifyCss, flattenNestedCss, splitCssIntoBuckets } = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 const rawBuf = fs.readFileSync(CSS_PATH);
 const rawCss = rawBuf.toString('utf8');

@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const cssFlatten = require(path.join(ROOT, 'src', 'compiler', 'css-flatten.cjs'));
 const cssPack = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const wallpaperClientMod = require(path.join(ROOT, 'vendor', 'wallpaper', 'wallpaper-client.js'));

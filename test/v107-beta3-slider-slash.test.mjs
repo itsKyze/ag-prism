@@ -13,7 +13,7 @@ const ctxMenuMod = require(path.join(ROOT, 'context-menu-btw.js'));
 const upstreamLib = require(path.join(ROOT, 'vendor', 'effort-slider', 'upstream-client.js'));
 const sliderCoexist = require(path.join(ROOT, 'vendor', 'effort-slider', 'slider-coexist.js'));
 const mgcMod = require(path.join(ROOT, 'model-glyph-crystal.js'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 // ── Lightweight Deterministic DOM Harness ───────────────────────────────────
 function matchesSingle(el, rawSel) {

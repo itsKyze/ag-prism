@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
 const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
 const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
@@ -438,8 +438,8 @@ test('Battle 2 Channel 1 Slimming (< 550 KB across all 9 language modes), SYNC_R
     assert.ok(mCold.length > 10_000);
 
     // Reload fresh cdp module to verify cold-process disk hit
-    delete require.cache[require.resolve(path.join(ROOT, 'cdp.js'))];
-    const cdpFresh = require(path.join(ROOT, 'cdp.js'));
+    delete require.cache[require.resolve(path.join(ROOT, 'runtime/cdp.js'))];
+    const cdpFresh = require(path.join(ROOT, 'runtime/cdp.js'));
     cdpFresh.resetBundleCacheStats();
     const sHit = cdpFresh.buildSettingsChannelExpression(null, { cachePath });
     const mHit = cdpFresh.buildMascotChannelExpression({ mascot: 'crab' }, { cachePath });
@@ -1170,8 +1170,8 @@ test('Channel 12 (homeStudio): deferred extraction, cold/route-switch mount, ide
     const ch12Cold = cdp.buildHomeStudioChannelExpression({ ...cdp.DEFAULT_CONFIG, homeLayout: 'studio' }, { cachePath });
     assert.ok(ch12Cold.length > 20_000, 'Expected compiled Channel 12 payload > 20 KB');
 
-    delete require.cache[require.resolve(path.join(ROOT, 'cdp.js'))];
-    const cdpFresh = require(path.join(ROOT, 'cdp.js'));
+    delete require.cache[require.resolve(path.join(ROOT, 'runtime/cdp.js'))];
+    const cdpFresh = require(path.join(ROOT, 'runtime/cdp.js'));
     cdpFresh.resetBundleCacheStats();
     const ch12Hit = cdpFresh.buildHomeStudioChannelExpression({ ...cdpFresh.DEFAULT_CONFIG, homeLayout: 'studio' }, { cachePath });
     assert.equal(ch12Hit, ch12Cold, 'Channel 12 disk cache hit must match cold compile byte-for-byte');

@@ -816,7 +816,7 @@ test('P0-2 pulse inline-fallback: tierRo uses entry.contentRect.width without ex
 });
 
 test('P0-1 + P0-2 ui-runtime end-to-end: aux-pane-split drag sets data-ag-cs-resizing="1" with 0 runSync storms, restores after 120ms, and sidebar pointerdown locks running row', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
   const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
   const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));

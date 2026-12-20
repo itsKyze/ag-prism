@@ -957,7 +957,7 @@ test('12. Red-team robustness: Phase-1 upward .return store lookup beats deep 65
   ctl.destroy();
 
   // (d) Lightweight integration check: cdp.buildInjectExpression({ contextMenu: false }) & REMOVE_EXPRESSION
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const exprOff = cdp.buildInjectExpression({ contextMenu: false });
   assert.doesNotThrow(() => new vm.Script(exprOff));
   assert.ok(exprOff.includes('"contextMenu":false'), 'buildInjectExpression({ contextMenu: false }) must serialize contextMenu:false');

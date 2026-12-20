@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('perf guard 1: cdp.stripJsFunctionsByName handles regex /}/, comments, and nested template ${ {a:1} } safely', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const sample = [
     'function keepBefore() { return 1; }',
     'function targetFn(x) {',
@@ -442,7 +442,7 @@ test('perf guard 9: thought-client api.sync(cfg) is idempotent on repeated ident
 });
 
 test('perf guard 10: ui-runtime runGuardedMut drains MO records & default bundle stays under 690 KiB', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
   assert.ok(uiSrc.includes('mainObserver.takeRecords()'), 'runGuardedMut must synchronously drain mainObserver records');
   assert.ok(uiSrc.includes('if (!force && key === lastAbsorbedSyncKey) return;'), 'syncAbsorbedModules must gate identical calls');
@@ -1206,7 +1206,7 @@ test('perf guard 19: conversation-archive safely moves finished subagent DB+WAL+
 });
 
 test('perf guard 20: Host Turbo alert.css dedup+restore, async img, hidden sidecar iframe skip, blur 1.2s pause / 0ms wake, idle fxCanvas 0x0 reclamation, and bundle < 690 KiB', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const enhancerMod = require(path.join(ROOT, 'host-workbench-enhancer.js'));
   const rig = require(path.join(ROOT, 'dual-mascot-rig.js'));
 
@@ -1625,7 +1625,7 @@ test('perf guard 20: Host Turbo alert.css dedup+restore, async img, hidden sidec
 });
 
 test('perf guard 21: Issues #2/#3/#5/#7/#8 + PR #6 + #35 queued-message 3-gears fix + #36 external zh coexistence & bundle <= 704KB', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const mgc = require(path.join(ROOT, 'model-glyph-crystal.js'));
   const scMod = require(path.join(ROOT, 'stream-choreography.js'));
   const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));

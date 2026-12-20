@@ -647,7 +647,7 @@ test('W5-4 (Issue #110 i18n): periodic-picker 8-locale tierNonPlanner & unrelNon
 });
 
 test('W6-Footer-UX: decoupled footerTier/barTier 6-tier layout, compact vs both quota mode, 180ms hover preview + click pin coexistence, 9-locale settings & 0 leaks', async () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const i18nExt = require(path.join(ROOT, 'src', 'runtime', 'i18n-ext-beta4.js'));
   const settingsExt = require(path.join(ROOT, 'src', 'runtime', 'settings-ext-beta4.js'));
   const inlineSrc = fs.readFileSync(path.join(ROOT, 'vendor', 'pulse-dashboard', 'inline-fallback.js'), 'utf8');

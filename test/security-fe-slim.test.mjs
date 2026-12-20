@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const require = createRequire(import.meta.url);
 
-const cdp = require('../cdp.js');
+const cdp = require('../runtime/cdp.js');
 const enhancerMod = require('../host-workbench-enhancer.js');
 const i18nCore = require('../i18n-core.js');
 const i18nLocales = require('../i18n-locales.js');

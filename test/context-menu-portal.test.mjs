@@ -13,7 +13,7 @@ const ctxMenuMod = require(path.join(ROOT, 'context-menu-btw.js'));
 const uiRuntimeFactory = require(path.join(ROOT, 'ui-runtime.js'));
 const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
 const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 function createPortalDom() {
   const docListeners = [];

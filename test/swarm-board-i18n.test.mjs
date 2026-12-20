@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const swarmRuntime = require(path.join(ROOT, 'vendor', 'host-i18n', 'swarm-i18n-runtime.js'));
 const swarmDict = JSON.parse(fs.readFileSync(path.join(ROOT, 'vendor', 'host-i18n', 'swarm-zh-CN.json'), 'utf8'));
 
@@ -433,7 +433,7 @@ test('swarm-board-i18n 2: Ch1 zero byte delta, zh-CN.json intact, dictionary & r
     assert.equal(fs.existsSync(cachePath), true);
 
     // Reload fresh cdp.js to verify true disk cache hit for swarmI18n
-    const cdpPath = require.resolve(path.join(ROOT, 'cdp.js'));
+    const cdpPath = require.resolve(path.join(ROOT, 'runtime/cdp.js'));
     const prevMod = require.cache[cdpPath];
     delete require.cache[cdpPath];
     try {

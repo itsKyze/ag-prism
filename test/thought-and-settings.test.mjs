@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cdp = require('../cdp.js');
+const cdp = require('../runtime/cdp.js');
 const i18nCore = require('../i18n-core.js');
 const i18nLocales = require('../i18n-locales.js');
 const settingsPanel = require('../settings-panel.js');

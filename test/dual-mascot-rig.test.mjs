@@ -2158,7 +2158,7 @@ test('PR #45 Quad mascot mode: GPT White Dragon & DeepSeek Whale sprites, 4-camp
 });
 
 test('Custom mascot roster DSL: single-toggle 0/1 clamp, canonical folding, 3-way validation parity, 4-actor hot swap & VRAM cleanup, 520px layout, camp fallback & pure-minis r:+m', () => {
-  const cdp = require('../cdp.js');
+  const cdp = require('../runtime/cdp.js');
   const sp = require('../settings-panel.js');
 
   assert.equal(rig.MASCOT_MAX_PER_SPECIES, 1, 'MASCOT_MAX_PER_SPECIES must be strictly 1');
@@ -2572,7 +2572,7 @@ test('Octopath HD-2D 16:9 Mascot Casting Stage sub-panel: Ch9 fallback when masc
 
 test('Octopath WebGL2 HD-2D engine: 4-FBO MRT pipeline, GL_NEAREST pixel filtering, 3D parallax & ray picking, hot-swap atlas & full WEBGL_lose_context VRAM reclaim', () => {
   const octo = require('../vendor/clawd-mascot/octopath-stage-webgl.js');
-  const cdp = require('../cdp.js');
+  const cdp = require('../runtime/cdp.js');
 
   // 1. Strict WebGL2 capability probe rejects Mock 2D contexts
   assert.equal(octo.isRealWebGL2Context({ fillRect() {}, clearRect() {} }), false);
@@ -2836,7 +2836,7 @@ test('PR #51 queued-messages-card roof-perch: zero bottom gap, interactive roof 
   const vm = await import('node:vm');
   const { fileURLToPath } = await import('node:url');
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const cdp = require('../cdp.js');
+  const cdp = require('../runtime/cdp.js');
 
   const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
   assert.ok(

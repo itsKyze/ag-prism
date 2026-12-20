@@ -26,7 +26,7 @@ import { copyUpdatedRuntimeFromRepo } from '../src/platform/repo-sync.cjs';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const partPreprocess = require(path.join(ROOT, 'src', 'compiler', 'part-preprocess.cjs'));
 
 function mkTmp(prefix) {

@@ -31,7 +31,7 @@ import { discoverLocalConversations } from '../vendor/pulse-dashboard/sidecars/p
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const usageCore = require(path.join(ROOT, 'usage-core.js'));
 const homeStudioPanel = require(path.join(ROOT, 'home-studio-panel.js'));
 const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));

@@ -16,7 +16,7 @@ import {
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const inlineDiffMod = require(path.join(ROOT, 'vendor', 'inline-diff', 'inline-diff-client.js'));
 const ctxMenuMod = require(path.join(ROOT, 'context-menu-btw.js'));
 const enhancerMod = require(path.join(ROOT, 'host-workbench-enhancer.js'));

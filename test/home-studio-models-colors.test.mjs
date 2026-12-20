@@ -347,7 +347,7 @@ test('Issue #82: Models tab renders matching unique segment & legend swatch colo
 });
 
 test('Issue #82 hygiene: home-studio-panel.js keeps LF, 0 BOM, 0 forbidden words, and 0 B Channel 1 impact', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   assert.equal(cdp.RUNTIME_PARTS.includes('home-studio-panel.js'), false, 'home-studio-panel.js must remain deferred (0 B Channel 1 impact)');
   const panelRaw = fs.readFileSync(path.join(ROOT, 'home-studio-panel.js'));
   assert.equal(panelRaw[0] === 0xef && panelRaw[1] === 0xbb && panelRaw[2] === 0xbf, false, '0 BOM');

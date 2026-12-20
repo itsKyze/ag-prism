@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const inlineDiffMod = require(path.join(ROOT, 'vendor', 'inline-diff', 'inline-diff-client.js'));
 
 const NO_TR_ATTRS = [
@@ -261,7 +261,7 @@ test('Channel 6 inline-diff standalone compilation, idempotent mount, missing-fi
   // 3) Missing vendor/inline-diff/inline-diff-client.js must fail closed to ''
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-ch6-missing-'));
   try {
-    fs.copyFileSync(path.join(ROOT, 'cdp.js'), path.join(tmpDir, 'cdp.js'));
+    fs.copyFileSync(path.join(ROOT, 'runtime/cdp.js'), path.join(tmpDir, 'cdp.js'));
     fs.cpSync(path.join(ROOT, 'src'), path.join(tmpDir, 'src'), { recursive: true });
     fs.copyFileSync(path.join(ROOT, 'config.example.json'), path.join(tmpDir, 'config.example.json'));
     const isolatedCdp = require(path.join(tmpDir, 'cdp.js'));
@@ -282,7 +282,7 @@ test('Channel 6 participates in 6-Channel .bundle-cache.json with SHA-256 invali
     assert.equal(cdp.BUNDLE_CACHE_SCHEMA_VERSION, 2);
 
     fs.mkdirSync(clientDir, { recursive: true });
-    fs.copyFileSync(path.join(ROOT, 'cdp.js'), path.join(tmpDir, 'cdp.js'));
+    fs.copyFileSync(path.join(ROOT, 'runtime/cdp.js'), path.join(tmpDir, 'cdp.js'));
     fs.cpSync(path.join(ROOT, 'src'), path.join(tmpDir, 'src'), { recursive: true });
     fs.copyFileSync(path.join(ROOT, 'config.example.json'), path.join(tmpDir, 'config.example.json'));
     fs.copyFileSync(path.join(ROOT, 'vendor', 'inline-diff', 'inline-diff-client.js'), clientPath);

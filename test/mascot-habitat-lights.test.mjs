@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const rig = require(path.join(ROOT, 'dual-mascot-rig.js'));
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 const ALL_11_MODES = [
   'lamp', 'lantern', 'candle', 'campfire',

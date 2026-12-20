@@ -16,7 +16,7 @@ const styleCss = styleBuf.toString('utf8');
 const upstreamSrc = fs.readFileSync(UPSTREAM_PATH, 'utf8');
 const sidebarSrc = fs.readFileSync(SIDEBAR_PATH, 'utf8');
 const upstreamMod = require(UPSTREAM_PATH);
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const { minifyCss, flattenNestedCss } = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const flatStyleCss = minifyCss(flattenNestedCss(minifyCss(styleCss)));
 

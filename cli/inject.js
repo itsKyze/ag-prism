@@ -1,6 +1,6 @@
 // Inject AG Prism into Antigravity windows over CDP (--watch for daemon hot-reload).
 const fs = require('fs'), path = require('path');
-const cdpMod = require('../cdp');
+const cdpMod = require('../runtime/cdp');
 const {
   PORT_FILE,
   PID_FILE,

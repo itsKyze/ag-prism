@@ -855,7 +855,7 @@ test('DEFAULT_OBSOLETE_PATHS covers retired dead files safely and copyDirRecursi
 });
 
 test('tools/install-plugin.cjs is managed by SYNC_ROOT_FILES and atomic manifest sync without touching unrelated tools/* files', async () => {
-  const cdpMod = require(path.join(ROOT, 'cdp.js'));
+  const cdpMod = require(path.join(ROOT, 'runtime/cdp.js'));
 
   // 1) Path safety & SSOT inclusion
   assert.equal(isSafeManagedRelPath('tools/install-plugin.cjs'), true);
@@ -953,7 +953,7 @@ test('tools/install-plugin.cjs is managed by SYNC_ROOT_FILES and atomic manifest
 });
 
 test('GAP-2: workbench/app.js, README.en.md, CHANGELOG.md are managed in sync manifest and legacy root CONTRIBUTORS.md is safely purged', async () => {
-  const cdpMod = require(path.join(ROOT, 'cdp.js'));
+  const cdpMod = require(path.join(ROOT, 'runtime/cdp.js'));
 
   // 1) SYNC_ROOT_FILES, collectNativePluginEntries & install-manifest.json include the 3 managed files
   for (const rel of ['README.en.md', 'CHANGELOG.md', 'workbench/app.js']) {

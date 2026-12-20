@@ -11,7 +11,7 @@ import { collectLinuxPortableEntries } from '../scripts/build-linux.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const hopMod = require(path.join(ROOT, 'src', 'runtime', 'mascot-hop-transition.js'));
 
 function createMockEnv({ reducedMatches = false } = {}) {

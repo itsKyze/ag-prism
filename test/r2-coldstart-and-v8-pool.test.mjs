@@ -25,7 +25,7 @@ import { collectLinuxPortableEntries } from '../scripts/build-linux.mjs';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const cdp = require(path.join(ROOT, 'cdp.js'));
+const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const { minifySingleSource } = require(path.join(ROOT, 'src', 'compiler', 'js-string-pool.cjs'));
 const { PROTECTED_USER_PATHS } = require(path.join(ROOT, 'src', 'platform', 'install-manifest.cjs'));
 const installTool = require(path.join(ROOT, 'tools', 'install-plugin.cjs'));

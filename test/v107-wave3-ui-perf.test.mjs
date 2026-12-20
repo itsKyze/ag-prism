@@ -364,7 +364,7 @@ test('Wave 3 CSS hygiene: 0 :has(), 0 non-ASCII, balanced braces, 0 [style*="--a
   }
 
   // Channel 1 总包必须 < 685,000 B
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
   assert.ok(bytes < 685000, `Channel 1 bundle must stay < 685,000 B, got ${bytes} B`);
@@ -372,7 +372,7 @@ test('Wave 3 CSS hygiene: 0 :has(), 0 non-ASCII, balanced braces, 0 [style*="--a
 
 // ── 2. ui-runtime: P1-1, P1-2a, P1-2b, P1-2c, P2-1 真实执行全链路验证 ────────
 test('Wave 3 ui-runtime: P1-1 mascot power sync, P1-2a narrowed dirtyFlags, P1-2b owned fast-path & inConvStream quick check, P1-2c async enhancer sync, P2-1 passive listeners & lazy pointer rect', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
   const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
   const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
@@ -1465,7 +1465,7 @@ test('Wave 3 pulse inline-fallback P2-5: seatObs merges duplicate isConv() and f
 
 // ── 8. ui-runtime autoUpdate 归一化 & 布尔兼容 ─────────────────────────────
 test('P1 ui-runtime autoUpdate normalization (default off, boolean true/false -> on/off, wire binding alignment)', () => {
-  const cdp = require(path.join(ROOT, 'cdp.js'));
+  const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
   const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
   const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
   const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));

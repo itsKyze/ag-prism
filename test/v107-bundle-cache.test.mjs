@@ -13,7 +13,7 @@ import { PrismDaemon } from '../sidecars/daemon/main.mjs';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const CDP_PATH = path.join(ROOT, 'cdp.js');
+const CDP_PATH = path.join(ROOT, 'runtime/cdp.js');
 const installTool = require(path.join(ROOT, 'tools', 'install-plugin.cjs'));
 
 function mkTempDir(prefix) {

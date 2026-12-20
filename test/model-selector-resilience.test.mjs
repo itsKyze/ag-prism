@@ -14,7 +14,7 @@ globalThis.__agCodexEffortSliderDisableAutoBoot = true;
 const upstreamLib = require('../vendor/effort-slider/upstream-client.js');
 const sliderCoexist = require('../vendor/effort-slider/slider-coexist.js');
 const mgc = require('../model-glyph-crystal.js');
-const cdp = require('../cdp.js');
+const cdp = require('../runtime/cdp.js');
 
 /**
  * 构建支持 CSS 复合选择器、classList、捕获/冒泡事件分发与 React Fiber 挂载的轻量仿真 DOM。
