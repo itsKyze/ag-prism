@@ -19,6 +19,12 @@ const zlib = require("node:zlib");
 const { spawnBreakawayNodeProcess, isPidAlive } = require("../src/platform/process-probe.cjs");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
+
+function resolveCdpModulePath(rootDir) {
+  const runtimeCdp = path.join(rootDir, "runtime", "cdp.js");
+  return fs.existsSync(runtimeCdp) ? runtimeCdp : path.join(rootDir, "cdp.js");
+}
+
 const {
   PLUGIN_VERSION,
   SYNC_ROOT_FILES,
@@ -29,7 +35,7 @@ const {
   restoreAntigravityShortcutsCdpFlag,
   detectRunningAntigravityHostSync,
   recordRelaunchPromptState,
-} = require(path.join(ROOT_DIR, "cdp.js"));
+} = require(resolveCdpModulePath(ROOT_DIR));
 const im = require(path.join(ROOT_DIR, "src", "platform", "install-manifest.cjs"));
 const repoSync = require(path.join(ROOT_DIR, "src", "platform", "repo-sync.cjs"));
 
@@ -1677,7 +1683,7 @@ async function installPlugin(opts = {}) {
   let deferredRelaunchHost = null;
   if (deferRelaunchPrompt && !cdpPort && (typeof opts.hostProbe === "function" || (isDefaultTarget && !isAutomatedTestRuntime()))) {
     try {
-      const targetCdpEarly = require(path.join(targetDir, "cdp.js"));
+      const targetCdpEarly = require(resolveCdpModulePath(targetDir));
       let activePortNow = null;
       if (opts.portFile) {
         try {
@@ -1748,7 +1754,7 @@ async function installPlugin(opts = {}) {
     };
 
     try {
-      const targetCdp = require(path.join(targetDir, "cdp.js"));
+      const targetCdp = require(resolveCdpModulePath(targetDir));
       for (let attempt = 0; attempt < 12; attempt++) {
         liveCheck = await verifyLiveWindowAttach(targetCdp, cdpPort);
         if (!liveCheck.cdpPort || liveCheck.unreachable || liveCheck.attachedPages.length > 0) {

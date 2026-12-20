@@ -56,7 +56,8 @@ function hasSymlinkSegment(rootDir, targetPath) {
 function clearCdpRequireCache(rootDir) {
   if (!rootDir || typeof rootDir !== 'string') return 0;
   const absRoot = path.resolve(rootDir);
-  const cdpPath = path.join(absRoot, 'cdp.js');
+  const runtimeCdpPath = path.join(absRoot, 'runtime', 'cdp.js');
+  const cdpPath = fs.existsSync(runtimeCdpPath) ? runtimeCdpPath : path.join(absRoot, 'cdp.js');
   const srcDir = path.join(absRoot, 'src');
   const cdpNorm = normalizeCmpPath(cdpPath);
   const srcPrefix = normalizeCmpPath(srcDir) + path.sep;
@@ -329,7 +330,8 @@ function copyUpdatedRuntimeFromRepo(repoDir, pluginDir, syncFilesList, opts = nu
 
   let resolvedFiles = null;
   let resolvedSubdirs = null;
-  const repoCdpPath = path.join(repoRoot, 'cdp.js');
+  const repoRuntimeCdpPath = path.join(repoRoot, 'runtime', 'cdp.js');
+  const repoCdpPath = fs.existsSync(repoRuntimeCdpPath) ? repoRuntimeCdpPath : path.join(repoRoot, 'cdp.js');
   try {
     const cdpStat = fs.lstatSync(repoCdpPath);
     if (!cdpStat.isSymbolicLink() && cdpStat.isFile()) {
