@@ -1,6 +1,6 @@
-// Obsidian Prism v1.0.2 — Sidebar Studio v2 
+// AG Prism v1.0.2 — Sidebar Studio v2 
 // - ./state-machine.mjs SCHEMA_VERSION = 2 Code / Chat 
-// - ~/.gemini/config/obsidian-prism-sidebar.json + 0600 + v1 
+// - ~/.gemini/config/ag-prism-sidebar.json + 0600 + v1 
 // - sandboxMode: true Workbench /studio 
 // - Code projectSettingsProvider 4 setter 
 // - execFile + CodeQL 
@@ -323,7 +323,7 @@ function makeDefaultSandboxCatalog() {
         status: 'running',
         statusStartedAt: now - 45000,
         updatedAt: now - 1000,
-        workspace: 'repo/obsidian-prism',
+        workspace: 'repo/ag-prism',
         hidden: false,
         pinned: true,
       },
@@ -333,7 +333,7 @@ function makeDefaultSandboxCatalog() {
         status: 'idle',
         statusStartedAt: now - 120000,
         updatedAt: now - 8000,
-        workspace: 'repo/obsidian-prism',
+        workspace: 'repo/ag-prism',
         hidden: false,
         pinned: false,
       },
@@ -352,7 +352,7 @@ export function createSandboxHostAdapter(sandboxRoot, opts = {}) {
   fs.mkdirSync(projectsRoot, { recursive: true, mode: 0o700 });
 
   // Code “ · ” 
-  const sharedCodeRepoName = 'obsidian-prism';
+  const sharedCodeRepoName = 'ag-prism';
   const sharedCodeRepoDir = path.join(projectsRoot, sharedCodeRepoName);
   fs.mkdirSync(sharedCodeRepoDir, { recursive: true, mode: 0o700 });
   const sharedCodeRealDir = fs.realpathSync(sharedCodeRepoDir);
@@ -825,7 +825,7 @@ export class SidebarStudioService {
       fs.mkdirSync(sbRoot, { recursive: true, mode: 0o700 });
       this.statePath = options.statePath
         ? path.resolve(options.statePath)
-        : path.join(sbRoot, 'state', 'obsidian-prism-sidebar.json');
+        : path.join(sbRoot, 'state', 'ag-prism-sidebar.json');
       this.defaultSparkRoot = options.sparkRoot
         ? path.resolve(options.sparkRoot)
         : path.join(sbRoot, 'spark-boxes');
@@ -838,7 +838,7 @@ export class SidebarStudioService {
       this.sandboxRoot = null;
       this.statePath = options.statePath
         ? path.resolve(options.statePath)
-        : path.join(configDir, 'obsidian-prism-sidebar.json');
+        : path.join(configDir, 'ag-prism-sidebar.json');
       this.defaultSparkRoot = options.sparkRoot
         ? path.resolve(options.sparkRoot)
         : resolveDefaultSparkRoot();
@@ -1557,7 +1557,7 @@ export class SidebarStudioService {
               status: 'running',
               statusStartedAt: now - 30000,
               updatedAt: now - 500,
-              workspace: 'repo/obsidian-prism',
+              workspace: 'repo/ag-prism',
             },
             {
               cascadeId: 'code-blocked-approval',
@@ -1565,7 +1565,7 @@ export class SidebarStudioService {
               status: 'blocked',
               statusStartedAt: now - 15000,
               updatedAt: now - 200,
-              workspace: 'repo/obsidian-prism',
+              workspace: 'repo/ag-prism',
             },
             {
               cascadeId: 'chat-know-brief',

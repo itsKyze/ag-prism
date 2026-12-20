@@ -1,4 +1,4 @@
-// Obsidian Prism telemetry(UsageService: 、 Rollup,  Mixin,  TelemetrySubsystem)
+// AG Prism telemetry(UsageService: 、 Rollup,  Mixin,  TelemetrySubsystem)
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { discoverLocalConversations } from '../../vendor/pulse-dashboard/sidecars/panel/local-conversations.mjs';

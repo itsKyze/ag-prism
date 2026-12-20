@@ -1,4 +1,4 @@
-// Obsidian Prism — /btw Side Chat & Curated Context Menu (context-menu-btw.js)
+// AG Prism — /btw Side Chat & Curated Context Menu (context-menu-btw.js)
 (function (root) {
   'use strict';
   const G = root || (typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null);

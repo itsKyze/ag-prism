@@ -536,7 +536,7 @@ test('Fail-Closed: sanitizeSuggesterConfig({}) and empty/corrupt disk config str
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'prism-sg-failclosed-'));
   try {
-    const cfgPath = path.join(tmpDir, 'obsidian-prism-suggester.json');
+    const cfgPath = path.join(tmpDir, 'ag-prism-suggester.json');
     let upstreamCalls = 0;
     const mockTr = {
       loadStore: () => ({ activeProfileId: 'p1', profiles: [{ id: 'p1', name: 'P1', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', apiKey: 'sk-test1234567890' }] }),

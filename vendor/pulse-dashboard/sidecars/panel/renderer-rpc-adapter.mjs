@@ -1,4 +1,4 @@
-// Obsidian Prism — Read-only Host Renderer LS Wrapper RPC Adapter (Antigravity v2.34.0+)
+// AG Prism — Read-only Host Renderer LS Wrapper RPC Adapter (Antigravity v2.34.0+)
 // Used ONLY as a fallback when language_server no longer exposes --csrf_token on the command line.
 // Strictly read-only allowlist; projects numeric/structural telemetry in-renderer and strips all prompts,
 // message text, snippets, tool payloads, and token breakdown trees before crossing CDP.

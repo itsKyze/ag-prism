@@ -83,10 +83,10 @@ namespace AgyClaudeStyle.Installer
 
     internal static class InstallerCore
     {
-        private const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ObsidianPrism";
-        private const string StartupLnkName = "Obsidian-Prism.lnk";
-        private const string WatcherExeName = "obsidian-prism-watcher.exe";
-        private const string SelfInstalledExeName = "obsidian-prism-installer.exe";
+        private const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\AgPrism";
+        private const string StartupLnkName = "AG-Prism.lnk";
+        private const string WatcherExeName = "ag-prism-watcher.exe";
+        private const string SelfInstalledExeName = "ag-prism-installer.exe";
 
         private static int _fileWriteSeq = 0;
 
@@ -97,7 +97,7 @@ namespace AgyClaudeStyle.Installer
             {
                 localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             }
-            return Path.Combine(localAppData.Trim(), "obsidian-prism");
+            return Path.Combine(localAppData.Trim(), "ag-prism");
         }
 
         /// <summary>
@@ -380,7 +380,7 @@ namespace AgyClaudeStyle.Installer
             for (int i = 0; i < segs.Length; i++)
             {
                 if (string.Equals(segs[i], "telemetry", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(segs[i], "obsidian-prism", StringComparison.OrdinalIgnoreCase))
+                    string.Equals(segs[i], "ag-prism", StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
@@ -408,7 +408,7 @@ namespace AgyClaudeStyle.Installer
                     return false;
                 }
                 if (string.Equals(segs[i], "addons", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(segs[i], "obsidian-prism", StringComparison.OrdinalIgnoreCase))
+                    string.Equals(segs[i], "ag-prism", StringComparison.OrdinalIgnoreCase))
                 {
                     owned = true;
                 }
@@ -453,7 +453,7 @@ namespace AgyClaudeStyle.Installer
             }
             catch { return false; }
             if (string.IsNullOrEmpty(parentDir)) return false;
-            if (!string.Equals(Path.GetFileName(normFile), "obsidian-prism-usage-rollup-cache.json", StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(Path.GetFileName(normFile), "ag-prism-usage-rollup-cache.json", StringComparison.OrdinalIgnoreCase))
             {
                 return false;
             }
@@ -653,7 +653,7 @@ namespace AgyClaudeStyle.Installer
             {
                 Directory.CreateDirectory(hostCfgDir);
                 if (IsReparsePoint(hostCfgDir)) return;
-                string backupPath = Path.Combine(hostCfgDir, "obsidian-prism-config.backup.json");
+                string backupPath = Path.Combine(hostCfgDir, "ag-prism-config.backup.json");
                 if (IsReparsePoint(backupPath)) return;
                 string tmpPath = backupPath + ".tmp." + Process.GetCurrentProcess().Id;
                 File.Copy(chosen, tmpPath, true);
@@ -674,7 +674,7 @@ namespace AgyClaudeStyle.Installer
             }
             string hostCfgDir = CdpHelper.ResolveHostGeminiConfigDir(pluginDir);
             if (string.IsNullOrEmpty(hostCfgDir) || IsReparsePoint(hostCfgDir)) return false;
-            string backupPath = Path.Combine(hostCfgDir, "obsidian-prism-config.backup.json");
+            string backupPath = Path.Combine(hostCfgDir, "ag-prism-config.backup.json");
             if (!IsValidConfigJsonFile(backupPath) || string.IsNullOrEmpty(installCfg)) return false;
             try
             {
@@ -702,15 +702,15 @@ namespace AgyClaudeStyle.Installer
             {
                 string[] exactFiles = new string[]
                 {
-                    "obsidian-prism-config.backup.json",
-                    "obsidian-prism-thought.json",
-                    "obsidian-prism-thought-cache.json",
-                    "obsidian-prism-usage-rollup-cache.json",
-                    "obsidian-prism-storage-guard-state.json",
-                    "obsidian-prism-sidebar.json",
-                    "obsidian-prism-sidebar.json.lock",
-                    "obsidian-prism-wallpaper.json",
-                    "obsidian-prism-suggester.json",
+                    "ag-prism-config.backup.json",
+                    "ag-prism-thought.json",
+                    "ag-prism-thought-cache.json",
+                    "ag-prism-usage-rollup-cache.json",
+                    "ag-prism-storage-guard-state.json",
+                    "ag-prism-sidebar.json",
+                    "ag-prism-sidebar.json.lock",
+                    "ag-prism-wallpaper.json",
+                    "ag-prism-suggester.json",
                 };
                 for (int i = 0; i < exactFiles.Length; i++)
                 {
@@ -718,7 +718,7 @@ namespace AgyClaudeStyle.Installer
                 }
                 try
                 {
-                    string[] bakFiles = Directory.GetFiles(hostCfgDir, "obsidian-prism-sidebar.json.v1*.bak");
+                    string[] bakFiles = Directory.GetFiles(hostCfgDir, "ag-prism-sidebar.json.v1*.bak");
                     for (int i = 0; i < bakFiles.Length; i++)
                     {
                         SafeDeleteFileNoReparsePoint(bakFiles[i]);
@@ -738,7 +738,7 @@ namespace AgyClaudeStyle.Installer
                 }
                 else if (!string.IsNullOrEmpty(geminiRoot))
                 {
-                    telemetryDir = Path.Combine(geminiRoot, "antigravity", "sidecar_data", "obsidian-prism", "telemetry");
+                    telemetryDir = Path.Combine(geminiRoot, "antigravity", "sidecar_data", "ag-prism", "telemetry");
                 }
                 if (!string.IsNullOrEmpty(telemetryDir) && Directory.Exists(telemetryDir) && !IsDangerousRootPath(telemetryDir))
                 {
@@ -765,7 +765,7 @@ namespace AgyClaudeStyle.Installer
                 }
                 else if (!string.IsNullOrEmpty(geminiRoot))
                 {
-                    addonsDir = Path.Combine(geminiRoot, "antigravity", "sidecar_data", "obsidian-prism", "addons");
+                    addonsDir = Path.Combine(geminiRoot, "antigravity", "sidecar_data", "ag-prism", "addons");
                 }
                 if (!string.IsNullOrEmpty(addonsDir) && Directory.Exists(addonsDir) && !IsDangerousRootPath(addonsDir))
                 {
@@ -814,7 +814,7 @@ namespace AgyClaudeStyle.Installer
             string normInstall = NormalizeDirPath(resolvedInstallDir);
             string parentDir = Path.GetDirectoryName(normInstall);
             string baseName = Path.GetFileName(normInstall);
-            return Path.Combine(string.IsNullOrEmpty(parentDir) ? normInstall : parentDir, (string.IsNullOrEmpty(baseName) ? "obsidian-prism" : baseName) + "-native-plugin");
+            return Path.Combine(string.IsNullOrEmpty(parentDir) ? normInstall : parentDir, (string.IsNullOrEmpty(baseName) ? "ag-prism" : baseName) + "-native-plugin");
         }
 
         public static bool MatchesExactCommandPath(string normalizedCmd, string exactPath)
@@ -1139,7 +1139,7 @@ namespace AgyClaudeStyle.Installer
             string hash = GetDirHash(dir);
             try
             {
-                using (EventWaitHandle stopEvt = EventWaitHandle.OpenExisting("Local\\ObsidianPrismStop_" + hash))
+                using (EventWaitHandle stopEvt = EventWaitHandle.OpenExisting("Local\\AgPrismStop_" + hash))
                 {
                     stopEvt.Set();
                 }
@@ -1404,7 +1404,7 @@ namespace AgyClaudeStyle.Installer
                 targetExe,
                 shortcutArgs,
                 NormalizeDirPath(installDir),
-                "Obsidian Prism (obsidian-prism) watcher"
+                "AG Prism (ag-prism) watcher"
             );
         }
 
@@ -1417,13 +1417,13 @@ namespace AgyClaudeStyle.Installer
                 key.SetValue(
                     "DisplayName",
                     InstallerI18n.Tr(
-                        "Obsidian Prism · 黑曜棱镜 (Optical UI & Motion Suite for Antigravity)",
-                        "Obsidian Prism (Optical UI & Motion Suite for Antigravity)"
+                        "AG Prism · 黑曜棱镜 (Optical UI & Motion Suite for Antigravity)",
+                        "AG Prism (Optical UI & Motion Suite for Antigravity)"
                     ),
                     RegistryValueKind.String
                 );
                 key.SetValue("DisplayVersion", version ?? "1.0.8-beta.5", RegistryValueKind.String);
-                key.SetValue("Publisher", "Obsidian Prism Contributors", RegistryValueKind.String);
+                key.SetValue("Publisher", "AG Prism Contributors", RegistryValueKind.String);
                 key.SetValue("InstallLocation", installDir, RegistryValueKind.String);
                 key.SetValue("DisplayIcon", exePath + ",0", RegistryValueKind.String);
                 key.SetValue("UninstallString", QuotePathArgumentStrict(exePath, "UninstallString") + " --uninstall", RegistryValueKind.String);
@@ -1772,11 +1772,11 @@ namespace AgyClaudeStyle.Installer
         public static string BuildHelpText()
         {
             return InstallerI18n.Tr(
-                "Obsidian Prism · 黑曜棱镜 Windows 安装与配置工具\r\n" +
-                "用法: obsidian-prism-installer.exe [选项]\r\n\r\n" +
+                "AG Prism · 黑曜棱镜 Windows 安装与配置工具\r\n" +
+                "用法: ag-prism-installer.exe [选项]\r\n\r\n" +
                 "选项:\r\n" +
                 "  --silent, -s, /S      静默模式运行（无交互界面）\r\n" +
-                "  --uninstall           卸载 Obsidian Prism 并恢复原生界面\r\n" +
+                "  --uninstall           卸载 AG Prism 并恢复原生界面\r\n" +
                 "  --purge-data          卸载时同时清理配置、思考翻译设置与遥测缓存\r\n" +
                 "  --status              输出当前安装与运行状态 JSON\r\n" +
                 "  --popup               静默模式下执行完成后弹窗提示结果\r\n" +
@@ -1790,11 +1790,11 @@ namespace AgyClaudeStyle.Installer
                 "  --lang <zh|en>        指定界面与日志语言（覆盖 AG_PRISM_LANG 与系统语言）\r\n" +
                 "  --out <文件>          将执行结果写入指定文件\r\n" +
                 "  --help, -h, /?        显示此帮助信息",
-                "Obsidian Prism Installer for Windows\r\n" +
-                "Usage: obsidian-prism-installer.exe [options]\r\n\r\n" +
+                "AG Prism Installer for Windows\r\n" +
+                "Usage: ag-prism-installer.exe [options]\r\n\r\n" +
                 "Options:\r\n" +
                 "  --silent, -s, /S      Run silently without the GUI window\r\n" +
-                "  --uninstall           Uninstall Obsidian Prism and restore the native UI\r\n" +
+                "  --uninstall           Uninstall AG Prism and restore the native UI\r\n" +
                 "  --purge-data          Also purge saved configs, thought settings & telemetry cache on uninstall\r\n" +
                 "  --status              Print current installation and runtime status as JSON\r\n" +
                 "  --popup               Show a result dialog after silent execution\r\n" +
@@ -1845,8 +1845,8 @@ namespace AgyClaudeStyle.Installer
             if (string.Equals(stepCode, "start-watcher", StringComparison.Ordinal))
             {
                 return InstallerI18n.Tr(
-                    "后台守护程序 obsidian-prism-watcher.exe 启动被拦截，请检查杀毒软件隔离区或将 %LOCALAPPDATA%\\obsidian-prism 加入白名单。",
-                    "Background watcher obsidian-prism-watcher.exe was blocked from starting. Check antivirus quarantine or add %LOCALAPPDATA%\\obsidian-prism to exclusions."
+                    "后台守护程序 ag-prism-watcher.exe 启动被拦截，请检查杀毒软件隔离区或将 %LOCALAPPDATA%\\ag-prism 加入白名单。",
+                    "Background watcher ag-prism-watcher.exe was blocked from starting. Check antivirus quarantine or add %LOCALAPPDATA%\\ag-prism to exclusions."
                 );
             }
             return InstallerI18n.Tr(
@@ -2227,8 +2227,8 @@ namespace AgyClaudeStyle.Installer
                     if (result.NativeDaemonStarted)
                     {
                         string warn = InstallerI18n.TrFormat(
-                            "[!] 启动独立守护 obsidian-prism-watcher.exe 受阻（可能被杀毒软件拦截，但本地守护服务已运行）: {0}",
-                            "[!] Standalone watcher obsidian-prism-watcher.exe failed to start (possibly blocked by antivirus, but local background daemon is running): {0}",
+                            "[!] 启动独立守护 ag-prism-watcher.exe 受阻（可能被杀毒软件拦截，但本地守护服务已运行）: {0}",
+                            "[!] Standalone watcher ag-prism-watcher.exe failed to start (possibly blocked by antivirus, but local background daemon is running): {0}",
                             watcherStartErr != null ? watcherStartErr.Message : InstallerI18n.Tr("未知原因", "Unknown reason")
                         );
                         result.Warnings.Add(warn);
@@ -2242,8 +2242,8 @@ namespace AgyClaudeStyle.Installer
                             watcherExe,
                             BuildFailureHint(watcherStartErr, "start-watcher"),
                             InstallerI18n.TrFormat(
-                                "无法启动后台守护进程 obsidian-prism-watcher.exe: {0}",
-                                "Failed to start background watcher obsidian-prism-watcher.exe: {0}",
+                                "无法启动后台守护进程 ag-prism-watcher.exe: {0}",
+                                "Failed to start background watcher ag-prism-watcher.exe: {0}",
                                 watcherStartErr.Message
                             ),
                             watcherStartErr
@@ -2276,8 +2276,8 @@ namespace AgyClaudeStyle.Installer
                                     logContent = sr.ReadToEnd();
                                 }
                             }
-                            bool watcherInjected = logContent.IndexOf("[✓] 已注入 obsidian-prism:", StringComparison.Ordinal) >= 0 ||
-                                                   logContent.IndexOf("[✓] Injected obsidian-prism:", StringComparison.Ordinal) >= 0 ||
+                            bool watcherInjected = logContent.IndexOf("[✓] 已注入 ag-prism:", StringComparison.Ordinal) >= 0 ||
+                                                   logContent.IndexOf("[✓] Injected ag-prism:", StringComparison.Ordinal) >= 0 ||
                                                    (!string.IsNullOrEmpty(pluginDir) && CdpHelper.IsNativeDaemonAlive(pluginDir));
                             if (pages != null && pages.Count > 0 && watcherInjected)
                             {
@@ -2736,9 +2736,9 @@ namespace AgyClaudeStyle.Installer
         }
 
         private const uint MOVEFILE_DELAY_UNTIL_REBOOT = 0x00000004;
-        private const string RemovedSelfTempPrefix = "obsidian-prism-removed-";
-        private const string HiddenRemovedSelfTempPrefix = ".obsidian-prism-removed-";
-        private const string PendingCleanupManifestName = "obsidian-prism-pending-cleanup.txt";
+        private const string RemovedSelfTempPrefix = "ag-prism-removed-";
+        private const string HiddenRemovedSelfTempPrefix = ".ag-prism-removed-";
+        private const string PendingCleanupManifestName = "ag-prism-pending-cleanup.txt";
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern bool MoveFileExW(string lpExistingFileName, string lpNewFileName, uint dwFlags);
@@ -2974,7 +2974,7 @@ namespace AgyClaudeStyle.Installer
 
             SuspendLayout();
 
-            Text = InstallerI18n.Tr("Obsidian Prism · 黑曜棱镜 安装与配置工具", "Obsidian Prism Installer");
+            Text = InstallerI18n.Tr("AG Prism · 黑曜棱镜 安装与配置工具", "AG Prism Installer");
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -2991,7 +2991,7 @@ namespace AgyClaudeStyle.Installer
 
             _titleLabel = new Label();
             _titleLabel.UseMnemonic = false;
-            _titleLabel.Text = InstallerI18n.Tr("Obsidian Prism · 黑曜棱镜安装器", "Obsidian Prism Installer");
+            _titleLabel.Text = InstallerI18n.Tr("AG Prism · 黑曜棱镜安装器", "AG Prism Installer");
             _titleLabel.ForeColor = Color.FromArgb(248, 250, 252);
             _titleLabel.Font = new Font(uiFontFamily, 13.5f, FontStyle.Bold);
             _titleLabel.AutoSize = true;
@@ -3032,8 +3032,8 @@ namespace AgyClaudeStyle.Installer
             _statusDetail.UseMnemonic = false;
             _statusDetail.Text = opts.Uninstall
                 ? InstallerI18n.Tr(
-                    "请确认是否卸载 Obsidian Prism、停止后台守护并恢复原生界面。",
-                    "Confirm to uninstall Obsidian Prism, stop background watchers, and restore the native UI."
+                    "请确认是否卸载 AG Prism、停止后台守护并恢复原生界面。",
+                    "Confirm to uninstall AG Prism, stop background watchers, and restore the native UI."
                 )
                 : InstallerI18n.Tr(
                     "正在只读检测 Antigravity Desktop 与安装状态，等待你确认后再开始安装...",
@@ -3221,8 +3221,8 @@ namespace AgyClaudeStyle.Installer
                 DialogResult dr = MessageBox.Show(
                     this,
                     InstallerI18n.Tr(
-                        "确认要卸载 Obsidian Prism 并恢复 Antigravity Desktop 原生界面吗？",
-                        "Are you sure you want to uninstall Obsidian Prism and restore the native Antigravity Desktop UI?"
+                        "确认要卸载 AG Prism 并恢复 Antigravity Desktop 原生界面吗？",
+                        "Are you sure you want to uninstall AG Prism and restore the native Antigravity Desktop UI?"
                     ),
                     InstallerI18n.Tr("卸载确认", "Confirm Uninstall"),
                     MessageBoxButtons.YesNo,
@@ -3258,7 +3258,7 @@ namespace AgyClaudeStyle.Installer
                 {
                     ag = InstallerCore.DetectAntigravityDesktop();
                     bool hasNative = !string.IsNullOrEmpty(pluginDir) && File.Exists(Path.Combine(pluginDir, "plugin.json"));
-                    bool hasWatcher = Directory.Exists(installDir) && File.Exists(Path.Combine(installDir, "obsidian-prism-watcher.exe"));
+                    bool hasWatcher = Directory.Exists(installDir) && File.Exists(Path.Combine(installDir, "ag-prism-watcher.exe"));
                     alreadyInstalled = hasNative || hasWatcher;
                     hasDir = (!string.IsNullOrEmpty(pluginDir) && Directory.Exists(pluginDir)) || Directory.Exists(installDir);
                     port = CdpHelper.ReadPort(_opts.CdpPort);
@@ -3270,8 +3270,8 @@ namespace AgyClaudeStyle.Installer
                 if (alreadyInstalled)
                 {
                     _statusHeadline.Text = InstallerI18n.Tr(
-                        "已检测到本地 Obsidian Prism · 请选择操作",
-                        "Obsidian Prism Detected · Choose an Action"
+                        "已检测到本地 AG Prism · 请选择操作",
+                        "AG Prism Detected · Choose an Action"
                     );
                     _statusHeadline.ForeColor = Color.FromArgb(28, 25, 23);
                     _statusDetail.Text = InstallerI18n.Tr(
@@ -3283,8 +3283,8 @@ namespace AgyClaudeStyle.Installer
                 else
                 {
                     _statusHeadline.Text = InstallerI18n.Tr(
-                        "是否安装 Obsidian Prism · 黑曜棱镜？",
-                        "Install Obsidian Prism?"
+                        "是否安装 AG Prism · 黑曜棱镜？",
+                        "Install AG Prism?"
                     );
                     _statusHeadline.ForeColor = Color.FromArgb(28, 25, 23);
                     _statusDetail.Text = InstallerI18n.Tr(
@@ -3341,7 +3341,7 @@ namespace AgyClaudeStyle.Installer
             catch (Exception ex)
             {
                 if (IsDisposed || Disposing) return;
-                _statusHeadline.Text = InstallerI18n.Tr("准备安装 Obsidian Prism", "Ready to Install Obsidian Prism");
+                _statusHeadline.Text = InstallerI18n.Tr("准备安装 AG Prism", "Ready to Install AG Prism");
                 _statusDetail.Text = InstallerI18n.TrFormat(
                     "环境预检遇到提示：{0}。你仍可点击「立即安装」继续或点击「取消」退出。",
                     "Pre-check notice: {0}. You can still click 'Install Now' to continue or 'Cancel' to exit.",
@@ -3411,12 +3411,12 @@ namespace AgyClaudeStyle.Installer
                             InstallerI18n.Tr(
                                 "检测到正在运行的 Antigravity 未开启本地光学桥接端口（v2.33.0+ 默认关闭）。\r\n" +
                                 "桌面与开始菜单快捷方式已自动补齐 --remote-debugging-port=0。\r\n\r\n" +
-                                "是否立即重新打开 Antigravity 使黑曜棱镜（Obsidian Prism）界面当场生效？",
+                                "是否立即重新打开 Antigravity 使黑曜棱镜（AG Prism）界面当场生效？",
                                 "Running Antigravity does not have the local optical bridge enabled (disabled by default in v2.33.0+).\r\n" +
                                 "Desktop and Start Menu shortcuts have been updated with --remote-debugging-port=0.\r\n\r\n" +
-                                "Reopen Antigravity now to activate Obsidian Prism immediately?"
+                                "Reopen Antigravity now to activate AG Prism immediately?"
                             ),
-                            InstallerI18n.Tr("立即激活 Obsidian Prism", "Activate Obsidian Prism Now"),
+                            InstallerI18n.Tr("立即激活 AG Prism", "Activate AG Prism Now"),
                             MessageBoxButtons.YesNo,
                             MessageBoxIcon.Question
                         );
@@ -3504,8 +3504,8 @@ namespace AgyClaudeStyle.Installer
             DialogResult dr = MessageBox.Show(
                 this,
                 InstallerI18n.Tr(
-                    "确认卸载 Obsidian Prism、停止后台守护并立即恢复 Antigravity 原生界面？",
-                    "Confirm uninstalling Obsidian Prism, stopping background watchers, and restoring the native Antigravity UI?"
+                    "确认卸载 AG Prism、停止后台守护并立即恢复 Antigravity 原生界面？",
+                    "Confirm uninstalling AG Prism, stopping background watchers, and restoring the native Antigravity UI?"
                 ),
                 InstallerI18n.Tr("卸载并恢复原版", "Uninstall & Reset"),
                 MessageBoxButtons.YesNo,
@@ -3520,8 +3520,8 @@ namespace AgyClaudeStyle.Installer
             if (_busy) return;
             _busy = true;
             _statusHeadline.Text = InstallerI18n.Tr(
-                "正在卸载 Obsidian Prism 并恢复原版界面...",
-                "Uninstalling Obsidian Prism & restoring UI..."
+                "正在卸载 AG Prism 并恢复原版界面...",
+                "Uninstalling AG Prism & restoring UI..."
             );
             _statusHeadline.ForeColor = Color.FromArgb(28, 25, 23);
             _statusDetail.Text = InstallerI18n.Tr(
@@ -3613,7 +3613,7 @@ namespace AgyClaudeStyle.Installer
                 {
                     MessageBox.Show(
                         helpText,
-                        InstallerI18n.Tr("Obsidian Prism 安装器帮助", "Obsidian Prism Installer Help"),
+                        InstallerI18n.Tr("AG Prism 安装器帮助", "AG Prism Installer Help"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information
                     );
@@ -3628,7 +3628,7 @@ namespace AgyClaudeStyle.Installer
                 AntigravityDetectResult ag = InstallerCore.DetectAntigravityDesktop();
                 int? port = CdpHelper.ReadPort(opts.CdpPort);
                 Dictionary<string, object> st = new Dictionary<string, object>(StringComparer.Ordinal);
-                st["installed"] = Directory.Exists(dir) && File.Exists(Path.Combine(dir, "obsidian-prism-watcher.exe"));
+                st["installed"] = Directory.Exists(dir) && File.Exists(Path.Combine(dir, "ag-prism-watcher.exe"));
                 st["installDir"] = dir;
                 st["pluginDir"] = pluginDir;
                 st["nativePluginInstalled"] = !string.IsNullOrEmpty(pluginDir) && File.Exists(Path.Combine(pluginDir, "plugin.json"));
@@ -3690,7 +3690,7 @@ namespace AgyClaudeStyle.Installer
                     {
                         MessageBox.Show(
                             diagText,
-                            InstallerI18n.Tr("Obsidian Prism 操作失败", "Obsidian Prism Operation Failed"),
+                            InstallerI18n.Tr("AG Prism 操作失败", "AG Prism Operation Failed"),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error
                         );

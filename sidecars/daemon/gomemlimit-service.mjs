@@ -1,5 +1,5 @@
 /**
- * Obsidian Prism — Optional Go Native GOMEMLIMIT User Environment Helper
+ * AG Prism — Optional Go Native GOMEMLIMIT User Environment Helper
  *
  * (100% Google):
  * 1. operation「user」 GOMEMLIMIT(Go 1.19+)；
@@ -17,7 +17,7 @@ import { execFile } from 'node:child_process';
 export const ALLOWED_GOMEMLIMIT_PRESETS = Object.freeze(['2GiB', '2500MiB', '3GiB', '4GiB']);
 export const RECOMMENDED_GOMEMLIMIT = '2GiB';
 const GOMEMLIMIT_VALUE_RE = /^(?:1536MiB|2GiB|2500MiB|3GiB|4GiB)$/;
-const MAC_LAUNCH_AGENT_LABEL = 'com.obsidian-prism.gomemlimit';
+const MAC_LAUNCH_AGENT_LABEL = 'com.ag-prism.gomemlimit';
 const WIN_ENV_REG_KEY = 'HKCU\\Environment';
 
 export function isValidGoMemLimitValue(raw) {
@@ -115,7 +115,7 @@ function getLinuxEnvDFilePath(homeDir = os.homedir(), env = process.env) {
     !customHome && typeof env?.XDG_CONFIG_HOME === 'string' && env.XDG_CONFIG_HOME.trim()
       ? env.XDG_CONFIG_HOME.trim()
       : path.join(homeDir, '.config');
-  return path.join(xdgConfig, 'environment.d', '90-obsidian-prism-gomemlimit.conf');
+  return path.join(xdgConfig, 'environment.d', '90-ag-prism-gomemlimit.conf');
 }
 
 function buildMacLaunchAgentPlist(value) {
@@ -147,7 +147,7 @@ export function buildManualGoMemLimitGuide(platform = process.platform, value = 
   if (platform === 'darwin') {
     return `launchctl setenv GOMEMLIMIT ${v}`;
   }
-  return `mkdir -p ~/.config/environment.d && echo "GOMEMLIMIT=${v}" > ~/.config/environment.d/90-obsidian-prism-gomemlimit.conf`;
+  return `mkdir -p ~/.config/environment.d && echo "GOMEMLIMIT=${v}" > ~/.config/environment.d/90-ag-prism-gomemlimit.conf`;
 }
 
 export async function getGoMemLimitStatus({
@@ -265,7 +265,7 @@ export async function setGoMemLimit(rawValue, opts = {}) {
       writeAtomicPrivateFile(plistPath, buildMacLaunchAgentPlist(value), 0o600);
     } else if (platform === 'linux') {
       const envFile = opts.linuxEnvFile || getLinuxEnvDFilePath(homeDir, env);
-      writeAtomicPrivateFile(envFile, `# Managed by Obsidian Prism (optional Go soft memory limit)\nGOMEMLIMIT=${value}\n`, 0o600);
+      writeAtomicPrivateFile(envFile, `# Managed by AG Prism (optional Go soft memory limit)\nGOMEMLIMIT=${value}\n`, 0o600);
     } else {
       return { ok: false, code: 'UNSUPPORTED_PLATFORM', error: `Unsupported platform: ${platform}` };
     }

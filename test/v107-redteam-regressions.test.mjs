@@ -151,7 +151,7 @@ test('Redteam P0-1 & P0-2 & P0-4 & P1-1/P1-2: gitfile Fail-Closed, glob pathspec
 
 test('Redteam P0-3 & P1-5: INLINE_DIFF_BINDING requires sidebarHostVerified, removes binding on skipped-non-host, and skips idle tick heal', async () => {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-rt-daemon-'));
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   const repoDir = initGitRepo('ag-prism-rt-bind-');
   let daemon = null;
 

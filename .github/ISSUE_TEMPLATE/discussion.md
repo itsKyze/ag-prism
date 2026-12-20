@@ -6,7 +6,7 @@ labels: discussion
 ---
 
 ## Topic
-Feel free to share your thoughts, aesthetic suggestions, new ideas, or general questions about Obsidian Prism.
+Feel free to share your thoughts, aesthetic suggestions, new ideas, or general questions about AG Prism.
 
 ## Context (Optional)
 Attach screenshots, system versions, or plugin configurations if relevant.

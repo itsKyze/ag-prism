@@ -1725,7 +1725,7 @@ namespace AgyClaudeStyle
                     home = hd + hp;
                 }
             }
-            return Path.Combine(home ?? "", ".gemini", "config", "plugins", "obsidian-prism");
+            return Path.Combine(home ?? "", ".gemini", "config", "plugins", "ag-prism");
         }
 
         public static int? ReadNativeDaemonPid(string pluginDir)
@@ -1993,8 +1993,8 @@ namespace AgyClaudeStyle
             {
                 string name = (proc.ProcessName ?? "").ToLowerInvariant();
                 if (string.IsNullOrEmpty(name)) return false;
-                if (name == "obsidian-prism-watcher" ||
-                    name.Contains("obsidian-prism") ||
+                if (name == "ag-prism-watcher" ||
+                    name.Contains("ag-prism") ||
                     name.Contains("agy-claude-style"))
                 {
                     return true;
@@ -2024,7 +2024,7 @@ namespace AgyClaudeStyle
                         }
                         return false;
                     }
-                    if (cmd.Contains("obsidian-prism") ||
+                    if (cmd.Contains("ag-prism") ||
                         cmd.Contains("antigravity-prism") ||
                         cmd.Contains("agy-claude-style") ||
                         cmd.Contains("sidecars/daemon/main.mjs") ||
@@ -2070,7 +2070,7 @@ namespace AgyClaudeStyle
                         return false;
                     }
                     if (cmd.Contains("--type=")) return false;
-                    bool hasPrismOwner = cmd.Contains("obsidian-prism") || cmd.Contains("antigravity-prism") || cmd.Contains("agy-claude-style");
+                    bool hasPrismOwner = cmd.Contains("ag-prism") || cmd.Contains("antigravity-prism") || cmd.Contains("agy-claude-style");
                     if (!hasPrismOwner && !string.IsNullOrEmpty(pluginDir))
                     {
                         string normPlugin = pluginDir.Replace('\\', '/').TrimEnd('/').ToLowerInvariant();
@@ -2210,7 +2210,7 @@ namespace AgyClaudeStyle
                     }
                     Dictionary<string, object> entryObj = null;
                     object existingEntry;
-                    if (pluginsObj.TryGetValue("obsidian-prism", out existingEntry) && existingEntry is Dictionary<string, object>)
+                    if (pluginsObj.TryGetValue("ag-prism", out existingEntry) && existingEntry is Dictionary<string, object>)
                     {
                         entryObj = (Dictionary<string, object>)existingEntry;
                     }
@@ -2219,7 +2219,7 @@ namespace AgyClaudeStyle
                         entryObj = new Dictionary<string, object>(StringComparer.Ordinal);
                     }
                     entryObj["enabled"] = true;
-                    pluginsObj["obsidian-prism"] = entryObj;
+                    pluginsObj["ag-prism"] = entryObj;
                     if (pluginsObj.ContainsKey("antigravity-prism"))
                     {
                         pluginsObj.Remove("antigravity-prism");
@@ -2241,14 +2241,14 @@ namespace AgyClaudeStyle
                             if (parsed.TryGetValue("plugins", out pVal) && pVal is Dictionary<string, object>)
                             {
                                 Dictionary<string, object> pDict = (Dictionary<string, object>)pVal;
-                                if (pDict.Remove("obsidian-prism")) changed = true;
+                                if (pDict.Remove("ag-prism")) changed = true;
                                 if (pDict.Remove("antigravity-prism")) changed = true;
                             }
                             object sVal;
                             if (parsed.TryGetValue("sidecars", out sVal) && sVal is Dictionary<string, object>)
                             {
                                 Dictionary<string, object> sDict = (Dictionary<string, object>)sVal;
-                                if (sDict.Remove("obsidian-prism/daemon")) changed = true;
+                                if (sDict.Remove("ag-prism/daemon")) changed = true;
                             }
                             if (changed)
                             {
@@ -2257,7 +2257,7 @@ namespace AgyClaudeStyle
                         }
                     }
                 }
-                string cacheFile = Path.Combine(cfgDir, "obsidian-prism-thought-cache.json");
+                string cacheFile = Path.Combine(cfgDir, "ag-prism-thought-cache.json");
                 if (!IsUnsafeReparsePoint(cacheFile) && File.Exists(cacheFile))
                 {
                     try
@@ -3399,8 +3399,8 @@ namespace AgyClaudeStyle
         public static string GetCdpRelaunchPromptCaption()
         {
             return InstallerI18n.Tr(
-                "Obsidian Prism · 恢复界面连接",
-                "Obsidian Prism · Restore UI Connection"
+                "AG Prism · 恢复界面连接",
+                "AG Prism · Restore UI Connection"
             );
         }
 
@@ -3409,10 +3409,10 @@ namespace AgyClaudeStyle
             return InstallerI18n.Tr(
                 "检测到 Antigravity 已升级或无参启动，尚未开启本地光学桥接端口（--remote-debugging-port=0）。\r\n" +
                 "快捷方式参数已自动维护完毕。\r\n\r\n" +
-                "是否立即重新打开 Antigravity 以恢复 Obsidian Prism（黑曜棱镜）界面？",
+                "是否立即重新打开 Antigravity 以恢复 AG Prism（黑曜棱镜）界面？",
                 "Antigravity appears to have updated or launched without the local optical bridge flag (--remote-debugging-port=0).\r\n" +
                 "Your shortcuts have been automatically updated.\r\n\r\n" +
-                "Reopen Antigravity now to restore the Obsidian Prism interface?"
+                "Reopen Antigravity now to restore the AG Prism interface?"
             );
         }
 
@@ -3996,7 +3996,7 @@ namespace AgyClaudeStyle
                 "        if (document.documentElement && !document.documentElement.hasAttribute('data-ag-prism')) document.documentElement.setAttribute('data-ag-prism', "
             ).Append(verJson).Append(
                 ");\n      } catch (e) {\n        status = 'error: ' + (e && e.message ? e.message : String(e));\n" +
-                "        if (typeof console !== 'undefined' && console.error) console.error('[obsidian-prism] init error:', e);\n" +
+                "        if (typeof console !== 'undefined' && console.error) console.error('[ag-prism] init error:', e);\n" +
                 "      }\n    };\n\n    if (document.documentElement) mount();\n    else {\n      status = 'deferred';\n" +
                 "      const onReady = () => { if (document.documentElement) { document.removeEventListener('readystatechange', onReady); document.removeEventListener('DOMContentLoaded', onReady); mount(); } };\n" +
                 "      document.addEventListener('readystatechange', onReady);\n      document.addEventListener('DOMContentLoaded', onReady);\n    }\n" +

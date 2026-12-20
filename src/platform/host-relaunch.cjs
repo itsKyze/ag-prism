@@ -413,14 +413,14 @@ function getRelaunchPromptStatePaths(pluginDir, extraDirs = []) {
   if (!extraDirs || extraDirs.length === 0) {
     if (IS_WIN) {
       const localApp = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
-      const watcherDir = path.join(localApp, 'obsidian-prism');
+      const watcherDir = path.join(localApp, 'ag-prism');
       if (fs.existsSync(watcherDir)) dirs.push(watcherDir);
     } else if (IS_MAC) {
-      const macWatcherDir = path.join(os.homedir(), 'Library', 'Application Support', 'obsidian-prism');
+      const macWatcherDir = path.join(os.homedir(), 'Library', 'Application Support', 'ag-prism');
       if (fs.existsSync(macWatcherDir)) dirs.push(macWatcherDir);
     } else if (IS_LINUX) {
       const xdgState = process.env.XDG_STATE_HOME || path.join(os.homedir(), '.local', 'state');
-      const linuxStateDir = path.join(xdgState, 'obsidian-prism');
+      const linuxStateDir = path.join(xdgState, 'ag-prism');
       if (fs.existsSync(linuxStateDir)) dirs.push(linuxStateDir);
     }
   }
@@ -532,7 +532,7 @@ function createHostRelaunch({ rootDir = path.resolve(__dirname, '..', '..') } = 
           path.join(rootDir, '.daemon.pid'),
           path.join(rootDir, '.watch.pid'),
           process.env.AG_PRISM_PLUGIN_DIR ? path.join(process.env.AG_PRISM_PLUGIN_DIR, '.daemon.pid') : '',
-          path.join(os.homedir(), '.gemini', 'config', 'plugins', 'obsidian-prism', '.daemon.pid'),
+          path.join(os.homedir(), '.gemini', 'config', 'plugins', 'ag-prism', '.daemon.pid'),
         ];
     for (const lf of lockFiles) {
       if (!lf) continue;

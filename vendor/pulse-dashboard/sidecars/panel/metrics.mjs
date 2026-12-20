@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Pure transforms. No credentials, prompts, or message text enter the public result.
 import { contextMetrics } from './context.mjs';
 import { classifyRates, RATE_VERSION, RATE_REASONS } from './rate-quality.mjs';

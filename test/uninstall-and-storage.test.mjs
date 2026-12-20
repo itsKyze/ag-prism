@@ -190,8 +190,8 @@ test('tools/install-plugin.cjs default uninstall backs up & restores config.json
   try {
     const geminiDir = path.join(rootTmp, '.gemini');
     const hostConfigDir = path.join(geminiDir, 'config');
-    const targetDir = path.join(hostConfigDir, 'plugins', 'obsidian-prism');
-    const telemetryDir = path.join(geminiDir, 'antigravity', 'sidecar_data', 'obsidian-prism', 'telemetry');
+    const targetDir = path.join(hostConfigDir, 'plugins', 'ag-prism');
+    const telemetryDir = path.join(geminiDir, 'antigravity', 'sidecar_data', 'ag-prism', 'telemetry');
     const convArchiveDir = path.join(geminiDir, 'antigravity', 'conversations_archive');
     const sparkDir = path.join(rootTmp, 'Documents', 'Antigravity-Spark');
     const knowledgeDir = path.join(geminiDir, 'antigravity', 'prism-knowledge-space');
@@ -210,13 +210,13 @@ test('tools/install-plugin.cjs default uninstall backs up & restores config.json
     fs.writeFileSync(path.join(sparkDir, 'spark-keep.txt'), 'keep-spark');
     fs.writeFileSync(path.join(knowledgeDir, 'knowledge-keep.txt'), 'keep-knowledge');
 
-    const thoughtCfg = path.join(hostConfigDir, 'obsidian-prism-thought.json');
-    const thoughtCache = path.join(hostConfigDir, 'obsidian-prism-thought-cache.json');
-    const usageRollupCache = path.join(hostConfigDir, 'obsidian-prism-usage-rollup-cache.json');
-    const sidebarCfg = path.join(hostConfigDir, 'obsidian-prism-sidebar.json');
-    const sidebarLock = path.join(hostConfigDir, 'obsidian-prism-sidebar.json.lock');
-    const sidebarBak = path.join(hostConfigDir, 'obsidian-prism-sidebar.json.v1.12345.bak');
-    const wallpaperCfg = path.join(hostConfigDir, 'obsidian-prism-wallpaper.json');
+    const thoughtCfg = path.join(hostConfigDir, 'ag-prism-thought.json');
+    const thoughtCache = path.join(hostConfigDir, 'ag-prism-thought-cache.json');
+    const usageRollupCache = path.join(hostConfigDir, 'ag-prism-usage-rollup-cache.json');
+    const sidebarCfg = path.join(hostConfigDir, 'ag-prism-sidebar.json');
+    const sidebarLock = path.join(hostConfigDir, 'ag-prism-sidebar.json.lock');
+    const sidebarBak = path.join(hostConfigDir, 'ag-prism-sidebar.json.v1.12345.bak');
+    const wallpaperCfg = path.join(hostConfigDir, 'ag-prism-wallpaper.json');
 
     fs.writeFileSync(thoughtCfg, JSON.stringify({ apiKey: 'sk-test-secret' }));
     fs.writeFileSync(thoughtCache, '{"c":1}');
@@ -250,16 +250,16 @@ test('tools/install-plugin.cjs default uninstall backs up & restores config.json
     assert.equal(un1.ok, true);
     assert.equal(un1.purgeData, false);
     assert.equal(fs.existsSync(targetDir), false);
-    const backupPath = path.join(hostConfigDir, 'obsidian-prism-config.backup.json');
+    const backupPath = path.join(hostConfigDir, 'ag-prism-config.backup.json');
     assert.equal(fs.existsSync(backupPath), true, 'Default uninstall must back up config.json');
     assert.equal(JSON.parse(fs.readFileSync(backupPath, 'utf8')).palette, 'warm');
-    assert.equal(fs.existsSync(thoughtCfg), true, 'Default uninstall must keep obsidian-prism-thought.json');
-    assert.equal(fs.existsSync(usageRollupCache), true, 'Default uninstall must keep obsidian-prism-usage-rollup-cache.json');
-    assert.equal(fs.existsSync(sidebarCfg), true, 'Default uninstall must keep obsidian-prism-sidebar.json');
-    assert.equal(fs.existsSync(wallpaperCfg), true, 'Default uninstall must keep obsidian-prism-wallpaper.json');
+    assert.equal(fs.existsSync(thoughtCfg), true, 'Default uninstall must keep ag-prism-thought.json');
+    assert.equal(fs.existsSync(usageRollupCache), true, 'Default uninstall must keep ag-prism-usage-rollup-cache.json');
+    assert.equal(fs.existsSync(sidebarCfg), true, 'Default uninstall must keep ag-prism-sidebar.json');
+    assert.equal(fs.existsSync(wallpaperCfg), true, 'Default uninstall must keep ag-prism-wallpaper.json');
     assert.equal(fs.existsSync(telemetryDir), true, 'Default uninstall must keep telemetry/');
 
-    // 3) Reinstall automatically inherits obsidian-prism-config.backup.json
+    // 3) Reinstall automatically inherits ag-prism-config.backup.json
     const installRes2 = await installTool.installPlugin({
       sourceDir: ROOT,
       targetDir,
@@ -290,11 +290,11 @@ test('tools/install-plugin.cjs default uninstall backs up & restores config.json
     assert.equal(fs.existsSync(backupPath), false);
     assert.equal(fs.existsSync(thoughtCfg), false);
     assert.equal(fs.existsSync(thoughtCache), false);
-    assert.equal(fs.existsSync(usageRollupCache), false, '--purge-data must remove obsidian-prism-usage-rollup-cache.json');
+    assert.equal(fs.existsSync(usageRollupCache), false, '--purge-data must remove ag-prism-usage-rollup-cache.json');
     assert.equal(fs.existsSync(sidebarCfg), false);
     assert.equal(fs.existsSync(sidebarLock), false);
     assert.equal(fs.existsSync(sidebarBak), false);
-    assert.equal(fs.existsSync(wallpaperCfg), false, '--purge-data must remove obsidian-prism-wallpaper.json');
+    assert.equal(fs.existsSync(wallpaperCfg), false, '--purge-data must remove ag-prism-wallpaper.json');
     assert.equal(fs.existsSync(telemetryDir), false);
 
     // Redline directories must be 100% untouched
@@ -312,7 +312,7 @@ test('Redline subdirectories and hijacked AG_PRISM_TELEMETRY_DIR env var are ref
   try {
     const geminiDir = path.join(rootTmp, '.gemini');
     const hostConfigDir = path.join(geminiDir, 'config');
-    const targetDir = path.join(hostConfigDir, 'plugins', 'obsidian-prism');
+    const targetDir = path.join(hostConfigDir, 'plugins', 'ag-prism');
     const legacyDir = path.join(hostConfigDir, 'plugins', 'antigravity-prism');
     const convSubdir = path.join(geminiDir, 'antigravity', 'conversations_archive', '2026');
     const knowledgeSubdir = path.join(geminiDir, 'antigravity', 'prism-knowledge-space', 'notes');
@@ -335,7 +335,7 @@ test('Redline subdirectories and hijacked AG_PRISM_TELEMETRY_DIR env var are ref
     await assert.rejects(() => installTool.uninstallPlugin({ targetDir: convSubdir, noCdp: true, syncShortcuts: false }), /protected/i);
     await assert.rejects(() => installTool.uninstallPlugin({ targetDir: sparkSubdir, noCdp: true, syncShortcuts: false }), /protected/i);
 
-    // 2) Malicious AG_PRISM_TELEMETRY_DIR pointing outside .gemini/tmpdir or lacking telemetry/obsidian-prism must be rejected
+    // 2) Malicious AG_PRISM_TELEMETRY_DIR pointing outside .gemini/tmpdir or lacking telemetry/ag-prism must be rejected
     process.env.AG_PRISM_TELEMETRY_DIR = evilWorkspace;
     assert.equal(installTool.resolveTelemetryDir(hostConfigDir), null);
 
@@ -355,7 +355,7 @@ test('Redline subdirectories and hijacked AG_PRISM_TELEMETRY_DIR env var are ref
     assert.equal(fs.readFileSync(path.join(sparkSubdir, 'keep.txt'), 'utf8'), 'spark-drafts');
 
     // 3) Valid AG_PRISM_TELEMETRY_DIR under os.tmpdir() containing telemetry segment is accepted
-    const validTel = path.join(rootTmp, 'obsidian-prism', 'telemetry');
+    const validTel = path.join(rootTmp, 'ag-prism', 'telemetry');
     fs.mkdirSync(validTel, { recursive: true });
     process.env.AG_PRISM_TELEMETRY_DIR = validTel;
     assert.equal(installTool.resolveTelemetryDir(hostConfigDir), path.resolve(validTel));
@@ -363,9 +363,9 @@ test('Redline subdirectories and hijacked AG_PRISM_TELEMETRY_DIR env var are ref
     // 4) PRISM_USAGE_CACHE_PATH safe override is cleaned on --purge-data, while hijacked/redline paths are refused
     const prevUsageEnv = process.env.PRISM_USAGE_CACHE_PATH;
     try {
-      const safeUsageOverride = path.join(rootTmp, 'usage-override', 'obsidian-prism-usage-rollup-cache.json');
+      const safeUsageOverride = path.join(rootTmp, 'usage-override', 'ag-prism-usage-rollup-cache.json');
       const hijackedUsageFile = path.join(evilWorkspace, 'not-usage-cache.json');
-      const redlineUsageFile = path.join(convSubdir, 'obsidian-prism-usage-rollup-cache.json');
+      const redlineUsageFile = path.join(convSubdir, 'ag-prism-usage-rollup-cache.json');
       fs.mkdirSync(path.dirname(safeUsageOverride), { recursive: true });
       fs.writeFileSync(safeUsageOverride, '{"version":2,"scopes":{"ssh:box":{}}}');
       fs.writeFileSync(hijackedUsageFile, '{"keep":true}');
@@ -407,7 +407,7 @@ test('Redline subdirectories and hijacked AG_PRISM_TELEMETRY_DIR env var are ref
 test('PrismDaemon executeRepoAction uninstall enforces confirm:true, symlink check, and spawns detached installer with --purge-data', async () => {
   const tmpDir = mkTempDir('prism-u2-');
   try {
-    const fakeInstaller = path.join(tmpDir, 'obsidian-prism-installer.exe');
+    const fakeInstaller = path.join(tmpDir, 'ag-prism-installer.exe');
     fs.writeFileSync(fakeInstaller, 'MZ-mock');
 
     const daemon = new PrismDaemon({ rootDir: ROOT });
@@ -516,7 +516,7 @@ test('PrismDaemon executeRepoAction uninstall enforces confirm:true, symlink che
     assert.match(runnerPath.replace(/\\/g, '/'), /src\/daemon\/uninstall-runner\.mjs$/);
     const runnerSrc = fs.readFileSync(runnerPath, 'utf8');
     assert.ok(runnerSrc.includes('conversations_archive'), 'uninstall-runner.mjs must enforce redline path guard');
-    assert.ok(runnerSrc.includes('obsidian-prism/daemon'), 'uninstall-runner.mjs must clean sidecars entry');
+    assert.ok(runnerSrc.includes('ag-prism/daemon'), 'uninstall-runner.mjs must clean sidecars entry');
     assert.ok(runnerSrc.includes('renameSync'), 'uninstall-runner.mjs must atomically replace config.json');
     await new Promise((r) => setTimeout(r, 30));
     assert.deepEqual(stopArgs, [true], 'Must call this.stop(true) to clean open page DOM when no external installer is used');
@@ -526,7 +526,7 @@ test('PrismDaemon executeRepoAction uninstall enforces confirm:true, symlink che
     const { runUninstallFromEnv } = await import('../src/daemon/uninstall-runner.mjs');
     const fakeHome = path.join(tmpDir, 'fake-home');
     const fakeCfgDir = path.join(fakeHome, '.gemini', 'config');
-    const fakePlugin = path.join(fakeCfgDir, 'plugins', 'obsidian-prism');
+    const fakePlugin = path.join(fakeCfgDir, 'plugins', 'ag-prism');
     const redlineDir = path.join(fakeHome, 'conversations_archive');
     fs.mkdirSync(fakePlugin, { recursive: true });
     fs.mkdirSync(redlineDir, { recursive: true });
@@ -535,7 +535,7 @@ test('PrismDaemon executeRepoAction uninstall enforces confirm:true, symlink che
     const fakeCfg = path.join(fakeCfgDir, 'config.json');
     fs.writeFileSync(
       fakeCfg,
-      JSON.stringify({ plugins: { 'obsidian-prism': true, other: true }, sidecars: { 'obsidian-prism/daemon': true } }),
+      JSON.stringify({ plugins: { 'ag-prism': true, other: true }, sidecars: { 'ag-prism/daemon': true } }),
       'utf8'
     );
     const runRes = await runUninstallFromEnv(
@@ -547,9 +547,9 @@ test('PrismDaemon executeRepoAction uninstall enforces confirm:true, symlink che
     assert.equal(runRes.updatedConfig, true);
     assert.equal(fs.existsSync(fakePlugin), false);
     const updatedCfg = JSON.parse(fs.readFileSync(fakeCfg, 'utf8'));
-    assert.equal(updatedCfg.plugins['obsidian-prism'], undefined);
+    assert.equal(updatedCfg.plugins['ag-prism'], undefined);
     assert.equal(updatedCfg.plugins.other, true);
-    assert.equal(updatedCfg.sidecars['obsidian-prism/daemon'], undefined);
+    assert.equal(updatedCfg.sidecars['ag-prism/daemon'], undefined);
 
     const redlineRes = await runUninstallFromEnv(
       { AG_PRISM_UNINSTALL_TARGET: redlineDir },
@@ -763,16 +763,16 @@ test('Windows Program.cs and macOS main.swift source contracts support --purge-d
   assert.equal(cs.includes('\r\n'), false, 'Program.cs must use pure LF line endings');
   assert.ok(cs.includes('PurgeData'));
   assert.ok(cs.includes('--purge-data'));
-  assert.ok(cs.includes('obsidian-prism-config.backup.json'));
+  assert.ok(cs.includes('ag-prism-config.backup.json'));
   assert.ok(cs.includes('BackupUserConfigBeforeUninstall'));
   assert.ok(cs.includes('RestoreUserConfigBackupIfNeeded'));
   assert.ok(cs.includes('PurgeUserPluginData'));
   assert.ok(cs.includes('IsAllowedTelemetryOverrideDir'));
   assert.ok(cs.includes('CleanInstallDirKeepingSelfExe'));
   assert.ok(cs.includes('conversations_archive'));
-  assert.ok(cs.includes('obsidian-prism-thought.json'));
-  assert.ok(cs.includes('obsidian-prism-usage-rollup-cache.json'));
-  assert.ok(cs.includes('obsidian-prism-sidebar.json'));
+  assert.ok(cs.includes('ag-prism-thought.json'));
+  assert.ok(cs.includes('ag-prism-usage-rollup-cache.json'));
+  assert.ok(cs.includes('ag-prism-sidebar.json'));
   assert.ok(cs.includes('telemetry'));
   assert.ok(cs.includes('IsAllowedAddonsOverrideDir'));
   assert.ok(cs.includes('AG_PRISM_ADDONS_DIR'));
@@ -783,17 +783,17 @@ test('Windows Program.cs and macOS main.swift source contracts support --purge-d
   assert.equal(swift.includes('\r\n'), false, 'main.swift must use pure LF line endings');
   assert.ok(swift.includes('purgeData'));
   assert.ok(swift.includes('--purge-data'));
-  assert.ok(swift.includes('obsidian-prism-config.backup.json'));
+  assert.ok(swift.includes('ag-prism-config.backup.json'));
   assert.ok(swift.includes('backupUserConfigBeforeUninstall'));
   assert.ok(swift.includes('restoreUserConfigBackupIfNeeded'));
   assert.ok(swift.includes('purgeUserPluginData'));
   assert.ok(swift.includes('isAllowedTelemetryOverrideDir'));
   assert.ok(swift.includes('isAllowedAddonsOverrideDir'));
   assert.ok(swift.includes('AG_PRISM_ADDONS_DIR'));
-  assert.ok(swift.includes('sidecar_data/obsidian-prism/addons'));
-  assert.ok(swift.includes('obsidian-prism-thought.json'));
-  assert.ok(swift.includes('obsidian-prism-usage-rollup-cache.json'));
-  assert.ok(swift.includes('obsidian-prism-sidebar.json'));
+  assert.ok(swift.includes('sidecar_data/ag-prism/addons'));
+  assert.ok(swift.includes('ag-prism-thought.json'));
+  assert.ok(swift.includes('ag-prism-usage-rollup-cache.json'));
+  assert.ok(swift.includes('ag-prism-sidebar.json'));
   assert.ok(swift.includes('telemetry'));
   assert.ok(swift.includes('unloadLaunchAgent'));
   assert.ok(swift.includes('normalizeSystemRootPrefix'));
@@ -815,10 +815,10 @@ test('tools/install-plugin.cjs P1-5: waits for slow-exiting daemon to finish flu
   try {
     const geminiDir = path.join(rootTmp, '.gemini');
     const hostConfigDir = path.join(geminiDir, 'config');
-    const targetDir = path.join(hostConfigDir, 'plugins', 'obsidian-prism');
+    const targetDir = path.join(hostConfigDir, 'plugins', 'ag-prism');
     fs.mkdirSync(targetDir, { recursive: true });
 
-    const usageCachePath = path.join(hostConfigDir, 'obsidian-prism-usage-rollup-cache.json');
+    const usageCachePath = path.join(hostConfigDir, 'ag-prism-usage-rollup-cache.json');
     const flushMarkerPath = path.join(rootTmp, 'flushed.marker');
     const triggerFilePath = path.join(rootTmp, 'sigterm.trigger');
     const readyMarkerPath = path.join(rootTmp, 'daemon.ready');
@@ -973,8 +973,8 @@ test('remove.js and tools/install-plugin.cjs preserve addons/ on default uninsta
   try {
     const geminiDir = path.join(rootTmp, '.gemini');
     const hostConfigDir = path.join(geminiDir, 'config');
-    const targetDir = path.join(hostConfigDir, 'plugins', 'obsidian-prism');
-    const addonsDir = path.join(geminiDir, 'antigravity', 'sidecar_data', 'obsidian-prism', 'addons');
+    const targetDir = path.join(hostConfigDir, 'plugins', 'ag-prism');
+    const addonsDir = path.join(geminiDir, 'antigravity', 'sidecar_data', 'ag-prism', 'addons');
     const demoAddonDir = path.join(addonsDir, 'demo-ext');
     const outsideVictim = path.join(rootTmp, 'outside-victim');
     const evilWorkspace = path.join(rootTmp, 'evil-workspace');
@@ -1014,11 +1014,11 @@ test('remove.js and tools/install-plugin.cjs preserve addons/ on default uninsta
       purgeData: true,
     });
     assert.equal(unPurge.ok, true);
-    assert.equal(fs.existsSync(addonsDir), false, '--purge-data must remove sidecar_data/obsidian-prism/addons');
+    assert.equal(fs.existsSync(addonsDir), false, '--purge-data must remove sidecar_data/ag-prism/addons');
     assert.equal(fs.readFileSync(path.join(evilWorkspace, 'keep.txt'), 'utf8'), 'keep-evil');
 
     // 3b) tools/install-plugin.cjs 单独传入 purgeAddons: true 且支持合法 AG_PRISM_ADDONS_DIR 覆盖
-    const customAddonsDir = path.join(rootTmp, 'obsidian-prism', 'addons');
+    const customAddonsDir = path.join(rootTmp, 'ag-prism', 'addons');
     fs.mkdirSync(path.join(customAddonsDir, 'ext-a'), { recursive: true });
     fs.writeFileSync(path.join(customAddonsDir, 'ext-a', 'a.js'), '1', 'utf8');
     process.env.AG_PRISM_ADDONS_DIR = customAddonsDir;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Obsidian Prism — Read-only CDP live performance sampling script (zero writes, zero side effects)
+// AG Prism — Read-only CDP live performance sampling script (zero writes, zero side effects)
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -38,7 +38,7 @@ export function parseCliArgs(argv = []) {
 
 export function getHelpText() {
   return [
-    'Obsidian Prism Live Performance Profiler (profile-live-perf)',
+    'AG Prism Live Performance Profiler (profile-live-perf)',
     '',
     'Usage:',
     '  node scripts/profile-live-perf.mjs [options]',
@@ -276,7 +276,7 @@ export async function runLivePerfProfile(opts = {}) {
 
 export function formatPerfReport(report) {
   const lines = [
-    `=== Obsidian Prism Live Performance Profile (${report.status || 'OK'}) ===`,
+    `=== AG Prism Live Performance Profile (${report.status || 'OK'}) ===`,
     `Window   : ${report.targetTitle || 'unknown'} | Port: ${report.port || '-'} | Host: ${report.browser || 'unknown'}`,
     `Mode     : perf=${report.dom?.perfMode} | motion=${report.dom?.motionLevel} | targetFps=${report.dom?.targetFps} | view=${report.dom?.isHome ? 'home' : report.dom?.isConv ? 'conv' : 'other'}`,
     `FPS      : avg=${report.fps?.avgFps} fps | p50=${report.fps?.p50FrameMs} ms | p95=${report.fps?.p95FrameMs} ms | max=${report.fps?.maxFrameMs} ms | jank(>20ms)=${report.fps?.jankFramesOver20ms}/${report.fps?.frames}`,

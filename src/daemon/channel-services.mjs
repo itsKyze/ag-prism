@@ -1,4 +1,4 @@
-// Obsidian Prism channel(Omni / Sidebar / Thought / Wallpaper / Suggester,  Mixin)
+// AG Prism channel(Omni / Sidebar / Thought / Wallpaper / Suggester,  Mixin)
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

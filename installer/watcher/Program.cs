@@ -79,7 +79,7 @@ namespace AgyClaudeStyle.Watcher
             {
                 localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             }
-            return Path.GetFullPath(Path.Combine(localAppData, "obsidian-prism")).TrimEnd('\\', '/');
+            return Path.GetFullPath(Path.Combine(localAppData, "ag-prism")).TrimEnd('\\', '/');
         }
 
         [STAThread]
@@ -142,7 +142,7 @@ namespace AgyClaudeStyle.Watcher
             }
             else
             {
-                _pluginDir = Path.Combine(_baseDir, "obsidian-prism-plugin");
+                _pluginDir = Path.Combine(_baseDir, "ag-prism-plugin");
             }
             _logFile = Path.Combine(_baseDir, "watch.log");
             _pidFile = Path.Combine(_baseDir, ".watch.pid");
@@ -171,8 +171,8 @@ namespace AgyClaudeStyle.Watcher
         private static string BuildHelpText()
         {
             return InstallerI18n.Tr(
-                "Obsidian Prism 后台守护进程 (obsidian-prism-watcher)\r\n" +
-                "用法: obsidian-prism-watcher.exe [选项]\r\n\r\n" +
+                "AG Prism 后台守护进程 (ag-prism-watcher)\r\n" +
+                "用法: ag-prism-watcher.exe [选项]\r\n\r\n" +
                 "选项:\r\n" +
                 "  --watch               持续监听并自动注入 Antigravity 窗口（默认）\r\n" +
                 "  --once                立即执行一次注入并退出\r\n" +
@@ -185,8 +185,8 @@ namespace AgyClaudeStyle.Watcher
                 "  --lang <zh|en>        指定界面/日志语言（覆盖 AG_PRISM_LANG 与系统语言）\r\n" +
                 "  --out <文件>          将结果输出到指定文件\r\n" +
                 "  --help, -h            显示此帮助信息",
-                "Obsidian Prism Background Watcher (obsidian-prism-watcher)\r\n" +
-                "Usage: obsidian-prism-watcher.exe [options]\r\n\r\n" +
+                "AG Prism Background Watcher (ag-prism-watcher)\r\n" +
+                "Usage: ag-prism-watcher.exe [options]\r\n\r\n" +
                 "Options:\r\n" +
                 "  --watch               Continuously monitor and inject Antigravity windows (default)\r\n" +
                 "  --once                Inject once and exit\r\n" +
@@ -376,7 +376,7 @@ namespace AgyClaudeStyle.Watcher
             string hash = GetDirHash(dir);
             try
             {
-                using (EventWaitHandle stopEvt = EventWaitHandle.OpenExisting("Local\\ObsidianPrismStop_" + hash))
+                using (EventWaitHandle stopEvt = EventWaitHandle.OpenExisting("Local\\AgPrismStop_" + hash))
                 {
                     stopEvt.Set();
                 }
@@ -444,7 +444,7 @@ namespace AgyClaudeStyle.Watcher
         {
             string dirHash = GetDirHash(_baseDir);
             bool createdNew;
-            using (Mutex mutex = new Mutex(true, "Local\\ObsidianPrismWatcher_" + dirHash, out createdNew))
+            using (Mutex mutex = new Mutex(true, "Local\\AgPrismWatcher_" + dirHash, out createdNew))
             {
                 if (!createdNew)
                 {
@@ -481,8 +481,8 @@ namespace AgyClaudeStyle.Watcher
 
                 PluginManifest manifest = PluginManifest.Load(_baseDir);
                 Log(InstallerI18n.TrFormat(
-                    "[*] Obsidian Prism (obsidian-prism) 守护模式启动 (PID {0})，每 2 秒检查一次窗口",
-                    "[*] Obsidian Prism (obsidian-prism) watcher started (PID {0}), polling windows every 2s",
+                    "[*] AG Prism (ag-prism) 守护模式启动 (PID {0})，每 2 秒检查一次窗口",
+                    "[*] AG Prism (ag-prism) watcher started (PID {0}), polling windows every 2s",
                     selfPid
                 ));
 
@@ -513,7 +513,7 @@ namespace AgyClaudeStyle.Watcher
                 };
                 ConcurrentDictionary<string, AttachedEntry> attached = new ConcurrentDictionary<string, AttachedEntry>(StringComparer.Ordinal);
                 ManualResetEventSlim exitEvent = new ManualResetEventSlim(false);
-                EventWaitHandle stopSignal = new EventWaitHandle(false, EventResetMode.ManualReset, "Local\\ObsidianPrismStop_" + dirHash);
+                EventWaitHandle stopSignal = new EventWaitHandle(false, EventResetMode.ManualReset, "Local\\AgPrismStop_" + dirHash);
 
                 ThreadPool.RegisterWaitForSingleObject(stopSignal, (state, timedOut) =>
                 {
@@ -798,8 +798,8 @@ namespace AgyClaudeStyle.Watcher
                         Dictionary<string, object> res = await applyAsync(entry, exprSnapshot, omniSnapshot, thoughtSnapshot, inlineDiffSnapshot, runtimeChannelsSnapshot).ConfigureAwait(false);
                         string status = (res != null && res.ContainsKey("status")) ? Convert.ToString(res["status"]) : "ok";
                         Log(InstallerI18n.TrFormat(
-                            "[✓] 已注入 obsidian-prism: {0} ({1})",
-                            "[✓] Injected obsidian-prism: {0} ({1})",
+                            "[✓] 已注入 ag-prism: {0} ({1})",
+                            "[✓] Injected ag-prism: {0} ({1})",
                             entry.Title,
                             status
                         ));

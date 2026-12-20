@@ -2,18 +2,18 @@
 
 > **Free Code Signing Notice**
 >
-> Free code signing for official Windows release binaries of **Obsidian Prism** is planned to be provided by [SignPath.io](https://signpath.io/), using a certificate issued by the [SignPath Foundation](https://signpath.org/) (when enabled on official public release tags).
+> Free code signing for official Windows release binaries of **AG Prism** is planned to be provided by [SignPath.io](https://signpath.io/), using a certificate issued by the [SignPath Foundation](https://signpath.org/) (when enabled on official public release tags).
 
 ---
 
 ## 1. Open Source License & Scope
 
-- **Project**: `itsKyze/obsidian-prism` (**Obsidian Prism**)
+- **Project**: `itsKyze/ag-prism` (**AG Prism**)
 - **License**: **GNU General Public License v3.0 only (`GPL-3.0-only`)** — see [`LICENSE`](../LICENSE).
 - **100% Open Source & Zero Runtime npm Dependencies**: All source code (JavaScript/ESM, C# Windows installer/watcher, Swift macOS installer/watcher, and Linux portable scripts) is publicly auditable in this repository with zero closed-source blobs and zero external runtime `node_modules` dependencies.
 - **Signed Artifacts Scope**:
-  1. `obsidian-prism-watcher.exe` — Background optical bridge watcher (embedded inside the Windows installer payload);
-  2. `obsidian-prism-installer.exe` — Standalone Windows installer & uninstaller.
+  1. `ag-prism-watcher.exe` — Background optical bridge watcher (embedded inside the Windows installer payload);
+  2. `ag-prism-installer.exe` — Standalone Windows installer & uninstaller.
 
 ---
 
@@ -25,14 +25,14 @@ To ensure every signed installation package is publicly verifiable and reproduci
 
 ### Two-Step Signing Order
 
-Because `obsidian-prism-installer.exe` embeds `obsidian-prism-watcher.exe` inside its `AGY_PAYLOAD.zip` resource together with a SHA-256 `install-manifest.json`, Windows signing strictly follows a two-step order:
+Because `ag-prism-installer.exe` embeds `ag-prism-watcher.exe` inside its `AGY_PAYLOAD.zip` resource together with a SHA-256 `install-manifest.json`, Windows signing strictly follows a two-step order:
 
 1. **Step 1 — Build & Sign Watcher**:
-   `node scripts/build-installer.mjs --watcher-only --out dist/unsigned/obsidian-prism-watcher.exe`
-   Submit `obsidian-prism-watcher.exe` to SignPath Foundation and retrieve `dist/signed/obsidian-prism-watcher.exe`.
+   `node scripts/build-installer.mjs --watcher-only --out dist/unsigned/ag-prism-watcher.exe`
+   Submit `ag-prism-watcher.exe` to SignPath Foundation and retrieve `dist/signed/ag-prism-watcher.exe`.
 2. **Step 2 — Embed Signed Watcher, Build & Sign Installer**:
-   `node scripts/build-installer.mjs --prebuilt-watcher dist/signed/obsidian-prism-watcher.exe --out dist/unsigned/obsidian-prism-installer.exe`
-   Compute exact SHA-256 digests into `install-manifest.json`, embed the signed `watcher.exe` into `AGY_PAYLOAD.zip`, compile `installer.exe` with synchronized PE version metadata derived from `package.json#version`, then submit `obsidian-prism-installer.exe` to SignPath Foundation.
+   `node scripts/build-installer.mjs --prebuilt-watcher dist/signed/ag-prism-watcher.exe --out dist/unsigned/ag-prism-installer.exe`
+   Compute exact SHA-256 digests into `install-manifest.json`, embed the signed `watcher.exe` into `AGY_PAYLOAD.zip`, compile `installer.exe` with synchronized PE version metadata derived from `package.json#version`, then submit `ag-prism-installer.exe` to SignPath Foundation.
 
 ---
 
@@ -50,7 +50,7 @@ In accordance with SignPath Foundation requirements, repository access and signi
 
 As documented in [`.github/SECURITY.md`](../.github/SECURITY.md):
 
-- **Zero Telemetry / Zero Data Exfiltration**: Obsidian Prism does not transmit user prompts, file paths, API keys, or analytics to any external server.
+- **Zero Telemetry / Zero Data Exfiltration**: AG Prism does not transmit user prompts, file paths, API keys, or analytics to any external server.
 - **Zero Host Binary Modification**: The installer and runtime never patch Antigravity's `app.asar`, never modify host executables, and never open host SQLite databases (`state.vscdb` or live `conversations/*.db`).
 - **Loopback-Only Local Services**: Local companion services strictly bind to `127.0.0.1` with `Host` and `Origin` / `Sec-Fetch-Site` enforcement.
 
@@ -64,16 +64,16 @@ Every GitHub Release publishes a `SHA256SUMS.txt` file generated directly from t
 
 ```powershell
 # 1. Verify SHA-256 against SHA256SUMS.txt from the GitHub Release page
-Get-FileHash .\obsidian-prism-installer.exe -Algorithm SHA256
+Get-FileHash .\ag-prism-installer.exe -Algorithm SHA256
 
 # 2. Verify Authenticode signature (for SignPath-signed releases)
-Get-AuthenticodeSignature .\obsidian-prism-installer.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\ag-prism-installer.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
 ```
 
 ### macOS (Terminal)
 
 ```bash
-shasum -a 256 Obsidian-Prism-macOS-universal.dmg
+shasum -a 256 AG-Prism-macOS-universal.dmg
 # Compare the digest with the corresponding line in SHA256SUMS.txt
 ```
 

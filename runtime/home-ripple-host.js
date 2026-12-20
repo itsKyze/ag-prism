@@ -1,4 +1,4 @@
-// Obsidian Prism — Home & Conv Ripple Host
+// AG Prism — Home & Conv Ripple Host
 (function (root) {
   'use strict';
   const M = Math, G = root || (typeof globalThis !== 'undefined' ? globalThis : window);

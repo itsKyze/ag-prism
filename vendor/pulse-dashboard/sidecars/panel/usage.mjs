@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 import {Worker} from 'node:worker_threads';
 // Local usage ledger. Never stores prompts, credentials or raw request IDs.
 import {readFile,writeFile,mkdir,rename,readdir,unlink,open,stat,lstat} from 'node:fs/promises';

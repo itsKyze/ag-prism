@@ -1,4 +1,4 @@
-// Obsidian Prism Browser CDP 25Hz (Tier 2,  Mixin,  SessionRegistry)
+// AG Prism Browser CDP 25Hz (Tier 2,  Mixin,  SessionRegistry)
 import { extractScopeKeyFromTitle, extractScopeKeyFromUri } from './telemetry-scope.mjs';
 import { evaluateTargetInfoChange, isSameSpaDocumentRoute } from './session-fsm.mjs';
 

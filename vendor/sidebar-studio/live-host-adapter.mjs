@@ -1,4 +1,4 @@
-// Obsidian Prism v1.0.2 — Antigravity CDP Sidebar Studio v2 
+// AG Prism v1.0.2 — Antigravity CDP Sidebar Studio v2 
 // - globalPermissionWrites 0 
 // - evaluateInHost window.__agPrismSidebarHostOps.psp 4 Setter
 // - Win32 / + WSL /mnt/<drive>/... 

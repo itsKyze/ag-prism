@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Obsidian Prism daemon process(Facade:  plugin.json startpath、CLI named exports 100%)
+// AG Prism daemon process(Facade:  plugin.json startpath、CLI named exports 100%)
 import module from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 try {
   if (typeof module.enableCompileCache === 'function') {
-    const compileCacheDir = path.join(os.homedir(), '.gemini', 'antigravity', 'sidecar_data', 'obsidian-prism', 'compile-cache');
+    const compileCacheDir = path.join(os.homedir(), '.gemini', 'antigravity', 'sidecar_data', 'ag-prism', 'compile-cache');
     module.enableCompileCache(compileCacheDir);
   }
 } catch {}
@@ -44,7 +44,7 @@ import {
   parseTasklistCsvImageName,
   queryWindowsProcessImageNameSync,
   verifyDaemonPidLockToken,
-  isObsidianPrismDaemonCommandLine,
+  isAgPrismDaemonCommandLine,
   PrismDaemon,
   isMainEntry as isMainEntryBase,
   DAEMON_SHUTDOWN_SIGNALS,
@@ -104,7 +104,7 @@ export {
   parseTasklistCsvImageName,
   queryWindowsProcessImageNameSync,
   verifyDaemonPidLockToken,
-  isObsidianPrismDaemonCommandLine,
+  isAgPrismDaemonCommandLine,
   PrismDaemon,
   DAEMON_SHUTDOWN_SIGNALS,
   registerDaemonShutdownSignals,

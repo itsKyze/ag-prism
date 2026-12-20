@@ -1,4 +1,4 @@
-// Obsidian Prism Binding RPC (Tier 2, ,  Mixin)
+// AG Prism Binding RPC (Tier 2, ,  Mixin)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import { sanitizeSecretText } from '../../sidecars/daemon/redact.mjs';
 import {

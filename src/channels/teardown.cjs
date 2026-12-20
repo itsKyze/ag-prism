@@ -6,15 +6,15 @@ const channelTeardowns = require('./channel-teardowns.cjs');
 
 // src/platform/install-manifest.cjs PURGE_DATA_FILES
 const PURGE_DATA_FILES = Object.freeze([
-  'obsidian-prism-config.backup.json',
-  'obsidian-prism-thought.json',
-  'obsidian-prism-thought-cache.json',
-  'obsidian-prism-usage-rollup-cache.json',
-  'obsidian-prism-storage-guard-state.json',
-  'obsidian-prism-sidebar.json',
-  'obsidian-prism-sidebar.json.lock',
-  'obsidian-prism-wallpaper.json',
-  'obsidian-prism-suggester.json',
+  'ag-prism-config.backup.json',
+  'ag-prism-thought.json',
+  'ag-prism-thought-cache.json',
+  'ag-prism-usage-rollup-cache.json',
+  'ag-prism-storage-guard-state.json',
+  'ag-prism-sidebar.json',
+  'ag-prism-sidebar.json.lock',
+  'ag-prism-wallpaper.json',
+  'ag-prism-suggester.json',
 ]);
 
 const REMOVE_EXPRESSION = `(() => {

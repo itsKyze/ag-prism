@@ -1,4 +1,4 @@
-// Obsidian Prism — FastDOM Smooth Typing Caret Engine
+// AG Prism — FastDOM Smooth Typing Caret Engine
 // Separates measure & mutate phases with zero forced layout reflow.
 
 (function (G) {

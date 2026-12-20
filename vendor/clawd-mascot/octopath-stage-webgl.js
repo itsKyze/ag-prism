@@ -1,4 +1,4 @@
-// Obsidian Prism — Octopath Traveler HD-2D WebGL2 3D Parallax Pixel Tavern Stage Engine
+// AG Prism — Octopath Traveler HD-2D WebGL2 3D Parallax Pixel Tavern Stage Engine
 (function (root, factory) {
   const api = factory(root);
   if (typeof module === 'object' && module.exports) {

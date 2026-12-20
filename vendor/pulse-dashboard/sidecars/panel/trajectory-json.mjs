@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Incremental JSON projection for trajectory RPCs (extended with workspace URI fields for Studio workspace filtering).
 import {budgetError} from './collection-state.mjs';
 import {normalizeConversationId} from './delegation.mjs';

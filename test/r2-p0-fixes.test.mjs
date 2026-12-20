@@ -114,8 +114,8 @@ test('P0 Bug B (Filter & RPC): .gemini code/doc subtrees are allowed while all c
   const allowedPaths = [
     'C:\\Users\\Administrator\\.gemini\\config\\skills\\t3code-dispatcher\\SKILL.md',
     'C:\\Users\\Administrator\\.gemini\\config\\rules\\AGENTS.md',
-    'C:\\Users\\Administrator\\.gemini\\config\\plugins\\obsidian-prism\\ui-runtime.js',
-    'C:\\Users\\Administrator\\.gemini\\antigravity\\worktrees\\obsidian-prism\\feat\\src\\app.js',
+    'C:\\Users\\Administrator\\.gemini\\config\\plugins\\ag-prism\\ui-runtime.js',
+    'C:\\Users\\Administrator\\.gemini\\antigravity\\worktrees\\ag-prism\\feat\\src\\app.js',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\46c42ea7\\plan.md',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\conversations_archive\\_manual-archive-runner.mjs',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\conversations_archive\\helper.js',
@@ -134,12 +134,12 @@ test('P0 Bug B (Filter & RPC): .gemini code/doc subtrees are allowed while all c
     'C:\\Users\\Administrator\\.gemini\\config.json',
     'C:\\Users\\Administrator\\.gemini\\oauth_creds.json',
     'C:\\Users\\Administrator\\.gemini\\google_accounts.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-thought.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-thought.json.tmp',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-suggester.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-wallpaper.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\plugins\\obsidian-prism\\config.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\plugins\\obsidian-prism\\daemon.log',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-thought.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-thought.json.tmp',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-suggester.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-wallpaper.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\plugins\\ag-prism\\config.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\plugins\\ag-prism\\daemon.log',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\conv-1\\transcript.jsonl',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\conv-1\\.system_generated\\logs\\transcript_full.jsonl',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\conversations\\1234.db',
@@ -153,7 +153,7 @@ test('P0 Bug B (Filter & RPC): .gemini code/doc subtrees are allowed while all c
     'C:\\Users\\Administrator\\.gemini\\antigravity\\conversations_archive\\.env',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\conversations_archive\\sub\\a.db',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\conversations_archive\\sub\\nested.mjs',
-    'C:\\Users\\Administrator\\.gemini\\antigravity\\sidecar_data\\obsidian-prism\\state.json',
+    'C:\\Users\\Administrator\\.gemini\\antigravity\\sidecar_data\\ag-prism\\state.json',
     'C:\\Users\\Administrator\\.gemini\\config\\skills\\demo\\.env',
     'C:\\Users\\Administrator\\.gemini\\config\\skills\\demo\\.env.local',
     'C:\\Users\\Administrator\\.gemini\\antigravity\\worktrees\\proj\\state.vscdb',
@@ -163,8 +163,8 @@ test('P0 Bug B (Filter & RPC): .gemini code/doc subtrees are allowed while all c
     '/home/alice/.gemini/antigravity/conversations/a.pb',
     '/repo/oauth_creds.json',
     '/repo/google_accounts.json',
-    '/repo/obsidian-prism-suggester.json',
-    '/repo/obsidian-prism-wallpaper.json',
+    '/repo/ag-prism-suggester.json',
+    '/repo/ag-prism-wallpaper.json',
     '/repo/daemon.log',
   ];
   for (const p of blockedPaths) {
@@ -471,13 +471,13 @@ test('Redteam P0 #2: periodic-picker-stub stays <2KB, renders first-frame [10Ne]
 test('Redteam P1 #4 & #5: sidebar/storage/usage/config.backup & worktree .git are blocked_sensitive, and multi-locale /btw + title unlock works', () => {
   // P1 #4: 新增敏感路径 100% 拦截
   const extraBlocked = [
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-sidebar.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-storage-guard.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-usage-rollup.json',
-    'C:\\Users\\Administrator\\.gemini\\config\\obsidian-prism-usage-rollup-cache.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-sidebar.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-storage-guard.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-usage-rollup.json',
+    'C:\\Users\\Administrator\\.gemini\\config\\ag-prism-usage-rollup-cache.json',
     'C:\\Users\\Administrator\\.gemini\\config\\config.backup.json',
     'C:\\Users\\Administrator\\.gemini\\config\\skills\\demo\\config.backup.2026',
-    'C:\\Users\\Administrator\\.gemini\\antigravity\\worktrees\\obsidian-prism\\feat\\.git',
+    'C:\\Users\\Administrator\\.gemini\\antigravity\\worktrees\\ag-prism\\feat\\.git',
     '/home/alice/.gemini/antigravity/worktrees/proj/.git',
   ];
   for (const p of extraBlocked) {

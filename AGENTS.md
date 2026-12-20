@@ -1,7 +1,7 @@
-# AGENTS.md — Obsidian Prism Practical Development Contract & Anti-Corruption Redlines
+# AGENTS.md — AG Prism Practical Development Contract & Anti-Corruption Redlines
 
 > **Role & Scope**
-> This document is the **active practical contract** that all AI coding agents (Antigravity Core / Swarm Workers / Claude Code / Codex / Cursor) must strictly follow when developing, fixing, optimizing, or reviewing within the **Obsidian Prism** repository.
+> This document is the **active practical contract** that all AI coding agents (Antigravity Core / Swarm Workers / Claude Code / Codex / Cursor) must strictly follow when developing, fixing, optimizing, or reviewing within the **AG Prism** repository.
 >
 > - Supreme Architecture Constitution & Engineering Laws: [`.github/ARCHITECTURE.md`](./.github/ARCHITECTURE.md)
 > - Non-Negotiable Architecture Decision Records (ADRs): [`docs/adr/README.md`](./docs/adr/README.md)
@@ -13,11 +13,11 @@
 **Every modification must strictly differentiate across the following 4 stages. Never report "Completed" to maintainers without passing all applicable stages**:
 
 1. **Merged to Repo**: Code is cleanly merged into the primary integration repository, passing `npm run test:gates` (28/28) and all unit tests (`0 fail`).
-2. **Hot-Synced to Host Machine**: Complete **0-DIFF sync** to the **active plugin root** (on Windows, check the running `obsidian-prism-watcher.exe --plugin-dir` target, e.g. `~/.gemini/config/plugins/obsidian-prism`, not just `%LOCALAPPDATA%\obsidian-prism`) via `copyUpdatedRuntimeFromRepo` / [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs) (handwritten omission-prone allowlists strictly forbidden; dead files eliminated; 100% verification that protected user configurations and wallpapers retain identical SHA-256 digests), `.bundle-cache` purged, and the `PrismDaemon` process restarted (parsing the `pid` field from JSON `.daemon.pid`).
+2. **Hot-Synced to Host Machine**: Complete **0-DIFF sync** to the **active plugin root** (on Windows, check the running `ag-prism-watcher.exe --plugin-dir` target, e.g. `~/.gemini/config/plugins/ag-prism`, not just `%LOCALAPPDATA%\ag-prism`) via `copyUpdatedRuntimeFromRepo` / [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs) (handwritten omission-prone allowlists strictly forbidden; dead files eliminated; 100% verification that protected user configurations and wallpapers retain identical SHA-256 digests), `.bundle-cache` purged, and the `PrismDaemon` process restarted (parsing the `pid` field from JSON `.daemon.pid`).
 3. **Native Binaries Recompiled**: Any modifications to C# / Swift source files under `installer/` (Watcher / Installer) require recompilation and binary replacement on the target machine before taking effect; otherwise, state explicitly: "**Inactive on host (stale binary)**".
 4. **Verified Live on Host**: Verify visual polish and behavior inside a live Antigravity window via CDP DOM/CSSOM inspection and visual/2x screenshots (`profile-live-perf.mjs` must report `HEALTHY` and `probe-host-compat.mjs --live` must report `brokenCritical=0`).
 
-> **Branching & Boundaries**: After every major merge, inspect `itsKyze/obsidian-prism` sync status and report discrepancies (only push `HEAD:refs/heads/main` to the integration repo; never touch uncommitted local drafts). All public cloud write actions (push / tag / Release / comments / closing issues) require explicit maintainer authorization.
+> **Branching & Boundaries**: After every major merge, inspect `itsKyze/ag-prism` sync status and report discrepancies (only push `HEAD:refs/heads/main` to the integration repo; never touch uncommitted local drafts). All public cloud write actions (push / tag / Release / comments / closing issues) require explicit maintainer authorization.
 
 ---
 
@@ -45,7 +45,7 @@
 - Preserve host-compat UI invariants on Antigravity v2.38.0+: skip injecting `.ag-cs-model-glyph` when a native `[data-testid="model-selector-icon"]` / `img[data-icon]` already exists, and keep `.surface-composer [role="listbox"]` `position: absolute; bottom: 100%; top: auto` (never `position: relative`, which stretches `.surface-composer` and flips the `/` menu below the Home composer).
 
 ### 3) Atomic Disk Writes & Hot Sync
-- Installation, upgrades, and hot sync must strictly follow the atomic transaction specifications in [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs). Direct overwrites or accidental deletion of protected user assets (`config.json`, `obsidian-prism-*.json`, `custom.css`, `vendor/wallpaper/*` media, `backups/`) are strictly forbidden.
+- Installation, upgrades, and hot sync must strictly follow the atomic transaction specifications in [`src/platform/install-manifest.cjs`](./src/platform/install-manifest.cjs). Direct overwrites or accidental deletion of protected user assets (`config.json`, `ag-prism-*.json`, `custom.css`, `vendor/wallpaper/*` media, `backups/`) are strictly forbidden.
 
 ### 4) Module Discipline & 4 Security Redlines
 - **File Extension Conventions**: Standardize `.cjs` for `src/{utils,config,cdp,compat,compiler,channels,platform}/`; standardize `.mjs` for `src/daemon/` and `src/security/`. Synchronous `require('*.mjs')` from `.cjs` is strictly forbidden (preserving Node 22.0–22.11 compatibility). Ensure 0 circular dependencies, 0 prototype mixins, explicit module composition, and an explicit state machine via [`session-fsm.mjs`](./src/daemon/session-fsm.mjs).

@@ -431,7 +431,7 @@ test('dictionary hygiene: vendor/host-i18n/zh-CN.json has 4789 exact + 459 patte
   assert.equal(eng.translate('Created worker alpha'), null, 'Negative lookahead must keep Swarm "Created worker ..." untranslated');
   assert.equal(eng.translate('Created 2026-11-24'), '创建于 2026-11-24');
 
-  const privRe = /ema-persona|emoji_emma|C:\\Users\\Administrator|\/Users\/|\/home\/|\.hermes|obsidian-prism/i;
+  const privRe = /ema-persona|emoji_emma|C:\\Users\\Administrator|\/Users\/|\/home\/|\.hermes|ag-prism/i;
   for (const k of exactKeys) {
     assert.equal(privRe.test(k) || privRe.test(dict.exact[k]), false, `Private term leaked in exact: ${k}`);
   }

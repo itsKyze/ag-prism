@@ -233,7 +233,7 @@ test('Issue #82: Models tab renders matching unique segment & legend swatch colo
     documentElement: html,
     head,
     body,
-    title: 'obsidian-prism',
+    title: 'ag-prism',
     createElement: (t) => {
       const n = origCreate(t);
       n.addEventListener = (ev, fn) => {
@@ -391,7 +391,7 @@ test('Issue #143: Home Studio decouples non-scrolling .ag-cs-home-panel shell fr
     documentElement: html,
     head,
     body,
-    title: 'obsidian-prism',
+    title: 'ag-prism',
     createElement: (t) => {
       const n = makeRichDomNode(t);
       n.addEventListener = (ev, fn) => {

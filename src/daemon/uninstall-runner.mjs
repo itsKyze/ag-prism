@@ -1,4 +1,4 @@
-// Obsidian Prism pluginsuninstallexecute(,  node -e , )
+// AG Prism pluginsuninstallexecute(,  node -e , )
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -108,10 +108,10 @@ export async function runUninstallFromEnv(env = process.env, opts = {}) {
       const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
         if (parsed.plugins && typeof parsed.plugins === 'object') {
-          delete parsed.plugins['obsidian-prism'];
+          delete parsed.plugins['ag-prism'];
         }
         if (parsed.sidecars && typeof parsed.sidecars === 'object') {
-          delete parsed.sidecars['obsidian-prism/daemon'];
+          delete parsed.sidecars['ag-prism/daemon'];
         }
         atomicWriteJsonExclusive(cfgPath, parsed);
         updatedConfig = true;

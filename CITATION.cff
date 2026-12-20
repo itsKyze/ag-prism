@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you build upon, fork, or reference Obsidian Prism in derivative software or publications, please cite this repository and preserve attribution per GPL-3.0 and NOTICE."
+message: "If you build upon, fork, or reference AG Prism in derivative software or publications, please cite this repository and preserve attribution per GPL-3.0 and NOTICE."
 type: software
-title: "Obsidian Prism"
+title: "AG Prism"
 abstract: "Modular optical UI themes, split-rate WebGL2 rendering, host workbench enhancements, dual-window quota telemetry, reasoning effort slider, and dual-mode thought translator plugin for Antigravity."
 authors:
   - name: "itsKyze"
@@ -9,8 +9,8 @@ authors:
 version: 1.0.8-beta.5
 date-released: "2026-11-25"
 license: GPL-3.0-only
-repository-code: "https://github.com/itsKyze/obsidian-prism"
-url: "https://github.com/itsKyze/obsidian-prism"
+repository-code: "https://github.com/itsKyze/ag-prism"
+url: "https://github.com/itsKyze/ag-prism"
 keywords:
   - antigravity
   - optical-ui

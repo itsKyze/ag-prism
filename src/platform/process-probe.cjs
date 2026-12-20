@@ -99,12 +99,12 @@ function matchesExpectedDaemonSignature(imageName, commandLine = '', opts = null
       return false;
     }
   }
-  if (/\b(?:node|nodejs|obsidian-prism|watcher|agy-claude-style)(?:\.exe)?\b/.test(img)) {
+  if (/\b(?:node|nodejs|ag-prism|watcher|agy-claude-style)(?:\.exe)?\b/.test(img)) {
     return true;
   }
   if (/(?:antigravity|electron|agy)(?:\.exe|\b)/.test(img)) {
     if (!cmd) return false;
-    const hasPrismOwner = /(?:obsidian-prism|antigravity-prism|agy-claude-style)/.test(cmd);
+    const hasPrismOwner = /(?:ag-prism|antigravity-prism|agy-claude-style)/.test(cmd);
     const hasDaemonEntry = /(?:sidecars\/daemon\/main\.mjs|\/daemon\/main\.mjs|\/watch\.js)\b/.test(cmd);
     if (hasPrismOwner && hasDaemonEntry) return true;
     // hostpluginsdirectory cwd Sidecar `Antigravity --import=.../sidecar_sdk/register_loader.js main.mjs`
@@ -317,7 +317,7 @@ function createProcessProbe({ rootDir = path.resolve(__dirname, '..', '..'), por
     candidates.push(path.join(rootDir, '.daemon.pid'));
     const envPluginDir = process.env.AG_PRISM_PLUGIN_DIR;
     if (envPluginDir) candidates.push(path.join(envPluginDir, '.daemon.pid'));
-    candidates.push(path.join(os.homedir(), '.gemini', 'config', 'plugins', 'obsidian-prism', '.daemon.pid'));
+    candidates.push(path.join(os.homedir(), '.gemini', 'config', 'plugins', 'ag-prism', '.daemon.pid'));
     const seen = new Set();
     for (const filePath of candidates) {
       if (!filePath || seen.has(filePath)) continue;

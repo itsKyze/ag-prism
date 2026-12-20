@@ -1,4 +1,4 @@
-/* Obsidian Prism — On-Demand 3D Periodic Model Picker Controller */
+/* AG Prism — On-Demand 3D Periodic Model Picker Controller */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module && typeof module.exports === 'object') {

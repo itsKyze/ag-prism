@@ -305,7 +305,7 @@ const LINUX_DETACHED_RELAUNCH_SH = [
   'done',
   'if [ "$exited" -ne 1 ] && kill -0 "$target_pid" >/dev/null 2>&1; then exit 0; fi',
   'sleep 0.5',
-  'env_conf="$xdg_cfg/environment.d/90-obsidian-prism-gomemlimit.conf"',
+  'env_conf="$xdg_cfg/environment.d/90-ag-prism-gomemlimit.conf"',
   'if [ -f "$env_conf" ] && [ ! -L "$env_conf" ]; then',
   '  gomem_line="$(grep -E \'^GOMEMLIMIT=([0-9]+(B|KiB|MiB|GiB|TiB))$\' "$env_conf" 2>/dev/null | head -n 1 || true)"',
   '  if [ -n "$gomem_line" ]; then',
@@ -499,7 +499,7 @@ function createRelaunchHelper({ rootDir = path.resolve(__dirname, '..', '..'), c
     if (effectivePlatform === 'win32') {
       const privateStateDir = opts.stateDir
         ? path.resolve(opts.stateDir)
-        : path.join(os.homedir(), '.gemini', 'config', 'plugins', 'obsidian-prism');
+        : path.join(os.homedir(), '.gemini', 'config', 'plugins', 'ag-prism');
       if (isSymlinkPathSync(privateStateDir)) {
         return { spawned: false, reason: 'symlink-state-dir' };
       }

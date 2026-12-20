@@ -711,7 +711,7 @@ test('6) End-to-end ui-runtime + Ch10 mascot wiring, complete dispose/teardown &
   const nativeEntries = new Set(collectNativePluginEntries().map((e) => e.name));
   assert.ok(nativeEntries.has('native-plugin/src/runtime/mascot-hop-transition.js'), 'build-common native-plugin must include mascot-hop-transition.js');
   const linuxEntries = new Set(collectLinuxPortableEntries().map((e) => e.name));
-  assert.ok(linuxEntries.has('obsidian-prism-linux/native-plugin/src/runtime/mascot-hop-transition.js'), 'build-linux portable archive must include mascot-hop-transition.js');
+  assert.ok(linuxEntries.has('ag-prism-linux/native-plugin/src/runtime/mascot-hop-transition.js'), 'build-linux portable archive must include mascot-hop-transition.js');
 
   // Full ui-runtime + mascot-hop-transition integration test
   const env = createMockEnv({ reducedMatches: false });

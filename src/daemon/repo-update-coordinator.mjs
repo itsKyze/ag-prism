@@ -1,4 +1,4 @@
-// Obsidian Prism update、Git Repo Action (Tier 1,  Mixin,  UpdateStorageSubsystem)
+// AG Prism update、Git Repo Action (Tier 1,  Mixin,  UpdateStorageSubsystem)
 import fs from 'node:fs';
 import path from 'node:path';
 import { isBlockedUncPath } from '../../vendor/omni-viewer/omni-server.mjs';
@@ -21,7 +21,7 @@ export function resolveGitRepoDir(upd) {
         const src = path.resolve(meta.sourceRepoDir);
         candidates.push(src);
         const parent = path.dirname(src);
-        candidates.push(path.join(parent, 'obsidian-prism'));
+        candidates.push(path.join(parent, 'ag-prism'));
       }
     } catch {}
   }

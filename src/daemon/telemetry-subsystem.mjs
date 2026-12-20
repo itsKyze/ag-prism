@@ -1,4 +1,4 @@
-// Obsidian Prism telemetry(TelemetrySubsystem:  UsageService、4MB LRU cache、LS-RPC 60s Scope ,  Mixin)
+// AG Prism telemetry(TelemetrySubsystem:  UsageService、4MB LRU cache、LS-RPC 60s Scope ,  Mixin)
 import { QuotaForceRefreshGuard } from './quota-guard.mjs';
 import { resolveUsageCachePath } from './constants.mjs';
 import {

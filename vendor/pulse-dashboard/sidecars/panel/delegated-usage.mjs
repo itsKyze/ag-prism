@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Background task accounting. Every source remains an independent conversation;
 // only numeric request projections are combined, never timing or context windows.
 import {setImmediate as yieldLoop} from 'node:timers/promises';

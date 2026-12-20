@@ -33,7 +33,7 @@ const {
   buildLinuxPortable,
 } = await import('../scripts/build-linux.mjs');
 
-function makeTempDir(prefix = 'obsidian-prism-linux-test-') {
+function makeTempDir(prefix = 'ag-prism-linux-test-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
@@ -434,7 +434,7 @@ test('LINUX_DETACHED_RELAUNCH_SH and spawnDetachedHostRelaunchHelper obey inject
   assert.ok(sh.includes('unset ELECTRON_RUN_AS_NODE'));
   assert.ok(sh.includes('kill -TERM "$target_pid"'));
   assert.ok(sh.includes('SingletonLock'));
-  assert.ok(sh.includes('90-obsidian-prism-gomemlimit.conf'));
+  assert.ok(sh.includes('90-ag-prism-gomemlimit.conf'));
   assert.ok(sh.includes('^GOMEMLIMIT=([0-9]+(B|KiB|MiB|GiB|TiB))$'));
   assert.ok(sh.includes('nohup "$launch_exe" --remote-debugging-port=0'));
 
@@ -478,7 +478,7 @@ test('LINUX_DETACHED_RELAUNCH_SH and spawnDetachedHostRelaunchHelper obey inject
   try {
     const confDir = path.join(tmpRoot, '.config', 'environment.d');
     fs.mkdirSync(confDir, { recursive: true });
-    const confPath = path.join(confDir, '90-obsidian-prism-gomemlimit.conf');
+    const confPath = path.join(confDir, '90-ag-prism-gomemlimit.conf');
 
     fs.writeFileSync(confPath, '# managed\nGOMEMLIMIT=2500MiB\n', 'utf8');
     assert.equal(cdp.readLinuxGoMemLimitFromEnvD({ homeDir: tmpRoot }), '2500MiB');
@@ -536,7 +536,7 @@ test('conversation-archive Linux launchHostWithCdpFlag resolves binary and reloa
   try {
     const confDir = path.join(tmpRoot, '.config', 'environment.d');
     fs.mkdirSync(confDir, { recursive: true });
-    const confPath = path.join(confDir, '90-obsidian-prism-gomemlimit.conf');
+    const confPath = path.join(confDir, '90-ag-prism-gomemlimit.conf');
     fs.writeFileSync(confPath, 'GOMEMLIMIT=3GiB\n', 'utf8');
 
     assert.equal(readLinuxEnvDGoMemLimit({ homeDir: tmpRoot }), '3GiB');
@@ -590,7 +590,7 @@ test('installPlugin / uninstallPlugin Linux branch: case-sensitive paths, manage
   try {
     const fakeHome = path.join(tmpRoot, 'home');
     const hostConfigDir = path.join(fakeHome, '.gemini', 'config');
-    const targetDir = path.join(hostConfigDir, 'plugins', 'obsidian-prism');
+    const targetDir = path.join(hostConfigDir, 'plugins', 'ag-prism');
     const userApps = path.join(fakeHome, '.local', 'share', 'applications');
     const iconDir = path.join(fakeHome, '.local', 'share', 'icons', 'hicolor', '256x256', 'apps');
     const sysApps = path.join(tmpRoot, 'sys-applications');
@@ -629,7 +629,7 @@ test('installPlugin / uninstallPlugin Linux branch: case-sensitive paths, manage
     assert.deepEqual([...pngHeader], [137, 80, 78, 71, 13, 10, 26, 10]);
 
     const launcherText = fs.readFileSync(installRes.launcher.desktopPath, 'utf8');
-    assert.ok(launcherText.includes('X-ObsidianPrism-Managed=true'));
+    assert.ok(launcherText.includes('X-AgPrism-Managed=true'));
     assert.ok(launcherText.includes('/home/dev/Apps/Antigravity-2.29.1.AppImage --remote-debugging-port=0 %U'));
 
     const summary = installer.formatInstallSelfCheckSummary(installRes);
@@ -641,7 +641,7 @@ test('installPlugin / uninstallPlugin Linux branch: case-sensitive paths, manage
     assert.equal(installer.isStandaloneWatcherInstalled({ platformOverride: 'linux', homeDir: fakeHome }), false);
     const systemdUnitDir = path.join(fakeHome, '.config', 'systemd', 'user');
     fs.mkdirSync(systemdUnitDir, { recursive: true });
-    fs.writeFileSync(path.join(systemdUnitDir, 'obsidian-prism.service'), '[Unit]\nDescription=Prism\n', 'utf8');
+    fs.writeFileSync(path.join(systemdUnitDir, 'ag-prism.service'), '[Unit]\nDescription=Prism\n', 'utf8');
     assert.equal(installer.isStandaloneWatcherInstalled({ platformOverride: 'linux', homeDir: fakeHome }), true);
 
     // Uninstall cleanly removes managed launcher, icon, and shadow copy while leaving system file untouched
@@ -697,7 +697,7 @@ test('installPlugin / uninstallPlugin Linux branch: case-sensitive paths, manage
 test('scripts/build-linux.mjs builds valid zero-dependency portable tar.gz in tmpdir with clean POSIX scripts', () => {
   const tmpRoot = makeTempDir();
   try {
-    const outTarGz = path.join(tmpRoot, 'obsidian-prism-linux-portable.tar.gz');
+    const outTarGz = path.join(tmpRoot, 'ag-prism-linux-portable.tar.gz');
     const buildRes = buildLinuxPortable({ outPath: outTarGz });
     assert.equal(fs.existsSync(outTarGz), true);
     assert.ok(buildRes.sizeBytes > 10 * 1024);
@@ -732,7 +732,7 @@ test('scripts/build-linux.mjs builds valid zero-dependency portable tar.gz in tm
       'native-plugin/sidecars/daemon/main.mjs',
       'native-plugin/sidecars/daemon/conversation-archive.mjs',
       'native-plugin/assets/logo.svg',
-      'assets/obsidian-prism-256.png',
+      'assets/ag-prism-256.png',
     ]) {
       const entry = byName.get(`${ARCHIVE_ROOT_PREFIX}/${required}`);
       assert.ok(entry && entry.size > 0, `Missing required tarball entry: ${required}`);

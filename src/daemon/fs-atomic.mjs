@@ -1,4 +1,4 @@
-// Obsidian Prism atomic disk write、 Git/JSON (Tier 0)
+// AG Prism atomic disk write、 Git/JSON (Tier 0)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

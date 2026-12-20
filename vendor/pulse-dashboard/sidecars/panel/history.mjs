@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 import { readFile, mkdir, writeFile, rename, unlink, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';

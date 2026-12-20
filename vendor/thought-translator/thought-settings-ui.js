@@ -1,4 +1,4 @@
-// Obsidian Prism — OpenAI-Compatible Thought Translator Settings Workbench UI (8-Locale & Sync Hardened)
+// AG Prism — OpenAI-Compatible Thought Translator Settings Workbench UI (8-Locale & Sync Hardened)
 // Extracted modular UI component mounted on globalThis.__agPrismThoughtSettingsUi
 
 (function (root) {

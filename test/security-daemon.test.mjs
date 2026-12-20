@@ -545,7 +545,7 @@ test('security-daemon 6: writeFileAtomicSync rejects symlink parent directory an
 
 test('security-daemon 7: SIDEBAR_BINDING has zero exposure in disabled state and hot-binds before client injection on off->on toggle', async () => {
   const workDir = makeTempDir('ag-prism-sec-sbbind-');
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   await installPluginTool.installPlugin({
     targetDir: targetPluginDir,
     noCdp: true,
@@ -765,7 +765,7 @@ test('security-daemon 8: install-plugin atomicWriteFileSync uses crypto.randomBy
 
 test('security-daemon 9: omniModule="off" lazy-start skips ensureOmniServer & omniExpr, start() avoids recursive root fs.watch by default, and verifyAndHealEntry backs off up to 45s with __agPrism host short-circuit', async () => {
   const workDir = makeTempDir('ag-prism-sec-omni-lazy-');
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   let daemon = null;
   const origWatch = fs.watch;
   const prevDevWatch = process.env.AG_PRISM_DEV_WATCH;
@@ -952,7 +952,7 @@ test('security-daemon 9: omniModule="off" lazy-start skips ensureOmniServer & om
 
 test('security-daemon 10: self-heals missing mainFrameId after initial Page.getFrameTree timeout while keeping sub-iframes 100% fail-closed', async () => {
   const workDir = makeTempDir('ag-prism-sec-ft-heal-');
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   await installPluginTool.installPlugin({
     targetDir: targetPluginDir,
     noCdp: true,

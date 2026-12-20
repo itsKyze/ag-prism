@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="96" height="96" alt="Obsidian Prism Logo" />
+<img src="assets/logo.svg" width="96" height="96" alt="AG Prism Logo" />
 
-# Obsidian Prism
+# AG Prism
 
 **A native optical UI suite for Google Antigravity**
 
 Four dark & daylight themes · A living 512K context vial · Reasoning effort slider · Pixel companions · Custom Static / Video Wallpaper (Beta) · Chat Mode (Beta)
 
-[**Documentation**](./README.md) · [**Changelog**](./CHANGELOG.md) · [**Releases**](https://github.com/itsKyze/obsidian-prism/releases) · [**Issues**](https://github.com/itsKyze/obsidian-prism/issues)
+[**Documentation**](./README.md) · [**Changelog**](./CHANGELOG.md) · [**Releases**](https://github.com/itsKyze/ag-prism/releases) · [**Issues**](https://github.com/itsKyze/ag-prism/issues)
 
 <p>
-  <a href="https://github.com/itsKyze/obsidian-prism/releases"><img src="https://img.shields.io/github/v/release/itsKyze/obsidian-prism?style=flat-square&color=3186ff&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/itsKyze/ag-prism/releases"><img src="https://img.shields.io/github/v/release/itsKyze/ag-prism?style=flat-square&color=3186ff&label=Release" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/Version-1.0.8--beta.5-0f172a?style=flat-square" alt="Version 1.0.8-beta.5" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20Universal-1e293b?style=flat-square" alt="Platform" />
-  <a href="https://github.com/itsKyze/obsidian-prism/actions"><img src="https://img.shields.io/github/actions/workflow/status/itsKyze/obsidian-prism/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
+  <a href="https://github.com/itsKyze/ag-prism/actions"><img src="https://img.shields.io/github/actions/workflow/status/itsKyze/ag-prism/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=flat-square" alt="License: GPL-3.0" /></a>
   <a href="./NOTICE"><img src="https://img.shields.io/badge/Attribution-Required%20(NOTICE)-8b5cf6?style=flat-square" alt="Attribution Required" /></a>
 </p>
@@ -22,7 +22,7 @@ Four dark & daylight themes · A living 512K context vial · Reasoning effort sl
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hero-dark.webp" />
   <source media="(prefers-color-scheme: light)" srcset="assets/screenshots/hero-light.webp" />
-  <img src="assets/screenshots/hero-dark.webp" width="100%" alt="Obsidian Prism v1.0.8-beta.5 showcase" />
+  <img src="assets/screenshots/hero-dark.webp" width="100%" alt="AG Prism v1.0.8-beta.5 showcase" />
 </picture>
 
 <sub>Footage is rendered frame by frame by an offline stage that runs this repository's front-end source directly. All workspaces and conversations shown are fictional.</sub>
@@ -31,7 +31,7 @@ Four dark & daylight themes · A living 512K context vial · Reasoning effort sl
 
 > **Non-Affiliation & Trademark Disclaimer**
 >
-> **Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.**
+> **AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.**
 > References to “Antigravity” and “Google” are strictly for compatibility and descriptive purposes.
 
 ---
@@ -100,7 +100,7 @@ Off by default — enable it under **Settings → Appearance → Beta**. A switc
 <details>
 <summary><strong>Technical details: performance, security, telemetry & configuration (click to expand)</strong></summary>
 
-**Obsidian Prism (`v1.0.8-beta.5`)** provides Smoked Obsidian dark/daylight themes, host workbench & inline diff enhancements, a built-in side-pane browser and streaming multi-format file viewer, live quota telemetry, chain-of-thought translation, and experimental static/video wallpapers (Beta) for the Antigravity desktop client through a modular on-demand local plugin architecture — without altering host business logic or conflicting with external plugins:
+**AG Prism (`v1.0.8-beta.5`)** provides Smoked Obsidian dark/daylight themes, host workbench & inline diff enhancements, a built-in side-pane browser and streaming multi-format file viewer, live quota telemetry, chain-of-thought translation, and experimental static/video wallpapers (Beta) for the Antigravity desktop client through a modular on-demand local plugin architecture — without altering host business logic or conflicting with external plugins:
 
 - **Four Dark/Daylight Themes & Fine-Grained Controls**: Includes two dark palettes (**Obsidian Dark** & **Warm Charcoal**) and two daylight presets (**Daylight Crystal** & **Warm Alabaster**) with automatic host light/dark tracking, unified Smoked Obsidian faceted surfaces (message bubbles, file-change strips, Artifact cards, graphite keycaps, and single-frame inline file chips), plus 5 accent tones (Follow Model, Cobalt, Iris, Amber, and Graphite Monochrome `mono`), 3 corner radius scales, 4 code monospace font stacks with ligature toggle, and ambient glow intensity controls.
 - **300Hz Split-Rate Pipeline, 5-Step Ink Streaming & `0fps` Semantic Afterglow**: Removes persistent multi-layer `backdrop-filter` blur passes and reclaims Canvas VRAM (`0x0`) during sleep; renders streaming responses with a `CSS.highlights`-based **5-step ink fade-in** (zero wrapper nodes, zero forced layout reflow, maintaining smooth high-refresh frame pacing even in `34k+`-node long sessions); caps steady-state background aurora rendering to `~30fps` on 300Hz displays and enters `0fps` idle sleep `1.2s` after activity ends. Provides non-intrusive three-state semantic edge cues (awaiting user decision, error halted, and background long-task completion) that freeze into `0fps` static snapshots.
@@ -118,35 +118,35 @@ Off by default — enable it under **Settings → Appearance → Beta**. A switc
 
 ## Quick Start
 
-Obsidian Prism provides **standalone GUI installers** (no Node.js required) and **source-based native plugin deployment**, natively compatible with **`Antigravity v2.33.0+`** (automatically maintaining `--remote-debugging-port=0` on launch shortcuts and offering one-click relaunch recovery after in-app updates), persisting cleanly across reloads and restarts:
+AG Prism provides **standalone GUI installers** (no Node.js required) and **source-based native plugin deployment**, natively compatible with **`Antigravity v2.33.0+`** (automatically maintaining `--remote-debugging-port=0` on launch shortcuts and offering one-click relaunch recovery after in-app updates), persisting cleanly across reloads and restarts:
 
 ### Option A: Standalone GUI Installer (Recommended · Zero External Dependencies, No Node.js Required)
-Download the latest installer directly below (or browse all versions & Beta pre-releases on [**GitHub Releases**](https://github.com/itsKyze/obsidian-prism/releases)):
-1. **Windows (`x64`)**: Download [**`obsidian-prism-installer.exe`**](https://github.com/itsKyze/obsidian-prism/releases/latest/download/obsidian-prism-installer.exe) and run it. With zero external runtime dependencies (no system Node.js installation needed), it deploys the complete local plugin to `~/.gemini/config/plugins/obsidian-prism`, reuses the bundled Antigravity runtime headlessly to activate the background daemon immediately, and registers background startup protection (re-run the same `.exe` anytime for a one-click clean uninstall).
-2. **macOS (`Apple Silicon & Intel Universal`)**: Download [**`Obsidian-Prism-macOS-universal.dmg`**](https://github.com/itsKyze/obsidian-prism/releases/latest/download/Obsidian-Prism-macOS-universal.dmg), mount the disk image, drag `Obsidian Prism.app` into `/Applications`, and **double-click `Obsidian Prism.app` once** to complete local plugin deployment and `LaunchAgent` setup (the same app also provides one-click clean uninstall).
+Download the latest installer directly below (or browse all versions & Beta pre-releases on [**GitHub Releases**](https://github.com/itsKyze/ag-prism/releases)):
+1. **Windows (`x64`)**: Download [**`ag-prism-installer.exe`**](https://github.com/itsKyze/ag-prism/releases/latest/download/ag-prism-installer.exe) and run it. With zero external runtime dependencies (no system Node.js installation needed), it deploys the complete local plugin to `~/.gemini/config/plugins/ag-prism`, reuses the bundled Antigravity runtime headlessly to activate the background daemon immediately, and registers background startup protection (re-run the same `.exe` anytime for a one-click clean uninstall).
+2. **macOS (`Apple Silicon & Intel Universal`)**: Download [**`AG-Prism-macOS-universal.dmg`**](https://github.com/itsKyze/ag-prism/releases/latest/download/AG-Prism-macOS-universal.dmg), mount the disk image, drag `AG Prism.app` into `/Applications`, and **double-click `AG Prism.app` once** to complete local plugin deployment and `LaunchAgent` setup (the same app also provides one-click clean uninstall).
 
 > **First-Launch OS Security Prompt (Open-Source Build Note)**
 > - **Windows SmartScreen**: Because the installer is built independently without a commercial EV code-signing certificate, if Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. Free open-source code signing for official Windows release binaries is planned via [SignPath.io](https://signpath.io/) / [SignPath Foundation](https://signpath.org/), taking effect once the public CI signing pipeline is enabled on official public release tags (see [**Code Signing Policy (`CODE_SIGNING_POLICY.md`)**](./docs/CODE_SIGNING_POLICY.md)).
 > - **macOS 15+ Gatekeeper**: Because the Universal `.app` uses open-source ad-hoc signing (not notarized under a paid Apple Developer ID), if macOS blocks first launch due to browser quarantine, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, or strip the quarantine attribute once in Terminal before launching:
 >   ```bash
->   xattr -cr "/Applications/Obsidian Prism.app"
+>   xattr -cr "/Applications/AG Prism.app"
 >   ```
 
 ### Option B: Native Plugin Deployment from Source (Recommended for Developers)
 ```bash
-git clone https://github.com/itsKyze/obsidian-prism.git
-cd obsidian-prism
+git clone https://github.com/itsKyze/ag-prism.git
+cd ag-prism
 
-# Deploy to ~/.gemini/config/plugins/obsidian-prism and attach to running windows
+# Deploy to ~/.gemini/config/plugins/ag-prism and attach to running windows
 npm run install:plugin
 ```
-Then open **Settings → Appearance** in Antigravity to expand the **Obsidian Prism** control panel.
+Then open **Settings → Appearance** in Antigravity to expand the **AG Prism** control panel.
 
 ### Standard AI-Assisted Install Workflow & Thought Translator Checklist
-If you ask an AI coding assistant (Claude Code, Cursor, Antigravity Agent, etc.) to install Obsidian Prism from source, **always run these two commands in order**:
+If you ask an AI coding assistant (Claude Code, Cursor, Antigravity Agent, etc.) to install AG Prism from source, **always run these two commands in order**:
 ```bash
-git clone https://github.com/itsKyze/obsidian-prism.git
-cd obsidian-prism
+git clone https://github.com/itsKyze/ag-prism.git
+cd ag-prism
 
 # 1. Full local plugin deployment (syncs all modules and starts the persistent background daemon)
 npm run install:plugin
@@ -154,16 +154,16 @@ npm run install:plugin
 # 2. Verify installation health, background daemon, and on-demand modules
 node tools/install-plugin.cjs --status
 ```
-- **Do NOT use `npm run inject` as an installer**: `npm run inject` only performs a one-shot temporary front-end injection. It does **not** install into `~/.gemini/config/plugins/obsidian-prism` and does **not** start the persistent background daemon — leaving Thought Translator, local telemetry, and wallpaper services offline and causing styles to disappear on reload, restart, or client update.
+- **Do NOT use `npm run inject` as an installer**: `npm run inject` only performs a one-shot temporary front-end injection. It does **not** install into `~/.gemini/config/plugins/ag-prism` and does **not** start the persistent background daemon — leaving Thought Translator, local telemetry, and wallpaper services offline and causing styles to disappear on reload, restart, or client update.
 - **Verify `--status` output**: confirm `installed: true`, `daemonAlive: true`, `hasThoughtTranslator: true`, and `hasWallpaperChannel: true`. If `bareAntigravityRunning: true` (typical right after an in-app update relaunches without flags), close Antigravity and reopen it once via your configured Desktop or Start Menu shortcut (which automatically carries `--remote-debugging-port=0`).
 - **Thought Translator Troubleshooting Checklist**:
-  1. **OFF by default**: Thought Translator ships disabled (`thoughtTranslate: "off"`, `0 B` injected). Open **Settings → Appearance → Obsidian Prism** and explicitly select **Machine Translation (zero-config)** or **AI Streaming** (and optionally toggle automatic session-title translation).
+  1. **OFF by default**: Thought Translator ships disabled (`thoughtTranslate: "off"`, `0 B` injected). Open **Settings → Appearance → AG Prism** and explicitly select **Machine Translation (zero-config)** or **AI Streaming** (and optionally toggle automatic session-title translation).
   2. **No translation after enabling**: click the **1-Click Diagnose** button at the top of the Thought Translator settings card to inspect daemon bridge health, active mode/model configuration, OS proxy detection, and upstream connectivity — or re-run `node tools/install-plugin.cjs --status` to confirm `daemonAlive: true`.
   3. **UI reverted right after an Antigravity update**: accept the daemon/watcher's single non-repeating relaunch prompt, or simply restart Antigravity once via its configured shortcut.
 
 ### FAQ & `Antigravity v2.33.0+` Compatibility
 - **Why did the UI temporarily revert to stock right after an in-app update to `Antigravity v2.33.0+`?**
-  Starting in `Antigravity v2.33.0`, the host switched its local DevTools bridge to explicit opt-in (`--remote-debugging-port=0`, binding an ephemeral `127.0.0.1` port with a local token file), and Electron's built-in `quitAndInstall` updater relaunches the app once without command-line arguments. Obsidian Prism handles this automatically in two layers:
+  Starting in `Antigravity v2.33.0`, the host switched its local DevTools bridge to explicit opt-in (`--remote-debugging-port=0`, binding an ephemeral `127.0.0.1` port with a local token file), and Electron's built-in `quitAndInstall` updater relaunches the app once without command-line arguments. AG Prism handles this automatically in two layers:
   1. **Zero-Friction Daily Launch**: Both the installer and background daemon automatically maintain `--remote-debugging-port=0` on user Desktop, Start Menu, and Taskbar `Antigravity` shortcuts (silently restoring the flag if an app update overwrites shortcuts, and cleanly stripping it upon uninstall).
   2. **One-Click Relaunch Recovery**: Whenever the daemon detects a running Antigravity instance launched without a local bridge port, it shows a **single non-repeating confirmation prompt** (at most once per host process lifetime) to gracefully close the current instance and relaunch with `--remote-debugging-port=0`; on macOS you can also launch via `open -a "/Applications/Antigravity.app" --args --remote-debugging-port=0`.
 
@@ -182,8 +182,8 @@ npm run build:macos            # Build standalone macOS Universal bundle (.dmg)
 
 #### Core Repository Layout
 ```text
-obsidian-prism/
-├── plugin.json                         # Antigravity native plugin manifest (obsidian-prism@1.0.8-beta.5)
+ag-prism/
+├── plugin.json                         # Antigravity native plugin manifest (ag-prism@1.0.8-beta.5)
 ├── LICENSE / NOTICE / CITATION.cff     # GPL-3.0 license, attribution terms & citation metadata
 ├── THIRD_PARTY_NOTICES.md              # Preserved copyright & license notices for MIT upstreams
 ├── assets/                             # Vector plugin icon & documentation screenshots
@@ -214,27 +214,27 @@ obsidian-prism/
 ## License, Derivative Rules & Citation
 
 ### 1. Open-Source License & Mandatory Attribution (`GPL-3.0-only` + `NOTICE`)
-**Obsidian Prism** (`Copyright (C) 2026 itsKyze`) is licensed under the **[GNU General Public License v3.0 (`GPL-3.0-only`)](./LICENSE)** with mandatory Section 7 attribution terms in **[`NOTICE`](./NOTICE)**.
+**AG Prism** (`Copyright (C) 2026 itsKyze`) is licensed under the **[GNU General Public License v3.0 (`GPL-3.0-only`)](./LICENSE)** with mandatory Section 7 attribution terms in **[`NOTICE`](./NOTICE)**.
 
 Any fork, modification, port, or redistribution must comply with all three requirements:
-1. **Same-License Copyleft**: Any derivative plugin, theme bundle, or installer incorporating code from Obsidian Prism must be distributed under **`GPL-3.0`** with complete corresponding source code disclosed. Proprietary bundling, obfuscation lock-in, or closed-source commercial resale is prohibited.
-2. **Preserve Attribution Chain**: Retain [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE), and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) intact, and keep visible credit linking back to `@itsKyze` and `itsKyze/obsidian-prism` in your README and settings UI.
-3. **Mark Modifications & Non-Endorsement**: Document modification dates and summaries in altered files, and do not distribute modified forks under the unmodified `Obsidian Prism` name as official releases without written permission.
+1. **Same-License Copyleft**: Any derivative plugin, theme bundle, or installer incorporating code from AG Prism must be distributed under **`GPL-3.0`** with complete corresponding source code disclosed. Proprietary bundling, obfuscation lock-in, or closed-source commercial resale is prohibited.
+2. **Preserve Attribution Chain**: Retain [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE), and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) intact, and keep visible credit linking back to `@itsKyze` and `itsKyze/ag-prism` in your README and settings UI.
+3. **Mark Modifications & Non-Endorsement**: Document modification dates and summaries in altered files, and do not distribute modified forks under the unmodified `AG Prism` name as official releases without written permission.
 
 #### Downstream Attribution Snippet
 ```markdown
-> Built upon [Obsidian Prism](https://github.com/itsKyze/obsidian-prism) by [@itsKyze](https://github.com/itsKyze), licensed under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Upstream component notices are preserved in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+> Built upon [AG Prism](https://github.com/itsKyze/ag-prism) by [@itsKyze](https://github.com/itsKyze), licensed under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Upstream component notices are preserved in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
 ```
 
 #### Citation (`CITATION.cff` / BibTeX)
 ```bibtex
-@software{itskyze_obsidian_prism_2026,
+@software{itskyze_ag_prism_2026,
   author       = {itsKyze},
-  title        = {{Obsidian Prism: Modular Optical UI, Workbench Enhancements, Omni File Viewer, Quota Telemetry & Thought Translator for Antigravity}},
+  title        = {{AG Prism: Modular Optical UI, Workbench Enhancements, Omni File Viewer, Quota Telemetry & Thought Translator for Antigravity}},
   year         = {2026},
   version      = {1.0.8-beta.5},
   license      = {GPL-3.0-only},
-  url          = {https://github.com/itsKyze/obsidian-prism}
+  url          = {https://github.com/itsKyze/ag-prism}
 }
 ```
 
@@ -242,10 +242,10 @@ Any fork, modification, port, or redistribution must comply with all three requi
 
 ### 2. Authorship & Project Credits
 
-Obsidian Prism is created and maintained by **[itsKyze](https://github.com/itsKyze)**.
+AG Prism is created and maintained by **[itsKyze](https://github.com/itsKyze)**.
 All core architecture, telemetry, themes, dual-mascot rig, and CDP runtime modules are licensed under **GPL-3.0-only**.
 
-- **Repository**: <https://github.com/itsKyze/obsidian-prism>
+- **Repository**: <https://github.com/itsKyze/ag-prism>
 - **Author**: itsKyze
 - **License**: GNU General Public License v3.0 (`GPL-3.0-only`)
 
@@ -253,15 +253,15 @@ All core architecture, telemetry, themes, dual-mascot rig, and CDP runtime modul
 
 ### 3. Community Contributors
 
-Heartfelt thanks to every community contributor whose Pull Requests, security hardening, performance profiling, and bug reports help shape Obsidian Prism!
+Heartfelt thanks to every community contributor whose Pull Requests, security hardening, performance profiling, and bug reports help shape AG Prism!
 
 - **Full Hall of Contributors & Detailed Credits**: See [**`docs/CONTRIBUTORS.md`**](./docs/CONTRIBUTORS.md) (permanently crediting all PR authors and key issue reporters, alongside release notes in [`CHANGELOG.md`](./CHANGELOG.md)).
-- Contributions via [Issues](https://github.com/itsKyze/obsidian-prism/issues) and [Pull Requests](https://github.com/itsKyze/obsidian-prism/pulls) are always welcome!
+- Contributions via [Issues](https://github.com/itsKyze/ag-prism/issues) and [Pull Requests](https://github.com/itsKyze/ag-prism/pulls) are always welcome!
 
 ---
 
 ### 4. Code Signing Policy & Release Verification
 
-- **Code Signing Policy**: Full signing scope, reproducible public-CI two-step signing order, and approval governance are documented in [**`docs/CODE_SIGNING_POLICY.md`**](./docs/CODE_SIGNING_POLICY.md). Free open-source code signing for official Windows release binaries (`obsidian-prism-watcher.exe` and `obsidian-prism-installer.exe`) is planned to be provided by [SignPath.io](https://signpath.io/) with a certificate issued by the [SignPath Foundation](https://signpath.org/), **taking effect once the public CI signing pipeline is enabled on official public release tags** (unsigned builds continue to trigger standard OS first-run prompts until enabled).
-- **License, Project Members & Security Policy**: Obsidian Prism is publicly auditable open-source software with zero runtime npm dependencies under **[`GPL-3.0-only`](./LICENSE)** (with [`NOTICE`](./NOTICE)). Project maintainers and contributors are listed in [`docs/CONTRIBUTORS.md`](./docs/CONTRIBUTORS.md), and vulnerability disclosure & artifact revocation procedures are documented in [`.github/SECURITY.md`](./.github/SECURITY.md).
+- **Code Signing Policy**: Full signing scope, reproducible public-CI two-step signing order, and approval governance are documented in [**`docs/CODE_SIGNING_POLICY.md`**](./docs/CODE_SIGNING_POLICY.md). Free open-source code signing for official Windows release binaries (`ag-prism-watcher.exe` and `ag-prism-installer.exe`) is planned to be provided by [SignPath.io](https://signpath.io/) with a certificate issued by the [SignPath Foundation](https://signpath.org/), **taking effect once the public CI signing pipeline is enabled on official public release tags** (unsigned builds continue to trigger standard OS first-run prompts until enabled).
+- **License, Project Members & Security Policy**: AG Prism is publicly auditable open-source software with zero runtime npm dependencies under **[`GPL-3.0-only`](./LICENSE)** (with [`NOTICE`](./NOTICE)). Project maintainers and contributors are listed in [`docs/CONTRIBUTORS.md`](./docs/CONTRIBUTORS.md), and vulnerability disclosure & artifact revocation procedures are documented in [`.github/SECURITY.md`](./.github/SECURITY.md).
 - **Verifying Releases**: Every GitHub Release publishes a CI-generated `SHA256SUMS.txt` checksum file. Users can verify SHA-256 digests anytime before running any binary, and verify Authenticode signatures via PowerShell `Get-AuthenticodeSignature` once SignPath signing is enabled.

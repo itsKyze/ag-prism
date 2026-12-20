@@ -89,7 +89,7 @@
   const SESSIONS = [
     { id: 'studio-home', group: 'Pinned', title: 'Studio Home & Fullscreen Ripple Glow', time: 'Live', scene: 'studio' },
     { id: 'm3-surface-lab', group: 'Today', title: 'M3 Four Edge Cases Chamber (True CSS)', time: 'Live', scene: 'm3lab' },
-    { id: 'v2-refactor', group: 'Today', title: 'Obsidian Prism Visual Polish', time: 'Just now', scene: 'chat' },
+    { id: 'v2-refactor', group: 'Today', title: 'AG Prism Visual Polish', time: 'Just now', scene: 'chat' },
     { id: 'effort-merge', group: 'Today', title: 'Native 1:1 Reasoning Slider', time: 'Running', scene: 'effort', running: true },
     { id: 'dash-fastpath', group: 'Past 7 Days', title: 'Physical Water Vial & Model Verification', time: 'Yesterday', scene: 'dashboard' },
     { id: 'theme-tokens', group: 'Past 7 Days', title: 'Appearance Settings & Mascot Toggles', time: '3d', scene: 'settings' },
@@ -173,7 +173,7 @@
     sidebarSearchOpen: false,
     sidebarSearchQuery: '',
     sidebarCollapsedGroups: {},
-    workspaceName: 'obsidian-prism',
+    workspaceName: 'ag-prism',
     m3ActiveSlashIdx: 1,
     m3DiffStatus: 'pending', // 'pending' | 'accepted' | 'rejected'
     m3SwitchOn: true,
@@ -1199,9 +1199,9 @@
         <div class="ag-v2-greeting-row ag-v2-settings-head">
           <h2 class="ag-v2-settings-title" style="display:inline-flex; align-items:center; gap:8px;">
             ${renderSparkOrbitMark({ size: 18 })}
-            <span>Obsidian Prism</span>
+            <span>AG Prism</span>
           </h2>
-          <span class="ag-v2-ready-badge">OBSIDIAN PRISM v1.0 → APPEARANCE</span>
+          <span class="ag-v2-ready-badge">AG PRISM v1.0 → APPEARANCE</span>
         </div>
 
         <div class="ag-v2-settings-card" data-testid="appearance-settings-drawer">
@@ -1309,8 +1309,8 @@
         <div class="ag-v2-settings-card" data-testid="workbench-about-preview" style="margin-top:12px;">
           <div class="ag-v2-set-row">
             <div>
-              <div class="ag-v2-set-title">About, Git Updates & Architecture · Obsidian Prism v1.0.8-beta.5</div>
-              <div class="ag-v2-set-desc">GPL-3.0 · Obsidian Prism created and maintained by itsKyze · Pure CDP Performance & Telemetry Architecture</div>
+              <div class="ag-v2-set-title">About, Git Updates & Architecture · AG Prism v1.0.8-beta.5</div>
+              <div class="ag-v2-set-desc">GPL-3.0 · AG Prism created and maintained by itsKyze · Pure CDP Performance & Telemetry Architecture</div>
             </div>
             <span class="ag-v2-ready-badge">GPL-3.0 · itsKyze</span>
           </div>
@@ -1569,10 +1569,10 @@
               <div class="wb-m3lab-bento-row">
                 <div class="agy-plugin-card wb-m3lab-card-pad" data-testid="plugin-card">
                   <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <strong style="font-size:12.5px;">Obsidian Prism</strong>
+                    <strong style="font-size:12.5px;">AG Prism</strong>
                     <span style="font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary);">Active</span>
                   </div>
-                  <span style="font-size:11.5px;color:var(--muted-foreground);">Obsidian Prism optics & 0fps sleep engine</span>
+                  <span style="font-size:11.5px;color:var(--muted-foreground);">AG Prism optics & 0fps sleep engine</span>
                 </div>
                 <div class="agy-bento-card wb-m3lab-card-pad" data-testid="mcp-server-card">
                   <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1846,8 +1846,8 @@
             : state.scene === 'dashboard'
               ? '512K Optical Water Vial & Live Model Verification'
               : state.scene === 'settings'
-                ? 'Obsidian Prism (Appearance & Module Settings)'
-                : 'Deep Chat Stream · Obsidian Prism';
+                ? 'AG Prism (Appearance & Module Settings)'
+                : 'Deep Chat Stream · AG Prism';
 
     const customTag = stageOpts && stageOpts.crumbTag;
     const paletteTag =
@@ -1906,8 +1906,8 @@
         <div class="wb-matrix-canvas">
           <div class="wb-matrix-header">
             <div>
-              <h1 class="wb-matrix-title">Obsidian Prism v1.0 · Component Optics & Performance Matrix</h1>
-              <p class="wb-matrix-sub">Obsidian Prism · Daylight Crystal & Warm Alabaster · 512K Optical Water Vial · Ambient breathing glow & 0fps idle sleep.</p>
+              <h1 class="wb-matrix-title">AG Prism v1.0 · Component Optics & Performance Matrix</h1>
+              <p class="wb-matrix-sub">AG Prism · Daylight Crystal & Warm Alabaster · 512K Optical Water Vial · Ambient breathing glow & 0fps idle sleep.</p>
             </div>
             <span class="ag-v2-crumb-tag">${escapeHtml(paletteTag)}</span>
           </div>
@@ -4497,7 +4497,7 @@
       copyBtn.addEventListener('click', async () => {
         const t = state.tokens;
         const cssSnippet = [
-          `/* AGY Obsidian Prism Preset (${t.palette} / ${t.theme}) */`,
+          `/* AGY AG Prism Preset (${t.palette} / ${t.theme}) */`,
           `--ag-v2-radius: ${t.radiusBase}px;`,
           `--ag-prism-strength: ${t.prismStrength ?? 1};`,
           `--ag-v2-specular: ${t.specularAlpha};`,

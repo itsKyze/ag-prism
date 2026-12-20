@@ -1,4 +1,4 @@
-// Obsidian Prism state machine(Host FSM + Per-Window Entry FSM + Per-Channel circuit breaker + config SHA-256 +)
+// AG Prism state machine(Host FSM + Per-Window Entry FSM + Per-Channel circuit breaker + config SHA-256 +)
 import crypto from 'node:crypto';
 import { sanitizeLogLine } from '../../sidecars/daemon/redact.mjs';
 import { extractScopeKeyFromUri } from './telemetry-scope.mjs';

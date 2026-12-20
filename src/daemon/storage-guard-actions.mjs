@@ -1,4 +1,4 @@
-// Obsidian Prism 、directoryarchive(Tier 1,  Mixin,  UpdateStorageSubsystem)
+// AG Prism 、directoryarchive(Tier 1,  Mixin,  UpdateStorageSubsystem)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -240,10 +240,10 @@ export function resolveWatcherPidFilePath({ platform = process.platform, env = p
       typeof env?.LOCALAPPDATA === 'string' && env.LOCALAPPDATA.trim()
         ? env.LOCALAPPDATA.trim()
         : path.join(homeDir, 'AppData', 'Local');
-    return path.join(localAppData, 'obsidian-prism', '.watch.pid');
+    return path.join(localAppData, 'ag-prism', '.watch.pid');
   }
   if (platform === 'darwin') {
-    return path.join(homeDir, 'Library', 'Application Support', 'obsidian-prism', '.watch.pid');
+    return path.join(homeDir, 'Library', 'Application Support', 'ag-prism', '.watch.pid');
   }
   return '';
 }

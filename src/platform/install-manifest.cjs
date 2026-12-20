@@ -1,4 +1,4 @@
-// Obsidian Prism install(schemaVersion: 2, layoutVersion: 2) 4 (CJS,  Node 22.0+)
+// AG Prism install(schemaVersion: 2, layoutVersion: 2) 4 (CJS,  Node 22.0+)
 // zero external dependencies(Node.js >= 22), userpathclean。
 'use strict';
 
@@ -26,15 +26,15 @@ const PROTECTED_USER_PATHS = Object.freeze([
 ]);
 const USER_OWNED_ASSET_PATHS = Object.freeze(['custom.css', 'wallpapers/', 'backups/']);
 const PURGE_DATA_FILES = Object.freeze([
-  'obsidian-prism-config.backup.json',
-  'obsidian-prism-thought.json',
-  'obsidian-prism-thought-cache.json',
-  'obsidian-prism-usage-rollup-cache.json',
-  'obsidian-prism-storage-guard-state.json',
-  'obsidian-prism-sidebar.json',
-  'obsidian-prism-sidebar.json.lock',
-  'obsidian-prism-wallpaper.json',
-  'obsidian-prism-suggester.json',
+  'ag-prism-config.backup.json',
+  'ag-prism-thought.json',
+  'ag-prism-thought-cache.json',
+  'ag-prism-usage-rollup-cache.json',
+  'ag-prism-storage-guard-state.json',
+  'ag-prism-sidebar.json',
+  'ag-prism-sidebar.json.lock',
+  'ag-prism-wallpaper.json',
+  'ag-prism-suggester.json',
 ]);
 const DEFAULT_OBSOLETE_PATHS = Object.freeze([
   // (10 :  Swarm Studio/HUD/, )

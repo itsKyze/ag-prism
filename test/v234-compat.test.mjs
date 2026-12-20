@@ -1740,7 +1740,7 @@ test('PR #17 Home Studio Quotas: fallback resilience, telemetry-off veto, no dou
     root.appendChild(head);
     root.appendChild(body);
     const doc = {
-      title: 'obsidian-prism - Antigravity',
+      title: 'ag-prism - Antigravity',
       documentElement: root,
       head,
       body,

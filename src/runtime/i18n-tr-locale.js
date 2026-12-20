@@ -1,4 +1,4 @@
-// Obsidian Prism — Turkish (tr) UI locale table for i18n-locales.js (index 8)
+// AG Prism — Turkish (tr) UI locale table for i18n-locales.js (index 8)
 // Extracted into src/runtime/ to keep legacy monolith i18n-locales.js within Law 2 size ratchet.
 (function (root, factory) {
   const data = factory();
@@ -8,7 +8,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : window, function () {
   'use strict';
   return Object.freeze({
-    sectionTitle: "Obsidian Prism",
+    sectionTitle: "AG Prism",
     sectionSubtitle: "Antigravity için sade arayüz ve üretkenlik paketi",
     foldExpandHint: "Görünüm ve özellik ayarlarını genişletmek için tıklayın",
     foldCollapseHint: "Hakkında, güncellemeler ve açık kaynak kredileri",
@@ -72,7 +72,7 @@
     goMemLimitCleared: "GOMEMLIMIT temizlendi; varsayılana dönmek için Antigravity'yi yeniden başlatın",
     aboutCreditsTitle: "Açık kaynak üst projeler ve esin kredileri",
     aboutLicenseTitle: "GPL-3.0 lisansı ve atıf bildirimi",
-    aboutDisclaimer: "Obsidian Prism bağımsız bir açık kaynak projesidir; Google LLC ile bağlantılı değildir ve Google LLC tarafından desteklenmez.",
+    aboutDisclaimer: "AG Prism bağımsız bir açık kaynak projesidir; Google LLC ile bağlantılı değildir ve Google LLC tarafından desteklenmez.",
     uninstallBtn: "Prism'i kaldır",
     uninstallPurge: "Yapılandırma, anahtar ve önbelleği temizle",
     uninstallKeepNote: "Sohbetler, conversations_archive, Spark ve bilgi korunur",
@@ -115,7 +115,7 @@
     offLabel: "Kapalı",
     optAutoCoexist: "Otomatik",
     setLanguageTitle: "Arayüz dili",
-    setLanguageDesc: "Obsidian Prism panosu ve ayarlar arayüzünün dilini değiştirir.",
+    setLanguageDesc: "AG Prism panosu ve ayarlar arayüzünün dilini değiştirir.",
     setHostI18nTitle: "Ana uygulama arayüz yerelleştirmesi (Türkçe)",
     setHostI18nDesc: "Otomatik: Türkçe dilinde etkinleşir ve dış eklentilere yol verir; Açık: yerleşik Türkçe zorlanır; Kapalı: özgün İngilizce arayüz geri gelir ve ana uygulama paketi değiştirilmeden dış arayüz yerelleştirme katmanları nazikçe bastırılır.",
     optHostI18nAuto: "Otomatik",

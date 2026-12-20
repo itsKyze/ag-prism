@@ -1,4 +1,4 @@
-// Obsidian Prism — On-demand Idle Storage & Memory Guard Banner (0 B in Channel 1)
+// AG Prism — On-demand Idle Storage & Memory Guard Banner (0 B in Channel 1)
 // detectconversation//language_server Daemon inject on-demand,
 // 、； DOM XSS, theme 5+1 。
 

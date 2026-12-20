@@ -509,7 +509,7 @@ function createCh1Templates({
           }
         } catch (e) {
           status = 'error: ' + (e?.message || String(e));
-          if (typeof console !== 'undefined' && console.error) console.error('[obsidian-prism] init error:', e);
+          if (typeof console !== 'undefined' && console.error) console.error('[ag-prism] init error:', e);
         }
       };
 

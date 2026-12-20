@@ -1,4 +1,4 @@
-// Stop watch/daemon processes and remove Obsidian Prism from every open Antigravity window.
+// Stop watch/daemon processes and remove AG Prism from every open Antigravity window.
 // Passing --purge-data additionally removes Prism user configs, caches (including usage rollup cache), and telemetry safely.
 const fs = require('fs');
 const os = require('os');
@@ -16,7 +16,7 @@ const {
   isExpectedDaemonProcess,
 } = require('../cdp');
 
-const USAGE_ROLLUP_CACHE_FILENAME = 'obsidian-prism-usage-rollup-cache.json';
+const USAGE_ROLLUP_CACHE_FILENAME = 'ag-prism-usage-rollup-cache.json';
 const REDLINE_DIR_SEGMENTS = new Set([
   'conversations_archive',
   'prism-knowledge-space',
@@ -30,15 +30,15 @@ try {
   }
 } catch {}
 const PURGE_EXACT_FILES = sharedPurgeDataFiles || [
-  'obsidian-prism-config.backup.json',
-  'obsidian-prism-thought.json',
-  'obsidian-prism-thought-cache.json',
+  'ag-prism-config.backup.json',
+  'ag-prism-thought.json',
+  'ag-prism-thought-cache.json',
   USAGE_ROLLUP_CACHE_FILENAME,
-  'obsidian-prism-storage-guard-state.json',
-  'obsidian-prism-sidebar.json',
-  'obsidian-prism-sidebar.json.lock',
-  'obsidian-prism-wallpaper.json',
-  'obsidian-prism-suggester.json',
+  'ag-prism-storage-guard-state.json',
+  'ag-prism-sidebar.json',
+  'ag-prism-sidebar.json.lock',
+  'ag-prism-wallpaper.json',
+  'ag-prism-suggester.json',
 ];
 
 function parseCliArgs(argv = process.argv.slice(2)) {
@@ -141,12 +141,12 @@ function resolveSafeTelemetryDir(hostConfigDir, geminiRoot, envTelemetryDir) {
     );
     if (!matchedRoot) return null;
     const segs = candidate.split(/[\\/]+/).filter(Boolean);
-    const owned = segs.some((s) => s.toLowerCase() === 'telemetry' || s.toLowerCase() === 'obsidian-prism');
+    const owned = segs.some((s) => s.toLowerCase() === 'telemetry' || s.toLowerCase() === 'ag-prism');
     if (!owned || hasSymlinkInChain(candidate, matchedRoot)) return null;
     return candidate;
   }
   if (!geminiRoot) return null;
-  const defaultDir = path.join(geminiRoot, 'antigravity', 'sidecar_data', 'obsidian-prism', 'telemetry');
+  const defaultDir = path.join(geminiRoot, 'antigravity', 'sidecar_data', 'ag-prism', 'telemetry');
   if (hasRedlineSegment(defaultDir) || hasSymlinkInChain(defaultDir, geminiRoot)) return null;
   return defaultDir;
 }
@@ -166,12 +166,12 @@ function resolveSafeAddonsDir(hostConfigDir, geminiRoot, envAddonsDir) {
     );
     if (!matchedRoot) return null;
     const segs = candidate.split(/[\\/]+/).filter(Boolean);
-    const owned = segs.some((s) => s.toLowerCase() === 'addons' || s.toLowerCase() === 'obsidian-prism');
+    const owned = segs.some((s) => s.toLowerCase() === 'addons' || s.toLowerCase() === 'ag-prism');
     if (!owned || hasSymlinkInChain(candidate, matchedRoot)) return null;
     return candidate;
   }
   if (!geminiRoot) return null;
-  const defaultDir = path.join(geminiRoot, 'antigravity', 'sidecar_data', 'obsidian-prism', 'addons');
+  const defaultDir = path.join(geminiRoot, 'antigravity', 'sidecar_data', 'ag-prism', 'addons');
   if (hasRedlineSegment(defaultDir) || hasSymlinkInChain(defaultDir, geminiRoot)) return null;
   return defaultDir;
 }
@@ -192,7 +192,7 @@ function purgeUserPluginData(opts = {}) {
         }
         for (const entry of fs.readdirSync(hostConfigDir, { withFileTypes: true })) {
           if (entry.isSymbolicLink() || !entry.isFile()) continue;
-          if (/^obsidian-prism-sidebar\.json\.v1.*\.bak$/i.test(entry.name)) {
+          if (/^ag-prism-sidebar\.json\.v1.*\.bak$/i.test(entry.name)) {
             const fp = path.join(hostConfigDir, entry.name);
             if (safeUnlinkNoSymlink(fp)) purgedPaths.push(fp);
           }

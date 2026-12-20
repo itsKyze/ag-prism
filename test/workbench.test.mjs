@@ -160,7 +160,7 @@ test('workbench app aligns real Antigravity effort tiers (no off/max) and provid
   assert.ok(src.includes('data-thinking-spark="true"'), 'Thinking pill must render living brand spark');
 });
 
-test('workbench v1.0 rebrands to Obsidian Prism, supports Dual Light / Dark 4-theme matrix, and displays live GPU telemetry', () => {
+test('workbench v1.0 rebrands to AG Prism, supports Dual Light / Dark 4-theme matrix, and displays live GPU telemetry', () => {
   const appPath = path.resolve(import.meta.dirname, '..', 'workbench', 'app.js');
   const htmlPath = path.resolve(import.meta.dirname, '..', 'workbench', 'index.html');
   const serverPath = path.resolve(import.meta.dirname, '..', 'workbench', 'server.cjs');
@@ -174,13 +174,13 @@ test('workbench v1.0 rebrands to Obsidian Prism, supports Dual Light / Dark 4-th
   const cssSrc = fs.readFileSync(cssPath, 'utf8');
   const shellCssSrc = fs.readFileSync(shellCssPath, 'utf8');
 
-  // 1. Obsidian Prism v1.0 rebranding & zero hardcoded legacy repo directory name
+  // 1. AG Prism v1.0 rebranding & zero hardcoded legacy repo directory name
   assert.equal(src.includes('M21.751 22.607'), false);
   assert.equal(htmlSrc.includes('M21.751 22.607'), false);
   assert.equal(src.includes('antigravity-prism'), false, 'No hardcoded old folder name in workbench/app.js');
   assert.equal(serverSrc.includes('antigravity-prism'), false, 'No hardcoded old folder name in workbench/server.cjs');
-  assert.ok(htmlSrc.includes('Obsidian Prism v1.0 · 光学与性能工程台') || htmlSrc.includes('Obsidian Prism v1.0 · Optics & Performance Workbench'), 'Topbar & title must upgrade to Obsidian Prism v1.0');
-  assert.ok(src.includes('Obsidian Prism · 黑曜棱镜') || src.includes('Obsidian Prism'));
+  assert.ok(htmlSrc.includes('AG Prism v1.0 · 光学与性能工程台') || htmlSrc.includes('AG Prism v1.0 · Optics & Performance Workbench'), 'Topbar & title must upgrade to AG Prism v1.0');
+  assert.ok(src.includes('AG Prism · 黑曜棱镜') || src.includes('AG Prism'));
   assert.ok(src.includes('renderGoogleSparkOrbitSvg'));
 
   // 2. 4-Theme Presets (Dark Obsidian / Dark Warm / Light Daylight Crystal / Light Warm Alabaster) & Quad View

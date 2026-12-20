@@ -850,7 +850,7 @@ test('v1.0.7: thought-client auto-translates asynchronously updated & newly adde
   const nav = doc.createElement('nav');
   const bc1 = doc.createElement('a');
   bc1.setAttribute('data-testid', 'breadcrumb-segment');
-  bc1.appendChild(doc.createTextNode('obsidian-prism'));
+  bc1.appendChild(doc.createTextNode('ag-prism'));
   const bc2 = doc.createElement('a');
   bc2.setAttribute('data-testid', 'breadcrumb-segment');
   const bc2Span = doc.createElement('span');

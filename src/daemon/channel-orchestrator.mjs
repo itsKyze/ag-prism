@@ -1,4 +1,4 @@
-// Obsidian Prism channel(ChannelOrchestrator:  CHANNEL_REGISTRY,  16 channel、cache、configbroadcast、)
+// AG Prism channel(ChannelOrchestrator:  CHANNEL_REGISTRY,  16 channel、cache、configbroadcast、)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

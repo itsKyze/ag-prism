@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build standalone Universal macOS Obsidian Prism.app & .dmg for Obsidian Prism (obsidian-prism).
+// Build standalone Universal macOS AG Prism.app & .dmg for AG Prism (ag-prism).
 // Zero external npm dependencies: uses built-in Node zlib + macOS swiftc / lipo / codesign / hdiutil.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -41,17 +41,17 @@ function generateInfoPlist(version = cdp.PLUGIN_VERSION) {
   <key>CFBundleDevelopmentRegion</key>
   <string>zh_CN</string>
   <key>CFBundleDisplayName</key>
-  <string>Obsidian Prism</string>
+  <string>AG Prism</string>
   <key>CFBundleExecutable</key>
-  <string>Obsidian Prism</string>
+  <string>AG Prism</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
   <key>CFBundleIdentifier</key>
-  <string>io.github.itskyze.obsidian-prism</string>
+  <string>io.github.itskyze.ag-prism</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>Obsidian Prism</string>
+  <string>AG Prism</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
@@ -143,7 +143,7 @@ function createDmgWithRetry(srcFolder, dmgPath) {
       if (fs.existsSync(dmgPath)) fs.rmSync(dmgPath, { force: true });
       execFileSync(
         'hdiutil',
-        ['create', '-volname', 'Obsidian Prism', '-srcfolder', srcFolder, '-ov', '-format', 'UDZO', dmgPath],
+        ['create', '-volname', 'AG Prism', '-srcfolder', srcFolder, '-ov', '-format', 'UDZO', dmgPath],
         { stdio: 'inherit' }
       );
       return;
@@ -169,8 +169,8 @@ function dirSizeBytes(dirPath) {
 }
 
 function buildMacosApp({
-  appOut = path.join(ROOT_DIR, 'Obsidian Prism.app'),
-  dmgOut = path.join(ROOT_DIR, 'Obsidian-Prism-macOS-universal.dmg'),
+  appOut = path.join(ROOT_DIR, 'AG Prism.app'),
+  dmgOut = path.join(ROOT_DIR, 'AG-Prism-macOS-universal.dmg'),
   createDmg = true,
   configPath,
   version = cdp.PLUGIN_VERSION,
@@ -187,7 +187,7 @@ function buildMacosApp({
     const watcherMain = path.join(ROOT_DIR, 'installer', 'macos', 'Watcher', 'main.swift');
     const setupMain = path.join(ROOT_DIR, 'installer', 'macos', 'Setup', 'main.swift');
 
-    const watcherOut = path.join(stageDir, 'obsidian-prism-watcher');
+    const watcherOut = path.join(stageDir, 'ag-prism-watcher');
     compileUniversalSwift({
       swiftc,
       lipo,
@@ -199,7 +199,7 @@ function buildMacosApp({
       name: 'watcher',
     });
 
-    const setupOut = path.join(stageDir, 'Obsidian Prism');
+    const setupOut = path.join(stageDir, 'AG Prism');
     compileUniversalSwift({
       swiftc,
       lipo,
@@ -211,7 +211,7 @@ function buildMacosApp({
       name: 'setup',
     });
 
-    const stagedApp = path.join(stageDir, 'Obsidian Prism.app');
+    const stagedApp = path.join(stageDir, 'AG Prism.app');
     const contentsDir = path.join(stagedApp, 'Contents');
     const macosDir = path.join(contentsDir, 'MacOS');
     const resourcesDir = path.join(contentsDir, 'Resources');
@@ -223,10 +223,10 @@ function buildMacosApp({
     fs.writeFileSync(path.join(contentsDir, 'Info.plist'), generateInfoPlist(version), 'utf8');
     fs.writeFileSync(path.join(contentsDir, 'PkgInfo'), 'APPL????', 'ascii');
 
-    fs.copyFileSync(setupOut, path.join(macosDir, 'Obsidian Prism'));
-    fs.chmodSync(path.join(macosDir, 'Obsidian Prism'), 0o755);
-    fs.copyFileSync(watcherOut, path.join(macosDir, 'obsidian-prism-watcher'));
-    fs.chmodSync(path.join(macosDir, 'obsidian-prism-watcher'), 0o755);
+    fs.copyFileSync(setupOut, path.join(macosDir, 'AG Prism'));
+    fs.chmodSync(path.join(macosDir, 'AG Prism'), 0o755);
+    fs.copyFileSync(watcherOut, path.join(macosDir, 'ag-prism-watcher'));
+    fs.chmodSync(path.join(macosDir, 'ag-prism-watcher'), 0o755);
 
     generateIcnsFile(path.join(resourcesDir, 'AppIcon.icns'), stageDir);
 
@@ -276,7 +276,7 @@ function buildMacosApp({
     if (createDmg) {
       const dmgStage = path.join(stageDir, 'dmg-stage');
       fs.mkdirSync(dmgStage, { recursive: true });
-      execFileSync('ditto', [stagedApp, path.join(dmgStage, 'Obsidian Prism.app')], { stdio: 'inherit' });
+      execFileSync('ditto', [stagedApp, path.join(dmgStage, 'AG Prism.app')], { stdio: 'inherit' });
       fs.symlinkSync('/Applications', path.join(dmgStage, 'Applications'));
 
       const tempDmg = path.join(stageDir, 'out.dmg');
@@ -301,8 +301,8 @@ function buildMacosApp({
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const args = process.argv.slice(2);
-  let dmgOut = path.join(ROOT_DIR, 'Obsidian-Prism-macOS-universal.dmg');
-  let appOut = path.join(ROOT_DIR, 'Obsidian Prism.app');
+  let dmgOut = path.join(ROOT_DIR, 'AG-Prism-macOS-universal.dmg');
+  let appOut = path.join(ROOT_DIR, 'AG Prism.app');
   let createDmg = true;
   let version = cdp.PLUGIN_VERSION;
   for (let i = 0; i < args.length; i++) {

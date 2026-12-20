@@ -1,4 +1,4 @@
-// Obsidian Prism sessionregistry(SessionRegistry: session Map、/、Per-Window Entry FSM、)
+// AG Prism sessionregistry(SessionRegistry: session Map、/、Per-Window Entry FSM、)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import {
   METRICS_BINDING,
@@ -509,7 +509,7 @@ export class SessionRegistry {
         return null;
       }
       this._deps.log(
-        `[✓] Attached & injected Obsidian Prism v${this._deps.getCdp().PLUGIN_VERSION}: ${this._deps.redact(entry.title)} (${res?.status || 'ok'})`
+        `[✓] Attached & injected AG Prism v${this._deps.getCdp().PLUGIN_VERSION}: ${this._deps.redact(entry.title)} (${res?.status || 'ok'})`
       );
       return entry;
     } catch (err) {

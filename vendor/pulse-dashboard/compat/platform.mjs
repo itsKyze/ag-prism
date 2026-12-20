@@ -1,6 +1,6 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
-// Isolated default data directory: ~/.gemini/antigravity/sidecar_data/obsidian-prism/telemetry (never collides with external antigravity-pulse).
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
+// Isolated default data directory: ~/.gemini/antigravity/sidecar_data/ag-prism/telemetry (never collides with external antigravity-pulse).
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
@@ -24,8 +24,8 @@ export function platformPaths({ platform = process.platform, home = homedir(), e
   const log = env.AG_PULSE_LOG || (platform === 'darwin' ? join(home, 'Library', 'Logs', 'Antigravity', 'language_server.log') : profileLog);
   const isolatedData =
     dataDir ||
-    env.OBSIDIAN_PRISM_TELEMETRY_DIR ||
-    join(home, '.gemini', 'antigravity', 'sidecar_data', 'obsidian-prism', 'telemetry');
+    env.AG_PRISM_TELEMETRY_DIR ||
+    join(home, '.gemini', 'antigravity', 'sidecar_data', 'ag-prism', 'telemetry');
   return {
     profile,
     log,

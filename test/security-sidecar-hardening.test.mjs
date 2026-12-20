@@ -412,7 +412,7 @@ test('security-sidecar 1: omni-server blocks extended UNC bypasses, empty/missin
     'hosts.yml',
     'logins.json',
     'key4.db',
-    'obsidian-prism-sidebar.json',
+    'ag-prism-sidebar.json',
   ];
   for (const name of expandedSensitive) {
     const f = path.join(tmpDir, name);
@@ -695,7 +695,7 @@ test('security-sidecar 3: sidebar-service disables pick-folder in sandboxMode, r
   assert.match(String(pickSandboxRes.error?.message || pickSandboxRes.error || ''), /sandboxMode/i);
 
   // 2) pick-folder bypasses serialized _enqueue queue & strips blocked UNC initialDir
-  const fakeWatcherExe = path.join(tmpDir, 'obsidian-prism-watcher.exe');
+  const fakeWatcherExe = path.join(tmpDir, 'ag-prism-watcher.exe');
   fs.writeFileSync(fakeWatcherExe, 'stub-watcher-exe', 'utf8');
   let capturedEnv = null;
   const mockExecFile = async (_cmd, _args, opts) => {
@@ -792,11 +792,11 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/ag-prism/releases/tag/v1.0.6',
               assets: [
                 {
-                  name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  name: 'ag-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.6/ag-prism-installer.exe',
                   digest: `sha256:${expectedSha}`,
                 },
               ],
@@ -841,15 +841,15 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/ag-prism/releases/tag/v1.0.6',
               assets: [
                 {
-                  name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  name: 'ag-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.6/ag-prism-installer.exe',
                 },
                 {
                   name: 'SHA256SUMS.txt',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/SHA256SUMS.txt',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.6/SHA256SUMS.txt',
                 },
               ],
             }),
@@ -883,11 +883,11 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/ag-prism/releases/tag/v1.0.6',
               assets: [
                 {
-                  name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  name: 'ag-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.6/ag-prism-installer.exe',
                   digest: `sha256:${'b'.repeat(64)}`,
                 },
               ],
@@ -931,22 +931,22 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
               tag_name: 'v1.0.6',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.6',
+              html_url: 'https://github.com/itsKyze/ag-prism/releases/tag/v1.0.6',
               assets: [
                 {
-                  name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/obsidian-prism-installer.exe',
+                  name: 'ag-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.6/ag-prism-installer.exe',
                 },
                 {
                   name: 'SHA256SUMS.txt',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.6/SHA256SUMS.txt',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.6/SHA256SUMS.txt',
                 },
               ],
             }),
           };
         }
         if (s.includes('SHA256SUMS.txt')) {
-          const sumsBuf = Buffer.from(`${goodSha.toUpperCase()}  OBSIDIAN-PRISM-INSTALLER.EXE\n`, 'utf8');
+          const sumsBuf = Buffer.from(`${goodSha.toUpperCase()}  AG-PRISM-INSTALLER.EXE\n`, 'utf8');
           return {
             ok: true,
             status: 200,
@@ -971,7 +971,7 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
     assert.equal(okRes.ok, true);
     assert.equal(okRes.sha256Verified, true);
     assert.equal(okRes.sha256, goodSha);
-    assert.ok(spawnedExe.endsWith('obsidian-prism-installer.exe'));
+    assert.ok(spawnedExe.endsWith('ag-prism-installer.exe'));
     assert.ok(fakeChild.listenerCount('error') >= 1, 'spawn child must attach an error listener');
     assert.doesNotThrow(() => fakeChild.emit('error', new Error('simulated spawn ENOENT')));
   }
@@ -1338,7 +1338,7 @@ test('security-sidecar 6: red-team hardening for NT device/mixed-slash UNC white
 
   // 2) sidebar-service pickFolder & revealFolder must reject mixed-slash / NT device paths BEFORE fs.realpathSync
   {
-    const fakeWatcherExe = path.join(tmpDir, 'obsidian-prism-watcher.exe');
+    const fakeWatcherExe = path.join(tmpDir, 'ag-prism-watcher.exe');
     fs.writeFileSync(fakeWatcherExe, 'stub-watcher-exe', 'utf8');
     let capturedPickEnv = null;
     const sbSvc = new SidebarStudioService({
@@ -1593,11 +1593,11 @@ test('security-sidecar 6: red-team hardening for NT device/mixed-slash UNC white
               tag_name: 'v1.0.7',
               draft: false,
               prerelease: false,
-              html_url: 'https://github.com/itsKyze/obsidian-prism/releases/tag/v1.0.7',
+              html_url: 'https://github.com/itsKyze/ag-prism/releases/tag/v1.0.7',
               assets: [
                 {
-                  name: 'obsidian-prism-installer.exe',
-                  browser_download_url: 'https://github.com/itsKyze/obsidian-prism/releases/download/v1.0.7/obsidian-prism-installer.exe',
+                  name: 'ag-prism-installer.exe',
+                  browser_download_url: 'https://github.com/itsKyze/ag-prism/releases/download/v1.0.7/ag-prism-installer.exe',
                   digest: `sha256:${sha}`,
                 },
               ],

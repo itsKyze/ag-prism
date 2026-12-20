@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build standalone zero-dependency Linux portable archive (.tar.gz) for Obsidian Prism (obsidian-prism).
+// Build standalone zero-dependency Linux portable archive (.tar.gz) for AG Prism (ag-prism).
 // Zero external npm or OS binary dependencies: uses built-in Node zlib + POSIX ustar tar writer.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,14 +16,14 @@ import {
 } from './build-common.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
-const ARCHIVE_ROOT_PREFIX = 'obsidian-prism-linux';
+const ARCHIVE_ROOT_PREFIX = 'ag-prism-linux';
 
 function generateInstallSh(version = cdp.PLUGIN_VERSION) {
   return [
     '#!/usr/bin/env bash',
     'set -euo pipefail',
     '',
-    `# Obsidian Prism ${version} — Linux Lossless Portable Installer`,
+    `# AG Prism ${version} — Linux Lossless Portable Installer`,
     '# Zero host binary / app.asar modification; delegates to tools/install-plugin.cjs.',
     '',
     'SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"',
@@ -31,19 +31,19 @@ function generateInstallSh(version = cdp.PLUGIN_VERSION) {
     'INSTALLER_JS="$PLUGIN_SRC/tools/install-plugin.cjs"',
     '',
     'if ! command -v node >/dev/null 2>&1; then',
-    '  printf \'[Obsidian Prism] Node.js >= 22 is required. Please install Node.js 22+ and retry.\\n\' >&2',
-    '  printf \'[Obsidian Prism] Node.js >= 22 required. Please install Node.js 22+ and retry.\\n\' >&2',
+    '  printf \'[AG Prism] Node.js >= 22 is required. Please install Node.js 22+ and retry.\\n\' >&2',
+    '  printf \'[AG Prism] Node.js >= 22 required. Please install Node.js 22+ and retry.\\n\' >&2',
     '  exit 1',
     'fi',
     '',
     'NODE_MAJOR="$(node -p "parseInt(process.versions.node.split(\'.\')[0], 10)" 2>/dev/null || echo 0)"',
     'if [ "${NODE_MAJOR:-0}" -lt 22 ]; then',
-    '  printf \'[Obsidian Prism] Detected Node.js %s; Node.js >= 22 is required.\\n\' "$(node -v 2>/dev/null || echo unknown)" >&2',
+    '  printf \'[AG Prism] Detected Node.js %s; Node.js >= 22 is required.\\n\' "$(node -v 2>/dev/null || echo unknown)" >&2',
     '  exit 1',
     'fi',
     '',
     'if [ ! -f "$INSTALLER_JS" ]; then',
-    '  printf \'[Obsidian Prism] Missing installer entry: %s\\n\' "$INSTALLER_JS" >&2',
+    '  printf \'[AG Prism] Missing installer entry: %s\\n\' "$INSTALLER_JS" >&2',
     '  exit 1',
     'fi',
     '',
@@ -57,7 +57,7 @@ function generateUninstallSh(version = cdp.PLUGIN_VERSION) {
     '#!/usr/bin/env bash',
     'set -euo pipefail',
     '',
-    `# Obsidian Prism ${version} — Linux Lossless Uninstaller`,
+    `# AG Prism ${version} — Linux Lossless Uninstaller`,
     '# Restores patched XDG .desktop files, removes shadow overrides/managed launcher, and stops daemon.',
     '',
     'SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"',
@@ -66,7 +66,7 @@ function generateUninstallSh(version = cdp.PLUGIN_VERSION) {
     'REMOVE_JS="$PLUGIN_SRC/remove.js"',
     '',
     'if ! command -v node >/dev/null 2>&1; then',
-    '  printf \'[Obsidian Prism] Node.js >= 22 is required to run uninstall.\\n\' >&2',
+    '  printf \'[AG Prism] Node.js >= 22 is required to run uninstall.\\n\' >&2',
     '  exit 1',
     'fi',
     '',
@@ -75,7 +75,7 @@ function generateUninstallSh(version = cdp.PLUGIN_VERSION) {
     'fi',
     '',
     'if [ ! -f "$INSTALLER_JS" ]; then',
-    '  printf \'[Obsidian Prism] Missing installer entry: %s\\n\' "$INSTALLER_JS" >&2',
+    '  printf \'[AG Prism] Missing installer entry: %s\\n\' "$INSTALLER_JS" >&2',
     '  exit 1',
     'fi',
     '',
@@ -89,19 +89,19 @@ function generateStatusSh(version = cdp.PLUGIN_VERSION) {
     '#!/usr/bin/env bash',
     'set -euo pipefail',
     '',
-    `# Obsidian Prism ${version} — Linux Installation Status Check`,
+    `# AG Prism ${version} — Linux Installation Status Check`,
     '',
     'SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"',
     'PLUGIN_SRC="$SCRIPT_DIR/native-plugin"',
     'INSTALLER_JS="$PLUGIN_SRC/tools/install-plugin.cjs"',
     '',
     'if ! command -v node >/dev/null 2>&1; then',
-    '  printf \'[Obsidian Prism] Node.js >= 22 is required.\\n\' >&2',
+    '  printf \'[AG Prism] Node.js >= 22 is required.\\n\' >&2',
     '  exit 1',
     'fi',
     '',
     'if [ ! -f "$INSTALLER_JS" ]; then',
-    '  printf \'[Obsidian Prism] Missing installer entry: %s\\n\' "$INSTALLER_JS" >&2',
+    '  printf \'[AG Prism] Missing installer entry: %s\\n\' "$INSTALLER_JS" >&2',
     '  exit 1',
     'fi',
     '',
@@ -112,7 +112,7 @@ function generateStatusSh(version = cdp.PLUGIN_VERSION) {
 
 function generateLinuxReadme(version = cdp.PLUGIN_VERSION) {
   return [
-    `Obsidian Prism ${version} — Linux Portable Package`,
+    `AG Prism ${version} — Linux Portable Package`,
     '==================================================',
     '',
     'Requirements:',
@@ -125,7 +125,7 @@ function generateLinuxReadme(version = cdp.PLUGIN_VERSION) {
     '                                Create a managed XDG launcher for AppImage or portable Antigravity builds',
     '  ./status.sh                   Inspect plugin installation & background service status',
     '  ./uninstall.sh                Cleanly remove plugin, revert .desktop launch flags / shadow copies, and stop background service',
-    '  ./uninstall.sh --purge-data   Also remove Obsidian Prism background service config/caches (preserves user conversations)',
+    '  ./uninstall.sh --purge-data   Also remove AG Prism background service config/caches (preserves user conversations)',
     '',
     'Safety Guarantees:',
     '- Never modifies Antigravity host application files or binaries.',
@@ -292,7 +292,7 @@ function collectLinuxPortableEntries({ configPath = null, version = cdp.PLUGIN_V
   pushEntry(`${ARCHIVE_ROOT_PREFIX}/uninstall.sh`, Buffer.from(generateUninstallSh(version), 'utf8'), 0o755);
   pushEntry(`${ARCHIVE_ROOT_PREFIX}/status.sh`, Buffer.from(generateStatusSh(version), 'utf8'), 0o755);
   pushEntry(`${ARCHIVE_ROOT_PREFIX}/README-LINUX.txt`, Buffer.from(generateLinuxReadme(version), 'utf8'), 0o644);
-  pushEntry(`${ARCHIVE_ROOT_PREFIX}/assets/obsidian-prism-256.png`, renderPrismIconPng(256), 0o644);
+  pushEntry(`${ARCHIVE_ROOT_PREFIX}/assets/ag-prism-256.png`, renderPrismIconPng(256), 0o644);
 
   const pluginManifestInputs = [...rawPluginEntries];
   for (const item of rawPluginEntries) {
@@ -325,7 +325,7 @@ function collectLinuxPortableEntries({ configPath = null, version = cdp.PLUGIN_V
 }
 
 function buildLinuxPortable({
-  outPath = path.join(ROOT_DIR, 'dist', 'obsidian-prism-linux-portable.tar.gz'),
+  outPath = path.join(ROOT_DIR, 'dist', 'ag-prism-linux-portable.tar.gz'),
   configPath = null,
   version = cdp.PLUGIN_VERSION,
 } = {}) {
@@ -346,7 +346,7 @@ function buildLinuxPortable({
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const args = process.argv.slice(2);
-  let outPath = path.join(ROOT_DIR, 'dist', 'obsidian-prism-linux-portable.tar.gz');
+  let outPath = path.join(ROOT_DIR, 'dist', 'ag-prism-linux-portable.tar.gz');
   let configPath = null;
   let version = cdp.PLUGIN_VERSION;
   for (let i = 0; i < args.length; i++) {

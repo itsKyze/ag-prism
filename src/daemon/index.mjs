@@ -1,4 +1,4 @@
-// Obsidian Prism daemon process(:  Mixin, L3 Assembly)
+// AG Prism daemon process(:  Mixin, L3 Assembly)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -34,7 +34,7 @@ import {
   parseTasklistCsvImageName,
   queryWindowsProcessImageNameSync,
   verifyDaemonPidLockToken,
-  isObsidianPrismDaemonCommandLine,
+  isAgPrismDaemonCommandLine,
   parseArgs,
   isMainEntry,
   DAEMON_SHUTDOWN_SIGNALS,
@@ -544,7 +544,7 @@ export function runDaemonCli(argv = process.argv) {
         process.exit(0);
       })
       .catch(async (err) => {
-        console.error('[obsidian-prism daemon] error:', err.message);
+        console.error('[ag-prism daemon] error:', err.message);
         await daemon.stop(false, { skipAutoArchive: true });
         process.exitCode = 1;
       });
@@ -605,7 +605,7 @@ export {
   parseTasklistCsvImageName,
   queryWindowsProcessImageNameSync,
   verifyDaemonPidLockToken,
-  isObsidianPrismDaemonCommandLine,
+  isAgPrismDaemonCommandLine,
   isMainEntry,
   DAEMON_SHUTDOWN_SIGNALS,
   registerDaemonShutdownSignals,

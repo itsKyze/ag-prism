@@ -130,7 +130,7 @@ extension CdpHelper {
         guard !trimmed.isEmpty,
               let rootObj = try? MiniJson.parseObject(trimmed),
               let pluginsObj = rootObj["plugins"]?.objectValue,
-              let entryObj = pluginsObj["obsidian-prism"]?.objectValue,
+              let entryObj = pluginsObj["ag-prism"]?.objectValue,
               let enabledVal = entryObj["enabled"] else {
             return false
         }
@@ -333,7 +333,7 @@ enum LaunchGuard {
         )
         #if canImport(AppKit)
         if shouldAttach {
-            let launchGuardQueue = DispatchQueue(label: "io.github.itskyze.obsidian-prism.launch-guard")
+            let launchGuardQueue = DispatchQueue(label: "io.github.itskyze.ag-prism.launch-guard")
             var launchGuardPolicy = BareLaunchRelaunchPolicy()
             let nsApp = NSApplication.shared
             nsApp.setActivationPolicy(.prohibited)
@@ -375,8 +375,8 @@ enum LaunchGuard {
                     }
                     if CdpHelper.isHostPluginExplicitlyDisabled(pluginDir: pluginDir) {
                         log(InstallerI18n.tr(
-                            "[~] 宿主配置已禁用 obsidian-prism，跳过裸启自动重开 (PID \(pid))",
-                            "[~] obsidian-prism is disabled in host config; skipping bare-launch auto-relaunch (PID \(pid))"
+                            "[~] 宿主配置已禁用 ag-prism，跳过裸启自动重开 (PID \(pid))",
+                            "[~] ag-prism is disabled in host config; skipping bare-launch auto-relaunch (PID \(pid))"
                         ))
                         return
                     }
@@ -439,7 +439,7 @@ enum LaunchGuard {
                 }
             }
 
-            let watchLoopQueue = DispatchQueue(label: "io.github.itskyze.obsidian-prism.watchloop", qos: .utility)
+            let watchLoopQueue = DispatchQueue(label: "io.github.itskyze.ag-prism.watchloop", qos: .utility)
             watchLoopQueue.async {
                 runMainWatchLoop()
                 DispatchQueue.main.async {

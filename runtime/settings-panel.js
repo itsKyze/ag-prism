@@ -1502,7 +1502,7 @@
       const c = sanitizeKeyVal(k, currentSettings[k]);
       settings[k] = c.valid ? c.value : spec.default;
     }
-    const out = { schema: 'obsidian-prism-config-v1', version: String(version || '1.0.8-beta.5'), exportedAt: new Date().toISOString(), settings };
+    const out = { schema: 'ag-prism-config-v1', version: String(version || '1.0.8-beta.5'), exportedAt: new Date().toISOString(), settings };
     const tSrc = isObj(rawThoughtCfg) && isObj(rawThoughtCfg.config) ? rawThoughtCfg.config : rawThoughtCfg;
     if (isObj(tSrc) && !isArr(tSrc) && !isFn(tSrc.then) && tSrc.ok !== false) {
       out.thought = {
@@ -1575,18 +1575,18 @@
   };
 
   const UPSTREAM_CREDITS = [
-    ['itsKyze/obsidian-prism', 'GPL-3.0 · itsKyze (Lead Maintainer)'],
+    ['itsKyze/ag-prism', 'GPL-3.0 · itsKyze (Lead Maintainer)'],
   ].map(([repo, meta]) => ({ repo, url: 'https://github.com/' + repo, meta }));
 
   const LICENSE_SUMMARY_TEXT = [
     'GNU General Public License v3.0 (GPL-3.0-only)',
-    'Copyright (C) 2026 itsKyze (https://github.com/itsKyze/obsidian-prism)',
+    'Copyright (C) 2026 itsKyze (https://github.com/itsKyze/ag-prism)',
     '',
-    'Obsidian Prism is free and open-source software licensed under GPL-3.0.',
+    'AG Prism is free and open-source software licensed under GPL-3.0.',
     'Per GPL-3.0 Sections 4–7 and NOTICE, any modified version, fork, or derivative',
     'distribution MUST:',
     '  1. Remain open-source as a whole under GPL-3.0 with complete source code;',
-    '  2. Preserve itsKyze / Obsidian Prism copyright, NOTICE, and UI credits;',
+    '  2. Preserve itsKyze / AG Prism copyright, NOTICE, and UI credits;',
     '  3. Clearly mark modifications and not misrepresent derived builds as official.',
     '',
     'All modules, features, and components developed and maintained by itsKyze.',
@@ -1765,7 +1765,7 @@
     try { if (typeof localStorage !== 'undefined' && localStorage) localStorage.setItem(k, v); } catch {}
   };
 
-  const renderObsidianPrismBrandSvg = (size = 20) => {
+  const renderAgPrismBrandSvg = (size = 20) => {
     try {
       const ext = G.__agPrismBrandLogoSvg || getWin()?.__agPrismBrandLogoSvg;
       const out = isFn(ext) ? ext(size) : ext;
@@ -2245,8 +2245,8 @@
       const foldLeft = mkEl('span', 'ag-cs-settings-fold-left');
       const brandMark = mkEl('span', 'ag-cs-settings-brand-mark');
       sa(brandMark, 'aria-hidden', 'true');
-      mountSvgMarkup(doc, brandMark, renderObsidianPrismBrandSvg(20));
-      const brandTitle = ui.sectionTitle && /Obsidian Prism/i.test(ui.sectionTitle) ? ui.sectionTitle : 'Obsidian Prism';
+      mountSvgMarkup(doc, brandMark, renderAgPrismBrandSvg(20));
+      const brandTitle = ui.sectionTitle && /AG Prism/i.test(ui.sectionTitle) ? ui.sectionTitle : 'AG Prism';
       const updBadge = mkEl('span', 'ag-cs-update-badge', '');
       sa(updBadge, 'data-ag-cs-update-badge', '1');
       setVis(updBadge, false);
@@ -2681,7 +2681,7 @@
           };
 
           const repoChip = mkChip(U('aboutRepoSyncTitle', 'Git'), 'data-ag-cs-repo-status');
-          const repoInfo = ap(mkEl('div', 'ag-cs-about-repo-info'), mkEl('span', 'font-medium text-foreground', `Obsidian Prism v${version} · by itsKyze`), repoChip);
+          const repoInfo = ap(mkEl('div', 'ag-cs-about-repo-info'), mkEl('span', 'font-medium text-foreground', `AG Prism v${version} · by itsKyze`), repoChip);
           const syncBtn = mkB('ag-cs-repo-sync-btn', U('aboutRepoSyncBtn', 'Sync'), 'data-ag-cs-repo-sync');
           sa(syncBtn, 'data-tone', 'secondary');
 
@@ -2747,7 +2747,7 @@
           ap(aboutBox, updNote, ap(mkEl('div', CARD_CLS), buildRow(rowDefs.autoUpdate), buildRow(rowDefs.updateChannel)));
 
           let updBusy = false;
-          const isSafeGhUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\/itsKyze\/obsidian-prism(?:\/|$)/i.test(u.trim());
+          const isSafeGhUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\/itsKyze\/ag-prism(?:\/|$)/i.test(u.trim());
           const applyUpdateView = (st) => {
             if (!updChip[K_IC] || !st || st.offline || st.timeout) return;
             const u = uiText(getLang()) || ui;
@@ -3265,7 +3265,7 @@
               mkEl('p', 'ag-cs-thought-hint', U('uninstallKeepNote')),
               ap(mkEl('div', 'ag-cs-thought-actions'), ap(mkEl('div', 'ag-cs-thought-btn-group'), uCancel, uConfirm))
             ),
-            mkEl('p', 'ag-cs-about-disclaimer', U('aboutDisclaimer', 'Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.'))
+            mkEl('p', 'ag-cs-about-disclaimer', U('aboutDisclaimer', 'AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.'))
           );
           ap(groupsWrap, ap(aboutGrp, mkEl('div', 'ag-cs-settings-subhead', U('aboutGroupTitle', 'About')), aboutBox));
           ap(foldBody, groupsWrap);
@@ -3352,7 +3352,7 @@
                 const url = URL.createObjectURL(new Blob([jsonStr], { type: 'application/json;charset=utf-8' }));
                 const dl = mkEl('a');
                 dl.href = url;
-                dl.download = `obsidian-prism-settings-v${version}.json`;
+                dl.download = `ag-prism-settings-v${version}.json`;
                 dl.click?.();
                 setTimeout(() => URL.revokeObjectURL(url), 1500);
               } else win?.navigator?.clipboard?.writeText?.(jsonStr);

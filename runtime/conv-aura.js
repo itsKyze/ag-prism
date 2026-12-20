@@ -1,4 +1,4 @@
-// Obsidian Prism — Conversation Horizon Aura Controller (.ag-cs-conv-aura-host)
+// AG Prism — Conversation Horizon Aura Controller (.ag-cs-conv-aura-host)
 (function (root) {
   'use strict';
   const M = Math, G = root || (typeof globalThis !== 'undefined' ? globalThis : window);

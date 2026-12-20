@@ -1,4 +1,4 @@
-// Obsidian Prism daemon process、fs.watch /config、24h (Tier 3, )
+// AG Prism daemon process、fs.watch /config、24h (Tier 3, )
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

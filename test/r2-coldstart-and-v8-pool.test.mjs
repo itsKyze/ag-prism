@@ -242,7 +242,7 @@ test('R2 Task 2: Ch8 periodicPicker <2KB stub prewarms/intercepts, upgrades via 
   const nativeNames = new Set(nativeEntries.map((e) => e.name));
   assert.equal(nativeNames.has('native-plugin/vendor/periodic-picker/periodic-picker-stub.js'), true);
   const linuxNames = new Set(collectLinuxPortableEntries().map((e) => e.name));
-  assert.equal(linuxNames.has('obsidian-prism-linux/native-plugin/vendor/periodic-picker/periodic-picker-stub.js'), true);
+  assert.equal(linuxNames.has('ag-prism-linux/native-plugin/vendor/periodic-picker/periodic-picker-stub.js'), true);
   const { manifest } = createInstallManifestPayload({ pluginEntries: nativeEntries });
   assert.ok(manifest.files.some((f) => f.path === 'vendor/periodic-picker/periodic-picker-stub.js'));
   assert.ok(PROTECTED_USER_PATHS.includes('.bundle-cache/'));
@@ -251,7 +251,7 @@ test('R2 Task 2: Ch8 periodicPicker <2KB stub prewarms/intercepts, upgrades via 
 test('R2 Task 3: compile cache hook, sharded .bundle-cache/ + legacy cleanup, fast stat hit (<15ms), and 1-byte same-mtime tamper fallback', async () => {
   const mainSrc = fs.readFileSync(path.join(ROOT, 'sidecars', 'daemon', 'main.mjs'), 'utf8');
   assert.ok(mainSrc.includes('module.enableCompileCache'), 'sidecars/daemon/main.mjs must enable Node 24 compile cache');
-  assert.ok(mainSrc.includes('compile-cache'), 'Compile cache must live under sidecar_data/obsidian-prism/compile-cache');
+  assert.ok(mainSrc.includes('compile-cache'), 'Compile cache must live under sidecar_data/ag-prism/compile-cache');
 
   const tmpRoot = mkTmp('prism-r2-shard-cache-');
   const pluginDir = path.join(tmpRoot, 'plugin');

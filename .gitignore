@@ -8,7 +8,7 @@ installer.exe
 *.dmg
 *.app/
 Antigravity Prism.app/
-Obsidian Prism.app/
+AG Prism.app/
 *.log
 *.tmp
 .watch.pid
@@ -32,6 +32,9 @@ obj/
 .vs/
 *.user
 *.suo
+
+# Next.js build output
+.next/
 
 # Internal audit drafts & editor backups
 docs/audit/

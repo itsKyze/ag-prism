@@ -182,7 +182,7 @@ final class CdpSession: NSObject, URLSessionWebSocketDelegate {
     private var urlSession: URLSession!
     private var wsTask: URLSessionWebSocketTask!
     private let lock = NSLock()
-    private let sendQueue = DispatchQueue(label: "io.github.itskyze.obsidian-prism.cdp.send")
+    private let sendQueue = DispatchQueue(label: "io.github.itskyze.ag-prism.cdp.send")
     private var nextId: Int = 0
     private var pending: [Int: (Result<[String: JsonValue], Error>) -> Void] = [:]
     private var listeners: [String: [([String: JsonValue]) -> Void]] = [:]
@@ -206,7 +206,7 @@ final class CdpSession: NSObject, URLSessionWebSocketDelegate {
         cfg.timeoutIntervalForRequest = max(1.0, Double(timeoutMs) / 1000.0)
         let delegateQueue = OperationQueue()
         delegateQueue.maxConcurrentOperationCount = 1
-        delegateQueue.name = "io.github.itskyze.obsidian-prism.cdp.ws"
+        delegateQueue.name = "io.github.itskyze.ag-prism.cdp.ws"
 
         let sem = DispatchSemaphore(value: 0)
         var connectErr: Error?
@@ -906,7 +906,7 @@ enum CdpHelper {
         }
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         return (((home as NSString).appendingPathComponent(".gemini/config/plugins")) as NSString)
-            .appendingPathComponent("obsidian-prism")
+            .appendingPathComponent("ag-prism")
     }
 
     static func readNativeDaemonPid(pluginDir: String) -> Int32? {
@@ -951,8 +951,8 @@ enum CdpHelper {
         let comm = runPsQuery(pid: pid, format: "comm=").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if comm.isEmpty { return false }
         let commBase = (comm as NSString).lastPathComponent
-        if commBase == "obsidian-prism-watcher" ||
-           comm.contains("obsidian-prism") ||
+        if commBase == "ag-prism-watcher" ||
+           comm.contains("ag-prism") ||
            comm.contains("agy-claude-style") {
             return true
         }
@@ -962,7 +962,7 @@ enum CdpHelper {
                 .replacingOccurrences(of: "\\", with: "/")
                 .lowercased()
             if cmd.isEmpty { return false }
-            if cmd.contains("obsidian-prism") ||
+            if cmd.contains("ag-prism") ||
                cmd.contains("antigravity-prism") ||
                cmd.contains("agy-claude-style") ||
                cmd.contains("sidecars/daemon/main.mjs") ||
@@ -984,7 +984,7 @@ enum CdpHelper {
         if comm.contains("antigravity") || comm.contains("electron") || comm.hasSuffix("/agy") || comm == "agy" {
             let args = runPsQuery(pid: pid, format: "args=").replacingOccurrences(of: "\\", with: "/").lowercased()
             if args.isEmpty || args.contains("--type=") { return false }
-            var hasPrismOwner = args.contains("obsidian-prism") || args.contains("antigravity-prism") || args.contains("agy-claude-style")
+            var hasPrismOwner = args.contains("ag-prism") || args.contains("antigravity-prism") || args.contains("agy-claude-style")
             if !hasPrismOwner && !pluginDir.isEmpty {
                 let normPlugin = pluginDir.replacingOccurrences(of: "\\", with: "/").lowercased()
                 if !normPlugin.isEmpty && args.contains(normPlugin) {
@@ -1238,9 +1238,9 @@ enum CdpHelper {
                     }
                 }
                 var pluginsObj = rootObj["plugins"]?.objectValue ?? [:]
-                var entryObj = pluginsObj["obsidian-prism"]?.objectValue ?? [:]
+                var entryObj = pluginsObj["ag-prism"]?.objectValue ?? [:]
                 entryObj["enabled"] = .bool(true)
-                pluginsObj["obsidian-prism"] = .object(entryObj)
+                pluginsObj["ag-prism"] = .object(entryObj)
                 pluginsObj.removeValue(forKey: "antigravity-prism")
                 rootObj["plugins"] = .object(pluginsObj)
                 try atomicWriteJsonObject(rootObj, toFile: cfgPath)
@@ -1254,12 +1254,12 @@ enum CdpHelper {
                 if !raw.isEmpty, var rootObj = try? MiniJson.parseObject(raw) {
                     var changed = false
                     if var pluginsObj = rootObj["plugins"]?.objectValue {
-                        if pluginsObj.removeValue(forKey: "obsidian-prism") != nil { changed = true }
+                        if pluginsObj.removeValue(forKey: "ag-prism") != nil { changed = true }
                         if pluginsObj.removeValue(forKey: "antigravity-prism") != nil { changed = true }
                         rootObj["plugins"] = .object(pluginsObj)
                     }
                     if var sidecarsObj = rootObj["sidecars"]?.objectValue {
-                        if sidecarsObj.removeValue(forKey: "obsidian-prism/daemon") != nil { changed = true }
+                        if sidecarsObj.removeValue(forKey: "ag-prism/daemon") != nil { changed = true }
                         rootObj["sidecars"] = .object(sidecarsObj)
                     }
                     if changed {
@@ -1267,8 +1267,8 @@ enum CdpHelper {
                     }
                 }
             }
-            // Remove ephemeral translation cache while strictly preserving user secret file obsidian-prism-thought.json
-            let cacheFile = (cfgDir as NSString).appendingPathComponent("obsidian-prism-thought-cache.json")
+            // Remove ephemeral translation cache while strictly preserving user secret file ag-prism-thought.json
+            let cacheFile = (cfgDir as NSString).appendingPathComponent("ag-prism-thought-cache.json")
             if !isSymbolicLinkOrUnsafePath(cacheFile) && fm.fileExists(atPath: cacheFile) {
                 try? fm.removeItem(atPath: cacheFile)
             }
@@ -1600,8 +1600,8 @@ enum CdpHelper {
         return lowerCmd.contains("sidecars/daemon/main.mjs") ||
             lowerCmd.contains("/daemon/main.mjs") ||
             lowerCmd.contains("sidecar_sdk") ||
-            lowerCmd.contains("obsidian-prism-watcher") ||
-            lowerCmd.contains("obsidian-prism") ||
+            lowerCmd.contains("ag-prism-watcher") ||
+            lowerCmd.contains("ag-prism") ||
             lowerCmd.contains("antigravity-prism") ||
             lowerCmd.contains("agy-claude-style") ||
             lowerCmd.contains("/watch.js")
@@ -1697,12 +1697,12 @@ enum CdpHelper {
         let laterBtn = InstallerI18n.tr("稍后手动重开", "Later")
         let relaunchBtn = InstallerI18n.tr("立即重新打开", "Relaunch Now")
         let dialogTitle = InstallerI18n.tr(
-            "Obsidian Prism · 恢复界面连接",
-            "Obsidian Prism · Restore UI Connection"
+            "AG Prism · 恢复界面连接",
+            "AG Prism · Restore UI Connection"
         )
         let dialogMessage = InstallerI18n.tr(
-            "检测到 Antigravity 已升级或无参启动，尚未开启本地光学桥接端口（--remote-debugging-port=0）。\n\n是否立即重新打开 Antigravity 以恢复 Obsidian Prism（黑曜棱镜）界面？",
-            "Antigravity appears to have updated or launched without the local optical bridge flag (--remote-debugging-port=0).\n\nRelaunch Antigravity now to restore the Obsidian Prism interface?"
+            "检测到 Antigravity 已升级或无参启动，尚未开启本地光学桥接端口（--remote-debugging-port=0）。\n\n是否立即重新打开 Antigravity 以恢复 AG Prism（黑曜棱镜）界面？",
+            "Antigravity appears to have updated or launched without the local optical bridge flag (--remote-debugging-port=0).\n\nRelaunch Antigravity now to restore the AG Prism interface?"
         )
         let escMsg = escapeAppleScriptString(dialogMessage)
         let escTitle = escapeAppleScriptString(dialogTitle)
@@ -2338,7 +2338,7 @@ enum CdpHelper {
         sb.append(verJson)
         sb.append(
             ");\n      } catch (e) {\n        status = 'error: ' + (e && e.message ? e.message : String(e));\n" +
-            "        if (typeof console !== 'undefined' && console.error) console.error('[obsidian-prism] init error:', e);\n" +
+            "        if (typeof console !== 'undefined' && console.error) console.error('[ag-prism] init error:', e);\n" +
             "      }\n    };\n\n    if (document.documentElement) mount();\n    else {\n      status = 'deferred';\n" +
             "      const onReady = () => { if (document.documentElement) { document.removeEventListener('readystatechange', onReady); document.removeEventListener('DOMContentLoaded', onReady); mount(); } };\n" +
             "      document.addEventListener('readystatechange', onReady);\n      document.addEventListener('DOMContentLoaded', onReady);\n    }\n" +

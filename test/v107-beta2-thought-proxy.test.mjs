@@ -869,7 +869,7 @@ test('3) Custom proxy priority, proxyMode (auto/custom/direct), OS SOCKS5 detect
   const tmpDir = mkRealTempDir('prism-proxy-prio-');
   try {
     // Legacy config without new fields loads cleanly with safe defaults
-    const cfgPath = path.join(tmpDir, 'obsidian-prism-thought.json');
+    const cfgPath = path.join(tmpDir, 'ag-prism-thought.json');
     fs.writeFileSync(
       cfgPath,
       JSON.stringify({
@@ -1613,7 +1613,7 @@ test('9) Red-team #192 [P1-1 & P2-3 UI]: proxyMode=auto ignores customProxyUrl, 
   const tmpDir = mkRealTempDir('prism-rt-p11-');
   try {
     // A) Legacy config with non-empty customProxyUrl and missing proxyMode normalizes to 'custom'
-    const cfgFile = path.join(tmpDir, 'obsidian-prism-thought.json');
+    const cfgFile = path.join(tmpDir, 'ag-prism-thought.json');
     fs.writeFileSync(
       cfgFile,
       JSON.stringify({
@@ -2200,7 +2200,7 @@ test('14) Conversation titles auto-translation: config persistence, safe filteri
   const tmpDir = mkRealTempDir('prism-titles-');
   try {
     // A) Legacy config backward compat: missing translateTitles defaults to false
-    const legacyFile = path.join(tmpDir, 'obsidian-prism-thought.json');
+    const legacyFile = path.join(tmpDir, 'ag-prism-thought.json');
     fs.writeFileSync(
       legacyFile,
       JSON.stringify({
@@ -2243,7 +2243,7 @@ test('14) Conversation titles auto-translation: config persistence, safe filteri
     assert.equal(svc.getSanitizedConfig().translateTitles, true);
     assert.equal(svc.getWarmCacheSnapshot().translateTitles, true);
     const persistedJson = JSON.parse(fs.readFileSync(legacyFile, 'utf8'));
-    assert.equal(persistedJson.translateTitles, true, 'translateTitles must persist to obsidian-prism-thought.json');
+    assert.equal(persistedJson.translateTitles, true, 'translateTitles must persist to ag-prism-thought.json');
 
     // Reset back to false to verify default-off runtime gating before enabling
     svc.saveConfig({ translateTitles: false });
@@ -2319,7 +2319,7 @@ test('14) Conversation titles auto-translation: config persistence, safe filteri
 
     // Breadcrumb segments: workspace slug (skip) + active title (translate)
     const bcWorkspace = doc.createElement('span', { 'data-testid': 'breadcrumb-segment' });
-    bcWorkspace.textContent = 'obsidian-prism-dev';
+    bcWorkspace.textContent = 'ag-prism-dev';
     const bcTitle = doc.createElement('span', { 'data-testid': 'breadcrumb-segment' });
     bcTitle.textContent = 'Optimize project performance';
     rootBody.appendChild(bcWorkspace);
@@ -2371,7 +2371,7 @@ test('14) Conversation titles auto-translation: config persistence, safe filteri
     assert.equal(row2Short.textContent, 'Hi');
     assert.equal(row2Zh.textContent, '已经中文的会话标题');
     assert.equal(row3Opid.textContent, 'Check __OPID_0__ title safety');
-    assert.equal(bcWorkspace.textContent, 'obsidian-prism-dev');
+    assert.equal(bcWorkspace.textContent, 'ag-prism-dev');
     assert.equal(dupTitle.textContent, 'Optimize project performance', 'Prism Sidebar Studio owned duplicate row must be skipped');
     assert.equal(api.__titleRecords.size, 4, 'Exactly 4 connected title TextNodes tracked');
 

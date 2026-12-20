@@ -54,17 +54,17 @@ final class OperationResult {
 }
 
 enum InstallerCore {
-    static let launchAgentLabel = "io.github.itskyze.obsidian-prism"
-    static let launchAgentFileName = "io.github.itskyze.obsidian-prism.plist"
-    static let watcherExeName = "obsidian-prism-watcher"
-    static let selfInstalledExeName = "obsidian-prism-installer"
+    static let launchAgentLabel = "io.github.itskyze.ag-prism"
+    static let launchAgentFileName = "io.github.itskyze.ag-prism.plist"
+    static let watcherExeName = "ag-prism-watcher"
+    static let selfInstalledExeName = "ag-prism-installer"
     static let launcherBundleName = "Antigravity Prism.app"
-    static let launcherBundleId = "io.github.itskyze.obsidian-prism.launcher"
-    static let launcherMarkerRelPath = "Contents/Resources/.obsidian-prism-launcher"
+    static let launcherBundleId = "io.github.itskyze.ag-prism.launcher"
+    static let launcherMarkerRelPath = "Contents/Resources/.ag-prism-launcher"
 
     static func getDefaultInstallDir() -> String {
         let home = FileManager.default.homeDirectoryForCurrentUser.path
-        return (home as NSString).appendingPathComponent("Library/Application Support/obsidian-prism")
+        return (home as NSString).appendingPathComponent("Library/Application Support/ag-prism")
     }
 
     static func resolveNativePluginDir(opts: InstallerOptions, resolvedInstallDir: String) -> String {
@@ -468,7 +468,7 @@ enum InstallerCore {
             guard parts.count == 2, let pid = Int32(parts[0]) else { continue }
             let cmd = String(parts[1]).lowercased()
             if cmd.contains("node") &&
-                (cmd.contains("obsidian-prism") || cmd.contains("agy-claude-style")) &&
+                (cmd.contains("ag-prism") || cmd.contains("agy-claude-style")) &&
                 cmd.contains("inject.js") &&
                 cmd.contains("--watch") {
                 if terminatePid(pid) {
@@ -914,7 +914,7 @@ enum InstallerCore {
            isRegularFileNoSymlink(markerPath),
            let raw = try? String(contentsOfFile: markerPath, encoding: .utf8),
            let obj = try? MiniJson.parseObject(raw.trimmingCharacters(in: .whitespacesAndNewlines)),
-           obj["managedBy"]?.stringValue == "obsidian-prism" {
+           obj["managedBy"]?.stringValue == "ag-prism" {
             return true
         }
 
@@ -983,7 +983,7 @@ enum InstallerCore {
             "#!/bin/sh",
             "set -eu",
             "",
-            "# Obsidian Prism lossless wrapper launcher (never modifies Antigravity.app)",
+            "# AG Prism lossless wrapper launcher (never modifies Antigravity.app)",
             "PREFERRED_APP=\(quotedTarget)",
             "",
             "resolve_target_app() {",
@@ -1059,7 +1059,7 @@ enum InstallerCore {
             "      cmd = $0",
             "      sub(/^[[:space:]]*[0-9]+[[:space:]]+/, \"\", cmd)",
             "      low = tolower(cmd)",
-            "      if (index(low, \"sidecars/daemon/main.mjs\") > 0 || index(low, \"/daemon/main.mjs\") > 0 || index(low, \"sidecar_sdk\") > 0 || index(low, \"obsidian-prism\") > 0 || index(low, \"antigravity-prism\") > 0 || index(low, \"agy-claude-style\") > 0 || index(low, \"/watch.js\") > 0) next",
+            "      if (index(low, \"sidecars/daemon/main.mjs\") > 0 || index(low, \"/daemon/main.mjs\") > 0 || index(low, \"sidecar_sdk\") > 0 || index(low, \"ag-prism\") > 0 || index(low, \"antigravity-prism\") > 0 || index(low, \"agy-claude-style\") > 0 || index(low, \"/watch.js\") > 0) next",
             "      if (index(low, macos_pfx) > 0 || index(low, fw_pfx) > 0) print pid",
             "    }",
             "  '",
@@ -1096,13 +1096,13 @@ enum InstallerCore {
             "      PROMPT_BTN=\"立即重启并开启\"",
             "      KEEP_BTN=\"保持现状\"",
             "      PROMPT_TITLE=\"Antigravity Prism\"",
-            "      PROMPT_MSG=\"$(printf '检测到 Antigravity 当前正在运行，但未开启光学桥接端口（--remote-debugging-port=0）。\\n\\n是否温和重启 Antigravity 以激活 Obsidian Prism？')\"",
+            "      PROMPT_MSG=\"$(printf '检测到 Antigravity 当前正在运行，但未开启光学桥接端口（--remote-debugging-port=0）。\\n\\n是否温和重启 Antigravity 以激活 AG Prism？')\"",
             "      ;;",
             "    *)",
             "      PROMPT_BTN=\"Relaunch with Prism\"",
             "      KEEP_BTN=\"Keep Running\"",
             "      PROMPT_TITLE=\"Antigravity Prism\"",
-            "      PROMPT_MSG=\"$(printf 'Antigravity is currently running without --remote-debugging-port=0.\\n\\nGracefully relaunch Antigravity now to enable Obsidian Prism?')\"",
+            "      PROMPT_MSG=\"$(printf 'Antigravity is currently running without --remote-debugging-port=0.\\n\\nGracefully relaunch Antigravity now to enable AG Prism?')\"",
             "      ;;",
             "  esac",
             "  USER_CHOICE=\"$(/usr/bin/osascript - \"$PROMPT_MSG\" \"$PROMPT_TITLE\" \"$KEEP_BTN\" \"$PROMPT_BTN\" <<'APPLESCRIPT' 2>/dev/null || true",
@@ -1189,7 +1189,7 @@ enum InstallerCore {
         if fm.fileExists(atPath: normAppPath) {
             guard isManagedLauncherBundle(at: normAppPath) else {
                 throw CdpError(InstallerI18n.tr(
-                    "检测到同名但非 Obsidian Prism 托管的应用，已拒绝覆盖: \(normAppPath)",
+                    "检测到同名但非 AG Prism 托管的应用，已拒绝覆盖: \(normAppPath)",
                     "Refused to overwrite existing unmanaged app with the same name: \(normAppPath)"
                 ))
             }
@@ -1227,7 +1227,7 @@ enum InstallerCore {
         let launchScript = generateLauncherShellScript(targetApp: resolvedTargetApp)
         let isoFmt = ISO8601DateFormatter()
         let markerObj: [String: JsonValue] = [
-            "managedBy": .string("obsidian-prism"),
+            "managedBy": .string("ag-prism"),
             "bundleIdentifier": .string(launcherBundleId),
             "version": .string(version),
             "targetApp": .string(resolvedTargetApp),
@@ -1281,8 +1281,8 @@ enum InstallerCore {
         }
         guard isManagedLauncherBundle(at: normAppPath) else {
             log?(InstallerI18n.tr(
-                "[!] 跳过移除 \(normAppPath)：未检测到 Obsidian Prism 启动器托管标记",
-                "[!] Skipping removal of \(normAppPath): missing Obsidian Prism launcher marker"
+                "[!] 跳过移除 \(normAppPath)：未检测到 AG Prism 启动器托管标记",
+                "[!] Skipping removal of \(normAppPath): missing AG Prism launcher marker"
             ))
             return false
         }
@@ -1615,8 +1615,8 @@ enum InstallerCore {
                     if result.nativeDaemonStarted {
                         let errDesc = spawnErr?.localizedDescription ?? InstallerI18n.tr("未知错误", "Unknown error")
                         let warn = InstallerI18n.tr(
-                            "[!] 启动独立守护 obsidian-prism-watcher 失败（非致命，本地守护服务已运行）: \(errDesc)",
-                            "[!] Failed to launch standalone obsidian-prism-watcher (non-fatal; local background daemon is running): \(errDesc)"
+                            "[!] 启动独立守护 ag-prism-watcher 失败（非致命，本地守护服务已运行）: \(errDesc)",
+                            "[!] Failed to launch standalone ag-prism-watcher (non-fatal; local background daemon is running): \(errDesc)"
                         )
                         result.warnings.append(warn)
                         report(84, warn)
@@ -1641,8 +1641,8 @@ enum InstallerCore {
                     if let pages = try? CdpHelper.listPages(port: port) {
                         cdpReachable = true
                         let logContent = (try? String(contentsOfFile: watchLogPath, encoding: .utf8)) ?? ""
-                        let watcherInjected = logContent.contains("[✓] 已注入 obsidian-prism:") ||
-                            logContent.contains("[✓] Injected obsidian-prism:") ||
+                        let watcherInjected = logContent.contains("[✓] 已注入 ag-prism:") ||
+                            logContent.contains("[✓] Injected ag-prism:") ||
                             (!pluginDir.isEmpty && CdpHelper.isNativeDaemonAlive(pluginDir: pluginDir))
                         if !pages.isEmpty && watcherInjected {
                             var allReady = true
@@ -1704,7 +1704,7 @@ enum InstallerCore {
                 result.bareHostDetected = true
                 result.headline = InstallerI18n.tr(
                     "安装完成！重新打开一次 Antigravity 即可激活界面",
-                    "Installed! Relaunch Antigravity once to activate Obsidian Prism"
+                    "Installed! Relaunch Antigravity once to activate AG Prism"
                 )
                 result.detail = InstallerI18n.tr(
                     "检测到当前 Antigravity (v2.33.0+) 未开启本地光学桥接端口（--remote-debugging-port=0），带参重新打开即可立即生效。",
@@ -1837,7 +1837,7 @@ enum InstallerCore {
         }
         if !underAllowed { return false }
         let segments = norm.split(separator: "/").map { $0.lowercased() }
-        return segments.contains("telemetry") || segments.contains("obsidian-prism")
+        return segments.contains("telemetry") || segments.contains("ag-prism")
     }
 
     private static func resolveAllowedAddonsOverrideDir(_ candidate: String, geminiRoot: String) -> (path: String, stopRoot: String)? {
@@ -1851,7 +1851,7 @@ enum InstallerCore {
            segments.contains("antigravity-spark") {
             return nil
         }
-        guard segments.contains("addons") || segments.contains("obsidian-prism") else {
+        guard segments.contains("addons") || segments.contains("ag-prism") else {
             return nil
         }
         let home = normalizeSystemRootPrefix(FileManager.default.homeDirectoryForCurrentUser.path)
@@ -1880,7 +1880,7 @@ enum InstallerCore {
         let trimmed = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.isEmpty { return nil }
         let normFile = normalizeSystemRootPrefix(trimmed)
-        if normFile.isEmpty || (normFile as NSString).lastPathComponent.lowercased() != "obsidian-prism-usage-rollup-cache.json" {
+        if normFile.isEmpty || (normFile as NSString).lastPathComponent.lowercased() != "ag-prism-usage-rollup-cache.json" {
             return nil
         }
         let parentDir = (normFile as NSString).deletingLastPathComponent
@@ -1981,7 +1981,7 @@ enum InstallerCore {
         do {
             try fm.createDirectory(atPath: hostCfgDir, withIntermediateDirectories: true, attributes: nil)
             guard !isSymbolicLink(hostCfgDir) else { return }
-            let backupPath = (hostCfgDir as NSString).appendingPathComponent("obsidian-prism-config.backup.json")
+            let backupPath = (hostCfgDir as NSString).appendingPathComponent("ag-prism-config.backup.json")
             guard !isSymbolicLink(backupPath) else { return }
             let tmpPath = backupPath + ".tmp.\(getpid())"
             if fm.fileExists(atPath: tmpPath) { try? fm.removeItem(atPath: tmpPath) }
@@ -2003,7 +2003,7 @@ enum InstallerCore {
               !hostCfgDir.isEmpty, !isSymbolicLink(hostCfgDir) else {
             return false
         }
-        let backupPath = (hostCfgDir as NSString).appendingPathComponent("obsidian-prism-config.backup.json")
+        let backupPath = (hostCfgDir as NSString).appendingPathComponent("ag-prism-config.backup.json")
         guard isValidConfigJsonFile(backupPath), !isSymbolicLink(installCfg) else { return false }
         do {
             try fm.copyItem(atPath: backupPath, toPath: installCfg)
@@ -2026,15 +2026,15 @@ enum InstallerCore {
 
         if let cfgDir = hostCfgDir, !cfgDir.isEmpty, fm.fileExists(atPath: cfgDir), !isSymbolicLink(cfgDir) {
             let exactFiles = [
-                "obsidian-prism-config.backup.json",
-                "obsidian-prism-thought.json",
-                "obsidian-prism-thought-cache.json",
-                "obsidian-prism-usage-rollup-cache.json",
-                "obsidian-prism-storage-guard-state.json",
-                "obsidian-prism-sidebar.json",
-                "obsidian-prism-sidebar.json.lock",
-                "obsidian-prism-wallpaper.json",
-                "obsidian-prism-suggester.json",
+                "ag-prism-config.backup.json",
+                "ag-prism-thought.json",
+                "ag-prism-thought-cache.json",
+                "ag-prism-usage-rollup-cache.json",
+                "ag-prism-storage-guard-state.json",
+                "ag-prism-sidebar.json",
+                "ag-prism-sidebar.json.lock",
+                "ag-prism-wallpaper.json",
+                "ag-prism-suggester.json",
             ]
             for name in exactFiles {
                 let fp = (cfgDir as NSString).appendingPathComponent(name)
@@ -2044,7 +2044,7 @@ enum InstallerCore {
             }
             if let entries = try? fm.contentsOfDirectory(atPath: cfgDir) {
                 for name in entries {
-                    if name.hasPrefix("obsidian-prism-sidebar.json.v1") && name.hasSuffix(".bak") {
+                    if name.hasPrefix("ag-prism-sidebar.json.v1") && name.hasSuffix(".bak") {
                         let fp = (cfgDir as NSString).appendingPathComponent(name)
                         if !isSymbolicLink(fp) {
                             try? fm.removeItem(atPath: fp)
@@ -2062,7 +2062,7 @@ enum InstallerCore {
                     : ""
             } else if !gRoot.isEmpty {
                 telemetryDir = ((gRoot as NSString).appendingPathComponent("antigravity") as NSString)
-                    .appendingPathComponent("sidecar_data/obsidian-prism/telemetry")
+                    .appendingPathComponent("sidecar_data/ag-prism/telemetry")
             } else {
                 telemetryDir = ""
             }
@@ -2080,7 +2080,7 @@ enum InstallerCore {
                 addonsTarget = resolveAllowedAddonsOverrideDir(envAddons, geminiRoot: gRoot)
             } else if !gRoot.isEmpty {
                 let defAddons = ((gRoot as NSString).appendingPathComponent("antigravity") as NSString)
-                    .appendingPathComponent("sidecar_data/obsidian-prism/addons")
+                    .appendingPathComponent("sidecar_data/ag-prism/addons")
                 addonsTarget = (normalizeSystemRootPrefix(defAddons), normalizeSystemRootPrefix(gRoot))
             } else {
                 addonsTarget = nil
@@ -2382,7 +2382,7 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
         appMenu.addItem(NSMenuItem(
-            title: InstallerI18n.tr("退出 Obsidian Prism", "Quit Obsidian Prism"),
+            title: InstallerI18n.tr("退出 AG Prism", "Quit AG Prism"),
             action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q"
         ))
@@ -2420,8 +2420,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
             defer: false
         )
         win.title = InstallerI18n.tr(
-            "Obsidian Prism 安装与配置工具",
-            "Obsidian Prism Installer"
+            "AG Prism 安装与配置工具",
+            "AG Prism Installer"
         )
         win.appearance = NSAppearance(named: .aqua)
         win.backgroundColor = Self.srgb(248, 246, 243)
@@ -2443,8 +2443,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         header.addSubview(iconView)
 
         let titleLabel = NSTextField(labelWithString: InstallerI18n.tr(
-            "Obsidian Prism · 安装与配置工具",
-            "Obsidian Prism Installer"
+            "AG Prism · 安装与配置工具",
+            "AG Prism Installer"
         ))
         titleLabel.frame = NSRect(x: 76, y: 15, width: 492, height: 24)
         titleLabel.textColor = Self.srgb(250, 248, 245)
@@ -2480,8 +2480,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
 
         statusDetail = NSTextField(wrappingLabelWithString: opts.uninstall
             ? InstallerI18n.tr(
-                "请确认是否卸载 Obsidian Prism、停止后台守护并恢复原生界面。",
-                "Please confirm uninstalling Obsidian Prism, stopping background processes, and restoring the native UI."
+                "请确认是否卸载 AG Prism、停止后台守护并恢复原生界面。",
+                "Please confirm uninstalling AG Prism, stopping background processes, and restoring the native UI."
             )
             : InstallerI18n.tr(
                 "正在只读检测 Antigravity Desktop 与安装状态，等待你确认后再开始安装...",
@@ -2659,8 +2659,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
             let alert = NSAlert()
             alert.messageText = InstallerI18n.tr("卸载确认", "Confirm Uninstall")
             alert.informativeText = InstallerI18n.tr(
-                "确认要卸载 Obsidian Prism 并恢复 Antigravity Desktop 原生界面吗？",
-                "Are you sure you want to uninstall Obsidian Prism and restore the native Antigravity Desktop UI?"
+                "确认要卸载 AG Prism 并恢复 Antigravity Desktop 原生界面吗？",
+                "Are you sure you want to uninstall AG Prism and restore the native Antigravity Desktop UI?"
             )
             alert.alertStyle = .informational
             alert.addButton(withTitle: InstallerI18n.tr("确认卸载", "Uninstall"))
@@ -2684,7 +2684,7 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
             let fm = FileManager.default
             let ag = InstallerCore.detectAntigravityDesktop()
             let hasNative = !pluginDir.isEmpty && fm.fileExists(atPath: (pluginDir as NSString).appendingPathComponent("plugin.json"))
-            let hasWatcher = fm.fileExists(atPath: (installDir as NSString).appendingPathComponent("obsidian-prism-watcher"))
+            let hasWatcher = fm.fileExists(atPath: (installDir as NSString).appendingPathComponent("ag-prism-watcher"))
             let alreadyInstalled = hasNative || hasWatcher
             let hasDir = (!pluginDir.isEmpty && fm.fileExists(atPath: pluginDir)) || fm.fileExists(atPath: installDir)
             let port = CdpHelper.readPort(overridePort: self.opts.cdpPort)
@@ -2693,8 +2693,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
                 self.antigravityApp = ag.appPath
                 if alreadyInstalled {
                     self.statusHeadline.stringValue = InstallerI18n.tr(
-                        "已检测到本地 Obsidian Prism · 请选择操作",
-                        "Existing Obsidian Prism Installation Found"
+                        "已检测到本地 AG Prism · 请选择操作",
+                        "Existing AG Prism Installation Found"
                     )
                     self.statusHeadline.textColor = Self.srgb(28, 25, 23)
                     self.statusDetail.stringValue = InstallerI18n.tr(
@@ -2704,8 +2704,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
                     self.installBtn.title = InstallerI18n.tr("重新安装 / 升级", "Reinstall / Upgrade")
                 } else {
                     self.statusHeadline.stringValue = InstallerI18n.tr(
-                        "是否安装 Obsidian Prism · 黑曜棱镜？",
-                        "Install Obsidian Prism?"
+                        "是否安装 AG Prism · 黑曜棱镜？",
+                        "Install AG Prism?"
                     )
                     self.statusHeadline.textColor = Self.srgb(28, 25, 23)
                     self.statusDetail.stringValue = InstallerI18n.tr(
@@ -2827,12 +2827,12 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
                        let bare = CdpHelper.findBareAntigravityMainProcess() {
                         let alert = NSAlert()
                         alert.messageText = InstallerI18n.tr(
-                            "立即激活 Obsidian Prism",
-                            "Activate Obsidian Prism Now"
+                            "立即激活 AG Prism",
+                            "Activate AG Prism Now"
                         )
                         alert.informativeText = InstallerI18n.tr(
-                            "检测到正在运行的 Antigravity (v2.33.0+) 未开启本地光学桥接端口（--remote-debugging-port=0）。\n\n是否立即重新打开 Antigravity 使黑曜棱镜（Obsidian Prism）界面当场生效？",
-                            "Antigravity (v2.33.0+) is currently running without the local optical bridge flag (--remote-debugging-port=0).\n\nRelaunch Antigravity now to activate the Obsidian Prism UI immediately?"
+                            "检测到正在运行的 Antigravity (v2.33.0+) 未开启本地光学桥接端口（--remote-debugging-port=0）。\n\n是否立即重新打开 Antigravity 使黑曜棱镜（AG Prism）界面当场生效？",
+                            "Antigravity (v2.33.0+) is currently running without the local optical bridge flag (--remote-debugging-port=0).\n\nRelaunch Antigravity now to activate the AG Prism UI immediately?"
                         )
                         alert.alertStyle = .informational
                         alert.addButton(withTitle: InstallerI18n.tr("立即重新打开", "Relaunch Now"))
@@ -2917,8 +2917,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         let alert = NSAlert()
         alert.messageText = InstallerI18n.tr("卸载并恢复原版", "Uninstall & Restore Native UI")
         alert.informativeText = InstallerI18n.tr(
-            "确认卸载 Obsidian Prism、停止后台守护并立即恢复 Antigravity 原生界面？",
-            "Confirm uninstalling Obsidian Prism, stopping background processes, and immediately restoring the native Antigravity UI?"
+            "确认卸载 AG Prism、停止后台守护并立即恢复 Antigravity 原生界面？",
+            "Confirm uninstalling AG Prism, stopping background processes, and immediately restoring the native Antigravity UI?"
         )
         alert.alertStyle = .warning
         alert.addButton(withTitle: InstallerI18n.tr("确认卸载", "Uninstall"))
@@ -2932,8 +2932,8 @@ final class InstallerAppDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         if busy { return }
         busy = true
         statusHeadline.stringValue = InstallerI18n.tr(
-            "正在卸载 Obsidian Prism 并恢复原版界面...",
-            "Uninstalling Obsidian Prism and restoring native UI..."
+            "正在卸载 AG Prism 并恢复原版界面...",
+            "Uninstalling AG Prism and restoring native UI..."
         )
         statusHeadline.textColor = Self.srgb(28, 25, 23)
         statusDetail.stringValue = InstallerI18n.tr(
@@ -3139,7 +3139,7 @@ func runInstallerMain() -> Int32 {
                 let text = MiniJson.stringify(.object(errObj), pretty: true) + "\n"
                 try? text.write(toFile: outFile, atomically: true, encoding: .utf8)
             } else {
-                _ = fputs("[Obsidian Prism Installer] Error: \(error.localizedDescription)\n", stderr)
+                _ = fputs("[AG Prism Installer] Error: \(error.localizedDescription)\n", stderr)
             }
             if opts.popup {
                 let app = NSApplication.shared
@@ -3147,8 +3147,8 @@ func runInstallerMain() -> Int32 {
                 let alert = NSAlert()
                 alert.alertStyle = .critical
                 alert.messageText = InstallerI18n.tr(
-                    "Obsidian Prism 操作失败",
-                    "Obsidian Prism Operation Failed"
+                    "AG Prism 操作失败",
+                    "AG Prism Operation Failed"
                 )
                 alert.informativeText = error.localizedDescription
                 alert.runModal()

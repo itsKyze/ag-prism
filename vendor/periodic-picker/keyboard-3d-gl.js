@@ -1,5 +1,5 @@
 /**
- * Obsidian Prism — Pure WebGL2 V12 In-Flow Desk Dock Suite: Heavy CNC Step-Bezel Dual Peripherals
+ * AG Prism — Pure WebGL2 V12 In-Flow Desk Dock Suite: Heavy CNC Step-Bezel Dual Peripherals
  * (18×7 Main Periodic Monolith + 2×3 Aux Macro Pad), `#0 Orch` Latching Mechanical Toggle Switch,
  * Dynamic Dimmed Blind State, Effort-Scaled Dual-Core Micro-Crystal Field & 1:1 Co-Orbit Engine
  *
@@ -1943,7 +1943,7 @@
     /**
  * V10 CNC buildChassisMesh 
  * - ±9.68U × [-3.86, 4.62] + Mode/Keycult Step-Bezel 
- * - Obsidian Prism 
+ * - AG Prism 
  * - 
  * - 3~12 1~3 R=0.16U CNC */
     function buildChassisMesh(palette, includeAuxPad) {

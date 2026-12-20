@@ -1,4 +1,4 @@
-// Obsidian Prism CDP compatibility facade: aggregates layered modules under src/
+// AG Prism CDP compatibility facade: aggregates layered modules under src/
 'use strict';
 
 const fs = require('fs');

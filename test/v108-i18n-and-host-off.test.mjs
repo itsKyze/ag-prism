@@ -1383,7 +1383,7 @@ test('Channel 12 (homeStudio): deferred extraction, cold/route-switch mount, ide
   );
   const linuxEntries = buildLinux.collectLinuxPortableEntries();
   assert.ok(
-    linuxEntries.some((e) => e.name === 'obsidian-prism-linux/native-plugin/home-studio-panel.js'),
-    'Linux collectLinuxPortableEntries must bundle obsidian-prism-linux/native-plugin/home-studio-panel.js'
+    linuxEntries.some((e) => e.name === 'ag-prism-linux/native-plugin/home-studio-panel.js'),
+    'Linux collectLinuxPortableEntries must bundle ag-prism-linux/native-plugin/home-studio-panel.js'
   );
 });

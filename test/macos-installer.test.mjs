@@ -318,8 +318,8 @@ test('buildIcns generates a valid Apple ICNS container with PNG icon chunks', ()
 test('generateInfoPlist generates valid bundle metadata and escapes special XML characters', () => {
   const plist = generateInfoPlist('1.2.3-beta&1<test>');
   assert.ok(plist.includes('<key>CFBundleExecutable</key>'));
-  assert.ok(plist.includes('<string>Obsidian Prism</string>'));
-  assert.ok(plist.includes('<string>io.github.itskyze.obsidian-prism</string>'));
+  assert.ok(plist.includes('<string>AG Prism</string>'));
+  assert.ok(plist.includes('<string>io.github.itskyze.ag-prism</string>'));
   assert.ok(plist.includes('<key>NSAllowsLocalNetworking</key>'));
   assert.ok(plist.includes('<string>1.2.3-beta&amp;1&lt;test&gt;</string>'));
 });
@@ -337,11 +337,11 @@ test('macOS Swift installer & LaunchAgent contracts enforce KeepAlive <true/>, n
   assert.ok(cdpSwift.includes('ensureNativeDaemonRunning'), 'macOS CdpClient implements zero-Node ensureNativeDaemonRunning');
   assert.ok(setupSwift.includes('ensureNativeDaemonRunning'), 'macOS Setup launches native Sidecar daemon immediately on install');
   assert.ok(watcherSwift.includes('ensureNativeDaemonRunning'), 'macOS Watcher auto-respawns native Sidecar daemon when host CDP is active');
-  assert.ok(cdpSwift.includes('syncHostPluginRegistry'), 'macOS CdpClient enables/cleans plugins[\"obsidian-prism\"] in config.json');
-  assert.ok(cdpSwift.includes('obsidian-prism-thought-cache.json'), 'macOS CdpClient cleans thought cache on uninstall while preserving secret file');
-  assert.equal(cdpSwift.includes('obsidian-prism-usage-rollup-cache.json'), false, 'macOS CdpClient default uninstall must preserve usage rollup cache');
-  assert.ok(setupSwift.includes('"obsidian-prism-usage-rollup-cache.json"'), 'macOS Setup purgeUserPluginData must clean usage rollup cache on --purge-data');
-  assert.ok(setupSwift.includes('"obsidian-prism-wallpaper.json"'), 'macOS Setup purgeUserPluginData must clean obsidian-prism-wallpaper.json on --purge-data');
+  assert.ok(cdpSwift.includes('syncHostPluginRegistry'), 'macOS CdpClient enables/cleans plugins[\"ag-prism\"] in config.json');
+  assert.ok(cdpSwift.includes('ag-prism-thought-cache.json'), 'macOS CdpClient cleans thought cache on uninstall while preserving secret file');
+  assert.equal(cdpSwift.includes('ag-prism-usage-rollup-cache.json'), false, 'macOS CdpClient default uninstall must preserve usage rollup cache');
+  assert.ok(setupSwift.includes('"ag-prism-usage-rollup-cache.json"'), 'macOS Setup purgeUserPluginData must clean usage rollup cache on --purge-data');
+  assert.ok(setupSwift.includes('"ag-prism-wallpaper.json"'), 'macOS Setup purgeUserPluginData must clean ag-prism-wallpaper.json on --purge-data');
   assert.ok(setupSwift.includes('PRISM_USAGE_CACHE_PATH'), 'macOS Setup purgeUserPluginData must safely handle PRISM_USAGE_CACHE_PATH override');
   assert.ok(cdpSwift.includes('isBareAuxiliaryTarget'), 'macOS CdpClient narrows Untitled/launchpad filtering to bare auxiliary targets');
   assert.ok(cdpSwift.includes('checkHostIdentity'), 'macOS CdpClient enforces in-page checkHostIdentity gate');
@@ -403,7 +403,7 @@ test('macOS Swift installer & LaunchAgent contracts enforce KeepAlive <true/>, n
   const buildMacosSrc = fs.readFileSync(path.join(ROOT_DIR, 'scripts', 'build-macos.mjs'), 'utf8');
   assert.ok(buildMacosSrc.includes('collectNativePluginEntries'), 'macOS app payload must bundle native-plugin Sidecar directory');
   assert.ok(buildMacosSrc.includes('collectOptionalOmniTopEntries'), 'macOS app payload must bundle top-level omni-client.js');
-  assert.ok(buildMacosSrc.includes("'-volname', 'Obsidian Prism'"), 'macOS DMG volume name must be Obsidian Prism');
+  assert.ok(buildMacosSrc.includes("'-volname', 'AG Prism'"), 'macOS DMG volume name must be AG Prism');
 
   // SetFix #5 & #7b: Swift reconcileConfigAliases parity & buildConfigRefreshExpression thoughtView off removal
   const reconcileMatch = cdpSwift.match(/static func reconcileConfigAliases\([\s\S]*?\n    \}/);
@@ -529,7 +529,7 @@ test('macOS main.swift P1-4: normalizes /tmp & /var system symlink prefixes and 
     return !reachedStop;
   };
 
-  // Normal /tmp/sub/obsidian-prism-usage-rollup-cache.json -> /private/tmp/sub -> allowed (false = no symlink)
+  // Normal /tmp/sub/ag-prism-usage-rollup-cache.json -> /private/tmp/sub -> allowed (false = no symlink)
   const fsState = new Map([
     ['/tmp', 'SYMLINK'],
     ['/private', 'DIR'],
@@ -538,7 +538,7 @@ test('macOS main.swift P1-4: normalizes /tmp & /var system symlink prefixes and 
     ['/private/tmp/evil-link', 'SYMLINK'],
     ['/private/tmp/locked', 'EACCES'],
   ]);
-  assert.equal(normalizeSystemRootPrefix('/tmp/sub/obsidian-prism-usage-rollup-cache.json'), '/private/tmp/sub/obsidian-prism-usage-rollup-cache.json');
+  assert.equal(normalizeSystemRootPrefix('/tmp/sub/ag-prism-usage-rollup-cache.json'), '/private/tmp/sub/ag-prism-usage-rollup-cache.json');
   assert.equal(evalChain('/tmp/sub', '/tmp', fsState), false, '/tmp/sub must pass after /private/tmp normalization');
   assert.equal(evalChain('/tmp/evil-link', '/tmp', fsState), true, 'user symlink /tmp/evil-link under /private/tmp must still be blocked');
   assert.equal(evalChain('/tmp/locked', '/tmp', fsState), true, 'EACCES during chain check must fail-closed');
@@ -550,7 +550,7 @@ test(
   { skip: process.platform !== 'darwin' ? 'macOS-only .app E2E test' : false },
   async () => {
     const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-macos-e2e-'));
-    const appPath = path.join(workDir, 'Obsidian Prism.app');
+    const appPath = path.join(workDir, 'AG Prism.app');
     const installDir = path.join(workDir, 'installed');
     const outInstall = path.join(workDir, 'install.json');
     const outUpgrade = path.join(workDir, 'upgrade.json');
@@ -563,8 +563,8 @@ test(
       assert.ok(fs.existsSync(appPath));
       assert.ok(buildRes.appSizeBytes > 100 * 1024);
 
-      const installerBin = path.join(appPath, 'Contents', 'MacOS', 'Obsidian Prism');
-      const watcherBundleBin = path.join(appPath, 'Contents', 'MacOS', 'obsidian-prism-watcher');
+      const installerBin = path.join(appPath, 'Contents', 'MacOS', 'AG Prism');
+      const watcherBundleBin = path.join(appPath, 'Contents', 'MacOS', 'ag-prism-watcher');
       assert.ok(fs.existsSync(installerBin));
       assert.ok(fs.existsSync(watcherBundleBin));
 
@@ -617,8 +617,8 @@ test(
       assert.equal(installResult.ok, true);
       assert.equal(installResult.preservedExistingConfig, false);
       assert.deepEqual(installResult.injectedPages, ['Antigravity']);
-      assert.ok(fs.existsSync(path.join(installDir, 'obsidian-prism-watcher')));
-      assert.ok(fs.existsSync(path.join(installDir, 'obsidian-prism-installer')));
+      assert.ok(fs.existsSync(path.join(installDir, 'ag-prism-watcher')));
+      assert.ok(fs.existsSync(path.join(installDir, 'ag-prism-installer')));
       assert.ok(fs.existsSync(path.join(installDir, 'manifest.json')));
       assert.ok(fs.existsSync(path.join(installDir, '.watch.pid')));
 
@@ -653,7 +653,7 @@ test(
       assert.ok(injectedExpr.includes(`"omniModule":"${expectedCfgObj.omniModule}"`));
 
       // Verify watcher --once CLI mode works standalone against CDP
-      const watcherBin = path.join(installDir, 'obsidian-prism-watcher');
+      const watcherBin = path.join(installDir, 'ag-prism-watcher');
       const onceOut = path.join(workDir, 'once.json');
       await runBin(
         watcherBin,
@@ -708,7 +708,7 @@ test(
       assert.equal(cfgAfterUpgrade.mascot, 'crab');
 
       // 5. Test --uninstall from installed copy inside installDir
-      const installedSelf = path.join(installDir, 'obsidian-prism-installer');
+      const installedSelf = path.join(installDir, 'ag-prism-installer');
       await runBin(
         installedSelf,
         [
@@ -848,7 +848,7 @@ test('macOS lossless wrapper launcher: sandbox creation, Info.plist/marker/scrip
     // Verify Info.plist metadata
     const plist = fs.readFileSync(created.plistPath, 'utf8');
     assert.ok(plist.includes('<key>CFBundleIdentifier</key>'));
-    assert.ok(plist.includes('<string>io.github.itskyze.obsidian-prism.launcher</string>'));
+    assert.ok(plist.includes('<string>io.github.itskyze.ag-prism.launcher</string>'));
     assert.ok(plist.includes('<key>CFBundleName</key>'));
     assert.ok(plist.includes('<string>Antigravity Prism</string>'));
     assert.ok(plist.includes('<key>CFBundleExecutable</key>'));
@@ -860,8 +860,8 @@ test('macOS lossless wrapper launcher: sandbox creation, Info.plist/marker/scrip
 
     // Verify marker JSON
     const marker = JSON.parse(fs.readFileSync(created.markerPath, 'utf8'));
-    assert.equal(marker.managedBy, 'obsidian-prism');
-    assert.equal(marker.bundleIdentifier, 'io.github.itskyze.obsidian-prism.launcher');
+    assert.equal(marker.managedBy, 'ag-prism');
+    assert.equal(marker.bundleIdentifier, 'io.github.itskyze.ag-prism.launcher');
     assert.equal(marker.version, cdp.PLUGIN_VERSION);
     assert.equal(marker.targetApp, "/Users/O'Brien/My Apps/Antigravity.app");
 
@@ -1056,8 +1056,8 @@ test('macOS Swift Setup lossless launcher & Issue #37 100% bilingual i18n contra
   assert.ok(setupSwift.includes('创建无损启动器（~/Applications/Antigravity Prism.app，可拖进 Dock 一键开启）'), 'Setup GUI checkbox has Chinese label');
   assert.ok(setupSwift.includes('Create lossless launcher (~/Applications/Antigravity Prism.app, pin to Dock)'), 'Setup GUI checkbox has English label');
   assert.ok(setupSwift.includes('O_NOFOLLOW'), 'Swift launcher uses O_NOFOLLOW atomic writes');
-  assert.ok(setupSwift.includes('io.github.itskyze.obsidian-prism.launcher'), 'Swift launcher uses canonical CFBundleIdentifier');
-  assert.ok(setupSwift.includes('Contents/Resources/.obsidian-prism-launcher'), 'Swift launcher writes ownership marker file');
+  assert.ok(setupSwift.includes('io.github.itskyze.ag-prism.launcher'), 'Swift launcher uses canonical CFBundleIdentifier');
+  assert.ok(setupSwift.includes('Contents/Resources/.ag-prism-launcher'), 'Swift launcher writes ownership marker file');
   assert.ok(setupSwift.includes('isManagedLauncherBundle(at:'), 'Swift uninstall verifies ownership marker/BundleID Fail-Closed');
   assert.ok(setupSwift.includes('removeLosslessLauncherIfManaged('), 'Swift runUninstall invokes safe launcher cleanup');
 
@@ -1085,8 +1085,8 @@ test('macOS Swift Setup lossless launcher & Issue #37 100% bilingual i18n contra
 
   // Verify Setup verify-cdp recognizes both Chinese and English watcher injection log lines
   assert.ok(
-    setupSwift.includes('logContent.contains("[✓] 已注入 obsidian-prism:")') &&
-      setupSwift.includes('logContent.contains("[✓] Injected obsidian-prism:")'),
+    setupSwift.includes('logContent.contains("[✓] 已注入 ag-prism:")') &&
+      setupSwift.includes('logContent.contains("[✓] Injected ag-prism:")'),
     'Setup verify-cdp must recognize both Chinese and English watcher injection log entries'
   );
 
@@ -1148,7 +1148,7 @@ test('macOS Swift Setup lossless launcher & Issue #37 100% bilingual i18n contra
       }
       if (insideShellGen) continue;
       // Allow the bilingual log-match line in Setup/main.swift that checks both ZH & EN watcher output
-      if (name === 'Setup/main.swift' && codePart.includes('logContent.contains("[✓] 已注入 obsidian-prism:")')) {
+      if (name === 'Setup/main.swift' && codePart.includes('logContent.contains("[✓] 已注入 ag-prism:")')) {
         continue;
       }
       if (/[\u4e00-\u9fff]/.test(codePart)) {

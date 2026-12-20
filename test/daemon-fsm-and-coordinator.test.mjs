@@ -1,4 +1,4 @@
-// Obsidian Prism Phase 3A 守护进程分层 FSM、熔断器、SHA-256 配置指纹、25Hz 抖动防护与兼容 Facade 专项回归单测
+// AG Prism Phase 3A 守护进程分层 FSM、熔断器、SHA-256 配置指纹、25Hz 抖动防护与兼容 Facade 专项回归单测
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -637,7 +637,7 @@ test('Security & Facade: isTrustedHostContext enforces fail-closed host boundari
     'hasRealUsageRecord',
     'isEligibleTarget',
     'isMainEntry',
-    'isObsidianPrismDaemonCommandLine',
+    'isAgPrismDaemonCommandLine',
     'isPluginEnabledInHostConfig',
     'isSensitiveInlineDiffPath',
     'normalizeUsageScopeKey',

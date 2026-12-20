@@ -1,11 +1,11 @@
-// Obsidian Prism extensions (sidecars/daemon/addon-registry.mjs)
+// AG Prism extensions (sidecars/daemon/addon-registry.mjs)
 // Node zero external npm dependencies:
-// - directory ~/.gemini/antigravity/sidecar_data/obsidian-prism/addons/(telemetry/)
+// - directory ~/.gemini/antigravity/sidecar_data/ag-prism/addons/(telemetry/)
 // - strict allowlist HTTPS + validation(SSRF /)
 // - SHA-256 directory rename
 // - 100% interceptpath Symlink/Junction
 // - periodic-picker (bundled),  0
-// - OBSIDIAN_PRISM_ADDONS_LAB=1 , user
+// - AG_PRISM_ADDONS_LAB=1 , user
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,8 +17,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT_DIR = path.resolve(__dirname, '..', '..');
 
-export const GITHUB_REPO = 'itsKyze/obsidian-prism';
-export const ADDONS_LAB_ENV_VAR = 'OBSIDIAN_PRISM_ADDONS_LAB';
+export const GITHUB_REPO = 'itsKyze/ag-prism';
+export const ADDONS_LAB_ENV_VAR = 'AG_PRISM_ADDONS_LAB';
 export const ADDONS_DIR_ENV_VAR = 'AG_PRISM_ADDONS_DIR';
 
 export const MAX_MANIFEST_BYTES = 512 * 1024; // 512 KiB
@@ -71,7 +71,7 @@ export const BUNDLED_ADDONS = Object.freeze([
 ]);
 
 /**
- * :  OBSIDIAN_PRISM_ADDONS_LAB '1' 。
+ * :  AG_PRISM_ADDONS_LAB '1' 。
  */
 export function isLabEnabled(env = process.env) {
   return Boolean(env && env[ADDONS_LAB_ENV_VAR] === '1');
@@ -225,14 +225,14 @@ export function hasSymlinkInChain(targetPath, stopRoot, lstatSyncFn = fs.lstatSy
 }
 
 export function getDefaultAddonsDir(homeDir = os.homedir()) {
-  return path.join(path.resolve(homeDir), '.gemini', 'antigravity', 'sidecar_data', 'obsidian-prism', 'addons');
+  return path.join(path.resolve(homeDir), '.gemini', 'antigravity', 'sidecar_data', 'ag-prism', 'addons');
 }
 
 /**
  * validation addonsDir :
  * - ~/.gemini os.tmpdir (directorydirectory)
  * - directory
- * - requireOwnedSegment=true(overwrite), path addons obsidian-prism
+ * - requireOwnedSegment=true(overwrite), path addons ag-prism
  * - /
  */
 export function validateAddonsDir(
@@ -271,7 +271,7 @@ export function validateAddonsDir(
       .split(/[\\/]+/)
       .filter(Boolean)
       .map((s) => s.toLowerCase());
-    if (!segs.includes('addons') && !segs.includes('obsidian-prism')) {
+    if (!segs.includes('addons') && !segs.includes('ag-prism')) {
       return { ok: false, error: 'unowned_addons_dir' };
     }
   }
@@ -330,8 +330,8 @@ export function resolveSafeAddonsDir({
  * validation URL :
  * - https:, (:443) userInfo
  * - Host TRUSTED_ADDON_HOSTS 6
- * - github.com / raw.githubusercontent.com path /itsKyze/obsidian-prism/
- * - api.github.com path /repos/itsKyze/obsidian-prism/
+ * - github.com / raw.githubusercontent.com path /itsKyze/ag-prism/
+ * - api.github.com path /repos/itsKyze/ag-prism/
  * - path(.. / \ / %2e / %5c / %00)
  */
 export function isTrustedAddonUrl(rawUrl) {
@@ -957,7 +957,7 @@ export class AddonRegistry {
       const mRes = await this._trustedFetch(manifestUrl, {
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'Obsidian-Prism-AddonRegistry',
+          'User-Agent': 'AG-Prism-AddonRegistry',
         },
       });
       if (!mRes.ok) {
@@ -1008,7 +1008,7 @@ export class AddonRegistry {
       try {
         const fRes = await this._trustedFetch(fileItem.url, {
           headers: {
-            'User-Agent': 'Obsidian-Prism-AddonRegistry',
+            'User-Agent': 'AG-Prism-AddonRegistry',
           },
         });
         if (!fRes.ok) {

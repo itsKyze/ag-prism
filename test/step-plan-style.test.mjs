@@ -11,7 +11,7 @@ const cdp = require('../cdp.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('step-plan checklist card and home-panel align with Obsidian Prism floating overview-shell optics across light and dark themes', () => {
+test('step-plan checklist card and home-panel align with AG Prism floating overview-shell optics across light and dark themes', () => {
   const rawBuf = fs.readFileSync(path.join(ROOT, 'style.css'));
   assert.equal(rawBuf[0] === 0xef && rawBuf[1] === 0xbb && rawBuf[2] === 0xbf, false, 'style.css must have 0 UTF-8 BOM');
   const css = rawBuf.toString('utf8');

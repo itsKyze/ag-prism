@@ -294,8 +294,8 @@ test('盲区 1 & 4 (Windows C#): 死端口探活、非默认目录快捷方式�
     delete cleanEnv.PRISM_DISABLE_SHORTCUT_SYNC;
     delete cleanEnv.AG_PRISM_DISABLE_SHORTCUT_SYNC;
 
-    const customNonDefaultDir = path.join('D:\\', 'CustomApps', 'obsidian-prism');
-    const defaultInstallDir = path.join(process.env.LOCALAPPDATA || 'C:\\Users\\Default\\AppData\\Local', 'obsidian-prism');
+    const customNonDefaultDir = path.join('D:\\', 'CustomApps', 'ag-prism');
+    const defaultInstallDir = path.join(process.env.LOCALAPPDATA || 'C:\\Users\\Default\\AppData\\Local', 'ag-prism');
     const tempInstallDir = path.join(tmpDir, 'installed-in-temp');
 
     const out = await execFileAsync(
@@ -345,7 +345,7 @@ test('盲区 1 (Windows Watcher E2E): 残留死端口 DevToolsActivePort 不再�
   const workDir = mkTempDir('ag-prism-deadport-e2e-');
   const installerExe = path.join(workDir, 'installer.exe');
   const installDir = path.join(workDir, 'installed');
-  const pluginDir = path.join(workDir, 'plugins', 'obsidian-prism');
+  const pluginDir = path.join(workDir, 'plugins', 'ag-prism');
   const fakeAppData = path.join(workDir, 'appdata');
   const agDir = path.join(fakeAppData, 'Antigravity');
   const shortcutDir = path.join(workDir, 'shortcuts');
@@ -457,7 +457,7 @@ test('盲区 2 (tools/install-plugin.cjs): --status 升级字段、中英文自�
   const workDir = mkTempDir('ag-prism-b2-');
   try {
     const hostCfgDir = path.join(workDir, '.gemini', 'config');
-    const targetDir = path.join(hostCfgDir, 'plugins', 'obsidian-prism');
+    const targetDir = path.join(hostCfgDir, 'plugins', 'ag-prism');
     const fakeWatcherDir = path.join(workDir, 'watcher-dir');
     fs.mkdirSync(fakeWatcherDir, { recursive: true });
 
@@ -493,7 +493,7 @@ test('盲区 2 (tools/install-plugin.cjs): --status 升级字段、中英文自�
     assert.equal(statusBare.watcherInstalled, false);
 
     // 放入 Watcher 二进制后检测 watcherInstalled=true；传入带参进程后 bareAntigravityRunning=false
-    const watcherBinName = process.platform === 'darwin' ? 'obsidian-prism-watcher' : 'obsidian-prism-watcher.exe';
+    const watcherBinName = process.platform === 'darwin' ? 'ag-prism-watcher' : 'ag-prism-watcher.exe';
     fs.writeFileSync(path.join(fakeWatcherDir, watcherBinName), 'stub', 'utf8');
     const statusWithWatcher = installTool.getPluginInstallStatus({
       targetDir,
@@ -789,14 +789,14 @@ test('任务 2: Daemon 透传思考 diagnose、接入 Channel 7 壁纸通道（m
   assert.equal(disposedWallpaper, 1, 'daemon.stop() must call wallpaperService.dispose()');
 });
 
-test('任务 2 & 3: 四端 --purge-data 补齐 obsidian-prism-wallpaper.json（普通卸载保留）且 README 补齐 AI 代装与思考翻译自检章节', async () => {
+test('任务 2 & 3: 四端 --purge-data 补齐 ag-prism-wallpaper.json（普通卸载保留）且 README 补齐 AI 代装与思考翻译自检章节', async () => {
   // 1) remove.js & tools/install-plugin.cjs 实测普通卸载保留、--purge-data 清理
   const workDir = mkTempDir('ag-prism-wp-purge-');
   try {
     const hostCfgDir = path.join(workDir, '.gemini', 'config');
-    const targetDir = path.join(hostCfgDir, 'plugins', 'obsidian-prism');
+    const targetDir = path.join(hostCfgDir, 'plugins', 'ag-prism');
     fs.mkdirSync(hostCfgDir, { recursive: true });
-    const wpCfg = path.join(hostCfgDir, 'obsidian-prism-wallpaper.json');
+    const wpCfg = path.join(hostCfgDir, 'ag-prism-wallpaper.json');
     fs.writeFileSync(wpCfg, '{"enabled":true}', 'utf8');
 
     await installTool.installPlugin({
@@ -813,7 +813,7 @@ test('任务 2 & 3: 四端 --purge-data 补齐 obsidian-prism-wallpaper.json（�
       syncShortcuts: false,
       purgeData: false,
     });
-    assert.equal(fs.existsSync(wpCfg), true, 'Default uninstall must preserve obsidian-prism-wallpaper.json');
+    assert.equal(fs.existsSync(wpCfg), true, 'Default uninstall must preserve ag-prism-wallpaper.json');
 
     await installTool.uninstallPlugin({
       targetDir,
@@ -822,13 +822,13 @@ test('任务 2 & 3: 四端 --purge-data 补齐 obsidian-prism-wallpaper.json（�
       syncShortcuts: false,
       purgeData: true,
     });
-    assert.equal(fs.existsSync(wpCfg), false, 'install-plugin --purge-data must remove obsidian-prism-wallpaper.json');
+    assert.equal(fs.existsSync(wpCfg), false, 'install-plugin --purge-data must remove ag-prism-wallpaper.json');
 
     // remove.js purgeUserPluginData 实测
     fs.writeFileSync(wpCfg, '{"enabled":true}', 'utf8');
     const purged = removeMod.purgeUserPluginData({ hostConfigDir: hostCfgDir });
     assert.ok(purged.includes(wpCfg));
-    assert.equal(fs.existsSync(wpCfg), false, 'remove.js --purge-data must remove obsidian-prism-wallpaper.json');
+    assert.equal(fs.existsSync(wpCfg), false, 'remove.js --purge-data must remove ag-prism-wallpaper.json');
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });
   }
@@ -836,8 +836,8 @@ test('任务 2 & 3: 四端 --purge-data 补齐 obsidian-prism-wallpaper.json（�
   // 2) Windows & macOS Setup 源码白名单核验
   const winSetup = fs.readFileSync(path.join(ROOT_DIR, 'installer', 'setup', 'Program.cs'), 'utf8');
   const macSetup = fs.readFileSync(path.join(ROOT_DIR, 'installer', 'macos', 'Setup', 'main.swift'), 'utf8');
-  assert.ok(winSetup.includes('"obsidian-prism-wallpaper.json"'), 'Windows Setup --purge-data must include obsidian-prism-wallpaper.json');
-  assert.ok(macSetup.includes('"obsidian-prism-wallpaper.json"'), 'macOS Setup --purge-data must include obsidian-prism-wallpaper.json');
+  assert.ok(winSetup.includes('"ag-prism-wallpaper.json"'), 'Windows Setup --purge-data must include ag-prism-wallpaper.json');
+  assert.ok(macSetup.includes('"ag-prism-wallpaper.json"'), 'macOS Setup --purge-data must include ag-prism-wallpaper.json');
 
   // 3) README.md & README.en.md AI 代装规范与思考翻译自检核验
   const readmeZh = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');

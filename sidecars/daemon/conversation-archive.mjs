@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Obsidian Prism — Safe Antigravity Conversation Storage Health & Archiver (move-only, fail-closed, anti-symlink)
+// AG Prism — Safe Antigravity Conversation Storage Health & Archiver (move-only, fail-closed, anti-symlink)
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -1871,14 +1871,14 @@ export function writeHelperScripts({
     if (writeArchiveScript) {
       const archiveBanner =
         safeMode === 'subagents+old-main'
-          ? `echo  Obsidian Prism — 对话库安全归档工具（含 >${safeMainDays} 天旧主对话，保留最近 ${safeKeepMain} 条，只移动不删除）`
-          : 'echo  Obsidian Prism — Antigravity 对话库安全归档工具（只移动不删除）';
+          ? `echo  AG Prism — 对话库安全归档工具（含 >${safeMainDays} 天旧主对话，保留最近 ${safeKeepMain} 条，只移动不删除）`
+          : 'echo  AG Prism — Antigravity 对话库安全归档工具（只移动不删除）';
       atomicWriteTextExclusiveSync(archiveCmdPath, buildWinCmd(archiveBanner, archiveFlags), 0o600);
     }
     if (writeRestoreScript) {
       atomicWriteTextExclusiveSync(
         restoreCmdPath,
-        buildWinCmd(`echo  Obsidian Prism — 一键无损还原对话归档 (${safeRestoreBatch})`, restoreFlags),
+        buildWinCmd(`echo  AG Prism — 一键无损还原对话归档 (${safeRestoreBatch})`, restoreFlags),
         0o600
       );
     }
@@ -2270,7 +2270,7 @@ export function readLinuxEnvDGoMemLimit(opts = {}) {
       : path.join(homeDir, '.config');
   const confPath = opts.envFile
     ? path.resolve(opts.envFile)
-    : path.join(xdgConfig, 'environment.d', '90-obsidian-prism-gomemlimit.conf');
+    : path.join(xdgConfig, 'environment.d', '90-ag-prism-gomemlimit.conf');
   try {
     const dirStat = fs.lstatSync(path.dirname(confPath));
     if (dirStat.isSymbolicLink() || !dirStat.isDirectory()) return '';

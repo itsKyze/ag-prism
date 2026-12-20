@@ -1,4 +1,4 @@
-// Obsidian Prism daemon process(0o600 、、errorsync、file, Tier 0)
+// AG Prism daemon process(0o600 、、errorsync、file, Tier 0)
 import fs from 'node:fs';
 import { sanitizeSecretText, sanitizeLogLine } from '../../sidecars/daemon/redact.mjs';
 

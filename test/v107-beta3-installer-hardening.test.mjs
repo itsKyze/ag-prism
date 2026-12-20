@@ -166,7 +166,7 @@ test(
     const installDir = path.join(workDir, 'installed');
     const cfgDir = path.join(workDir, '.gemini', 'config');
     const pluginsRoot = path.join(cfgDir, 'plugins');
-    const pluginDir = path.join(pluginsRoot, 'obsidian-prism');
+    const pluginDir = path.join(pluginsRoot, 'ag-prism');
     const legacyDir = path.join(pluginsRoot, 'antigravity-prism');
     const shortcutDir = path.join(workDir, 'shortcuts');
     const fakeBinDir = path.join(workDir, 'fake-bin');
@@ -186,7 +186,7 @@ test(
       fs.mkdirSync(fakeBinDir, { recursive: true });
 
       const roStyle = path.join(installDir, 'style.css');
-      const roWatcher = path.join(installDir, 'obsidian-prism-watcher.exe');
+      const roWatcher = path.join(installDir, 'ag-prism-watcher.exe');
       const roMainMjs = path.join(pluginDir, 'sidecars', 'daemon', 'main.mjs');
       const roPluginJson = path.join(pluginDir, 'plugin.json');
       const roWatchPid = path.join(installDir, '.watch.pid');
@@ -298,7 +298,7 @@ test(
       assert.ok(fs.readFileSync(roStyle, 'utf8').length > 200, 'ReadOnly+Hidden style.css must be updated');
       assert.ok(fs.statSync(roWatcher).size > 20 * 1024, 'ReadOnly+Hidden watcher.exe must be updated');
       assert.ok(fs.readFileSync(roMainMjs, 'utf8').includes('PrismDaemon'), 'Shared-read locked main.mjs must be updated');
-      assert.equal(JSON.parse(fs.readFileSync(roPluginJson, 'utf8')).name, 'obsidian-prism');
+      assert.equal(JSON.parse(fs.readFileSync(roPluginJson, 'utf8')).name, 'ag-prism');
 
       // Verify legacy antigravity-prism sibling was cleaned & config migrated
       assert.equal(fs.existsSync(legacyDir), false, 'Legacy antigravity-prism sibling must be cleaned');
@@ -384,7 +384,7 @@ test('tools/install-plugin.cjs overwrites read-only files cleanly, preserves sym
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-cli-harden-'));
   try {
     const cfgDir = path.join(tmpDir, '.gemini', 'config');
-    const targetDir = path.join(cfgDir, 'plugins', 'obsidian-prism');
+    const targetDir = path.join(cfgDir, 'plugins', 'ag-prism');
     fs.mkdirSync(path.join(targetDir, 'sidecars', 'daemon'), { recursive: true });
 
     const roPlugin = path.join(targetDir, 'plugin.json');
@@ -409,9 +409,9 @@ test('tools/install-plugin.cjs overwrites read-only files cleanly, preserves sym
     });
     assert.equal(res.ok, true);
     assert.equal(res.registrySynced, true);
-    assert.equal(JSON.parse(fs.readFileSync(roPlugin, 'utf8')).name, 'obsidian-prism');
+    assert.equal(JSON.parse(fs.readFileSync(roPlugin, 'utf8')).name, 'ag-prism');
     assert.ok(fs.readFileSync(roMain, 'utf8').includes('PrismDaemon'));
-    assert.equal(JSON.parse(fs.readFileSync(roHostCfg, 'utf8')).plugins['obsidian-prism'].enabled, true);
+    assert.equal(JSON.parse(fs.readFileSync(roHostCfg, 'utf8')).plugins['ag-prism'].enabled, true);
 
     // Self-check summary surfaces skipped shortcuts and registry warning cleanly
     const summary = cliInstaller.formatInstallSelfCheckSummary({
@@ -484,14 +484,14 @@ test(
       const probeExe = path.join(tmpDir, 'reg-probe.exe');
 
       const roCfgDir = path.join(tmpDir, 'ro-cfg');
-      const roPluginDir = path.join(roCfgDir, 'plugins', 'obsidian-prism');
+      const roPluginDir = path.join(roCfgDir, 'plugins', 'ag-prism');
       fs.mkdirSync(roPluginDir, { recursive: true });
       const roCfgPath = path.join(roCfgDir, 'config.json');
       fs.writeFileSync(roCfgPath, '{"plugins":{"other":{"enabled":true}}}\n', 'utf8');
       execFileSync('attrib.exe', ['+R', roCfgPath], { stdio: 'ignore' });
 
       const symCfgDir = path.join(tmpDir, 'sym-cfg');
-      const symPluginDir = path.join(symCfgDir, 'plugins', 'obsidian-prism');
+      const symPluginDir = path.join(symCfgDir, 'plugins', 'ag-prism');
       fs.mkdirSync(symPluginDir, { recursive: true });
       const externalRealCfg = path.join(tmpDir, 'external-real-config.json');
       const symCfgPath = path.join(symCfgDir, 'config.json');
@@ -553,7 +553,7 @@ test(
       );
       assert.equal(out.roOk, true, `Read-only host config.json must be synced cleanly, reason: ${out.roReason}`);
       const roParsed = JSON.parse(fs.readFileSync(roCfgPath, 'utf8'));
-      assert.deepEqual(roParsed.plugins['obsidian-prism'], { enabled: true });
+      assert.deepEqual(roParsed.plugins['ag-prism'], { enabled: true });
       assert.deepEqual(roParsed.plugins.other, { enabled: true });
 
       if (symlinkReady) {
@@ -579,7 +579,7 @@ test('tools/install-plugin.cjs enforces POSIX least-privilege chmod, atomic upgr
   assert.ok(src.includes('applyManifestAtomicUpgrade'), 'copyDirRecursiveSync must delegate to install-manifest applyManifestAtomicUpgrade');
   assert.match(
     src,
-    /obsidian-prism-thought-cache\.json[\s\S]{0,180}assertNotSymbolicLink/,
+    /ag-prism-thought-cache\.json[\s\S]{0,180}assertNotSymbolicLink/,
     'syncHostPluginRegistry must verify thought-cache is not a symlink before unlink'
   );
 
@@ -619,14 +619,14 @@ test('tools/install-plugin.cjs enforces POSIX least-privilege chmod, atomic upgr
     }
   }
 
-  // Runtime test: syncHostPluginRegistry(disable) refuses deleting symlinked obsidian-prism-thought-cache.json
+  // Runtime test: syncHostPluginRegistry(disable) refuses deleting symlinked ag-prism-thought-cache.json
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-cli-cache-sym-'));
   try {
     const cfgDir = path.join(tmpDir, '.gemini', 'config');
     fs.mkdirSync(cfgDir, { recursive: true });
     const victimFile = path.join(tmpDir, 'victim-secret.txt');
     fs.writeFileSync(victimFile, 'DO_NOT_DELETE', 'utf8');
-    const cacheLink = path.join(cfgDir, 'obsidian-prism-thought-cache.json');
+    const cacheLink = path.join(cfgDir, 'ag-prism-thought-cache.json');
     let linkCreated = false;
     try {
       fs.symlinkSync(victimFile, cacheLink, 'file');
@@ -663,7 +663,7 @@ test('macOS CdpClient.swift, macOS Setup main.swift, and Windows watcher/setup c
   );
   assert.match(
     macCdp,
-    /obsidian-prism-thought-cache\.json[\s\S]{0,160}isSymbolicLinkOrUnsafePath/,
+    /ag-prism-thought-cache\.json[\s\S]{0,160}isSymbolicLinkOrUnsafePath/,
     'CdpClient.swift must check thought-cache symlink before removal'
   );
 
@@ -738,7 +738,7 @@ test(
       fs.mkdirSync(victimGemini, { recursive: true });
       execFileSync('cmd.exe', ['/c', 'mklink', '/J', evilGeminiJunction, victimGemini], { stdio: 'ignore' });
       cleanupJunctions.push(evilGeminiJunction);
-      const chainPluginDir = path.join(evilGeminiJunction, 'config', 'plugins', 'obsidian-prism');
+      const chainPluginDir = path.join(evilGeminiJunction, 'config', 'plugins', 'ag-prism');
 
       // 4) CleanupStaleOldFiles nested tree + external junction protection
       const cleanRoot = path.join(tmpDir, 'clean-root');
@@ -788,7 +788,7 @@ test(
           '    string chainReason;',
           '    bool chainRegOk = CdpHelper.SyncHostPluginRegistry(chainPluginDir, true, out chainReason);',
           '',
-          '    string pDir = @"C:\\Users\\Alice\\.gemini\\config\\plugins\\obsidian-prism";',
+          '    string pDir = @"C:\\Users\\Alice\\.gemini\\config\\plugins\\ag-prism";',
           '    bool matchNodeExact = InstallerCore.IsExactOrphanDaemonCommand(',
           '      "\\"C:\\\\Program Files\\\\nodejs\\\\node.exe\\" \\"" + pDir + "\\\\sidecars\\\\daemon\\\\main.mjs\\" --root \\"" + pDir + "\\"",',
           '      pDir, false, false);',
@@ -935,8 +935,8 @@ test('PID reuse & ancestor-chain hardening contracts across Windows C# and macOS
     'CdpClient.cs IsExpectedPrismDaemonProcess must inspect PEB command line for node/watcher processes'
   );
   assert.ok(
-    cdpCs.includes('name == "obsidian-prism-watcher"'),
-    'CdpClient.cs must require exact obsidian-prism-watcher name before bypassing PEB command line check'
+    cdpCs.includes('name == "ag-prism-watcher"'),
+    'CdpClient.cs must require exact ag-prism-watcher name before bypassing PEB command line check'
   );
 
   const setupCs = fs.readFileSync(path.join(ROOT_DIR, 'installer', 'setup', 'Program.cs'), 'utf8');
@@ -1087,7 +1087,7 @@ test(
       const victimTarget = path.join(tmpDir, 'victim-target');
       fs.mkdirSync(victimTarget, { recursive: true });
       execFileSync('cmd.exe', ['/c', 'mklink', '/J', junctionPath, victimTarget], { stdio: 'ignore' });
-      const nestedInstallDir = path.join(junctionPath, 'nested', 'obsidian-prism');
+      const nestedInstallDir = path.join(junctionPath, 'nested', 'ag-prism');
       const safePluginDir = path.join(tmpDir, 'safe-plugin');
       const outErr = path.join(tmpDir, 'ancestor-err.json');
       const testEnv = {

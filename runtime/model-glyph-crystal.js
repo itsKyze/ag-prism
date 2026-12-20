@@ -1,4 +1,4 @@
-// Obsidian Prism — Model Glyph & Orchestrator Crystal Bar (model-glyph-crystal.js)
+// AG Prism — Model Glyph & Orchestrator Crystal Bar (model-glyph-crystal.js)
 
 (function (root) {
   'use strict';

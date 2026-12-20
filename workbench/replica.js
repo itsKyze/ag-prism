@@ -2,7 +2,7 @@
    Antigravity v2.34+ 1:1 Host Mirror Controller (workbench/replica.js)
    - Hydrates 17 authentic Antigravity SVG icons from local .gitignore mirror
    - Renders exact native Tailwind DOM classes consumed by /api/host-mirror/native.css
-   - Toggles Native Antigravity <-> Live Compiled Obsidian Prism via <script> tags
+   - Toggles Native Antigravity <-> Live Compiled AG Prism via <script> tags
    ========================================================================== */
 (function () {
   'use strict';
@@ -399,7 +399,7 @@
 
   const LONG_SAMPLE_CODE = Array.from({ length: 56 }, (_, i) => {
     const ln = String(i + 1).padStart(2, '0');
-    if (i === 0) return `// Obsidian Prism — Host Tonal & Cascade Sync Sample (56 lines -> triggers real Fold button)`;
+    if (i === 0) return `// AG Prism — Host Tonal & Cascade Sync Sample (56 lines -> triggers real Fold button)`;
     if (i === 1) return `export function syncCascadeTonalBridge(root, cascadeId, palette) {`;
     if (i === 2) return `  const tonalVars = ['--ag-cs-tonal-0', '--ag-cs-tonal-1', '--ag-cs-tonal-2', '--ag-cs-tonal-3', '--ag-cs-tonal-4'];`;
     if (i === 54) return `  return { cascadeId, palette, synced: tonalVars.length, idleFps: 0 };`;
@@ -1232,7 +1232,7 @@
       body.innerHTML = `
         <div class="p-6">
           <h2 class="m-0 mb-1 text-lg font-semibold text-foreground">Appearance</h2>
-          <p class="m-0 text-xs text-muted-foreground">When Prism Live Injection is enabled, the Obsidian Prism settings center mounts automatically below.</p>
+          <p class="m-0 text-xs text-muted-foreground">When Prism Live Injection is enabled, the AG Prism settings center mounts automatically below.</p>
           <div class="space-y-2 mt-4">
             <div class="divide-y divide-border rounded-xl border border-card-border bg-card overflow-hidden">
               <div class="py-2 px-3.5 flex items-center justify-between gap-3">
@@ -1245,7 +1245,7 @@
               <div class="py-2 px-3.5 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-sm font-medium text-foreground">Prism Live Injection Switch</div>
-                  <div class="text-xs text-muted-foreground">Seamlessly toggle native Antigravity and live-compiled Obsidian Prism</div>
+                  <div class="text-xs text-muted-foreground">Seamlessly toggle native Antigravity and live-compiled AG Prism</div>
                 </div>
                 <button type="button" class="px-3 py-1.5 rounded-lg border border-border bg-secondary text-foreground text-xs cursor-pointer" data-sim-action="set-prism" data-val="${sim.prismOn ? '0' : '1'}">${sim.prismOn ? 'Switch to Native' : 'Enable Prism'}</button>
               </div>
@@ -1262,10 +1262,10 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="agy-plugin-card p-3 rounded-xl border border-card-border bg-card flex flex-col gap-1.5" data-testid="plugin-card">
               <div class="flex items-center justify-between">
-                <strong class="text-sm text-foreground">Obsidian Prism</strong>
+                <strong class="text-sm text-foreground">AG Prism</strong>
                 <span class="text-xs text-primary">${sim.prismOn ? 'Injected' : 'Native Off'}</span>
               </div>
-              <span class="text-xs text-muted-foreground">Obsidian Prism optics & 0fps sleep enhancement engine</span>
+              <span class="text-xs text-muted-foreground">AG Prism optics & 0fps sleep enhancement engine</span>
             </div>
             <div class="agy-bento-card p-3 rounded-xl border border-card-border bg-card flex flex-col gap-1.5" data-testid="mcp-server-card">
               <div class="flex items-center justify-between">
@@ -1431,7 +1431,7 @@
     if (status) {
       const mirrorTag = sim.mirrorLive ? 'Native CSS' : 'Fallback CSS';
       status.textContent = sim.prismOn
-        ? `Current state: Obsidian Prism Live Injection (${mirrorTag}) · ${sim.prismCfg.palette}/${sim.hostTheme}`
+        ? `Current state: AG Prism Live Injection (${mirrorTag}) · ${sim.prismCfg.palette}/${sim.hostTheme}`
         : `Current state: Native Antigravity 1:1 Mirror (${mirrorTag} · ${sim.hostTheme})`;
     }
 

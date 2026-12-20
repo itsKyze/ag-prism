@@ -1,4 +1,4 @@
-// Obsidian Prism telemetry、 4MB LRU cache(Mixin,  TelemetrySubsystem)
+// AG Prism telemetry、 4MB LRU cache(Mixin,  TelemetrySubsystem)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -80,7 +80,7 @@ export function releaseIdleTelemetry(tel, force = false) {
 
 export function resolveTelemetryDataDir(tel) {
   if (tel._telemetryDataDir) return tel._telemetryDataDir;
-  const dir = path.join(os.homedir(), '.gemini', 'antigravity', 'sidecar_data', 'obsidian-prism', 'telemetry');
+  const dir = path.join(os.homedir(), '.gemini', 'antigravity', 'sidecar_data', 'ag-prism', 'telemetry');
   try {
     fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   } catch {}

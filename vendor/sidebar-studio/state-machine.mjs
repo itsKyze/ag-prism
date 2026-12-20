@@ -1,4 +1,4 @@
-// Obsidian Prism DOM/IO 
+// AG Prism DOM/IO 
 import { TR_GREETING_POOL, TR_HERO_GREETING_POOL } from './greetings-tr.mjs';
 
 export const SCHEMA_VERSION = 2;

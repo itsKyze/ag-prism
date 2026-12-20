@@ -29,7 +29,7 @@ enum InstallManifestHelper {
     private static let skippedNativeNames: Set<String> = [
         ".git", ".DS_Store", "__pycache__", ".daemon.pid", ".watch.pid", ".watch.lock",
         "node_modules", "installer", "scripts", "test", "tools",
-        "Obsidian Prism.app", "Obsidian-Prism-macOS-universal.dmg", "installer.exe",
+        "AG Prism.app", "AG-Prism-macOS-universal.dmg", "installer.exe",
     ]
 
     static func shouldSkipNativeAsset(_ name: String, relPath: String) -> Bool {

@@ -1110,7 +1110,7 @@ test('Wave 3 home-studio-panel P2-3: quota telemetry refreshes perform 0 panel r
     documentElement: html,
     head,
     body,
-    title: 'obsidian-prism',
+    title: 'ag-prism',
     createElement: (t) => makeDomNode(t),
     getElementById: (id) => html.querySelector(`#${id}`),
     querySelector: (s) => html.querySelector(s),

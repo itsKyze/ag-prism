@@ -647,7 +647,7 @@ test('W5-3: non-Git normal source/SKILL.md returns safe bounded snapshot while s
     const sensitiveFiles = [
       path.join(skillDir, 'config.json'),
       path.join(skillDir, '.env'),
-      path.join(tmpDir, '.gemini', 'config', 'obsidian-prism-thought.json'),
+      path.join(tmpDir, '.gemini', 'config', 'ag-prism-thought.json'),
     ];
     for (const sf of sensitiveFiles) {
       fs.writeFileSync(sf, 'SECRET=1\n', 'utf8');

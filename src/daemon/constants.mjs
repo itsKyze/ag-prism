@@ -1,4 +1,4 @@
-// Obsidian Prism daemon process、pathparse/configprobe(Tier 0)
+// AG Prism daemon process、pathparse/configprobe(Tier 0)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -71,7 +71,7 @@ export function resolveStorageGuardStatePath(customPath = null) {
   if (envPath) {
     return path.resolve(envPath);
   }
-  return path.join(os.homedir(), '.gemini', 'config', 'obsidian-prism-storage-guard-state.json');
+  return path.join(os.homedir(), '.gemini', 'config', 'ag-prism-storage-guard-state.json');
 }
 
 export function resolveUsageCachePath(customPath = null) {
@@ -85,7 +85,7 @@ export function resolveUsageCachePath(customPath = null) {
   if (envPath) {
     return path.resolve(envPath);
   }
-  return path.join(os.homedir(), '.gemini', 'config', 'obsidian-prism-usage-rollup-cache.json');
+  return path.join(os.homedir(), '.gemini', 'config', 'ag-prism-usage-rollup-cache.json');
 }
 
 export function resolvePortFileCandidates() {
@@ -189,8 +189,8 @@ export function isPluginEnabledInHostConfig(customConfigPath = null) {
     }
     const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, ''));
     let enabled = true;
-    if (raw?.plugins?.['obsidian-prism']?.enabled === false) enabled = false;
-    else if (raw?.plugins?.['antigravity-prism']?.enabled === false && !raw?.plugins?.['obsidian-prism']) enabled = false;
+    if (raw?.plugins?.['ag-prism']?.enabled === false) enabled = false;
+    else if (raw?.plugins?.['antigravity-prism']?.enabled === false && !raw?.plugins?.['ag-prism']) enabled = false;
     _setBoundedFileCache(_hostCfgEnabledCache, key, { sig, enabled });
     return enabled;
   } catch {

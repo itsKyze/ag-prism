@@ -678,7 +678,7 @@ test('原生 C# / Swift 注入器对齐 N8 __pmAuto & resolveAutoBootPerfMode、
     'CODE_SIGNING_POLICY.md English notice must state "is planned to be provided by [SignPath.io]"'
   );
   assert.equal(
-    /Free code signing for official Windows release binaries of \*\*Obsidian Prism\*\* is provided by/.test(signDoc),
+    /Free code signing for official Windows release binaries of \*\*AG Prism\*\* is provided by/.test(signDoc),
     false
   );
 });

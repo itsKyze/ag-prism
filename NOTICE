@@ -1,17 +1,17 @@
-Obsidian Prism — Optical UI, Motion & Thought Suite for Antigravity
-Copyright (C) 2026 itsKyze (https://github.com/itsKyze/obsidian-prism)
+AG Prism — Optical UI, Motion & Thought Suite for Antigravity
+Copyright (C) 2026 itsKyze (https://github.com/itsKyze/ag-prism)
 
 ================================================================================
 1. PRIMARY LICENSE & DOWNSTREAM DERIVATIVE OBLIGATIONS (GPL-3.0 + Section 7)
 ================================================================================
 
-Obsidian Prism as a unified work and all original modules authored for this
+AG Prism as a unified work and all original modules authored for this
 project are licensed under the GNU General Public License v3.0 (GPL-3.0-only).
 See the `LICENSE` file in the root directory for the full license text.
 
 Pursuant to Sections 4, 5, and 7 of the GNU General Public License v3.0, any
 person or entity distributing copies, modified versions, ports, repackaged
-installers, or derivative works based on Obsidian Prism MUST comply with all of
+installers, or derivative works based on AG Prism MUST comply with all of
 the following conditions:
 
   (a) Copyleft / Open-Source Reciprocity (Sections 5 & 6):
@@ -25,17 +25,17 @@ the following conditions:
       You MUST retain all copyright notices, this `NOTICE` file, the
       `THIRD_PARTY_NOTICES.md` file, and visible attribution crediting the
       original project and author:
-        - Project: Obsidian Prism
+        - Project: AG Prism
         - Author:  itsKyze
-        - Source:  https://github.com/itsKyze/obsidian-prism
+        - Source:  https://github.com/itsKyze/ag-prism
       If the derivative work includes an interactive settings or "About" UI
       where legal notices or credits are displayed, equivalent attribution to
-      Obsidian Prism (itsKyze) and its upstream contributors MUST be preserved.
+      AG Prism (itsKyze) and its upstream contributors MUST be preserved.
 
   (c) Prominent Modification Marking & Non-Endorsement (Sections 5(a), 7(c)-(e)):
       Modified files and derivative distributions MUST carry prominent notices
       stating that you changed the files and the date of modification. You may
-      NOT use the name "Obsidian Prism" or the author handle "itsKyze" to
+      NOT use the name "AG Prism" or the author handle "itsKyze" to
       endorse or promote derived products or misrepresent modified versions as
       official releases without prior written permission.
 
@@ -43,15 +43,15 @@ the following conditions:
 2. ABSORBED UPSTREAM OPEN-SOURCE COMPONENTS (MIT LICENSE — GPL-3.0 COMPATIBLE)
 ================================================================================
 
-Obsidian Prism incorporates and adapts components from permissively
+AG Prism incorporates and adapts components from permissively
 licensed (MIT) open-source projects, whose copyright and permission
 notices are preserved in full in `THIRD_PARTY_NOTICES.md`:
-  - itsKyze/obsidian-prism (https://github.com/itsKyze/obsidian-prism)
+  - itsKyze/ag-prism (https://github.com/itsKyze/ag-prism)
 
 ================================================================================
 3. NON-AFFILIATION DISCLAIMER
 ================================================================================
 
-Obsidian Prism is an independent open-source project and is not affiliated with
+AG Prism is an independent open-source project and is not affiliated with
 or endorsed by Google LLC. "Antigravity" and "Google" are trademarks or product
 names of Google LLC, referenced solely to describe compatibility.

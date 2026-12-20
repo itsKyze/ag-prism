@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR) Index
 
-This directory documents the core, non-negotiable engineering decisions for **Obsidian Prism** (*Why this must never be reverted*). Each card summarizes historical context, decision rules, non-reversion boundaries, and the automated fitness gates guarding them.
+This directory documents the core, non-negotiable engineering decisions for **AG Prism** (*Why this must never be reverted*). Each card summarizes historical context, decision rules, non-reversion boundaries, and the automated fitness gates guarding them.
 Day-to-day contributions must adhere to [`AGENTS.md`](../../AGENTS.md) and the supreme constitution [`.github/ARCHITECTURE.md`](../../.github/ARCHITECTURE.md).
 
 | ID | Topic | Guarded Law & Core Gate |

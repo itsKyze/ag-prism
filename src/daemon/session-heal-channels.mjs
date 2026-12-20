@@ -1,4 +1,4 @@
-// Obsidian Prism (CHANNEL_REGISTRY)channel(Mixin)
+// AG Prism (CHANNEL_REGISTRY)channel(Mixin)
 import { createRequire } from 'node:module';
 import {
   isChannelInCooldown,

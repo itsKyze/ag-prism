@@ -59,7 +59,7 @@ function makeUsageRec(id, { total = 5000, calls = 2, stepCount = 12, lastModifie
     ...(dbSize > 0 ? { dbSize } : {}),
     gmCount: calls,
     subagent,
-    workspace: 'obsidian-prism',
+    workspace: 'ag-prism',
     parentId,
     calls,
     days: {
@@ -400,7 +400,7 @@ test('Defense 1B & PR #41 (Issue #40): preserves persisted token usage after con
       getItem: (k) => (storeMem.has(k) ? storeMem.get(k) : null),
       setItem: (k, v) => storeMem.set(k, String(v)),
     };
-    globalThis.document = { title: 'obsidian-prism - Antigravity', body: {}, querySelector: () => null };
+    globalThis.document = { title: 'ag-prism - Antigravity', body: {}, querySelector: () => null };
     let fetchBatchCalls = 0;
     globalThis.window = {
       __agPrismUsageBridge: {
@@ -899,7 +899,7 @@ test('Defense 2B: default-off autoArchiveOnExit, fail-closed offline sequence (g
     const evalHistory = [];
     const mockLocalEntry = {
       url: 'vscode-file://vscode-app/workbench.html',
-      title: 'obsidian-prism — Antigravity',
+      title: 'ag-prism — Antigravity',
       session: {
         closed: false,
         send: async (_m, p) => {
@@ -1112,10 +1112,10 @@ test('Defense 3: optional Go native GOMEMLIMIT enforces strict preset allowlist,
     }
   }
 
-  // 2) Linux: isolated ~/.config/environment.d/90-obsidian-prism-gomemlimit.conf
+  // 2) Linux: isolated ~/.config/environment.d/90-ag-prism-gomemlimit.conf
   const tmpDir = mkTmp('prism-gomem-');
   try {
-    const linuxFile = path.join(tmpDir, 'environment.d', '90-obsidian-prism-gomemlimit.conf');
+    const linuxFile = path.join(tmpDir, 'environment.d', '90-ag-prism-gomemlimit.conf');
     const linSet = await setGoMemLimit('2500MiB', { platform: 'linux', linuxEnvFile: linuxFile, env: {} });
     assert.equal(linSet.ok, true);
     assert.equal(linSet.currentValue, '2500MiB');
@@ -1125,7 +1125,7 @@ test('Defense 3: optional Go native GOMEMLIMIT enforces strict preset allowlist,
     assert.equal(fs.existsSync(linuxFile), false);
 
     // 3) macOS: launchctl setenv + isolated LaunchAgent plist
-    const macPlist = path.join(tmpDir, 'LaunchAgents', 'com.obsidian-prism.gomemlimit.plist');
+    const macPlist = path.join(tmpDir, 'LaunchAgents', 'com.ag-prism.gomemlimit.plist');
     const macCmds = [];
     const macExec = async (bin, args) => {
       macCmds.push([bin, ...args]);
@@ -1428,7 +1428,7 @@ test('Adversarial review regressions: stop/auto-exit Map.size flush, v2.34 searc
       })
     );
     globalThis.localStorage = { getItem: (k) => (storeMem.has(k) ? storeMem.get(k) : null), setItem: (k, v) => storeMem.set(k, String(v)) };
-    globalThis.document = { title: 'obsidian-prism - Antigravity', body: {}, querySelector: () => null };
+    globalThis.document = { title: 'ag-prism - Antigravity', body: {}, querySelector: () => null };
     let advFetchCalls = 0;
     globalThis.window = {
       __agPrismUsageBridge: {
@@ -1672,7 +1672,7 @@ test('Adversarial review regressions: stop/auto-exit Map.size flush, v2.34 searc
       env: { XDG_CONFIG_HOME: path.join(tmpRoot, 'wrong-xdg') },
     });
     assert.equal(linCustomRes.ok, true);
-    assert.equal(fs.existsSync(path.join(customLinuxHome, '.config', 'environment.d', '90-obsidian-prism-gomemlimit.conf')), true);
+    assert.equal(fs.existsSync(path.join(customLinuxHome, '.config', 'environment.d', '90-ag-prism-gomemlimit.conf')), true);
     assert.equal(fs.existsSync(path.join(tmpRoot, 'wrong-xdg')), false);
 
     // EN settings panel restore HOST_BUSY shows English error without Chinese leak
@@ -1723,10 +1723,10 @@ test('Adversarial review regressions: stop/auto-exit Map.size flush, v2.34 searc
     assert.ok(statusChip && statusChip.textContent.length > 0);
     assert.equal(CJK_RE.test(statusChip.textContent), false, `EN restore HOST_BUSY must not leak Chinese: ${statusChip.textContent}`);
 
-    // Three-platform installer --purge-data alignment for obsidian-prism-storage-guard-state.json
+    // Three-platform installer --purge-data alignment for ag-prism-storage-guard-state.json
     for (const rel of ['tools/install-plugin.cjs', 'installer/setup/Program.cs', 'installer/macos/Setup/main.swift']) {
       const txt = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-      assert.ok(txt.includes('obsidian-prism-storage-guard-state.json'), `${rel} must include obsidian-prism-storage-guard-state.json in --purge-data`);
+      assert.ok(txt.includes('ag-prism-storage-guard-state.json'), `${rel} must include ag-prism-storage-guard-state.json in --purge-data`);
     }
 
     await daemon.stop(false);
@@ -1768,7 +1768,7 @@ test('Follow-up 1: language="auto" resolves live target page data-ag-cs-lang (an
     let lastBannerExpr = '';
     const zhPageEntry = {
       url: 'vscode-file://vscode-app/workbench.html',
-      title: 'obsidian-prism — Antigravity',
+      title: 'ag-prism — Antigravity',
       session: {
         closed: false,
         send: async (_m, p) => {

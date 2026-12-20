@@ -947,7 +947,7 @@ test('Windows tray graceful quit via loopback CDP Browser.close, Antigravity tar
     {
       id: 'ag-1',
       type: 'page',
-      title: 'obsidian-prism - Antigravity',
+      title: 'ag-prism - Antigravity',
       url: 'vscode-file://vscode-app/workbench.html',
       webSocketDebuggerUrl: 'ws://127.0.0.1:7530/devtools/page/ag-1',
     },

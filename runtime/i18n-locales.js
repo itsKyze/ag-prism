@@ -27,7 +27,7 @@
     return arr[idx] !== undefined ? arr[idx] : arr[2];
   }
   const UI_TABLE = {
-    sectionTitle: ['Obsidian Prism · 黑曜棱镜', 'Obsidian Prism · 黑曜稜鏡', 'Obsidian Prism', 'Obsidian Prism · 黒曜プリズム', 'Obsidian Prism · 흑요석 프리즘', 'Obsidian Prism', 'Obsidian Prism', 'Obsidian Prism'],
+    sectionTitle: ['AG Prism · 黑曜棱镜', 'AG Prism · 黑曜稜鏡', 'AG Prism', 'AG Prism · 黒曜プリズム', 'AG Prism · 흑요석 프리즘', 'AG Prism', 'AG Prism', 'AG Prism'],
     sectionSubtitle: [
       'Clean UI & Productivity Suite for Antigravity',
       'Clean UI & Productivity Suite for Antigravity',
@@ -616,14 +616,14 @@
       'GPL-3.0-Lizenz & Urheberhinweis',
     ],
     aboutDisclaimer: [
-      'Obsidian Prism 是独立的社区开源项目，与 Google LLC 无隶属、赞助或官方背书关系。Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
-      'Obsidian Prism 是獨立的社群開源專案，與 Google LLC 無隸屬、贊助或官方背書關係。Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
-      'Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
-      'Obsidian Prism は独立したオープンソースプロジェクトであり、Google LLC とは提携・承認関係にありません。Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
-      'Obsidian Prism은 독립적인 오픈소스 프로젝트이며 Google LLC와 제휴 또는 공식 보증 관계가 없습니다. Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
-      'Obsidian Prism es un proyecto independiente de código abierto y no está afiliado ni respaldado por Google LLC.',
-      'Obsidian Prism est un projet open source indépendant et n’est ni affilié ni approuvé par Google LLC.',
-      'Obsidian Prism ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Google LLC.',
+      'AG Prism 是独立的社区开源项目，与 Google LLC 无隶属、赞助或官方背书关系。AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
+      'AG Prism 是獨立的社群開源專案，與 Google LLC 無隸屬、贊助或官方背書關係。AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
+      'AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
+      'AG Prism は独立したオープンソースプロジェクトであり、Google LLC とは提携・承認関係にありません。AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
+      'AG Prism은 독립적인 오픈소스 프로젝트이며 Google LLC와 제휴 또는 공식 보증 관계가 없습니다. AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.',
+      'AG Prism es un proyecto independiente de código abierto y no está afiliado ni respaldado por Google LLC.',
+      'AG Prism est un projet open source indépendant et n’est ni affilié ni approuvé par Google LLC.',
+      'AG Prism ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Google LLC.',
     ],
     uninstallBtn: [
       '卸载 Prism',
@@ -803,12 +803,12 @@
     setLanguageDesc: [
       '切换插件首页看板与设置面板的显示语言。',
       '切換外掛首頁看板與設定面板的顯示語言。',
-      'Switch language for Obsidian Prism dashboard and settings UI.',
+      'Switch language for AG Prism dashboard and settings UI.',
       'ホームダッシュボードと設定パネルの表示言語を切り替えます。',
-      'Obsidian Prism 대시보드와 설정 패널의 표시 언어를 전환합니다.',
-      'Cambia el idioma del panel principal y ajustes de Obsidian Prism.',
-      'Change la langue du tableau de bord et des paramètres d’Obsidian Prism.',
-      'Wechselt die Anzeigesprache für Obsidian Prism-Dashboard und Einstellungen.',
+      'AG Prism 대시보드와 설정 패널의 표시 언어를 전환합니다.',
+      'Cambia el idioma del panel principal y ajustes de AG Prism.',
+      'Change la langue du tableau de bord et des paramètres d’AG Prism.',
+      'Wechselt die Anzeigesprache für AG Prism-Dashboard und Einstellungen.',
     ],
     setHostI18nTitle: [
       '界面汉化（内置简体中文）',

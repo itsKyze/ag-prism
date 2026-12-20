@@ -1,4 +1,4 @@
-// Obsidian Prism update(UpdateStorageSubsystem: update、Git 、、exitarchive、GoMemLimit、Addons uninstall,  Mixin)
+// AG Prism update(UpdateStorageSubsystem: update、Git 、、exitarchive、GoMemLimit、Addons uninstall,  Mixin)
 import path from 'node:path';
 import { UpdateService } from '../../sidecars/daemon/update-service.mjs';
 import { AddonRegistry } from '../../sidecars/daemon/addon-registry.mjs';

@@ -1,4 +1,4 @@
-// Obsidian Prism (、、exitarchive、GoMemLimit、Addons uninstall, Tier 1,  Mixin)
+// AG Prism (、、exitarchive、GoMemLimit、Addons uninstall, Tier 1,  Mixin)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -454,9 +454,9 @@ export async function handleUninstallAction(upd, rawInput = {}) {
     installerPath = ov.installerPath || null;
   } else if (platform === 'win32') {
     const localAppData = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
-    installerPath = path.join(localAppData, 'obsidian-prism', 'obsidian-prism-installer.exe');
+    installerPath = path.join(localAppData, 'ag-prism', 'ag-prism-installer.exe');
   } else if (platform === 'darwin') {
-    installerPath = path.join(os.homedir(), 'Library', 'Application Support', 'obsidian-prism', 'obsidian-prism-installer');
+    installerPath = path.join(os.homedir(), 'Library', 'Application Support', 'ag-prism', 'ag-prism-installer');
   }
 
   let engine = null;

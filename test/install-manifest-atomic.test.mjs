@@ -378,8 +378,8 @@ test('applyManifestAtomicUpgrade blocks path traversal (../evil) and refuses del
 });
 
 test('Cross-platform sync parity: assets/screenshots excluded, remove.js aligns PURGE_DATA_FILES, user custom.css/wallpapers preserved on default uninstall, and packages include install-manifest.json', async () => {
-  // 1) remove.js PURGE_EXACT_FILES aligns 100% with SSOT PURGE_DATA_FILES (including obsidian-prism-storage-guard-state.json)
-  assert.ok(PURGE_DATA_FILES.includes('obsidian-prism-storage-guard-state.json'));
+  // 1) remove.js PURGE_EXACT_FILES aligns 100% with SSOT PURGE_DATA_FILES (including ag-prism-storage-guard-state.json)
+  assert.ok(PURGE_DATA_FILES.includes('ag-prism-storage-guard-state.json'));
   assert.deepEqual([...removeMod.PURGE_EXACT_FILES].sort(), [...PURGE_DATA_FILES].sort());
 
   // 2) build-common & build-linux exclude assets/screenshots and include install-manifest.json
@@ -447,7 +447,7 @@ test('Cross-platform sync parity: assets/screenshots excluded, remove.js aligns 
 
     // 4) tools/install-plugin.cjs excludes assets/screenshots and spares user custom.css/wallpapers/ on default uninstall
     const hostCfgDir = path.join(tmpDir, '.gemini', 'config');
-    const pluginTarget = path.join(hostCfgDir, 'plugins', 'obsidian-prism');
+    const pluginTarget = path.join(hostCfgDir, 'plugins', 'ag-prism');
     fs.mkdirSync(hostCfgDir, { recursive: true });
     await installPluginMod.installPlugin({
       sourceDir: ROOT,
@@ -479,7 +479,7 @@ test('Cross-platform sync parity: assets/screenshots excluded, remove.js aligns 
     assert.equal(fs.readFileSync(path.join(pluginTarget, 'wallpapers', 'user.png'), 'utf8'), 'USER-PNG');
 
     // --purge-data removes pluginTarget cleanly (including storage-guard-state.json in hostConfigDir)
-    const storageGuardFile = path.join(hostCfgDir, 'obsidian-prism-storage-guard-state.json');
+    const storageGuardFile = path.join(hostCfgDir, 'ag-prism-storage-guard-state.json');
     fs.writeFileSync(storageGuardFile, '{"dismissed":true}\n', 'utf8');
     await installPluginMod.uninstallPlugin({
       targetDir: pluginTarget,
@@ -501,8 +501,8 @@ test(
   async () => {
     const tmpDir = mkTmp('prism-twostep-');
     try {
-      const watcherExe = path.join(tmpDir, 'step1', 'obsidian-prism-watcher.exe');
-      const installerExe = path.join(tmpDir, 'step2', 'obsidian-prism-installer.exe');
+      const watcherExe = path.join(tmpDir, 'step1', 'ag-prism-watcher.exe');
+      const installerExe = path.join(tmpDir, 'step2', 'ag-prism-installer.exe');
 
       // Step 1: --watcher-only
       const wRes = buildInstaller({ outputPath: watcherExe, watcherOnly: true });
@@ -529,8 +529,8 @@ test(
         { encoding: 'utf8', windowsHide: true }
       ).trim();
       const pe = JSON.parse(peJson);
-      assert.equal(pe.w.prod, 'Obsidian Prism');
-      assert.equal(pe.i.prod, 'Obsidian Prism');
+      assert.equal(pe.w.prod, 'AG Prism');
+      assert.equal(pe.i.prod, 'AG Prism');
       assert.equal(pe.w.ver, iRes.windows4);
       assert.equal(pe.i.ver, iRes.windows4);
       assert.equal(pe.w.info, iRes.version);
@@ -538,7 +538,7 @@ test(
 
       // Verify installer.exe deploys install-manifest.json and preserves pre-existing custom.css & wallpapers/user.png
       const installDir = path.join(tmpDir, 'installed');
-      const pluginDir = path.join(tmpDir, 'plugins', 'obsidian-prism');
+      const pluginDir = path.join(tmpDir, 'plugins', 'ag-prism');
       fs.mkdirSync(path.join(pluginDir, 'wallpapers'), { recursive: true });
       fs.writeFileSync(path.join(pluginDir, 'custom.css'), '/* win user css */\n', 'utf8');
       fs.writeFileSync(path.join(pluginDir, 'wallpapers', 'user.png'), 'WIN-USER-WP', 'utf8');
@@ -715,7 +715,7 @@ test('Production sync paths (repo-sync.cjs & tools/install-plugin.cjs) execute r
 
     // 2) tools/install-plugin.cjs installPlugin & syncPluginDirWithManifest execute real atomic transactions
     const hostCfgDir = path.join(tmpDir, '.gemini', 'config');
-    const installTarget = path.join(hostCfgDir, 'plugins', 'obsidian-prism');
+    const installTarget = path.join(hostCfgDir, 'plugins', 'ag-prism');
     fs.mkdirSync(path.join(installTarget, 'wallpapers'), { recursive: true });
     fs.writeFileSync(path.join(installTarget, 'config.json'), '{"palette":"nord","keep":42}\n', 'utf8');
     fs.writeFileSync(path.join(installTarget, 'custom.css'), '/* install user css */\n', 'utf8');
@@ -931,7 +931,7 @@ test('tools/install-plugin.cjs is managed by SYNC_ROOT_FILES and atomic manifest
 
     // 4) installPlugin deploys tools/install-plugin.cjs into target pluginDir with exact SHA-256 parity
     const hostCfgDir = path.join(tmpDir, '.gemini', 'config');
-    const pluginTarget = path.join(hostCfgDir, 'plugins', 'obsidian-prism');
+    const pluginTarget = path.join(hostCfgDir, 'plugins', 'ag-prism');
     fs.mkdirSync(hostCfgDir, { recursive: true });
     await installPluginMod.installPlugin({
       sourceDir: ROOT,
@@ -985,7 +985,7 @@ test('GAP-2: workbench/app.js, README.en.md, CHANGELOG.md are managed in sync ma
   const tmpDir = mkTmp('prism-gap2-sync-');
   try {
     const hostCfgDir = path.join(tmpDir, '.gemini', 'config');
-    const pluginTarget = path.join(hostCfgDir, 'plugins', 'obsidian-prism');
+    const pluginTarget = path.join(hostCfgDir, 'plugins', 'ag-prism');
     fs.mkdirSync(path.join(pluginTarget, 'wallpapers'), { recursive: true });
     fs.mkdirSync(path.join(pluginTarget, 'backups'), { recursive: true });
     fs.mkdirSync(path.join(pluginTarget, 'docs'), { recursive: true });
@@ -995,7 +995,7 @@ test('GAP-2: workbench/app.js, README.en.md, CHANGELOG.md are managed in sync ma
     fs.writeFileSync(path.join(pluginTarget, 'custom.css'), '/* keep custom */\n', 'utf8');
     fs.writeFileSync(path.join(pluginTarget, 'wallpapers', 'bg.webp'), 'WP-BYTES', 'utf8');
     fs.writeFileSync(path.join(pluginTarget, 'backups', 'snap.json'), '{"snap":1}\n', 'utf8');
-    fs.writeFileSync(path.join(hostCfgDir, 'obsidian-prism-thought.json'), '{"secret":"keep"}\n', 'utf8');
+    fs.writeFileSync(path.join(hostCfgDir, 'ag-prism-thought.json'), '{"secret":"keep"}\n', 'utf8');
 
     const res = await installPluginMod.installPlugin({
       sourceDir: ROOT,
@@ -1016,7 +1016,7 @@ test('GAP-2: workbench/app.js, README.en.md, CHANGELOG.md are managed in sync ma
     assert.equal(fs.readFileSync(path.join(pluginTarget, 'custom.css'), 'utf8'), '/* keep custom */\n');
     assert.equal(fs.readFileSync(path.join(pluginTarget, 'wallpapers', 'bg.webp'), 'utf8'), 'WP-BYTES');
     assert.equal(fs.readFileSync(path.join(pluginTarget, 'backups', 'snap.json'), 'utf8'), '{"snap":1}\n');
-    assert.equal(fs.readFileSync(path.join(hostCfgDir, 'obsidian-prism-thought.json'), 'utf8'), '{"secret":"keep"}\n');
+    assert.equal(fs.readFileSync(path.join(hostCfgDir, 'ag-prism-thought.json'), 'utf8'), '{"secret":"keep"}\n');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

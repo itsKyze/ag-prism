@@ -1,4 +1,4 @@
-// Obsidian Prism Diff path、URI parse Unified Diff parse(Tier 1)
+// AG Prism Diff path、URI parse Unified Diff parse(Tier 1)
 import fs from 'node:fs';
 import path from 'node:path';
 import { isBlockedUncPath } from '../../vendor/omni-viewer/omni-server.mjs';
@@ -92,7 +92,7 @@ export function isSensitiveInlineDiffPath(filePath) {
   for (const b of basesToCheck) {
     if (b.startsWith('.env')) return true;
     if (b.endsWith('_history')) return true;
-    if (/^obsidian-prism-(?:thought|suggester|wallpaper|sidebar|storage-guard|usage-rollup)/.test(b) && (b.endsWith('.json') || b.endsWith('.json.tmp'))) {
+    if (/^ag-prism-(?:thought|suggester|wallpaper|sidebar|storage-guard|usage-rollup)/.test(b) && (b.endsWith('.json') || b.endsWith('.json.tmp'))) {
       return true;
     }
     if (/^config\.backup(?:\.|$)/.test(b)) return true;

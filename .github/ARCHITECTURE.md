@@ -1,7 +1,7 @@
-# Obsidian Prism Architecture Constitution
+# AG Prism Architecture Constitution
 
 > **Supreme Engineering Constitution**
-> This document defines the permanent architectural boundaries, ten inviolable engineering laws, and automated fitness gates for **Obsidian Prism**.
+> This document defines the permanent architectural boundaries, ten inviolable engineering laws, and automated fitness gates for **AG Prism**.
 > Any feature addition, refactoring, compatibility patch, or community Pull Request must adhere to this constitution, enforced automatically by `test/gates/*.test.mjs` (`npm run test:gates`, 6 suites / 28 checks) and CI Fail-Fast workflows.
 > The practical contract for AI coding agents is documented in [`AGENTS.md`](../AGENTS.md); permanent architectural decision records are cataloged in [`docs/adr/README.md`](../docs/adr/README.md).
 
@@ -121,7 +121,7 @@
 ## Core Directory Layout
 
 ```text
-obsidian-prism/
+ag-prism/
 ├── AGENTS.md                        # AI agent contract (Four-State Delivery, 300Hz Redlines, 6-Item Checklist)
 ├── .github/                         # ARCHITECTURE.md / CONTRIBUTING.md / SECURITY.md / CI Workflows
 ├── docs/                            # adr/ (ADR-001~006) / CODE_SIGNING_POLICY.md / CONTRIBUTORS.md / host-compat/

@@ -1,4 +1,4 @@
-// Obsidian Prism — Omni Local Streaming Gateway & Sandbox RPC (127.0.0.1 loopback)
+// AG Prism — Omni Local Streaming Gateway & Sandbox RPC (127.0.0.1 loopback)
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -161,7 +161,7 @@ const SENSITIVE_BASENAMES = new Set([
   'hosts.yml',
   'logins.json',
   'key4.db',
-  'obsidian-prism-sidebar.json',
+  'ag-prism-sidebar.json',
   'credentials.json',
   'kubeconfig',
   'cookies',
@@ -240,7 +240,7 @@ export function isSensitiveFilePath(filePath) {
   const base = path.posix.basename(normalized).toLowerCase();
   if (!base) return false;
   if (base === '.env' || base.startsWith('.env.')) return true;
-  if (/^obsidian-prism-thought.*\.json(?:\.tmp)?$/i.test(base)) return true;
+  if (/^ag-prism-thought.*\.json(?:\.tmp)?$/i.test(base)) return true;
   if (SENSITIVE_BASENAMES.has(base)) return true;
   const ext = path.posix.extname(base);
   if (ext && SENSITIVE_EXTS.has(ext)) return true;

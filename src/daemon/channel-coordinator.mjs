@@ -1,4 +1,4 @@
-// Obsidian Prism generalchannel、、uninstallexpressionparse(CHANNEL_REGISTRY,  Mixin)
+// AG Prism generalchannel、、uninstallexpressionparse(CHANNEL_REGISTRY,  Mixin)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

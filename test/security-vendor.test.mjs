@@ -1182,7 +1182,7 @@ test('security-vendor 11: Static test-hygiene gate forbids unsafe ThoughtTransla
         violations.push(`${file}:${lineNo} passes invalid option storePath (must use configFile/configDir/homeDir)`);
       }
       if (!/\b(?:configFile|configDir|homeDir)\b/.test(argText)) {
-        violations.push(`${file}:${lineNo} omits configFile/configDir/homeDir isolation (risk of overwriting ~/.gemini/config/obsidian-prism-thought.json)`);
+        violations.push(`${file}:${lineNo} omits configFile/configDir/homeDir isolation (risk of overwriting ~/.gemini/config/ag-prism-thought.json)`);
       }
     }
   }

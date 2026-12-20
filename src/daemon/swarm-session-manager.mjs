@@ -1,4 +1,4 @@
-// Obsidian Prism Swarm (OOPIF + Frame + host-i18n , ,  Mixin)
+// AG Prism Swarm (OOPIF + Frame + host-i18n , ,  Mixin)
 
 export class SwarmSessionManager {
   constructor({

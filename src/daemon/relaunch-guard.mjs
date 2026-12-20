@@ -1,4 +1,4 @@
-// Obsidian Prism shortcut CDP parameterssync(Tier 1, ,  Mixin)
+// AG Prism shortcut CDP parameterssync(Tier 1, ,  Mixin)
 import fs from 'node:fs';
 import path from 'node:path';
 import { discoverActivePort } from './constants.mjs';

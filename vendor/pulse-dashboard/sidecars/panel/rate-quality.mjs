@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Summary-only timing checks: no chunk timestamps are exposed by this host.
 // These flags mean unmeasurable/suspect, not proof of upstream buffering.
 export const RATE_VERSION = 2;

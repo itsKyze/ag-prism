@@ -1,4 +1,4 @@
-// Obsidian Prism — Bipolar Studio (/studio) preview engine and Google-grade micro-motion choreography
+// AG Prism — Bipolar Studio (/studio) preview engine and Google-grade micro-motion choreography
 // - 100% zero innerHTML / outerHTML / document.write (CodeQL zero-warning compliant)
 // - Zero Emoji across workbench (monochrome linear SVG + official color Gemini / Antigravity SVG)
 // - Unified global theme palette (4 themes), Code console vs Chat aurora / Antigravity prism ambient glow

@@ -1,4 +1,4 @@
-// Inject Obsidian Prism into Antigravity windows over CDP (--watch for daemon hot-reload).
+// Inject AG Prism into Antigravity windows over CDP (--watch for daemon hot-reload).
 const fs = require('fs'), path = require('path');
 const cdpMod = require('../cdp');
 const {
@@ -538,7 +538,7 @@ async function injectOnce() {
       } else if (!periodicPickerEnabled && PERIODIC_PICKER_REMOVE_EXPRESSION) {
         await session.evaluate(PERIODIC_PICKER_REMOVE_EXPRESSION).catch(() => {});
       }
-      log(`[✓] ${shortTitle(page)} (obsidian-prism ${res.version} · status: ${res.status})`);
+      log(`[✓] ${shortTitle(page)} (ag-prism ${res.version} · status: ${res.status})`);
     } catch (err) {
       log(`[!] Skip abnormal window ${shortTitle(page)}: ${err.message}`);
     } finally {
@@ -589,7 +589,7 @@ async function watch() {
   try {
     fs.writeFileSync(LOG_FILE, '');
   } catch {}
-  log(`[*] Obsidian Prism daemon mode started (PID ${process.pid}), polling windows every 2s`);
+  log(`[*] AG Prism daemon mode started (PID ${process.pid}), polling windows every 2s`);
 
   const attached = new Map();
   let omniServer = null;
@@ -1147,7 +1147,7 @@ async function watch() {
       }
       await ensureSidebarBinding(session, entry, readConfig());
       const res = await apply(entry);
-      log(`[✓] Injected obsidian-prism: ${shortTitle(page)} (${res.status})`);
+      log(`[✓] Injected ag-prism: ${shortTitle(page)} (${res.status})`);
     } catch (err) {
       const entry = attached.get(page.id);
       if (entry) {

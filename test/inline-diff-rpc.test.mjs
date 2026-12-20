@@ -310,8 +310,8 @@ test('inline-diff-rpc 3: blocks UNC/SMB paths, traversal, null bytes, invalid sc
       'private.pem',
       'cert.p12',
       'cert.pfx',
-      'obsidian-prism-thought.json',
-      'obsidian-prism-thought-cache.json',
+      'ag-prism-thought.json',
+      'ag-prism-thought-cache.json',
       'model-hub.config.json',
       'secrets.json',
       path.join('.ssh', 'id_rsa'),
@@ -359,7 +359,7 @@ test('inline-diff-rpc 3: blocks UNC/SMB paths, traversal, null bytes, invalid sc
 
 test('inline-diff-rpc 4: PrismDaemon registers INLINE_DIFF_BINDING regardless of omniModule, enforces main-frame/docGen/payload guards, and resolves cleanly', async () => {
   const workDir = makeTempDir('ag-prism-idiff-daemon-');
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   const repoDir = initTempGitRepo('ag-prism-idiff-cdp-repo-');
   let daemon = null;
 

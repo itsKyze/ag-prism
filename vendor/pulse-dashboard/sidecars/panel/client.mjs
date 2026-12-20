@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Enhanced with cdpPort multi-instance lineage resolution and backward-compatible _fetchMetadataOnly().
 import { readFile, stat } from 'node:fs/promises';
 import { request, Agent as HttpAgent } from 'node:http';

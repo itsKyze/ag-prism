@@ -1,4 +1,4 @@
-// Obsidian Prism Daemon / CDP / React Fiber / Telemetry 周期性微卡治理专项单测
+// AG Prism Daemon / CDP / React Fiber / Telemetry 周期性微卡治理专项单测
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

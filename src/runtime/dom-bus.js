@@ -1,4 +1,4 @@
-// Obsidian Prism DOM 、、zero reflow Batcher
+// AG Prism DOM 、、zero reflow Batcher
 (function (root, factory) {
   const api = factory(root);
   const bind = (t) => { if (t) { t.__agPrismDomBus = t.__agDomBus = api; t.__agPrismPerfCaps = api.getPerfCaps; } };

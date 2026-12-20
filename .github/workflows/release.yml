@@ -33,37 +33,37 @@ jobs:
       # Critical order: sign watcher.exe FIRST -> embed signed watcher.exe into AGY_PAYLOAD.zip -> build & sign installer.exe.
       - name: "[SignPath Step 1/4] Build unsigned watcher.exe"
         if: ${{ vars.SIGNPATH_ENABLED == 'true' }}
-        run: node scripts/build-installer.mjs --watcher-only --out dist/unsigned/obsidian-prism-watcher.exe
+        run: node scripts/build-installer.mjs --watcher-only --out dist/unsigned/ag-prism-watcher.exe
       - name: "[SignPath Step 2/4] Sign watcher.exe via SignPath Foundation"
         if: ${{ vars.SIGNPATH_ENABLED == 'true' }}
         uses: signpath/github-action-submit-signing-request@v2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'obsidian-prism' }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'ag-prism' }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
-          input-artifact-path: dist/unsigned/obsidian-prism-watcher.exe
-          output-artifact-path: dist/signed/obsidian-prism-watcher.exe
+          input-artifact-path: dist/unsigned/ag-prism-watcher.exe
+          output-artifact-path: dist/signed/ag-prism-watcher.exe
           wait-for-completion: true
       - name: "[SignPath Step 3/4] Build installer.exe embedding signed watcher.exe"
         if: ${{ vars.SIGNPATH_ENABLED == 'true' }}
-        run: node scripts/build-installer.mjs --prebuilt-watcher dist/signed/obsidian-prism-watcher.exe --out dist/unsigned/obsidian-prism-installer.exe
+        run: node scripts/build-installer.mjs --prebuilt-watcher dist/signed/ag-prism-watcher.exe --out dist/unsigned/ag-prism-installer.exe
       - name: "[SignPath Step 4/4] Sign installer.exe via SignPath Foundation"
         if: ${{ vars.SIGNPATH_ENABLED == 'true' }}
         uses: signpath/github-action-submit-signing-request@v2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'obsidian-prism' }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'ag-prism' }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
-          input-artifact-path: dist/unsigned/obsidian-prism-installer.exe
-          output-artifact-path: dist/obsidian-prism-installer.exe
+          input-artifact-path: dist/unsigned/ag-prism-installer.exe
+          output-artifact-path: dist/ag-prism-installer.exe
           wait-for-completion: true
 
       - uses: actions/upload-artifact@v7
         with:
           name: windows-installer
-          path: dist/obsidian-prism-installer.exe
+          path: dist/ag-prism-installer.exe
 
   build-macos:
     if: github.event.repository.private == false
@@ -74,7 +74,7 @@ jobs:
         with:
           node-version: 22
       - name: Build Universal macOS App & DMG
-        run: node scripts/build-macos.mjs --out dist/Obsidian-Prism-macOS-universal.dmg
+        run: node scripts/build-macos.mjs --out dist/AG-Prism-macOS-universal.dmg
       - uses: actions/upload-artifact@v7
         with:
           name: macos-dmg
@@ -89,11 +89,11 @@ jobs:
         with:
           node-version: 22
       - name: Build portable Linux tarball
-        run: node scripts/build-linux.mjs --out dist/obsidian-prism-linux-portable.tar.gz
+        run: node scripts/build-linux.mjs --out dist/ag-prism-linux-portable.tar.gz
       - uses: actions/upload-artifact@v7
         with:
           name: linux-portable
-          path: dist/obsidian-prism-linux-portable.tar.gz
+          path: dist/ag-prism-linux-portable.tar.gz
 
   publish-release:
     if: github.event.repository.private == false
@@ -123,17 +123,17 @@ jobs:
           ' CHANGELOG.md)"
 
           {
-            printf '## Obsidian Prism %s\n\n' "${TAG_NAME}"
+            printf '## AG Prism %s\n\n' "${TAG_NAME}"
             if [ -n "${SECTION_BODY}" ]; then
               printf '%s\n\n' "${SECTION_BODY}"
             else
-              printf 'Release %s of Obsidian Prism. See CHANGELOG.md for details.\n\n' "${TAG_NAME}"
+              printf 'Release %s of AG Prism. See CHANGELOG.md for details.\n\n' "${TAG_NAME}"
             fi
             cat <<'EOF'
           ### Standalone Installers / 独立安装包
-          - **Windows (`x64`)**: `obsidian-prism-installer.exe`
-          - **macOS (`Universal: Apple Silicon + Intel`)**: `Obsidian-Prism-macOS-universal.dmg`
-          - **Linux (`Portable Archive`)**: `obsidian-prism-linux-portable.tar.gz`
+          - **Windows (`x64`)**: `ag-prism-installer.exe`
+          - **macOS (`Universal: Apple Silicon + Intel`)**: `AG-Prism-macOS-universal.dmg`
+          - **Linux (`Portable Archive`)**: `ag-prism-linux-portable.tar.gz`
           EOF
             printf '\n**Full Changelog**: [CHANGELOG.md](https://github.com/%s/blob/%s/CHANGELOG.md) · [Commits (%s)](https://github.com/%s/commits/%s)\n' \
               "${REPO_SLUG}" "${TAG_NAME}" "${TAG_NAME}" "${REPO_SLUG}" "${TAG_NAME}"
@@ -169,7 +169,7 @@ jobs:
             gh release edit "${TAG_NAME}" \
               --repo "${REPO_SLUG}" \
               --target "${COMMIT_SHA}" \
-              --title "Obsidian Prism ${TAG_NAME}" \
+              --title "AG Prism ${TAG_NAME}" \
               --notes-file release-notes.md \
               "${PRERELEASE_EDIT_ARGS[@]}"
           else
@@ -180,7 +180,7 @@ jobs:
               artifacts/macos-dmg/* \
               artifacts/linux-portable/* \
               artifacts/SHA256SUMS.txt \
-              --title "Obsidian Prism ${TAG_NAME}" \
+              --title "AG Prism ${TAG_NAME}" \
               --notes-file release-notes.md \
               "${PRERELEASE_CREATE_ARGS[@]}"
           fi

@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Discover IDs only. Conversation bodies and SQLite contents are never read.
 import {opendir,lstat} from 'node:fs/promises';
 import {homedir} from 'node:os';

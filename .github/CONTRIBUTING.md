@@ -1,8 +1,8 @@
-# Contributing to Obsidian Prism
+# Contributing to AG Prism
 
 > **Architecture Constitution**: Before making code changes or submitting a Pull Request, please read the supreme engineering specification **[`.github/ARCHITECTURE.md`](./ARCHITECTURE.md)** (covering zero-dependency `L0->L4` DAG, module size ratchets, single version SSOT, antivirus hygiene and host security redlines, 9-locale rules, and automated fitness gates).
 
-Thank you for contributing code, bug reproductions, and improvements to **Obsidian Prism**!
+Thank you for contributing code, bug reproductions, and improvements to **AG Prism**!
 
 ## Environment Prerequisites
 

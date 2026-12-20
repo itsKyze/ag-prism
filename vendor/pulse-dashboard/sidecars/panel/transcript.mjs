@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Optional local text estimates. Never substitute these for host context or
 // request usage. The cache contains numeric summaries, not transcript bodies.
 import {open,realpath,stat} from 'node:fs/promises';

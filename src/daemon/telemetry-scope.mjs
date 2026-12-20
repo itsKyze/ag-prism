@@ -1,4 +1,4 @@
-// Obsidian Prism telemetry Scope 、 Renderer LS-RPC pure function(Mixin,  TelemetrySubsystem)
+// AG Prism telemetry Scope 、 Renderer LS-RPC pure function(Mixin,  TelemetrySubsystem)
 import {
   buildRendererRpcExpression,
   buildRendererRpcCallExpression,

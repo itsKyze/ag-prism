@@ -443,20 +443,20 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
     assert.equal(injectedCss.includes('.ag-cs-effort-popover'), false);
     assert.equal(injectedCss.includes('.ag-cs-ctx-popover'), false);
 
-    // Settings section mounts ONLY in Appearance via on-demand Settings Channel (Ch9), rebranded to Obsidian Prism collapsible banner + About & 6 credits
-    assert.equal(sandbox.window.__agPrism.brand, 'Obsidian Prism');
+    // Settings section mounts ONLY in Appearance via on-demand Settings Channel (Ch9), rebranded to AG Prism collapsible banner + About & 6 credits
+    assert.equal(sandbox.window.__agPrism.brand, 'AG Prism');
     vm.runInNewContext(cdp.buildSettingsChannelExpression(), sandbox);
     assert.equal(generalPanel.querySelector('#ag-cs-settings-sec'), null);
     const settingsSec = appearancePanel.querySelector('#ag-cs-settings-sec');
     assert.ok(settingsSec);
-    assert.equal(settingsSec.querySelector('h3')?.textContent, 'Obsidian Prism · 黑曜棱镜');
+    assert.equal(settingsSec.querySelector('h3')?.textContent, 'AG Prism · 黑曜棱镜');
     assert.equal(settingsSec.querySelector('.ag-cs-settings-ver')?.textContent, `v${cdp.PLUGIN_VERSION}`);
     const brandMarkEl = settingsSec.querySelector('.ag-cs-settings-brand-mark');
     const brandSvgEl = brandMarkEl?.querySelector?.('svg') || brandMarkEl?.children?.[0];
     const brandMarkCls = String(brandSvgEl?.className || brandSvgEl?.getAttribute?.('class') || '');
     assert.ok(
       brandSvgEl && (brandMarkCls.includes('ag-cs-brand-logo-svg') || brandMarkCls.includes('ag-cs-settings-brand-svg')),
-      'Expected vector Obsidian Prism brand mark in collapsible header'
+      'Expected vector AG Prism brand mark in collapsible header'
     );
 
     // Default collapsed ('0') on first visit; clicking banner expands and persists '1'
@@ -502,7 +502,7 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
     assert.deepEqual(
       creditLinks.map((a) => a.getAttribute('href')),
       [
-        'https://github.com/itsKyze/obsidian-prism',
+        'https://github.com/itsKyze/ag-prism',
       ]
     );
     for (const a of creditLinks) {
@@ -2837,7 +2837,7 @@ test('Prism v1.0 regression guard: Thought Translator overlay (.ag-prism-thought
   }
 
   const html = makeNode('html', {
-    attrs: { 'data-ag-prism-thought-owner': 'obsidian-prism-thought' },
+    attrs: { 'data-ag-prism-thought-owner': 'ag-prism-thought' },
   });
   const head = makeNode('head');
   const body = makeNode('body', { className: 'theme-light' });
@@ -3009,7 +3009,7 @@ test('Prism v1.0 regression guard: Thought Translator overlay (.ag-prism-thought
     sandbox.window.__agPrismRepoBridge = (req) => {
       repoCalls.push(req.action);
       if (req.action === 'status') {
-        return Promise.resolve({ ok: true, branch: 'main', shortHash: 'abc1234', hasRemote: true, remoteUrl: 'https://github.com/example/obsidian-prism.git' });
+        return Promise.resolve({ ok: true, branch: 'main', shortHash: 'abc1234', hasRemote: true, remoteUrl: 'https://github.com/example/ag-prism.git' });
       }
       return Promise.resolve({ ok: true, updated: true, branch: 'main', shortHash: 'def5678' });
     };
@@ -3526,7 +3526,7 @@ test('v1.0.1 compiler safety fixes, unified shared string pool (< 690 KiB CI bud
   const omniExpr = cdp.buildOmniClientExpression(fakeMeta, syntheticOmniClient);
   const rpcPayloads = [];
   const hostDoc = {
-    title: 'Obsidian Prism - Antigravity',
+    title: 'AG Prism - Antigravity',
     readyState: 'complete',
     documentElement: { setAttribute() {}, hasAttribute: () => true, removeAttribute() {} },
     body: { classList: { contains: (c) => c === 'monaco-workbench' } },
@@ -3614,19 +3614,19 @@ test('v1.0.1 compiler safety fixes, unified shared string pool (< 690 KiB CI bud
 
   // 11. Native Sidecar process signature verification (Windows/macOS/Linux) & plain-HTTP title-spoof Omni token guard
   assert.equal(cdp.matchesExpectedDaemonSignature('node.exe', 'node watch.js'), true);
-  assert.equal(cdp.matchesExpectedDaemonSignature('obsidian-prism-watcher.exe', ''), true);
+  assert.equal(cdp.matchesExpectedDaemonSignature('ag-prism-watcher.exe', ''), true);
   assert.equal(
     cdp.matchesExpectedDaemonSignature(
       'Antigravity.exe',
-      '"C:\\Programs\\Antigravity\\Antigravity.exe" --import=file:///app/sidecar_sdk/register_loader.js C:\\plugins\\obsidian-prism\\sidecars\\daemon\\main.mjs'
+      '"C:\\Programs\\Antigravity\\Antigravity.exe" --import=file:///app/sidecar_sdk/register_loader.js C:\\plugins\\ag-prism\\sidecars\\daemon\\main.mjs'
     ),
     true,
-    'Host-spawned Antigravity.exe running obsidian-prism/sidecars/daemon/main.mjs must be recognized'
+    'Host-spawned Antigravity.exe running ag-prism/sidecars/daemon/main.mjs must be recognized'
   );
   assert.equal(
     cdp.matchesExpectedDaemonSignature(
       '/Applications/Antigravity.app/Contents/MacOS/Antigravity',
-      '/Applications/Antigravity.app/Contents/MacOS/Antigravity --import=file:///sidecar_sdk/register_loader.js /Users/dev/.gemini/config/plugins/obsidian-prism/sidecars/daemon/main.mjs'
+      '/Applications/Antigravity.app/Contents/MacOS/Antigravity --import=file:///sidecar_sdk/register_loader.js /Users/dev/.gemini/config/plugins/ag-prism/sidecars/daemon/main.mjs'
     ),
     true,
     'macOS host-spawned Antigravity sidecar daemon must be recognized'
@@ -3655,7 +3655,7 @@ test('v1.0.1 compiler safety fixes, unified shared string pool (< 690 KiB CI bud
   assert.equal(
     cdp.isExpectedDaemonProcess(999991, () => ({
       imageName: 'Antigravity.exe',
-      commandLine: 'Antigravity.exe --import=register_loader.js /plugins/obsidian-prism/sidecars/daemon/main.mjs',
+      commandLine: 'Antigravity.exe --import=register_loader.js /plugins/ag-prism/sidecars/daemon/main.mjs',
     })),
     true
   );
@@ -3828,7 +3828,7 @@ test('Antigravity v2.33.0+ dual-layer CDP opt-in guard: shortcut lossless patch/
   // 4. Sandbox installPlugin (--defer-relaunch-prompt + shortcut patch/restore) & PrismDaemon boot log + single-prompt dedup
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'prism-v233-guard-'));
   try {
-    const pluginDir = path.join(tmpRoot, 'plugins', 'obsidian-prism');
+    const pluginDir = path.join(tmpRoot, 'plugins', 'ag-prism');
     const hostCfgDir = path.join(tmpRoot, 'host-cfg');
     const watcherStateDir = path.join(tmpRoot, 'watcher-state');
     const missingPortFile = path.join(tmpRoot, 'DevToolsActivePort-missing');

@@ -1,4 +1,4 @@
-// Obsidian Prism (4 ,  Mixin)
+// AG Prism (4 ,  Mixin)
 export class PrismDaemonCompatBase {
   _s() {
     if (!this._subsystemsReady) this._initSubsystems({});

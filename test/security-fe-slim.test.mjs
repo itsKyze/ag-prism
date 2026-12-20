@@ -955,10 +955,10 @@ test('Main bundle budget <= 704,000 B (< 690 KiB / 706,560 B CI hard limit), sid
 
   const wbApp = fs.readFileSync(path.join(ROOT, 'workbench/app.js'), 'utf8');
   assert.ok(
-    wbApp.includes(`Obsidian Prism v${pkgVersion}`) && wbApp.includes('GPL-3.0 · itsKyze'),
+    wbApp.includes(`AG Prism v${pkgVersion}`) && wbApp.includes('GPL-3.0 · itsKyze'),
     `workbench/app.js must reflect v${pkgVersion} and GPL-3.0`
   );
-  assert.equal(wbApp.includes('Obsidian Prism v1.0.0'), false);
+  assert.equal(wbApp.includes('AG Prism v1.0.0'), false);
   assert.equal(wbApp.includes('MIT · 7 CREDITS'), false);
 
   const bugTpl = fs.readFileSync(path.join(ROOT, '.github/ISSUE_TEMPLATE/bug_report.md'), 'utf8');
@@ -973,7 +973,7 @@ test('Main bundle budget <= 704,000 B (< 690 KiB / 706,560 B CI hard limit), sid
     'vendor/wallpaper/wallpaper-settings-ui.js',
   ]) {
     const firstLine = fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/)[0];
-    assert.ok(firstLine.includes('Obsidian Prism'), `${rel} header comment must preserve Obsidian Prism attribution`);
+    assert.ok(firstLine.includes('AG Prism'), `${rel} header comment must preserve AG Prism attribution`);
     assert.equal(
       /\bv\d+\.\d+\.\d+/.test(firstLine),
       false,

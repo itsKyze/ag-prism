@@ -1,4 +1,4 @@
-// Shared build helpers for Obsidian Prism (obsidian-prism) Windows and macOS installers.
+// Shared build helpers for AG Prism (ag-prism) Windows and macOS installers.
 // Zero external npm dependencies: uses built-in Node zlib only.
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,4 +1,4 @@
-// Obsidian Prism syncpluginssync(CJS,  Node 22.0+)
+// AG Prism syncpluginssync(CJS,  Node 22.0+)
 // install-manifest.cjs applyManifestAtomicUpgrade execute staging + SHA-256 validation + rollback protectionuser。
 'use strict';
 

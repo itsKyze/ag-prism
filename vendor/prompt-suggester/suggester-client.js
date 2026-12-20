@@ -1,4 +1,4 @@
-// Obsidian Prism — Ch11 Ghost Suggester Client ( cascadeId 0 MO/0 /0 )
+// AG Prism — Ch11 Ghost Suggester Client ( cascadeId 0 MO/0 /0 )
 
 (function (root) {
   'use strict';

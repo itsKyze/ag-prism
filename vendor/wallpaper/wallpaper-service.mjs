@@ -1,5 +1,5 @@
-// Obsidian Prism — Channel 7 Local Static/Dynamic Wallpaper Service (Zero-Dependency Node ESM)
-// - Persists config atomically (0o600, symlink-safe) to ~/.gemini/config/obsidian-prism-wallpaper.json
+// AG Prism — Channel 7 Local Static/Dynamic Wallpaper Service (Zero-Dependency Node ESM)
+// - Persists config atomically (0o600, symlink-safe) to ~/.gemini/config/ag-prism-wallpaper.json
 // - Enforces strict path security (realpathSync, no UNC/device paths, no sensitive dirs, extension + magic bytes)
 // - Lazily runs an isolated 127.0.0.1:0 read-only HTTP media server with 256-bit random token & HTTP 206 Range streaming
 // - Supports <= 8 MB static image Blob fallback (get-media-blob) and parameterized native OS file picker (pick-media)
@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { resolveWindowsWatcherExePath } from '../../src/security/win-picker.mjs';
 
-export const WALLPAPER_CONFIG_FILENAME = 'obsidian-prism-wallpaper.json';
+export const WALLPAPER_CONFIG_FILENAME = 'ag-prism-wallpaper.json';
 export const MAX_BLOB_FALLBACK_BYTES = 8 * 1024 * 1024; // 8 MiB
 export const MAX_IMAGE_FILE_BYTES = 64 * 1024 * 1024; // 64 MiB
 export const MAX_VIDEO_FILE_BYTES = 512 * 1024 * 1024; // 512 MiB
@@ -728,7 +728,7 @@ export function writeConfigFileAtomicSync(configPath, cfg, fsImpl = fs) {
     throw new Error(`Refusing symbolic link wallpaper config path: ${resolved}`);
   }
   const content = JSON.stringify(sanitizeStoredConfig(cfg), null, 2) + '\n';
-  const tmpPath = path.join(dir, `.obsidian-prism-wallpaper.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`);
+  const tmpPath = path.join(dir, `.ag-prism-wallpaper.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`);
   let fd = null;
   try {
     fd = fsImpl.openSync(tmpPath, 'wx', 0o600);

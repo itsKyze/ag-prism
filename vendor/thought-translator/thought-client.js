@@ -1,11 +1,11 @@
-// Obsidian Prism — Unified Thought Translator & Polisher Client Runtime
+// AG Prism — Unified Thought Translator & Polisher Client Runtime
 
 (function (root) {
   'use strict';
   const W = root || (typeof window !== 'undefined' ? window : globalThis);
   if (!W) return;
 
-  const OWNER_ID = 'obsidian-prism-thought';
+  const OWNER_ID = 'ag-prism-thought';
   const LOCAL_CACHE_KEY = 'ag_prism_thought_zh_cache_v1';
   const VIEW_MODE_STORAGE_KEY = 'ag_prism_thought_view_mode_v1';
   const STYLE_TAG_KEY = 'ag_prism_thought_style_tag_v1';

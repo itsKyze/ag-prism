@@ -1,4 +1,4 @@
-// Obsidian Prism FSM (Per-Window AWAITING_DOM + Per-Channel ,  Mixin)
+// AG Prism FSM (Per-Window AWAITING_DOM + Per-Channel ,  Mixin)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import {
   METRICS_BINDING,
@@ -181,7 +181,7 @@ export async function verifyAndHealEntryUnlocked(orch, entry, force = false) {
         deferredThisPass = true;
       } else {
         healed = await healSecondaryChannels(orch, entry, cfg, probe, plan, { afterCh1Heal: true, now });
-        orch.log(`[↻] Hot-healed window to Obsidian Prism v${cdp.PLUGIN_VERSION}: ${orch.redact(entry.title)}`);
+        orch.log(`[↻] Hot-healed window to AG Prism v${cdp.PLUGIN_VERSION}: ${orch.redact(entry.title)}`);
       }
     } else {
       healed = await healSecondaryChannels(orch, entry, cfg, probe, plan, { afterCh1Heal: false, now });

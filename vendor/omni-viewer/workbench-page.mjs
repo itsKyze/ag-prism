@@ -1,4 +1,4 @@
-// Obsidian Prism — Omni Streaming Workbench Frontend (workbench-page.mjs)
+// AG Prism — Omni Streaming Workbench Frontend (workbench-page.mjs)
 import { WORKBENCH_I18N_TR } from './workbench-i18n-tr.mjs';
 
 const EXT_KIND_MAP = Object.freeze({

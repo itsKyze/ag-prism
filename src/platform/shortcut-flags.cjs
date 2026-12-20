@@ -94,7 +94,7 @@ function isAntigravityShortcutTarget(targetPath) {
   return base === 'antigravity.exe';
 }
 
-// Linux Antigravity execute(、.AppImage,  crashpad/language_server/tools/obsidian-prism)
+// Linux Antigravity execute(、.AppImage,  crashpad/language_server/tools/ag-prism)
 function isAntigravityLinuxTarget(targetPath) {
   const cleaned = String(targetPath || '').trim().replace(/^["']+|["']+$/g, '');
   if (!cleaned) return false;
@@ -103,7 +103,7 @@ function isAntigravityLinuxTarget(targetPath) {
     lowPath.includes('antigravity-tools') ||
     lowPath.includes('antigravity_tools') ||
     lowPath.includes('uninstall') ||
-    lowPath.includes('obsidian-prism') ||
+    lowPath.includes('ag-prism') ||
     lowPath.includes('chrome_crashpad_handler') ||
     lowPath.includes('language_server')
   ) {

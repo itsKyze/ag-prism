@@ -1,4 +1,4 @@
-// Obsidian Prism — Channel 11 Prompt Suggester Service (Beta)
+// AG Prism — Channel 11 Prompt Suggester Service (Beta)
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -426,7 +426,7 @@ function buildLowEffortParams(model, baseUrl = '') {
 export class PromptSuggesterService {
   constructor(options = {}) {
     const configDir = options.configDir || path.join(os.homedir(), '.gemini', 'config');
-    this.configFile = options.configFile || path.join(configDir, 'obsidian-prism-suggester.json');
+    this.configFile = options.configFile || path.join(configDir, 'ag-prism-suggester.json');
     this._translatorService = options.translatorService || null;
     this._getTranslatorService =
       typeof options.getTranslatorService === 'function' ? options.getTranslatorService : null;

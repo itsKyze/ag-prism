@@ -2,7 +2,7 @@
 
 > Infrastructure References: [src/compat/host-selectors.cjs](../../src/compat/host-selectors.cjs) · [scripts/probe-host-compat.mjs](../../scripts/probe-host-compat.mjs) · [test/host-compat-probe.test.mjs](../../test/host-compat-probe.test.mjs)
 
-This manual provides rapid 10-minute diagnostic and compatibility reconciliation procedures for **Obsidian Prism** during frequent Antigravity host iterations. It enforces elastic selector contracts and an "N-2 minor version cleanup" policy to prevent hotfix bloat from becoming architectural debt.
+This manual provides rapid 10-minute diagnostic and compatibility reconciliation procedures for **AG Prism** during frequent Antigravity host iterations. It enforces elastic selector contracts and an "N-2 minor version cleanup" policy to prevent hotfix bloat from becoming architectural debt.
 
 ---
 

@@ -1,4 +1,4 @@
-// Obsidian Prism — Multi-Route Free Machine Translate Client (Google GTX + Microsoft Edge/Bing)
+// AG Prism — Multi-Route Free Machine Translate Client (Google GTX + Microsoft Edge/Bing)
 // Zero external dependencies; strict HTTPS allowlist (anti-SSRF); per-route cooldowns & throttling.
 
 import crypto from 'node:crypto';

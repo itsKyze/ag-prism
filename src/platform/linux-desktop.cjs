@@ -14,7 +14,7 @@ const {
   writePatchedShortcutsRecord,
 } = require('./shortcut-flags.cjs');
 
-const LINUX_DESKTOP_SHADOW_MARKER = '# obsidian-prism-shadow-of=';
+const LINUX_DESKTOP_SHADOW_MARKER = '# ag-prism-shadow-of=';
 const LINUX_DESKTOP_FIELD_CODE_RE = /^%[fFuUdDnNickvm]$/;
 const LINUX_DEFAULT_SYSTEM_DESKTOP_DIRS = Object.freeze([
   '/usr/share/applications',
@@ -191,7 +191,7 @@ function readDesktopShadowMarker(content) {
 }
 
 function isManagedPrismDesktopContent(content) {
-  return /^\s*X-ObsidianPrism-Managed\s*=\s*true\s*$/im.test(String(content || ''));
+  return /^\s*X-AgPrism-Managed\s*=\s*true\s*$/im.test(String(content || ''));
 }
 
 // parse .desktop ([Desktop Entry] [Desktop Action ...])
@@ -536,7 +536,7 @@ function restoreLinuxDesktopShortcutsCdpFlag(opts = {}) {
   };
 }
 
-// read ~/.config/environment.d/90-obsidian-prism-gomemlimit.conf(source / eval, intercept symlink)
+// read ~/.config/environment.d/90-ag-prism-gomemlimit.conf(source / eval, intercept symlink)
 function readLinuxGoMemLimitFromEnvD(opts = {}) {
   const env = opts.env || process.env;
   const home = opts.homeDir ? path.resolve(opts.homeDir) : os.homedir();
@@ -547,7 +547,7 @@ function readLinuxGoMemLimitFromEnvD(opts = {}) {
       : path.join(home, '.config');
   const confPath = opts.envFile
     ? path.resolve(opts.envFile)
-    : path.join(xdgConfig, 'environment.d', '90-obsidian-prism-gomemlimit.conf');
+    : path.join(xdgConfig, 'environment.d', '90-ag-prism-gomemlimit.conf');
   try {
     const dir = path.dirname(confPath);
     if (isSymlinkPathSync(dir) || isSymlinkPathSync(confPath)) return '';

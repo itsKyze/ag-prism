@@ -517,7 +517,7 @@ test('Browser thought-client renders safe DOM markdown (zero XSS), toggles raw t
   assert.ok(api, '__agPrismThought should be mounted');
 
   api.sync({ thoughtTranslate: 'ai', thoughtTrigger: 'preload' });
-  assert.equal(docEl.getAttribute('data-ag-prism-thought-owner'), 'obsidian-prism-thought');
+  assert.equal(docEl.getAttribute('data-ag-prism-thought-owner'), 'ag-prism-thought');
 
   await new Promise((r) => setTimeout(r, 950));
 
@@ -555,7 +555,7 @@ test('Task 1: Restores clickable file:// source & #L line pills delegating to na
       translateStream: async () => ({
         ok: true,
         text: [
-          '我先检查 `cdp.js#L31-L45` 的压缩逻辑，并对齐 [配置入口](file:///c:/workspace/obsidian-prism/cdp.js#L31-L45)。',
+          '我先检查 `cdp.js#L31-L45` 的压缩逻辑，并对齐 [配置入口](file:///c:/workspace/ag-prism/cdp.js#L31-L45)。',
           '同时核验 ui-runtime.js#L120 的事件委托；拦截 [XSS1](javascript:alert(1)) 与 [XSS2](data:text/html,<script>alert(1)</script>) 及 [Web](https://example.com/a)。',
         ].join('\n'),
         engine: 'ai',
@@ -573,7 +573,7 @@ test('Task 1: Restores clickable file:// source & #L line pills delegating to na
   rawPara.appendChild(doc.createTextNode('Checking bundle logic in '));
 
   const nativeAnchor = doc.createElement('a');
-  nativeAnchor.setAttribute('href', 'file:///c%3A/workspace/obsidian-prism/cdp.js#L31-L45');
+  nativeAnchor.setAttribute('href', 'file:///c%3A/workspace/ag-prism/cdp.js#L31-L45');
   nativeAnchor.textContent = 'cdp.js#L31-L45';
   nativeAnchor.addEventListener('click', () => {
     nativeAnchorClicks++;
@@ -582,7 +582,7 @@ test('Task 1: Restores clickable file:// source & #L line pills delegating to na
 
   rawPara.appendChild(doc.createTextNode(' and event handler in '));
   const hostSourcePill = doc.createElement('span');
-  hostSourcePill.setAttribute('data-file-path', 'c:\\workspace\\obsidian-prism\\ui-runtime.js');
+  hostSourcePill.setAttribute('data-file-path', 'c:\\workspace\\ag-prism\\ui-runtime.js');
   hostSourcePill.setAttribute('data-line', '120');
   hostSourcePill.textContent = 'ui-runtime.js';
   hostSourcePill.addEventListener('click', () => {
@@ -1475,7 +1475,7 @@ test('Issue #105: clicking a style preset persists it right away so it survives 
       assert.equal(
         diskCheckSvc.getSanitizedConfig().stylePreset,
         'concise',
-        'preset is written to obsidian-prism-thought.json'
+        'preset is written to ag-prism-thought.json'
       );
     } finally {
       diskCheckSvc.dispose();

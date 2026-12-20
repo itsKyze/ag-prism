@@ -1,4 +1,4 @@
-// Obsidian Prism 16 channel、3 path、 Ch8 、configbroadcast(CHANNEL_REGISTRY)
+// AG Prism 16 channel、3 path、 Ch8 、configbroadcast(CHANNEL_REGISTRY)
 import { OMNI_BINDING } from '../../vendor/omni-viewer/omni-server.mjs';
 import {
   THOUGHT_BINDING,

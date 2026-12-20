@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-export const WATCHER_EXE_NAME = 'obsidian-prism-watcher.exe';
+export const WATCHER_EXE_NAME = 'ag-prism-watcher.exe';
 
 function isSafeRegularExeFile(candidatePath, lstatFn = fs.lstatSync) {
   if (typeof candidatePath !== 'string' || !candidatePath.trim()) return false;
@@ -18,8 +18,8 @@ function isSafeRegularExeFile(candidatePath, lstatFn = fs.lstatSync) {
 }
 
 /**
- * install C# obsidian-prism-watcher.exe path。
- * : parameters > AG_PRISM_WATCHER_EXE > %LOCALAPPDATA%\obsidian-prism\obsidian-prism-watcher.exe > rootDir file。
+ * install C# ag-prism-watcher.exe path。
+ * : parameters > AG_PRISM_WATCHER_EXE > %LOCALAPPDATA%\ag-prism\ag-prism-watcher.exe > rootDir file。
  * , install null notice。
  */
 export function resolveWindowsWatcherExePath(opts = {}) {
@@ -40,7 +40,7 @@ export function resolveWindowsWatcherExePath(opts = {}) {
     typeof env.LOCALAPPDATA === 'string' && env.LOCALAPPDATA.trim()
       ? env.LOCALAPPDATA.trim()
       : path.join(os.homedir(), 'AppData', 'Local');
-  candidates.push(path.join(localAppData, 'obsidian-prism', WATCHER_EXE_NAME));
+  candidates.push(path.join(localAppData, 'ag-prism', WATCHER_EXE_NAME));
   if (typeof opts.rootDir === 'string' && opts.rootDir.trim()) {
     candidates.push(path.join(opts.rootDir.trim(), WATCHER_EXE_NAME));
   }

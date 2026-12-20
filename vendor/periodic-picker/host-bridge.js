@@ -1,5 +1,5 @@
 /**
- * Obsidian Prism — Periodic Picker Host Bridge
+ * AG Prism — Periodic Picker Host Bridge
  * React Fiber / DOM Menu Bridge, Native Tooltip Suppressor, Honest 512K Telemetry & Shared Effort Memory.
  *
  * Contract:

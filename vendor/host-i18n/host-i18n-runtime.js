@@ -1,7 +1,7 @@
 /**
- * Obsidian Prism — Channel 4 On-Demand Host UI Localization Runtime (UMD, WeakMap reversible, 0fps idle)
+ * AG Prism — Channel 4 On-Demand Host UI Localization Runtime (UMD, WeakMap reversible, 0fps idle)
  *
- * Developed and maintained by itsKyze for Obsidian Prism (GPL-3.0-only).
+ * Developed and maintained by itsKyze for AG Prism (GPL-3.0-only).
  * Zero-ASAR pure CDP on-demand localization channel.
  */
 (function (root, factory) {

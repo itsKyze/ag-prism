@@ -47,7 +47,7 @@ const WORKBENCH_SERVER_FILE = path.resolve(ROOT_DIR, 'workbench/server.cjs');
 
 function makeTempEnv(prefix = 'ag-prism-sbv2-') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
-  const statePath = path.join(root, 'config', 'obsidian-prism-sidebar.json');
+  const statePath = path.join(root, 'config', 'ag-prism-sidebar.json');
   const sparkRoot = path.join(root, 'spark-boxes');
   const knowledgeRoot = path.join(root, 'knowledge-space');
   return { root, statePath, sparkRoot, knowledgeRoot };
@@ -1037,7 +1037,7 @@ test('non-sandbox pick-folder and reveal-folder invoke execFile safely with stri
     const sampleFile = path.join(validDir, 'a.txt');
     fs.writeFileSync(sampleFile, 'hi', 'utf8');
 
-    const fakeWatcherExe = path.join(env.root, 'obsidian-prism-watcher.exe');
+    const fakeWatcherExe = path.join(env.root, 'ag-prism-watcher.exe');
     fs.writeFileSync(fakeWatcherExe, 'stub-exe', 'utf8');
     const calls = [];
     const mockExecFile = async (file, args, options) => {
@@ -1277,7 +1277,7 @@ test('Shared-with-code Spark project non-destructive protection (0 global & 0 pr
     const s0 = svc.getState().snapshot;
     const storeId = s0.storeId;
 
-    // 1. 切入 Chat '/'，通过沙盒预设选择与 Code 共享物理路径的目录（obsidian-prism）
+    // 1. 切入 Chat '/'，通过沙盒预设选择与 Code 共享物理路径的目录（ag-prism）
     const toChat = await svc.handleRpc({
       version: 2,
       action: 'switch-mode',
@@ -1291,7 +1291,7 @@ test('Shared-with-code Spark project non-destructive protection (0 global & 0 pr
     const pickedShared = await svc.handleRpcAction('pick-project-directory', { preset: 'shared-code-repo' });
     assert.equal(pickedShared.ok, true);
     assert.equal(pickedShared.result.cancelled, false);
-    assert.equal(pickedShared.result.displayName, 'obsidian-prism');
+    assert.equal(pickedShared.result.displayName, 'ag-prism');
     assert.equal(pickedShared.result.sharedWithCode, true);
     assert.ok(pickedShared.result.selectionToken);
 
@@ -2767,7 +2767,7 @@ test('non-sandbox boot self-heals zero-write needs-reconciliation and sends Know
   const sparkDir = path.join(tmpDir, 'spark-locked');
   fs.mkdirSync(knowledgeDir, { recursive: true });
   fs.mkdirSync(sparkDir, { recursive: true });
-  const statePath = path.join(tmpDir, 'obsidian-prism-sidebar.json');
+  const statePath = path.join(tmpDir, 'ag-prism-sidebar.json');
 
   // 预置一个零写入的陈旧 Knowledge needs-reconciliation（旧版失败遗留）+ 一个真实写过权限的 Spark needs-reconciliation
   const { createDefaultStateV2 } = await import('../vendor/sidebar-studio/state-machine.mjs');

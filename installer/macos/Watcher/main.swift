@@ -289,8 +289,8 @@ final class WatcherApp {
         }
 
         log(InstallerI18n.tr(
-            "[*] Obsidian Prism (obsidian-prism) 守护模式启动 (PID \(selfPid))，每 2 秒检查一次窗口",
-            "[*] Obsidian Prism (obsidian-prism) watcher started (PID \(selfPid)), polling windows every 2s"
+            "[*] AG Prism (ag-prism) 守护模式启动 (PID \(selfPid))，每 2 秒检查一次窗口",
+            "[*] AG Prism (ag-prism) watcher started (PID \(selfPid)), polling windows every 2s"
         ))
 
         let stateLock = NSLock()
@@ -341,7 +341,7 @@ final class WatcherApp {
 
         signal(SIGTERM, SIG_IGN)
         signal(SIGINT, SIG_IGN)
-        let sigQueue = DispatchQueue(label: "io.github.itskyze.obsidian-prism.signals")
+        let sigQueue = DispatchQueue(label: "io.github.itskyze.ag-prism.signals")
         let termSource = DispatchSource.makeSignalSource(signal: SIGTERM, queue: sigQueue)
         termSource.setEventHandler(handler: requestExit)
         termSource.resume()
@@ -504,8 +504,8 @@ final class WatcherApp {
                 let evalVal = try applyToEntry(entry, exprSnap, omniSnap, thoughtSnap, inlineDiffSnap, runtimeChannelsSnap)
                 let status = evalVal.objectValue?["status"]?.stringValue ?? "ok"
                 self.log(InstallerI18n.tr(
-                    "[✓] 已注入 obsidian-prism: \(title) (\(status))",
-                    "[✓] Injected obsidian-prism: \(title) (\(status))"
+                    "[✓] 已注入 ag-prism: \(title) (\(status))",
+                    "[✓] Injected ag-prism: \(title) (\(status))"
                 ))
             } catch {
                 stateLock.lock()
@@ -522,7 +522,7 @@ final class WatcherApp {
             }
         }
 
-        let reloadQueue = DispatchQueue(label: "io.github.itskyze.obsidian-prism.reload")
+        let reloadQueue = DispatchQueue(label: "io.github.itskyze.ag-prism.reload")
         var pendingReloadWork: DispatchWorkItem?
         var pendingChangedHint: String?
 
@@ -667,7 +667,7 @@ final class WatcherApp {
 
         let defaultMacInstallDir = URL(
             fileURLWithPath: (FileManager.default.homeDirectoryForCurrentUser.path as NSString)
-                .appendingPathComponent("Library/Application Support/obsidian-prism")
+                .appendingPathComponent("Library/Application Support/ag-prism")
         ).standardizedFileURL.path
         let isDefaultDir = (self.baseDir == defaultMacInstallDir)
 
@@ -1437,7 +1437,7 @@ func runWatcherMain() -> Int32 {
 
     let defaultInstallDir = URL(
         fileURLWithPath: (FileManager.default.homeDirectoryForCurrentUser.path as NSString)
-            .appendingPathComponent("Library/Application Support/obsidian-prism")
+            .appendingPathComponent("Library/Application Support/ag-prism")
     ).standardizedFileURL.path
 
     let pluginDir: String

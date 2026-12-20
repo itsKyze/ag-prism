@@ -1,5 +1,5 @@
-// Optical Quota Telemetry for Obsidian Prism by itsKyze
-// Integrated & adapted for Obsidian Prism under GPL-3.0-only compatibility terms.
+// Optical Quota Telemetry for AG Prism by itsKyze
+// Integrated & adapted for AG Prism under GPL-3.0-only compatibility terms.
 // Windows zero-PowerShell / zero-WMI / zero-Add-Type discovery using native tasklist + netstat + loopback probe.
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';

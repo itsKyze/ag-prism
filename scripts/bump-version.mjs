@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Single-source-of-truth version validator & synchronizer for Obsidian Prism.
+// Single-source-of-truth version validator & synchronizer for AG Prism.
 // Zero external dependencies. Reads package.json#version as canonical SSOT.
 //
 // Usage:
@@ -199,7 +199,7 @@ function buildAnchorSpecs(parsed) {
     {
       rel: 'runtime/settings-panel.js',
       label: 'settings-panel.js export fallback version',
-      pattern: /(schema: 'obsidian-prism-config-v1', version: String\(version \|\| ')([^']+)('\))/,
+      pattern: /(schema: 'ag-prism-config-v1', version: String\(version \|\| ')([^']+)('\))/,
       expected: version,
       replace: (_, pre, _cur, post) => `${pre}${version}${post}`,
     },
@@ -213,14 +213,14 @@ function buildAnchorSpecs(parsed) {
     {
       rel: 'workbench/app.js',
       label: 'workbench/app.js about preview title',
-      pattern: /(Obsidian Prism v)([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)/,
+      pattern: /(AG Prism v)([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)/,
       expected: version,
       replace: (_, pre) => `${pre}${version}`,
     },
     {
       rel: '.github/ISSUE_TEMPLATE/bug_report.md',
       label: 'bug_report.md version template',
-      pattern: /(\*\*Obsidian Prism Version\*\*:\s*`v)([^`]+)(`)/,
+      pattern: /(\*\*AG Prism Version\*\*:\s*`v)([^`]+)(`)/,
       expected: version,
       replace: (_, pre, _cur, post) => `${pre}${version}${post}`,
     },

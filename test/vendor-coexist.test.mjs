@@ -17,7 +17,7 @@ import {
   OMNI_BINDING,
   SIDEBAR_BINDING,
   copyUpdatedRuntimeFromRepo,
-  isObsidianPrismDaemonCommandLine,
+  isAgPrismDaemonCommandLine,
 } from '../sidecars/daemon/main.mjs';
 
 const require = createRequire(import.meta.url);
@@ -242,16 +242,16 @@ function createLightweightDom() {
   return { win, doc, makeEl, observers, composerToolbar };
 }
 
-test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, THIRD_PARTY_NOTICES.md, plugin.json, and sidecar.json contract', () => {
+test('AG Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, THIRD_PARTY_NOTICES.md, plugin.json, and sidecar.json contract', () => {
   const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
-  assert.equal(pkgJson.name, 'obsidian-prism');
+  assert.equal(pkgJson.name, 'ag-prism');
   assert.equal(pkgJson.version, cdp.PLUGIN_VERSION);
   assert.equal(pkgJson.license, 'GPL-3.0-only');
 
   const pluginJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'plugin.json'), 'utf8'));
   assert.deepEqual(Object.keys(pluginJson).sort(), ['description', 'displayName', 'logo', 'name', 'version']);
-  assert.equal(pluginJson.name, 'obsidian-prism');
-  assert.equal(pluginJson.displayName, 'Obsidian Prism');
+  assert.equal(pluginJson.name, 'ag-prism');
+  assert.equal(pluginJson.displayName, 'AG Prism');
   assert.equal(pluginJson.version, pkgJson.version);
   assert.equal(pluginJson.logo, 'assets/logo.svg');
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'logo.svg')));
@@ -260,7 +260,7 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
   assert.equal(sidecarJson.command, 'node');
   assert.deepEqual(sidecarJson.args, ['main.mjs']);
   assert.equal(sidecarJson.restart_policy, 'always');
-  assert.equal(sidecarJson.display_name, 'Obsidian Prism Daemon');
+  assert.equal(sidecarJson.display_name, 'AG Prism Daemon');
   assert.equal(sidecarJson.has_web_ui, false);
 
   // Verify GPL-3.0 LICENSE, NOTICE, CITATION.cff & upstream MIT credits + non-affiliation disclaimer
@@ -278,17 +278,17 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
 
   const noticeFileTxt = fs.readFileSync(path.join(ROOT_DIR, 'NOTICE'), 'utf8');
   assert.ok(noticeFileTxt.includes('itsKyze'));
-  assert.ok(extractGithubRepoSlugs(noticeFileTxt).has('itsKyze/obsidian-prism'));
+  assert.ok(extractGithubRepoSlugs(noticeFileTxt).has('itsKyze/ag-prism'));
   assert.ok(noticeFileTxt.includes('GPL-3.0'));
 
   const citationTxt = fs.readFileSync(path.join(ROOT_DIR, 'CITATION.cff'), 'utf8');
-  assert.ok(citationTxt.includes('title: "Obsidian Prism"'));
+  assert.ok(citationTxt.includes('title: "AG Prism"'));
   assert.ok(citationTxt.includes('license: GPL-3.0-only'));
 
   const noticesTxt = fs.readFileSync(path.join(ROOT_DIR, 'THIRD_PARTY_NOTICES.md'), 'utf8');
   assert.ok(noticesTxt.includes('itsKyze'));
   const readmeTxt = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
-  const disclaimer = 'Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.';
+  const disclaimer = 'AG Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.';
   assert.ok(noticesTxt.includes(disclaimer));
   assert.ok(readmeTxt.includes(disclaimer));
 
@@ -302,11 +302,11 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
   const readmeEnSlugs = extractGithubRepoSlugs(readmeEnTxt);
   const settingsSlugs = new Set((settingsPanelMod.UPSTREAM_CREDITS || []).map((c) => c.repo));
 
-  assert.ok(noticeSlugs.has('itsKyze/obsidian-prism'), 'THIRD_PARTY_NOTICES.md must credit itsKyze/obsidian-prism');
-  assert.ok(noticeFileTxt.includes('itsKyze/obsidian-prism'), 'NOTICE must credit itsKyze/obsidian-prism');
-  assert.ok(readmeSlugs.has('itsKyze/obsidian-prism'), 'README.md must credit itsKyze/obsidian-prism');
-  assert.ok(readmeEnSlugs.has('itsKyze/obsidian-prism'), 'README.en.md must credit itsKyze/obsidian-prism');
-  assert.ok(settingsSlugs.has('itsKyze/obsidian-prism'), 'settings-panel.js must credit itsKyze/obsidian-prism');
+  assert.ok(noticeSlugs.has('itsKyze/ag-prism'), 'THIRD_PARTY_NOTICES.md must credit itsKyze/ag-prism');
+  assert.ok(noticeFileTxt.includes('itsKyze/ag-prism'), 'NOTICE must credit itsKyze/ag-prism');
+  assert.ok(readmeSlugs.has('itsKyze/ag-prism'), 'README.md must credit itsKyze/ag-prism');
+  assert.ok(readmeEnSlugs.has('itsKyze/ag-prism'), 'README.en.md must credit itsKyze/ag-prism');
+  assert.ok(settingsSlugs.has('itsKyze/ag-prism'), 'settings-panel.js must credit itsKyze/ag-prism');
 
   assert.ok(noticesTxt.includes('itsKyze'), 'THIRD_PARTY_NOTICES.md must retain itsKyze');
   assert.ok(noticeFileTxt.includes('itsKyze'), 'NOTICE must retain itsKyze');
@@ -342,7 +342,7 @@ test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, TH
   }
 });
 
-test('i18n-locales.js covers all 8 languages (zh-CN, zh-TW, en, ja, ko, es, fr, de) + legacy yue fallback with Obsidian Prism brand, fold hints, coexistence & About keys', () => {
+test('i18n-locales.js covers all 8 languages (zh-CN, zh-TW, en, ja, ko, es, fr, de) + legacy yue fallback with AG Prism brand, fold hints, coexistence & About keys', () => {
   const langs = ['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'es', 'fr', 'de'];
   const requiredKeys = [
     'sectionTitle',
@@ -385,7 +385,7 @@ test('i18n-locales.js covers all 8 languages (zh-CN, zh-TW, en, ja, ko, es, fr, 
     assert.ok(/B[eê]ta/i.test(ui.setSidebarStudioTitle), `Chat module title must mark Beta for ${lang}`);
   }
   const zh = locales.getUiStrings('zh-CN');
-  assert.equal(zh.sectionTitle, 'Obsidian Prism · 黑曜棱镜');
+  assert.equal(zh.sectionTitle, 'AG Prism · 黑曜棱镜');
   assert.equal(zh.optWarm, 'Alabaster 暖岩');
   assert.equal(zh.optClaude, 'Alabaster 暖岩');
   assert.equal(zh.setLightPresetTitle, '浅色表面质感');
@@ -784,19 +784,19 @@ test('vendor/effort-slider/slider-coexist.js yields 100% to external __agCodexEf
   assert.equal(envSolo.win.__agCodexEffortSliderInstance, undefined);
 });
 
-test('PrismDaemon & install-plugin.cjs: obsidian-prism target, legacy antigravity-prism cleanup, and __agPrismRepoCall Git status + pull --ff-only hot-reload', async () => {
-  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'obsidian-prism-plugin-e2e-'));
+test('PrismDaemon & install-plugin.cjs: ag-prism target, legacy antigravity-prism cleanup, and __agPrismRepoCall Git status + pull --ff-only hot-reload', async () => {
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-plugin-e2e-'));
   const pluginsRoot = path.join(workDir, 'plugins');
   const legacyPluginDir = path.join(pluginsRoot, 'antigravity-prism');
-  const targetPluginDir = path.join(pluginsRoot, 'obsidian-prism');
+  const targetPluginDir = path.join(pluginsRoot, 'ag-prism');
 
   // Create mock Git remote & working clone to test executeRepoAction('status' & 'pull')
   const remoteGitDir = path.join(workDir, 'remote-origin.git');
   const localGitRepo = path.join(workDir, 'local-repo');
   execFileSync('git', ['init', '--bare', remoteGitDir], { stdio: 'ignore' });
   execFileSync('git', ['init', localGitRepo], { stdio: 'ignore' });
-  execFileSync('git', ['-C', localGitRepo, 'config', 'user.email', 'test@obsidian-prism.local'], { stdio: 'ignore' });
-  execFileSync('git', ['-C', localGitRepo, 'config', 'user.name', 'Obsidian Prism Test'], { stdio: 'ignore' });
+  execFileSync('git', ['-C', localGitRepo, 'config', 'user.email', 'test@ag-prism.local'], { stdio: 'ignore' });
+  execFileSync('git', ['-C', localGitRepo, 'config', 'user.name', 'AG Prism Test'], { stdio: 'ignore' });
   fs.writeFileSync(path.join(localGitRepo, 'README.md'), '# v1\n', 'utf8');
   execFileSync('git', ['-C', localGitRepo, 'add', 'README.md'], { stdio: 'ignore' });
   execFileSync('git', ['-C', localGitRepo, 'commit', '-m', 'init commit'], { stdio: 'ignore' });
@@ -976,7 +976,7 @@ test('PrismDaemon & install-plugin.cjs: obsidian-prism target, legacy antigravit
 
   let daemon = null;
   try {
-    assert.ok(installPluginTool.getDefaultPluginTargetDir().endsWith('obsidian-prism'));
+    assert.ok(installPluginTool.getDefaultPluginTargetDir().endsWith('ag-prism'));
 
     const installRes = await installPluginTool.installPlugin({
       sourceDir: ROOT_DIR,
@@ -1032,7 +1032,7 @@ test('PrismDaemon & install-plugin.cjs: obsidian-prism target, legacy antigravit
 
     const pusherClone = path.join(workDir, 'pusher-clone');
     execFileSync('git', ['clone', remoteGitDir, pusherClone], { stdio: 'ignore' });
-    execFileSync('git', ['-C', pusherClone, 'config', 'user.email', 'bot@obsidian-prism.local'], { stdio: 'ignore' });
+    execFileSync('git', ['-C', pusherClone, 'config', 'user.email', 'bot@ag-prism.local'], { stdio: 'ignore' });
     execFileSync('git', ['-C', pusherClone, 'config', 'user.name', 'Upstream Bot'], { stdio: 'ignore' });
     fs.writeFileSync(path.join(pusherClone, 'README.md'), '# v1.1 upstream update\n', 'utf8');
     execFileSync('git', ['-C', pusherClone, 'add', 'README.md'], { stdio: 'ignore' });
@@ -1155,7 +1155,7 @@ test('PrismDaemon & install-plugin.cjs: obsidian-prism target, legacy antigravit
 
 test('PrismDaemon HS-1 & SEC-2: 68 rapid-fire setting updates, multi-window cross-sync & reload epoch reset suffer 0 rebound & 0 script leaks; child iframe bindings are rejected & stop() disposes lazy services', async () => {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-hs1-sec2-'));
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   await installPluginTool.installPlugin({ targetDir: targetPluginDir, noCdp: true, skipHostConfig: true, startDaemon: false });
 
   const sockets = new Set();
@@ -1181,7 +1181,7 @@ test('PrismDaemon HS-1 & SEC-2: 68 rapid-fire setting updates, multi-window cros
       classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
     };
     const vmDoc = {
-      title: `Obsidian Prism - Antigravity (${pageId})`,
+      title: `AG Prism - Antigravity (${pageId})`,
       readyState: 'complete',
       hidden: false,
       documentElement: docEl,
@@ -1270,14 +1270,14 @@ test('PrismDaemon HS-1 & SEC-2: 68 rapid-fire setting updates, multi-window cros
           {
             id: 'page-a',
             type: 'page',
-            title: 'Obsidian Prism - Antigravity (A)',
+            title: 'AG Prism - Antigravity (A)',
             url: 'vscode-file://vscode-app/workbench.html',
             webSocketDebuggerUrl: `ws://127.0.0.1:${addr.port}/devtools/page/page-a`,
           },
           {
             id: 'page-b',
             type: 'page',
-            title: 'Obsidian Prism - Antigravity (B)',
+            title: 'AG Prism - Antigravity (B)',
             url: 'vscode-file://vscode-app/workbench.html',
             webSocketDebuggerUrl: `ws://127.0.0.1:${addr.port}/devtools/page/page-b`,
           },
@@ -1587,7 +1587,7 @@ test('PrismDaemon HS-1 & SEC-2: 68 rapid-fire setting updates, multi-window cros
 
 test('PrismDaemon ignores wcvBrowser non-host loopback pages after skipped-non-host without repeated reconnects or Omni token injection', async () => {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-ignore-wcv-'));
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   await installPluginTool.installPlugin({ targetDir: targetPluginDir, noCdp: true, skipHostConfig: true, startDaemon: false });
 
   const sockets = new Set();
@@ -1784,7 +1784,7 @@ test('PrismDaemon ignores wcvBrowser non-host loopback pages after skipped-non-h
 
 test('PrismDaemon security hardening: fail-closed iframe/context revocation, disabled-state SIDEBAR_BINDING & payload caps, atomic config/version-checked refresh/timer cleanup, symlink-safe sync & PID identity verification', async () => {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-sec-harden-'));
-  const targetPluginDir = path.join(workDir, 'obsidian-prism');
+  const targetPluginDir = path.join(workDir, 'ag-prism');
   await installPluginTool.installPlugin({ targetDir: targetPluginDir, noCdp: true, skipHostConfig: true, startDaemon: false });
 
   let dummyChild = null;
@@ -2123,11 +2123,11 @@ test('PrismDaemon security hardening: fail-closed iframe/context revocation, dis
     }
 
     // 4B. stopExistingDaemon PID 身份核验：无校验器不盲杀、无关 node 进程不盲杀、合法签名或测试钩子放行
-    assert.equal(isObsidianPrismDaemonCommandLine('node /plugins/obsidian-prism/sidecars/daemon/main.mjs'), true);
-    assert.equal(isObsidianPrismDaemonCommandLine('Antigravity.exe --import=file:///lib/sidecar_sdk/register_loader.js main.mjs'), true);
-    assert.equal(isObsidianPrismDaemonCommandLine('node /app/unrelated-server.js'), false);
-    assert.equal(isObsidianPrismDaemonCommandLine('Antigravity.exe --type=renderer'), false);
-    assert.equal(isObsidianPrismDaemonCommandLine('Antigravity.exe --import=file:///lib/sidecar_sdk/register_loader.js /plugins/other/main.mjs'), false);
+    assert.equal(isAgPrismDaemonCommandLine('node /plugins/ag-prism/sidecars/daemon/main.mjs'), true);
+    assert.equal(isAgPrismDaemonCommandLine('Antigravity.exe --import=file:///lib/sidecar_sdk/register_loader.js main.mjs'), true);
+    assert.equal(isAgPrismDaemonCommandLine('node /app/unrelated-server.js'), false);
+    assert.equal(isAgPrismDaemonCommandLine('Antigravity.exe --type=renderer'), false);
+    assert.equal(isAgPrismDaemonCommandLine('Antigravity.exe --import=file:///lib/sidecar_sdk/register_loader.js /plugins/other/main.mjs'), false);
 
     dummyChild = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 30000)'], { stdio: 'ignore' });
     const childPid = dummyChild.pid;
@@ -2157,10 +2157,10 @@ test('PrismDaemon security hardening: fail-closed iframe/context revocation, dis
     );
     assert.deepEqual(killedPids, []);
 
-    // 标准校验器面对真实 Obsidian Prism daemon 命令行 -> 允许终止
+    // 标准校验器面对真实 AG Prism daemon 命令行 -> 允许终止
     assert.equal(
       pidDaemon.stopExistingDaemon({
-        inspectCommandLine: () => 'node /plugins/obsidian-prism/sidecars/daemon/main.mjs',
+        inspectCommandLine: () => 'node /plugins/ag-prism/sidecars/daemon/main.mjs',
         killProcess: mockKill,
       }),
       true

@@ -1,5 +1,5 @@
 /**
- * Obsidian Prism — Channel 4 Reverse English Restoration Rules (hostLocalization: 'off')
+ * AG Prism — Channel 4 Reverse English Restoration Rules (hostLocalization: 'off')
  * Zero-dependency UMD module exposing:
  *   - CommonJS: module.exports
  *   - Browser / Electron: globalThis.__agPrismHostI18nReversePatterns

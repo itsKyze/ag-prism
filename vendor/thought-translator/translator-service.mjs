@@ -1,4 +1,4 @@
-// Obsidian Prism — Built-in Thought Translator & Polisher Service (Node Sidecar Module)
+// AG Prism — Built-in Thought Translator & Polisher Service (Node Sidecar Module)
 // - Dual Engine: Zero-config Machine Translate (GTX) + OpenAI-compatible Streaming AI Polish
 // - Multi-Profile Management: Save & switch multiple BaseURL + APIKey + Model presets
 // - Live Upstream Discovery: GET /v1/models & real-time latency test message
@@ -1191,8 +1191,8 @@ export class ThoughtTranslatorService {
   constructor(opts = {}) {
     const home = opts.homeDir || os.homedir();
     const cfgDir = opts.configDir || path.join(home, '.gemini', 'config');
-    this.configFile = opts.configFile || path.join(cfgDir, 'obsidian-prism-thought.json');
-    this.cacheFile = opts.cacheFile || path.join(cfgDir, 'obsidian-prism-thought-cache.json');
+    this.configFile = opts.configFile || path.join(cfgDir, 'ag-prism-thought.json');
+    this.cacheFile = opts.cacheFile || path.join(cfgDir, 'ag-prism-thought-cache.json');
     this._hasCustomFetch = typeof opts.fetchImpl === 'function';
     this.fetchImpl = this._hasCustomFetch ? opts.fetchImpl : globalThis.fetch;
     this._customResolveSystemProxy =

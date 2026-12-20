@@ -167,7 +167,7 @@ test('av-hygiene 2: externalized sensitive-path-rules.json & redact.mjs preserve
 
   const shouldAllow = [
     '/repo/src/index.ts',
-    'C:\\workspace\\obsidian-prism\\sidecars\\daemon\\main.mjs',
+    'C:\\workspace\\ag-prism\\sidecars\\daemon\\main.mjs',
     'README.md',
     'src/components/panel.tsx',
   ];
@@ -579,7 +579,7 @@ test(
           '    try { WindowsLnkCodec.ParseBuffer(new byte[80]); } catch (InvalidDataException) { rejectedBadHdr = true; }',
           '',
           '    // 在 MTA 线程池线程调用 SaveNewShortcut，验证自动 STA 调度 + IShellLinkW/IPersistFile 无 WScript 落盘',
-          '    Task.Run(() => WindowsLnkCodec.SaveNewShortcut(createdPath, fakeExe, "--watch --lang en", workDir, "Obsidian Prism test")).GetAwaiter().GetResult();',
+          '    Task.Run(() => WindowsLnkCodec.SaveNewShortcut(createdPath, fakeExe, "--watch --lang en", workDir, "AG Prism test")).GetAwaiter().GetResult();',
           '    WindowsLnkInfo created1 = WindowsLnkCodec.ReadFile(createdPath);',
           '    byte[] createdOrigBytes = File.ReadAllBytes(createdPath);',
           '    WindowsLnkCodec.WriteArguments(createdPath, "--watch --lang en --remote-debugging-port=0");',
@@ -670,7 +670,7 @@ test(
       assert.equal(out.createdTarget.toLowerCase(), realFakeExePath.toLowerCase());
       assert.equal(out.createdArgs, '--watch --lang en');
       assert.equal(out.createdWork.toLowerCase(), realTmpDir.toLowerCase());
-      assert.equal(out.createdName, 'Obsidian Prism test');
+      assert.equal(out.createdName, 'AG Prism test');
       assert.equal(out.createdPatchedArgs, '--watch --lang en --remote-debugging-port=0');
       assert.equal(out.createdRoundTripExact, true, 'IShellLinkW-created .lnk must round-trip byte-for-byte via MS-SHLLINK');
 
@@ -698,11 +698,11 @@ test(
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-prism-selfdel-probe-'));
     try {
       const parentDir = path.join(tmpDir, 'parent-vol');
-      const installDir = path.join(parentDir, 'obsidian-prism');
+      const installDir = path.join(parentDir, 'ag-prism');
       const fakeTempSame = path.join(tmpDir, 'temp-same');
       fs.mkdirSync(installDir, { recursive: true });
       fs.mkdirSync(fakeTempSame, { recursive: true });
-      const fakeSelf = path.join(installDir, 'obsidian-prism-installer.exe');
+      const fakeSelf = path.join(installDir, 'ag-prism-installer.exe');
       fs.writeFileSync(fakeSelf, 'stub', 'utf8');
 
       // Find an existing drive letter different from tmpDir root if available, or simulate non-existent cross-drive temp
@@ -770,11 +770,11 @@ test(
       const realFakeTempSame = fs.realpathSync.native(fakeTempSame);
       const realParentDir = fs.realpathSync.native(parentDir);
       assert.equal(fs.realpathSync.native(path.dirname(out.sameTarget)).toLowerCase(), realFakeTempSame.toLowerCase());
-      assert.ok(path.basename(out.sameTarget).startsWith('obsidian-prism-removed-'));
+      assert.ok(path.basename(out.sameTarget).startsWith('ag-prism-removed-'));
       assert.ok(out.sameTarget.endsWith('.tmp'));
 
       assert.equal(fs.realpathSync.native(path.dirname(out.crossTarget)).toLowerCase(), realParentDir.toLowerCase());
-      assert.ok(path.basename(out.crossTarget).startsWith('.obsidian-prism-removed-'));
+      assert.ok(path.basename(out.crossTarget).startsWith('.ag-prism-removed-'));
       assert.ok(out.crossTarget.endsWith('.tmp'));
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
