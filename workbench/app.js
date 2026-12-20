@@ -1309,7 +1309,7 @@
         <div class="ag-v2-settings-card" data-testid="workbench-about-preview" style="margin-top:12px;">
           <div class="ag-v2-set-row">
             <div>
-              <div class="ag-v2-set-title">About, Git Updates & Architecture · AG Prism v1.0.8-beta.5</div>
+              <div class="ag-v2-set-title">About, Git Updates & Architecture · AG Prism v1.0.8</div>
               <div class="ag-v2-set-desc">GPL-3.0 · AG Prism created and maintained by itsKyze · Pure CDP Performance & Telemetry Architecture</div>
             </div>
             <span class="ag-v2-ready-badge">GPL-3.0 · itsKyze</span>

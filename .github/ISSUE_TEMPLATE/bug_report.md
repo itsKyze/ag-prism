@@ -8,7 +8,7 @@ labels: bug
 ## Environment
 - **OS & Version**: (e.g., Windows 11 24H2 / macOS 15.1)
 - **Antigravity Version**:
-- **AG Prism Version**: `v1.0.8-beta.5`
+- **AG Prism Version**: `v1.0.8`
 - **Installation Method**: (`npm run install:plugin` / `installer.exe` / macOS `.dmg` / `node inject.js`)
 
 ## Steps to Reproduce
