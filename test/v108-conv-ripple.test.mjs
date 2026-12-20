@@ -11,8 +11,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-const rippleCore = require(path.join(ROOT, 'ripple-core.js'));
-const homeRippleHost = require(path.join(ROOT, 'home-ripple-host.js'));
+const rippleCore = require(path.join(ROOT, 'runtime', 'ripple-core.js'));
+const homeRippleHost = require(path.join(ROOT, 'runtime', 'home-ripple-host.js'));
 
 function checkBalancedBraces(css) {
   let depth = 0;
@@ -506,7 +506,7 @@ test('Issue #63 CSS, hygiene & Channel 1 budget gate (< 549,500 B, ~2 KB delta, 
     assert.equal(forbiddenRe.test(txt), false, `${rel} must contain 0 forbidden words`);
   }
 
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(/[^\x00-\x7f]/.test(css), false, 'style.css must remain 100% ASCII');
   assert.equal(/:has\(/.test(css), false, 'style.css must contain 0 :has()');
   assert.equal(checkBalancedBraces(css), true, 'style.css braces must remain balanced');
@@ -994,8 +994,8 @@ test('Issue #63 ui-runtime integration: 4-tier convRipple (off/subtle/medium/ful
   sb.globalThis = sb;
 
   // Bind host module inside sandbox context so document/window references resolve to sb
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8'), sb);
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8'), sb);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8'), sb);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8'), sb);
 
   // 1) Default config (convRipple omitted -> 'off'): 0 intrusion
   sb.__agCsUiMain({ homeLayout: 'off', homeRipple: false, motionLevel: 'ultra', ambientIntensity: '100' });

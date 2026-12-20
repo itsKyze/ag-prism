@@ -9,9 +9,9 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const runtime = require(path.join(ROOT, 'vendor', 'host-i18n', 'host-i18n-runtime.js'));
-const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
+const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
 
 function createTestEnv(initialTime = 1000) {
   let now = initialTime;

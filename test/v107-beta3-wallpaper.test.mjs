@@ -26,7 +26,7 @@ const ROOT = path.resolve(__dirname, '..');
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const wallpaperClientMod = require(path.join(ROOT, 'vendor', 'wallpaper', 'wallpaper-client.js'));
 const wallpaperSettingsUiMod = require(path.join(ROOT, 'vendor', 'wallpaper', 'wallpaper-settings-ui.js'));
-const settingsPanelMod = require(path.join(ROOT, 'settings-panel.js'));
+const settingsPanelMod = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
 
 const NO_TR_ATTRS = [
   ['translate', 'no'],

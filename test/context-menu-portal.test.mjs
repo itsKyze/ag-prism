@@ -9,10 +9,10 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const ctxMenuMod = require(path.join(ROOT, 'context-menu-btw.js'));
-const uiRuntimeFactory = require(path.join(ROOT, 'ui-runtime.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+const ctxMenuMod = require(path.join(ROOT, 'runtime', 'context-menu-btw.js'));
+const uiRuntimeFactory = require(path.join(ROOT, 'runtime', 'ui-runtime.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 function createPortalDom() {
@@ -399,7 +399,7 @@ test('ui-runtime mounts glide pill in #ag-prism-overlay-portal, prunes streaming
   assert.equal(env.doc.getElementById('ag-prism-overlay-portal'), null, 'ui-runtime.destroy() must clean up #ag-prism-overlay-portal');
 
   // 3) style.css portal rules + separator styling + strict guard against C-class backdrop-filter/animation regressions
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.ok(css.includes('#ag-prism-overlay-portal{position:fixed;inset:0;pointer-events:none;z-index:9990;contain:layout style}'));
   assert.ok(css.includes('&>:is(hr,[role="separator"])'));
   assert.ok(css.includes('pointer-events:auto;contain:layout style;'));

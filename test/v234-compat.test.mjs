@@ -26,7 +26,7 @@ const require = createRequire(import.meta.url);
 globalThis.__agCodexEffortSliderDisableAutoBoot = true;
 const effortSlider = require('../vendor/effort-slider/upstream-client.js');
 const sliderCoexist = require('../vendor/effort-slider/slider-coexist.js');
-const usageCore = require('../usage-core.js');
+const usageCore = require('../runtime/usage-core.js');
 
 test('v2.34.0 Effort Slider: normalizes kebab-case slug effortIndex and unlocks all multi-effort models', () => {
   const neonLow = { label: 'Gemini 4 Neon (Low)', modelId: 'gemini-4-neon-low', value: 1534 };
@@ -470,7 +470,7 @@ test('v2.34.0 follow-up fixes: usage-core stepCount/hours, renderer-proxy 120s d
 });
 
 test('v2.34.0 Orchestrator patch: Claude planner shows Claude icon & tunable Orchestrator mounts unlocked crystal prism bar', () => {
-  const mgc = require('../model-glyph-crystal.js');
+  const mgc = require('../runtime/model-glyph-crystal.js');
   // 1) parseModelLabelInfo recognizes Orchestrator + Claude -> brand=claude, isOrchestrator=true
   const orchClaude = mgc.parseModelLabelInfo('Orchestrator Claude Opus 5.5 High');
   assert.equal(orchClaude.isOrchestrator, true);
@@ -1638,7 +1638,7 @@ test('Issue #16 + PR #12 + Issue #11: React 19 multi-HostText [" ", "Medium"] ->
 });
 
 test('PR #17 Home Studio Quotas: fallback resilience, telemetry-off veto, no double-fire, R3 cooldowns, inline-fallback lastSnap/timeouts & daemon forwarding', async () => {
-  const homeStudioPanel = require('../home-studio-panel.js');
+  const homeStudioPanel = require('../runtime/home-studio-panel.js');
   const inlineFallback = require('../vendor/pulse-dashboard/inline-fallback.js');
   const prevWin = globalThis.window;
   const prevDoc = globalThis.document;

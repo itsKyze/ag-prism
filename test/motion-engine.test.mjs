@@ -760,8 +760,8 @@ test('smooth-caret tracks editor/host scrollTop without floating stale caret and
 });
 
 test('smooth-caret bumpMetricsEpoch invalidates emptyCaretProbeCache and prism-rim-canvas honors accentTone, ambient=0, subtle/off motion, orphan cleanup, and invalidateMetrics', () => {
-  const smoothCaretMod = require('../smooth-caret.js');
-  const prismRimMod = require('../prism-rim-canvas.js');
+  const smoothCaretMod = require('../runtime/smooth-caret.js');
+  const prismRimMod = require('../runtime/prism-rim-canvas.js');
 
   // Part A: smooth-caret emptyCaretProbeCache invalidation on bumpMetricsEpoch()
   const prevDoc = globalThis.document;
@@ -1268,7 +1268,7 @@ test('#257: Velvet stream feathering — Layer A block reveal, Layer B 5-bucket 
 });
 
 test('smooth-caret invalidates stale cache on inline decorator mount with 0 full ed.textContent reads, supports invalidateSelection, and aligns collapsed element boundary to inline pill right edge', () => {
-  const smoothCaretMod = require('../smooth-caret.js');
+  const smoothCaretMod = require('../runtime/smooth-caret.js');
   const prevDoc = globalThis.document;
   const prevWin = globalThis.window;
   const prevGetCs = globalThis.getComputedStyle;
@@ -1413,7 +1413,7 @@ test('smooth-caret invalidates stale cache on inline decorator mount with 0 full
 });
 
 test('smooth-caret aligns trailing ZWSP/BOM text node after inline Quote pill and fails safe to native caret before emptyCaretProbeCache on non-empty/decorator editors', () => {
-  const smoothCaretMod = require('../smooth-caret.js');
+  const smoothCaretMod = require('../runtime/smooth-caret.js');
   const prevDoc = globalThis.document;
   const prevWin = globalThis.window;
   const prevGetCs = globalThis.getComputedStyle;
@@ -1761,7 +1761,7 @@ test('ui-runtime invalidates smooth-caret selection and queues lightweight caret
 });
 
 test('smooth-caret hardens inline chip guards: inside-chip closest alignment, pre-rect element boundary, offset-0/ZWSP bogus rect cross-check, wrapped multi-rect chips, and bounded text-predecessor range without full editor scans', () => {
-  const smoothCaretMod = require('../smooth-caret.js');
+  const smoothCaretMod = require('../runtime/smooth-caret.js');
   const prevDoc = globalThis.document;
   const prevWin = globalThis.window;
   const prevGetCs = globalThis.getComputedStyle;

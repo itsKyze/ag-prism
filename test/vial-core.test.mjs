@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const vialCore = require('../vial-core.js');
+const vialCore = require('../runtime/vial-core.js');
 
 test('vial-core exposes 24-node physical shallow-water engine, symmetrical ionized capsule geometry, and slosh damping', () => {
   assert.equal(vialCore.WAVE_NODES, 24);
@@ -533,8 +533,8 @@ test('Issue #2/#4/#5 high-Hz & win-blur guards: pulse-vial-bridge (<31,000B) 33m
   const bridgeBytes = fs.statSync(bridgePath).size;
   assert.ok(bridgeBytes < 31000, `pulse-vial-bridge.js must stay < 31,000 B, got ${bridgeBytes} B`);
 
-  const bridgeMod = require('../pulse-vial-bridge.js');
-  const prismRimMod = require('../prism-rim-canvas.js');
+  const bridgeMod = require('../runtime/pulse-vial-bridge.js');
+  const prismRimMod = require('../runtime/prism-rim-canvas.js');
 
   // Part A: pulse-vial-bridge 180Hz steady streaming throttle (>=33ms) & win-blur 0fps pause/wake
   const winListeners = new Map();

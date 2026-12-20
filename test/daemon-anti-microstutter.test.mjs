@@ -29,9 +29,9 @@ import { DaemonLogger } from '../src/daemon/logger.mjs';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const pulseBridgeMod = require(path.join(ROOT, 'pulse-vial-bridge.js'));
+const pulseBridgeMod = require(path.join(ROOT, 'runtime', 'pulse-vial-bridge.js'));
 const inlineFallbackMod = require(path.join(ROOT, 'vendor', 'pulse-dashboard', 'inline-fallback.js'));
-const vialCore = require(path.join(ROOT, 'vial-core.js'));
+const vialCore = require(path.join(ROOT, 'runtime', 'vial-core.js'));
 
 const CID_1 = '11111111-1111-4111-8111-111111111111';
 const CID_2 = '22222222-2222-4222-8222-222222222222';
@@ -495,7 +495,7 @@ test('2. GetCascadeTrajectory incremental unchanged path skips 8 MiB projection 
 
 test('3. pulse-vial-bridge 0 :has(), GPU-only pv-in, data-has-quota sync, domBus body-MO removal, includeConversations:false & inline-fallback 0 :host-context()', async () => {
   // Static + decoded CSS hygiene
-  const bridgeSrc = fs.readFileSync(path.join(ROOT, 'pulse-vial-bridge.js'), 'utf8');
+  const bridgeSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'pulse-vial-bridge.js'), 'utf8');
   assert.equal(bridgeSrc.includes(':has('), false, 'pulse-vial-bridge.js source must have 0 :has(');
   const ctx = { G: {} };
   vm.runInNewContext(bridgeSrc.slice(bridgeSrc.indexOf('let N=null'), bridgeSrc.indexOf(',L0=Z(')) + '; globalThis.__CSS = CSS;', ctx);

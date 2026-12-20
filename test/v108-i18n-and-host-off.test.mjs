@@ -11,9 +11,9 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
-const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
+const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
 const hostI18nRuntime = require(path.join(ROOT, 'vendor/host-i18n/host-i18n-runtime.js'));
 const reversePatterns = require(path.join(ROOT, 'vendor/host-i18n/reverse-patterns.js'));
 const zhDict = JSON.parse(fs.readFileSync(path.join(ROOT, 'vendor/host-i18n/zh-CN.json'), 'utf8'));
@@ -418,7 +418,7 @@ test('Battle 2 Channel 1 Slimming (< 550 KB across all 9 language modes), SYNC_R
   }
 
   // pulse-vial-bridge.js strict < 31,000 B
-  const pvbSize = fs.statSync(path.join(ROOT, 'pulse-vial-bridge.js')).size;
+  const pvbSize = fs.statSync(path.join(ROOT, 'runtime', 'pulse-vial-bridge.js')).size;
   assert.ok(pvbSize < 31_000, `pulse-vial-bridge.js exceeded 31,000 B budget: ${pvbSize} B`);
 
   // Mascot Channel 10: 0 B when off, non-empty when on
@@ -1071,7 +1071,7 @@ test('Pre-release hardening: Ch1->Ch9 brand-mark slimming, Mascot cleanup select
   }
 
   // 4) inject.js createFastConfigRefreshBroadcaster supports Mascot enable -> disable lifecycle
-  const injectMod = require(path.join(ROOT, 'inject.js'));
+  const injectMod = require(path.join(ROOT, 'cli', 'inject.js'));
   let mCfg = { ...cdp.DEFAULT_CONFIG, mascot: 'crab', omniModule: 'off', sidebarStudio: 'off', hostLocalization: 'auto', thoughtTranslate: 'off', periodicModelPicker: 'off' };
   const evals = [];
   const sends = [];
@@ -1153,7 +1153,7 @@ test('Channel 12 (homeStudio): deferred extraction, cold/route-switch mount, ide
   const ch1AutoBytes = Buffer.byteLength(ch1AutoExpr, 'utf8');
   assert.ok(ch1AutoBytes < 547_500, `Channel 1 auto must keep >= 2 KB headroom below 549.5 KB after Ch12 split, got ${ch1AutoBytes} B`);
   const homeStudioPreparedBytes = Buffer.byteLength(
-    cdp.prepareRuntimePart('home-studio-panel.js', fs.readFileSync(path.join(ROOT, 'home-studio-panel.js'), 'utf8')),
+    cdp.prepareRuntimePart('home-studio-panel.js', fs.readFileSync(path.join(ROOT, 'runtime', 'home-studio-panel.js'), 'utf8')),
     'utf8'
   );
   assert.ok(homeStudioPreparedBytes > 20_000, `Expected split home-studio-panel.js savings > 20 KB, got ${homeStudioPreparedBytes} B`);

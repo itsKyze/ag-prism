@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
 
 function createSettingsStageHarness() {
   let fakeNow = 1000;
@@ -276,7 +276,7 @@ function createSettingsStageHarness() {
   win.globalThis = win;
   doc.defaultView = win;
 
-  const src = fs.readFileSync(path.join(ROOT, 'settings-panel.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'runtime', 'settings-panel.js'), 'utf8');
   vm.runInNewContext(src, win);
 
   return {

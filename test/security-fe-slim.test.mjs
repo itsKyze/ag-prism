@@ -11,10 +11,10 @@ const ROOT = path.resolve(__dirname, '..');
 const require = createRequire(import.meta.url);
 
 const cdp = require('../runtime/cdp.js');
-const enhancerMod = require('../host-workbench-enhancer.js');
-const i18nCore = require('../i18n-core.js');
-const i18nLocales = require('../i18n-locales.js');
-const settingsPanel = require('../settings-panel.js');
+const enhancerMod = require('../runtime/host-workbench-enhancer.js');
+const i18nCore = require('../runtime/i18n-core.js');
+const i18nLocales = require('../runtime/i18n-locales.js');
+const settingsPanel = require('../runtime/settings-panel.js');
 
 function checkBalancedDelimiters(src) {
   const stack = [];
@@ -472,12 +472,12 @@ test('host-workbench-enhancer enforces iframe postMessage protocol/origin allowl
 
   ctl.destroy();
 
-  const enhancerSrc = fs.readFileSync(path.join(ROOT, 'host-workbench-enhancer.js'), 'utf8');
+  const enhancerSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'host-workbench-enhancer.js'), 'utf8');
   assert.equal(enhancerSrc.includes('boundFoldBtns'), false, 'Dead boundFoldBtns WeakSet must be removed');
 });
 
 test('ui-runtime teardownCore cancels healBlockedExternalPulseBar 220ms timer and ignores late callbacks when destroyed', () => {
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
   const scheduled = new Map();
   let nextTid = 1;
   let clearedIds = [];
@@ -845,7 +845,7 @@ test('settings-panel persists Beta sub-tab, localizes Conversation DB Health acr
     }
     assert.ok(repoActions.includes('storage-health') && repoActions.includes('prepare-archive'), 'Storage actions must route through __agPrismRepoBridge');
 
-    const spSrc = fs.readFileSync(path.join(ROOT, 'settings-panel.js'), 'utf8');
+    const spSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'settings-panel.js'), 'utf8');
     assert.equal(spSrc.includes('localRepoPending'), false, 'Duplicate localRepoPending RPC bridge must be removed from settings-panel.js');
   } finally {
     if (prevDoc === undefined) delete globalThis.document;
@@ -864,7 +864,7 @@ test('Main bundle budget <= 704,000 B (< 690 KiB / 706,560 B CI hard limit), sid
   assert.ok(bytes < 690 * 1024, `Bundle must stay strictly < 706,560 B (690 KiB), got ${bytes} B`);
   assert.ok(bytes <= 704000, `Bundle target <= 704,000 B (headroom >= 2,560 B), got ${bytes} B`);
 
-  const cssRaw = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const cssRaw = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(cssRaw.includes('data-ag-cs-route'), false, 'Dead selector data-ag-cs-route must be removed from style.css');
 
   // Verify compiled SLIDER_CSS retains html[data-ces-slider-ready='1']-gated submenu hiding rules, never emits bare ungated [role='menu']:has(), and strips dead .ces-set* CSS

@@ -13,14 +13,14 @@ const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const cssFlatten = require(path.join(ROOT, 'src', 'compiler', 'css-flatten.cjs'));
 const cssPack = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const hopMod = require(path.join(ROOT, 'src', 'runtime', 'mascot-hop-transition.js'));
-const rigMod = require(path.join(ROOT, 'dual-mascot-rig.js'));
-const rimMod = require(path.join(ROOT, 'prism-rim-canvas.js'));
+const rigMod = require(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'));
+const rimMod = require(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'));
 const hopSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'mascot-hop-transition.js'), 'utf8');
-const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
-const rimSrc = fs.readFileSync(path.join(ROOT, 'prism-rim-canvas.js'), 'utf8');
-const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
+const rimSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'), 'utf8');
+const uiMainFactory = require(path.join(ROOT, 'runtime', 'ui-runtime.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
 
 function createQaDomEnv({ reducedMatches = false } = {}) {
   const docListeners = new Map();
@@ -323,7 +323,7 @@ function createQaDomEnv({ reducedMatches = false } = {}) {
 }
 
 test('1) CSS bucket classifier: 0 mixed-rule misrouting, step-plan/overview rim-cv strictly in core, 0 [composer="on"][composer="off"], dark-chat < 180 KB', () => {
-  const rawCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const rawCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(/:has\(/.test(rawCss), false, 'style.css must have 0 :has()');
   assert.equal(/[^\x00-\x7F]/.test(rawCss), false, 'style.css must be 100% ASCII');
 
@@ -500,7 +500,7 @@ test('2) PR #114 home top-toolbar clearance + ask_question frame-0 peek/pointer-
 });
 
 test('3) Queued messages spring CSS + mascot hop-up & gravity-land animation (squash/stretch/settle, 0 rAF idle, 0fps sleep preserved, rapid-click safe)', async () => {
-  const rawCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const rawCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.ok(rawCss.includes('@keyframes ag-cs-queued-in{') && rawCss.includes('@keyframes ag-q-o{'), 'style.css must define GPU queued enter/exit spring keyframes');
   assert.ok(hopMod.HOP_CSS.includes('@keyframes ag-prism-mascot-hop-up{') && hopMod.HOP_CSS.includes('@keyframes ag-prism-mascot-gravity-land{'), 'HOP_CSS must define hop-up & gravity-land keyframes');
   assert.ok(

@@ -344,11 +344,11 @@ test('Channel 1 size budget, Channel 6 XSS/CSS hygiene, A3 attrs, and C#/Swift C
   const ch1Bytes = Buffer.byteLength(ch1Expr, 'utf8');
   assert.ok(ch1Bytes <= 686080, `Channel 1 must stay <= 686,080 B, got ${ch1Bytes} B`);
   assert.ok(ch1Bytes < 704000, `Channel 1 must stay < 704,000 B, got ${ch1Bytes} B`);
-  const pvBytes = fs.statSync(path.join(ROOT, 'pulse-vial-bridge.js')).size;
+  const pvBytes = fs.statSync(path.join(ROOT, 'runtime', 'pulse-vial-bridge.js')).size;
   assert.ok(pvBytes < 31000, `pulse-vial-bridge.js must stay < 31,000 B, got ${pvBytes} B`);
 
   // 2) style.css redlines
-  const styleCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const styleCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(/:has\(/.test(styleCss), false, 'style.css must have 0 :has()');
   assert.equal(/[^\x00-\x7F]/.test(styleCss), false, 'style.css must have 0 non-ASCII');
   assert.equal((styleCss.match(/\{/g) || []).length, (styleCss.match(/\}/g) || []).length, 'style.css braces must balance');

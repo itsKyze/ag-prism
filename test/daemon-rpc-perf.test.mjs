@@ -234,7 +234,7 @@ test('Daemon RPC fast-path: >4 KiB payloads wrap with JSON.parse, <=4 KiB stay l
     assert.deepEqual(JSON.parse(JSON.stringify(gotMetrics)), bigMetrics);
 
     // inject.js parity check
-    const injectSrc = fs.readFileSync(path.join(ROOT, 'inject.js'), 'utf8');
+    const injectSrc = fs.readFileSync(path.join(ROOT, 'cli', 'inject.js'), 'utf8');
     assert.ok(injectSrc.includes('formatJsonArgForEval'), 'inject.js must define formatJsonArgForEval');
     assert.ok(injectSrc.includes('window.__agPrismInlineDiffResolve?.(${reqId}, ${formatJsonArgForEval(resp)})'));
   } finally {

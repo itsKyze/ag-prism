@@ -14,8 +14,8 @@ const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const schema = require(path.join(ROOT, 'src', 'config', 'schema.cjs'));
 const { createCh1Templates } = require(path.join(ROOT, 'src', 'compiler', 'ch1-templates.cjs'));
 const domBusMod = require(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'));
-const crystalCore = require(path.join(ROOT, 'crystal-prism-core.js'));
-const { createPrismRimCanvasController } = require(path.join(ROOT, 'prism-rim-canvas.js'));
+const crystalCore = require(path.join(ROOT, 'runtime', 'crystal-prism-core.js'));
+const { createPrismRimCanvasController } = require(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'));
 
 function createMockBrowserSandbox({ navigator: navObj = {}, localStorageInit = null } = {}) {
   const attrs = new Map();

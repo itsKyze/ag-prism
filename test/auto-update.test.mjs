@@ -25,9 +25,9 @@ const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), '..');
 
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
+const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
 
 function makeTempDir(prefix = 'prism-upd-test-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -754,7 +754,7 @@ test('settings-panel & 5-language i18n render autoUpdate(off default), update co
   assert.ok(bytes <= 704000, `Bundle must stay <= 704,000 B, got ${bytes} B`);
   const ghApiRe = new RegExp(['api', 'github', 'com'].join('\\.'), 'i');
   assert.equal(ghApiRe.test(expr), false, 'Renderer bundle must NEVER reference api.github.com');
-  assert.ok(fs.statSync(path.join(ROOT, 'pulse-vial-bridge.js')).size < 31000);
+  assert.ok(fs.statSync(path.join(ROOT, 'runtime', 'pulse-vial-bridge.js')).size < 31000);
 
   // Mock DOM mount test for Windows hot-reload flow and macOS manual link flow
   const prevDoc = globalThis.document;
@@ -1022,7 +1022,7 @@ test('dual update channels (stable / beta): prerelease selection, automatic stab
   fs.mkdirSync(pluginDir, { recursive: true });
   let activeCfgChannel = 'stable';
   fs.writeFileSync(
-    path.join(pluginDir, 'cdp.js'),
+    path.join(pluginDir, 'runtime', 'cdp.js'),
     "let ch='stable';module.exports={PLUGIN_VERSION:'1.0.6',DEFAULT_CONFIG:{autoUpdate:'off',updateChannel:'stable'},readConfig:()=>({autoUpdate:'off',updateChannel:global.__testUpdCh||ch,omniModule:'off'}),validateConfigEntry:()=>true,buildInjectExpression:()=>'(()=>{})()',buildConfigRefreshExpression:()=>'(()=>({refreshed:true}))()'};\n",
     'utf8'
   );

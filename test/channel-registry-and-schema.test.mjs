@@ -343,7 +343,7 @@ test('Bundle source hash and channel cache automatically invalidate on 1-byte ed
     fs.copyFileSync(path.join(ROOT, 'runtime/cdp.js'), isoCdpPath);
     fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(tmpDir, 'package.json'));
     fs.copyFileSync(path.join(ROOT, 'config.example.json'), path.join(tmpDir, 'config.example.json'));
-    fs.copyFileSync(path.join(ROOT, 'style.css'), path.join(tmpDir, 'style.css'));
+    fs.copyFileSync(path.join(ROOT, 'styles', 'style.css'), path.join(tmpDir, 'style.css'));
     fs.cpSync(path.join(ROOT, 'src'), path.join(tmpDir, 'src'), { recursive: true });
     for (const part of cdp.RUNTIME_PARTS) {
       const dst = path.join(tmpDir, part);
@@ -393,7 +393,7 @@ test('Bundle source hash and channel cache automatically invalidate on 1-byte ed
 });
 
 test('Phase 4D: settings-panel schema aligns with schema.cjs, cdp.js prunes 8 zombie exports, install-plugin decouples patch-asar, and teardown cleans all 16 audited globals safely', () => {
-  const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
+  const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
   const processProbe = require(path.join(ROOT, 'src', 'platform', 'process-probe.cjs'));
 
   // 1) settings-panel.js language & mascot enums/defaults aligned with src/config/schema.cjs

@@ -417,8 +417,8 @@ test('Task 1 fallback: v2.34 non-sibling interaction-takeover-card inside outer 
 });
 
 test('Task 2, 3, 4 & Invariants: Q&A selected contrast (.bg-secondary.border-border), subagent-only spinner dash, orbital dead-CSS cleanup, flattener & < 685KB budget', () => {
-  const cssPath = path.join(ROOT, 'style.css');
-  const uiPath = path.join(ROOT, 'ui-runtime.js');
+  const cssPath = path.join(ROOT, 'styles', 'style.css');
+  const uiPath = path.join(ROOT, 'runtime', 'ui-runtime.js');
   const cssBuf = fs.readFileSync(cssPath);
   const uiBuf = fs.readFileSync(uiPath);
   const css = cssBuf.toString('utf8');

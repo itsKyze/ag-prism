@@ -406,7 +406,7 @@ test('dom-bus: silent discardMutations() drops records with 0 broadcast, rootAtt
   assert.equal(bus.isPerfBusy(), false);
 
   // 4) Static check: home-ripple-host.js subscribes home-ripple-root with subtree: false
-  const rippleSrc = fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8');
+  const rippleSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8');
   assert.match(rippleSrc, /home-ripple-root[\s\S]{0,280}subtree:\s*false/, 'home-ripple-host.js must subscribe home-ripple-root with subtree: false');
 
   uTree(); uAttr(); uBody();

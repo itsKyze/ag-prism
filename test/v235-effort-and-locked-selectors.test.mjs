@@ -12,7 +12,7 @@ globalThis.__agCodexEffortSliderDisableAutoBoot = true;
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const sliderCoexist = require(path.join(ROOT, 'vendor', 'effort-slider', 'slider-coexist.js'));
 const upstreamSlider = require(path.join(ROOT, 'vendor', 'effort-slider', 'upstream-client.js'));
-const enhancerMod = require(path.join(ROOT, 'host-workbench-enhancer.js'));
+const enhancerMod = require(path.join(ROOT, 'runtime', 'host-workbench-enhancer.js'));
 
 function createFakeDom() {
   const attrsMap = new WeakMap();
@@ -496,7 +496,7 @@ test('v2.35.0: locked model trigger during running turn locks effort slider, blo
 });
 
 test('v2.35.0: style.css handles locked model/permissions triggers with zero :has() and within 549,500 B Ch1 budget, and host-enhancer ignores locked permissions click', () => {
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(/:has\(/.test(css), false, 'style.css must maintain 0 :has()');
   assert.match(
     css,

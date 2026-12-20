@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const rippleCore = require('../ripple-core.js');
+const rippleCore = require('../runtime/ripple-core.js');
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 test('hash and fractalNoise are deterministic and bounded in [0, 1)', () => {
@@ -1235,7 +1235,7 @@ test('Wave 1 Optics: HORIZON_FRAGMENT_SHADER & mountBrandHorizonGlow support War
 });
 
 test('Wave 1 ConvAura: Split-Rate 300Hz VSync (~60fps paced running, 1200ms idle sleep) & 3-State 0fps Semantic Afterglow Engine', () => {
-  require('../conv-aura.js');
+  require('../runtime/conv-aura.js');
   const convAuraMod = globalThis.__agPrismConvAura;
   assert.ok(convAuraMod);
   assert.equal(convAuraMod.CONV_AURA_IDLE_SLEEP_MS, 1200);
@@ -1533,7 +1533,7 @@ test('Wave 1 ConvAura: Split-Rate 300Hz VSync (~60fps paced running, 1200ms idle
 });
 
 test('Wave 3: createGlyphField & home-ripple-host honor accentTone (mono/iris/amber/cobalt/warm) and ambientIntensity=0 0fps sleep', () => {
-  const homeRippleMod = require('../home-ripple-host.js');
+  const homeRippleMod = require('../runtime/home-ripple-host.js');
 
   function make2DCanvas(width, height) {
     let lastImage = null;
@@ -2507,7 +2507,7 @@ test('Issue #64 WebGL2 white-screen hardening: Chromium canvas-lock true-2D fall
 });
 
 test('conv-aura darkAura tiers (subtle / balanced / vivid) scale dark chat optics monotonically while leaving light mode untouched', () => {
-  require('../conv-aura.js');
+  require('../runtime/conv-aura.js');
   const { computeConvAuraOptics } = globalThis.__agPrismConvAura;
   const dSubtleIdle = computeConvAuraOptics('idle', 0, 1000, true, false, {}, 'subtle');
   const dBalIdle = computeConvAuraOptics('idle', 0, 1000, true, false, {}, 'balanced');

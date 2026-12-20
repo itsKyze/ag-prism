@@ -379,8 +379,8 @@ test('2) home-studio-panel.js marks .ag-cs-home-panel-seat with all 5 attributes
     homeEl.appendChild(greeting);
     env.body.appendChild(homeEl);
 
-    const usageCore = require(path.join(ROOT, 'usage-core.js'));
-    const homeStudioMod = require(path.join(ROOT, 'home-studio-panel.js'));
+    const usageCore = require(path.join(ROOT, 'runtime', 'usage-core.js'));
+    const homeStudioMod = require(path.join(ROOT, 'runtime', 'home-studio-panel.js'));
     const ctl = homeStudioMod.createHomeStudioPanelController({
       usageCore,
       isDestroyed: () => false,
@@ -409,7 +409,7 @@ test('2) home-studio-panel.js marks .ag-cs-home-panel-seat with all 5 attributes
 
 test('3) host-workbench-enhancer.js marks fold button and nav outline popover only, never host DOM elements', () => {
   const env = createDomEnv();
-  const enhancerMod = require(path.join(ROOT, 'host-workbench-enhancer.js'));
+  const enhancerMod = require(path.join(ROOT, 'runtime', 'host-workbench-enhancer.js'));
 
   const convView = env.createElement('div', { 'data-testid': 'conversation-view' });
   const viewport = env.createElement('div', { 'data-testid': 'autoscroll-viewport' });

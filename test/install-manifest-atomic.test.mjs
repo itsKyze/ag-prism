@@ -30,7 +30,7 @@ import { buildInstaller } from '../scripts/build-installer.mjs';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const removeMod = require(path.join(ROOT, 'remove.js'));
+const removeMod = require(path.join(ROOT, 'cli', 'remove.js'));
 const installPluginMod = require(path.join(ROOT, 'tools', 'install-plugin.cjs'));
 
 function mkTmp(prefix) {

@@ -17,9 +17,9 @@ const cssPack = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const domBusMod = require(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'));
 const i18nExt = require(path.join(ROOT, 'src', 'runtime', 'i18n-ext-beta4.js'));
 const settingsExt = require(path.join(ROOT, 'src', 'runtime', 'settings-ext-beta4.js'));
-const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
+const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
 
 const CANONICAL_8_LOCALES = ['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'es', 'fr', 'de'];
 const NON_CJK_LOCALES = ['en', 'ko', 'es', 'fr', 'de'];
@@ -158,7 +158,7 @@ test('Compile-time css-flatten.cjs: semantic equivalence across @media/@supports
   assert.ok(flatCascade.indexOf('.box .a') < flatCascade.indexOf('.box #mid') && flatCascade.indexOf('.box #mid') < flatCascade.indexOf('.box .b'), 'Interleaved specificities must preserve source cascade order');
 
   // 7) Real repository style.css compile-time flattening via packCssJsExpr: single-block flat CSS, 0 bucket markers, 0 bare &, smaller LZSS than bucketed
-  const rawStyleCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const rawStyleCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   const minStyleCss = cssPack.minifyCss(rawStyleCss);
   const flatMinExpected = cssPack.minifyCss(cssFlatten.flattenNestedCss(minStyleCss));
   const packedExpr = cssPack.packCssJsExpr(minStyleCss);
@@ -545,7 +545,7 @@ test('Lossless performanceMode: schema aliases, __agPrismPerfCaps() caps, zero m
 });
 
 test('Issue #97 flexible model selector width, Blink CSS pruning, scoped motion="off" (0 universal *), and PR #103 micro-optimizations', () => {
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   // Issue #97 problem 2: no hardcoded 164px or min(300px,100%) truncation on model selector trigger
   assert.equal(css.includes('max-width:164px'), false, 'model selector label must not be hardcoded to max-width:164px');
   assert.equal(css.includes('max-width:min(300px,100%)'), false, 'model selector wrapper must not be hardcoded to min(300px,100%)');
@@ -572,15 +572,15 @@ test('Issue #97 flexible model selector width, Blink CSS pruning, scoped motion=
   assert.equal(css.includes('data-ag-cs-stream-active="1"'), false, 'style.css must not toggle backdrop-filter on transient stream-active');
 
   // ui-runtime.js motion="off" has ZERO universal * wildcard injection
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
   assert.equal(uiSrc.includes('& *::before,& *::after'), false, 'ui-runtime.js must not inject full-tree * wildcard CSS for motion="off"');
   assert.equal(domBusMod.MOTION_OFF_SCOPED_CSS.includes('*'), false, 'dom-bus MOTION_OFF_SCOPED_CSS must contain 0 universal * selectors');
 
   // PR #103 micro-optimizations wired cleanly
-  const motionSrc = fs.readFileSync(path.join(ROOT, 'motion-engine.js'), 'utf8');
+  const motionSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'motion-engine.js'), 'utf8');
   assert.ok(motionSrc.includes('ICON_HOST_SEL') && motionSrc.includes('findTarget(e.target,true)'));
   assert.ok(
-    fs.statSync(path.join(ROOT, 'motion-engine.js')).size + fs.statSync(path.join(ROOT, 'animated-icons.js')).size < 35840
+    fs.statSync(path.join(ROOT, 'runtime', 'motion-engine.js')).size + fs.statSync(path.join(ROOT, 'runtime', 'animated-icons.js')).size < 35840
   );
   const hiSrc = fs.readFileSync(path.join(ROOT, 'vendor', 'host-i18n', 'host-i18n-runtime.js'), 'utf8');
   assert.ok(hiSrc.includes('hoverBoundaryCache') && hiSrc.includes('getHoverBoundary(') && hiSrc.includes('hasHoverCandidateWork('));
@@ -597,7 +597,7 @@ test('Issue #97 flexible model selector width, Blink CSS pruning, scoped motion=
 });
 
 test('Conversation viewport stability: bottom-16 content-visibility exemption & crab 75cqh bottom clearance parity', () => {
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   const flat = cssFlatten.flattenNestedCss(css);
 
   // 1) Remove sticky-breaking whole-turn & markdown pre content-visibility:auto (PR #138),

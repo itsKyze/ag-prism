@@ -295,7 +295,7 @@ test('R2 Task 3: compile cache hook, sharded .bundle-cache/ + legacy cleanup, fa
     let lastSt = null;
     try {
       for (let i = 0; i < 3; i++) {
-        const cdpFresh = loadFreshCdp(path.join(pluginDir, 'cdp.js'));
+        const cdpFresh = loadFreshCdp(path.join(pluginDir, 'runtime', 'cdp.js'));
         const t0 = performance.now();
         lastHitExpr = cdpFresh.buildInjectExpression(cdpFresh.DEFAULT_CONFIG, { cachePath: shardDir });
         hitSamples.push(performance.now() - t0);
@@ -320,14 +320,14 @@ test('R2 Task 3: compile cache hook, sharded .bundle-cache/ + legacy cleanup, fa
     const ch1File = path.join(shardDir, 'ch1.json');
     const ch1Obj = JSON.parse(fs.readFileSync(ch1File, 'utf8'));
     fs.writeFileSync(ch1File, JSON.stringify({ ...ch1Obj, sourceHash: '0'.repeat(64) }), 'utf8');
-    const cdpTamper = loadFreshCdp(path.join(pluginDir, 'cdp.js'));
+    const cdpTamper = loadFreshCdp(path.join(pluginDir, 'runtime', 'cdp.js'));
     const healedExpr = cdpTamper.buildInjectExpression(cdpTamper.DEFAULT_CONFIG, { cachePath: shardDir });
     assert.equal(healedExpr, coldExpr);
     assert.equal(cdpTamper.getBundleCacheStats().diskHits, 0);
     assert.equal(cdpTamper.getBundleCacheStats().diskMisses, 1);
 
     // 验证同长度同 mtime 修改 style.css 1 字节 -> ctime 变 -> 回落全量 SHA-256 100% 检出
-    const stylePath = path.join(pluginDir, 'style.css');
+    const stylePath = path.join(pluginDir, 'styles', 'style.css');
     const origStat = fs.statSync(stylePath);
     const origCss = fs.readFileSync(stylePath, 'utf8');
     const mutatedCss = origCss.replace(/#([0-9a-fA-F]{6})/, (_m, hex) => `#${hex[0].toLowerCase() === 'a' ? 'b' : 'a'}${hex.slice(1)}`);
@@ -335,13 +335,13 @@ test('R2 Task 3: compile cache hook, sharded .bundle-cache/ + legacy cleanup, fa
     fs.writeFileSync(stylePath, mutatedCss, 'utf8');
     fs.utimesSync(stylePath, origStat.atime, origStat.mtime);
 
-    const cdpAfterEdit = loadFreshCdp(path.join(pluginDir, 'cdp.js'));
+    const cdpAfterEdit = loadFreshCdp(path.join(pluginDir, 'runtime', 'cdp.js'));
     const exprAfterEdit = cdpAfterEdit.buildInjectExpression(cdpAfterEdit.DEFAULT_CONFIG, { cachePath: shardDir });
     assert.notEqual(exprAfterEdit, coldExpr, '1-byte same-mtime edit must invalidate fast-stat cache via SHA-256 fallback');
     assert.equal(cdpAfterEdit.getBundleCacheStats().diskHits, 0);
     assert.equal(cdpAfterEdit.getBundleCacheStats().diskFastStatHits, 0);
   } finally {
-    try { loadFreshCdp(path.join(pluginDir, 'cdp.js')); } catch {}
+    try { loadFreshCdp(path.join(pluginDir, 'runtime', 'cdp.js')); } catch {}
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });

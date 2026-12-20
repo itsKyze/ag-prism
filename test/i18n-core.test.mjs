@@ -8,9 +8,9 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-const i18nCore = require('../i18n-core.js');
-const i18nLocales = require('../i18n-locales.js');
-const settingsPanel = require('../settings-panel.js');
+const i18nCore = require('../runtime/i18n-core.js');
+const i18nLocales = require('../runtime/i18n-locales.js');
+const settingsPanel = require('../runtime/settings-panel.js');
 const pulseInlineFallback = require('../vendor/pulse-dashboard/inline-fallback.js');
 
 function createMiniDom() {

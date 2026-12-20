@@ -1517,7 +1517,7 @@ test('Privacy hardline: autoUpdate="off" performs 0 background git fetch / GitHu
   fs.mkdirSync(pluginDir, { recursive: true });
   let cfg = { autoUpdate: 'off', updateChannel: 'stable', omniModule: 'off' };
   fs.writeFileSync(
-    path.join(pluginDir, 'cdp.js'),
+    path.join(pluginDir, 'runtime', 'cdp.js'),
     "module.exports={PLUGIN_VERSION:'1.0.8',DEFAULT_CONFIG:{autoUpdate:'off',updateChannel:'stable',omniModule:'off'},readConfig:()=>({...global.__prismPrivacyCfg}),validateConfigEntry:()=>true,buildInjectExpression:()=>'(()=>{})()',buildConfigRefreshExpression:()=>'(()=>({refreshed:true}))()'};\n",
     'utf8'
   );

@@ -11,7 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const domBusMod = require(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'));
-const enhancerMod = require(path.join(ROOT, 'host-workbench-enhancer.js'));
+const enhancerMod = require(path.join(ROOT, 'runtime', 'host-workbench-enhancer.js'));
 
 function createMiniDom() {
   const matchSimple = (el, part) => {
@@ -355,7 +355,7 @@ test('w6-1: host-workbench-enhancer eliminates scroll layout thrashing, skips co
 // 2. ui-runtime: legacy syncBleedTables cleans Wave 6 turn/response over-marking, axO debounces childList & reuses MO, syncTakeoverNow batches & keeps Read < Write
 test('w6-2: ui-runtime omits Wave 6 whole-turn bleed marking, axO debounces childList without redundant disconnect, syncTakeoverNow separates Read/Write', async () => {
   const { doc, win } = createMiniDom();
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
 
   // Static contract check for syncTakeoverNow (Read before Write, no immediate rescanNow after Write)
   const tkBlock = uiSrc.match(/const syncTakeoverNow = \(\) => \{[\s\S]*?\n\};/);
@@ -435,9 +435,9 @@ test('w6-2: ui-runtime omits Wave 6 whole-turn bleed marking, axO debounces chil
   };
   sb.window = sb;
   sb.globalThis = sb;
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'stream-choreography.js'), 'utf8'), sb);
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'prism-rim-canvas.js'), 'utf8'), sb);
-  const uiFactory = require(path.join(ROOT, 'ui-runtime.js'));
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'runtime', 'stream-choreography.js'), 'utf8'), sb);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'), 'utf8'), sb);
+  const uiFactory = require(path.join(ROOT, 'runtime', 'ui-runtime.js'));
   vm.runInNewContext(`(${uiFactory.toString()})(${JSON.stringify(cdp.DEFAULT_CONFIG)})`, sb);
 
   const api = sb.window.__agPrism;

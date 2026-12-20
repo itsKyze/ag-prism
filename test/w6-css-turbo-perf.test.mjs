@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const CSS_PATH = path.join(ROOT, 'style.css');
+const CSS_PATH = path.join(ROOT, 'styles', 'style.css');
 const { minifyCss, flattenNestedCss, splitCssIntoBuckets } = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 

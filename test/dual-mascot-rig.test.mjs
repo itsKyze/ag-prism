@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const rig = require('../dual-mascot-rig.js');
+const rig = require('../runtime/dual-mascot-rig.js');
 
 test('dual-mascot-rig aligns strictly with official Claude Clawd PX=3 TICK=100 DOZE_TICK=400 open geometry', () => {
   assert.equal(rig.PX, 3);
@@ -2136,7 +2136,7 @@ test('PR #45 Quad mascot mode: GPT White Dragon & DeepSeek Whale sprites, 4-camp
   assert.equal(hostEl.children.filter((n) => n.className === 'ag-v2-mascot-actor').length, 0);
 
   // 3. Model camp resolver + strict parseModelLabelInfo shape preservation
-  const mgc = require('../model-glyph-crystal.js');
+  const mgc = require('../runtime/model-glyph-crystal.js');
   assert.equal(mgc.resolveMascotCamp('Claude Sonnet 4.6'), 'claude');
   assert.equal(mgc.resolveMascotCamp('Gemini 2.5 Pro'), 'gemini');
   assert.equal(mgc.resolveMascotCamp('GPT-5.2 (低)'), 'gpt');
@@ -2159,7 +2159,7 @@ test('PR #45 Quad mascot mode: GPT White Dragon & DeepSeek Whale sprites, 4-camp
 
 test('Custom mascot roster DSL: single-toggle 0/1 clamp, canonical folding, 3-way validation parity, 4-actor hot swap & VRAM cleanup, 520px layout, camp fallback & pure-minis r:+m', () => {
   const cdp = require('../runtime/cdp.js');
-  const sp = require('../settings-panel.js');
+  const sp = require('../runtime/settings-panel.js');
 
   assert.equal(rig.MASCOT_MAX_PER_SPECIES, 1, 'MASCOT_MAX_PER_SPECIES must be strictly 1');
   assert.equal(rig.MASCOT_MAX_TOTAL, 4, 'MASCOT_MAX_TOTAL must be strictly 4');
@@ -2344,8 +2344,8 @@ test('Periodic picker PP_OPEN keeps 100ms breathing in balanced/quality and enfo
 test('Octopath HD-2D 16:9 Mascot Casting Stage sub-panel: Ch9 fallback when mascot=off, 5-slot pure toggles, 4 presets, 0x0 VRAM reclaim, 36 schema keys, 8-lang zero-CJK & MIT credits', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const sp = require('../settings-panel.js');
-  const i18nLocales = require('../i18n-locales.js');
+  const sp = require('../runtime/settings-panel.js');
+  const i18nLocales = require('../runtime/i18n-locales.js');
 
   // 1. Strict 39 schema keys (37 baseline + darkAura + darkAuraStyle) & 5 mascot presets aligned with src/config/schema.cjs
   assert.equal(Object.keys(sp.PRISM_SETTINGS_SCHEMA).length, 39, 'PRISM_SETTINGS_SCHEMA must remain strictly 39 keys');
@@ -2768,8 +2768,8 @@ test('Octopath WebGL2 HD-2D engine: 4-FBO MRT pipeline, GL_NEAREST pixel filteri
 });
 
 test('Mascot Casting Stage under prefers-reduced-motion: detaching dialog immediately reclaims 0x0 VRAM and unbinds document listeners + MutationObserver', () => {
-  const sp = require('../settings-panel.js');
-  const i18nLocales = require('../i18n-locales.js');
+  const sp = require('../runtime/settings-panel.js');
+  const i18nLocales = require('../runtime/i18n-locales.js');
   const { doc, moInstances, docListeners } = createRigMockDom(760);
   doc.defaultView.matchMedia = () => ({ matches: true });
 
@@ -2838,7 +2838,7 @@ test('PR #51 queued-messages-card roof-perch: zero bottom gap, interactive roof 
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const cdp = require('../runtime/cdp.js');
 
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.ok(
     css.includes('& [data-ag-cs-crab-anchor="queued"]{position:relative !important;overflow:visible !important;}'),
     'style.css must enforce relative+visible positioning on [data-ag-cs-crab-anchor="queued"]'

@@ -13,8 +13,8 @@ const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const cssFlatten = require(path.join(ROOT, 'src', 'compiler', 'css-flatten.cjs'));
 const cssPack = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 const wallpaperClientMod = require(path.join(ROOT, 'vendor', 'wallpaper', 'wallpaper-client.js'));
-const homeStudioMod = require(path.join(ROOT, 'home-studio-panel.js'));
-const usageCoreMod = require(path.join(ROOT, 'usage-core.js'));
+const homeStudioMod = require(path.join(ROOT, 'runtime', 'home-studio-panel.js'));
+const usageCoreMod = require(path.join(ROOT, 'runtime', 'usage-core.js'));
 const effortSliderMod = require(path.join(ROOT, 'vendor', 'effort-slider', 'upstream-client.js'));
 
 function makeMiniEl(tag, opts = {}) {
@@ -126,7 +126,7 @@ function makeMiniEl(tag, opts = {}) {
 }
 
 test('1. Issue #107: style.css strips dark/light sharp box border/outline/box-shadow on [data-testid="agent-input-box"] and #antigravity.agentSidePanelInputBox', () => {
-  const rawCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const rawCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(/:has\(/.test(rawCss), false, 'style.css must contain 0 :has()');
   assert.equal(/[^\x00-\x7F]/.test(rawCss), false, 'style.css must stay 100% ASCII');
 
@@ -153,7 +153,7 @@ test('1. Issue #107: style.css strips dark/light sharp box border/outline/box-sh
 });
 
 test('2. css-flatten.cjs + css-pack.cjs: eliminates +126.8 KB cartesian bloat, splits buckets cleanly, dark-chat active CSS < 180 KB, Ch1 < 390 KB', () => {
-  const rawCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const rawCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   const minRaw = cssPack.minifyCss(rawCss);
   const flatCompact = cssPack.minifyCss(cssFlatten.flattenNestedCss(minRaw));
   const flatExpanded = cssPack.minifyCss(cssFlatten.flattenNestedCss(minRaw, { expandTopLevelIs: true }));
@@ -358,7 +358,7 @@ test('3. window.__agPrismCssMgr: single-block adoptedStyleSheets mount, 0 extra 
 
 test('4. @property (inherits:false) & variable sinking: wallpaper-client, upstream-client, and style.css pseudo-element safety redline', () => {
   // 4a) style.css registers safe local tokens as inherits:false and NEVER sets inherits:false on pseudo-element vars (unused --_fa @property purged)
-  const styleCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const styleCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal(/@property\s+--_fa\b/.test(styleCss), false, 'style.css must remove uninterpolated @property --_fa after GPU transform/opacity migration');
   for (const safeVar of ['--ag-origin-x', '--ag-origin-y', '--ag-row-i']) {
     assert.ok(
@@ -512,7 +512,7 @@ test('5. Chrome 152 native CSS Anchor Positioning (0 Forced Reflow), scroll-driv
   assert.equal(subSliderLine.includes('will-change'), false, '.ag-prism-subslider must not set static will-change');
 
   // 5c) style.css: scroll-driven top fade, expanded thought contain:layout style (no paint), static will-change & drop-shadow purge
-  const styleCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const styleCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.ok(
     styleCss.includes('@supports (animation-timeline:scroll()){html[data-ag-cs-style] [data-testid="conversation-view"]::before{opacity:0;animation:ag-cs-top-fade linear both;animation-timeline:scroll(nearest block);animation-range:0px 28px}}'),
     'conversation-view top fade must upgrade to scroll-driven opacity animation'

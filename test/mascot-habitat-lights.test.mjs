@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const rig = require(path.join(ROOT, 'dual-mascot-rig.js'));
+const rig = require(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'));
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 
 const ALL_11_MODES = [
@@ -390,7 +390,7 @@ test('4) pointer-events: none, 3-layer GPU CSS hygiene (0 filter:blur, 0 :has(, 
     const compiledBytes = Buffer.byteLength(chMascot.build({ ...cdp.DEFAULT_CONFIG, mascot: 'crab' }, { noDiskCache: true }), 'utf8');
     assert.ok(compiledBytes <= 131072, `Ch10 mascot compiled ${compiledBytes} B exceeds 131072 B`);
 
-    const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
+    const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
     assert.equal(/\.innerHTML\s*=/.test(rigSrc), false);
   } finally {
     stage.dispose();

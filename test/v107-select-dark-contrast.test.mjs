@@ -68,7 +68,7 @@ function extractTopLevelHtmlStyleBlock(css) {
 }
 
 test('Issue #15: style.css obeys zero :has(), zero non-ASCII, balanced braces, host color-scheme & high-contrast select/option rules', () => {
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
 
   // 1) Core CSS invariants
   assert.equal(css.includes(':has('), false, 'style.css must contain 0 :has( selectors');
@@ -113,7 +113,7 @@ test('Issue #15: style.css obeys zero :has(), zero non-ASCII, balanced braces, h
 });
 
 test('Issue #15: home-studio-panel.js STUDIO_EXTRA_CSS includes fallback dark-contrast option rule and survives cdp minification & Channel 1 build', () => {
-  const studioSrc = fs.readFileSync(path.join(ROOT, 'home-studio-panel.js'), 'utf8');
+  const studioSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'home-studio-panel.js'), 'utf8');
   assert.ok(
     studioSrc.includes('.ag-cs-home-ws-select{') && studioSrc.includes('color-scheme:inherit'),
     'home-studio-panel.js must set color-scheme:inherit on .ag-cs-home-ws-select'

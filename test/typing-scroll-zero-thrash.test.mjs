@@ -398,7 +398,7 @@ function createMiniDom() {
 // ── 1: dual-mascot-rig 打字 0 重绘 GPU 点头 + 单帧 rAF 合并 + 末 4 字符标点识别 ──
 test('1) dual-mascot-rig: typing keeps Canvas rc frame cache 100% hit (0 redraws), coalesces burst keys in 1 rAF, GPU-nods via translate3d, and reads <=4 tail chars for ?/!', () => {
   const env = createMiniDom();
-  const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
+  const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
   vm.runInNewContext(rigSrc, env.win);
   const host = env.makeEl('div', { rect: { left: 0, top: 0, width: 420, height: 60, right: 420, bottom: 60 } });
   env.body.appendChild(host);
@@ -443,7 +443,7 @@ test('1) dual-mascot-rig: typing keeps Canvas rc frame cache 100% hit (0 redraws
 test('2) ui-runtime: typing reads <=4 tail chars with 0 full ed.textContent reads, and pure editor text mutations skip measureCrabClearanceAll', () => {
   const env = createMiniDom();
   const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
 
   const conv = env.makeEl('div', { attrs: { 'data-testid': 'conversation-view' } });
   const ib = env.makeEl('div', { attrs: { 'data-testid': 'agent-input-box' } });
@@ -528,7 +528,7 @@ test('2) ui-runtime: typing reads <=4 tail chars with 0 full ed.textContent read
 // ── 3: smooth-caret 0 qsa('p, div') + 0 全框 textContent + 0 caret.getAnimations() ──
 test('3) smooth-caret: 0 querySelectorAll(p,div), 0 full ed.textContent reads, and 0 caret.getAnimations() during rapid typing', () => {
   const env = createMiniDom();
-  const scSrc = fs.readFileSync(path.join(ROOT, 'smooth-caret.js'), 'utf8');
+  const scSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'smooth-caret.js'), 'utf8');
   vm.runInNewContext(scSrc, env.win);
 
   const ib = env.makeEl('div', { attrs: { 'data-testid': 'agent-input-box' } });
@@ -605,7 +605,7 @@ test('3) smooth-caret: 0 querySelectorAll(p,div), 0 full ed.textContent reads, a
 // ── 4: prism-rim-canvas 滚聊天/侧栏容器 0 唤醒底部输入框测距，无关动画 0 唤醒 ──
 test('4) prism-rim-canvas: scrolling unrelated chat/sidebar containers and unrelated transitionend/animationend trigger 0 rect resets or rAF wakeups', () => {
   const env = createMiniDom();
-  const rimSrc = fs.readFileSync(path.join(ROOT, 'prism-rim-canvas.js'), 'utf8');
+  const rimSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'), 'utf8');
   vm.runInNewContext(rimSrc, env.win);
 
   const chatVp = env.makeEl('div', { attrs: { 'data-testid': 'autoscroll-viewport' } });
@@ -678,8 +678,8 @@ test('4) prism-rim-canvas: scrolling unrelated chat/sidebar containers and unrel
 test('5) ui-runtime & stream-choreography: runGuardedMut prefers discardMutations(), shared IO toggles data-ag-offscreen="1", streamMutating sets true, and sidebar snapshot avoids per-row qsa(button)', () => {
   const env = createMiniDom();
   const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
-  const scSrc = fs.readFileSync(path.join(ROOT, 'stream-choreography.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
+  const scSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'stream-choreography.js'), 'utf8');
 
   let discardCalls = 0;
   let drainCalls = 0;
@@ -800,7 +800,7 @@ test('5) ui-runtime & stream-choreography: runGuardedMut prefers discardMutation
 // ── 6: host-workbench-enhancer + inline-diff-client: 被动滚屏 0 写 scope[data-ag-scrolling]，增量作用域跳过已封存代码块并透传给 inline-diff ──
 test('6) host-workbench-enhancer & inline-diff-client: passive scroll never sets scope[data-ag-scrolling], and incremental sync scopes code blocks & inline-diff chips', () => {
   const env = createMiniDom();
-  const enhSrc = fs.readFileSync(path.join(ROOT, 'host-workbench-enhancer.js'), 'utf8');
+  const enhSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'host-workbench-enhancer.js'), 'utf8');
   const diffSrc = fs.readFileSync(path.join(ROOT, 'vendor', 'inline-diff', 'inline-diff-client.js'), 'utf8');
   vm.runInNewContext(diffSrc, env.win);
   vm.runInNewContext(enhSrc, env.win);
@@ -899,7 +899,7 @@ test('6) host-workbench-enhancer & inline-diff-client: passive scroll never sets
 test('7) ui-runtime: silences 7 duplicate alert.css <style> tags (empty textContent + media=not all + disabled=true) in place without DOM removal and restores 100% on destroy', () => {
   const env = createMiniDom();
   const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
   const alertCss = '/* remark-github-blockquote-alert/alert.css */\n.markdown-alert{padding:8px}' + ' /*x*/'.repeat(1000);
 
   const dupStyles = [];

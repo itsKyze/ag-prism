@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const ctxMenuMod = require(path.join(ROOT, 'context-menu-btw.js'));
+const ctxMenuMod = require(path.join(ROOT, 'runtime', 'context-menu-btw.js'));
 
 const NO_TR_ATTRS = [
   ['translate', 'no'],
@@ -397,7 +397,7 @@ test('1. UMD / browser singleton export & hot-reload cleanup contract', () => {
   }
 
   const env = createMockEnv();
-  const src = fs.readFileSync(path.join(ROOT, 'context-menu-btw.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'runtime', 'context-menu-btw.js'), 'utf8');
   const sb = {
     window: env.win,
     document: env.doc,
@@ -837,7 +837,7 @@ test('10. destroy() guarantees zero listener/timer/rAF/DOM leaks and style.css h
   assert.equal(ctl.openAt(50, 50), null);
 
   // style.css hygiene checks
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.equal((css.match(/:has\(/g) || []).length, 0, 'style.css must have 0 :has() selectors');
   assert.equal(/[^\x00-\x7F]/.test(css), false, 'style.css must have 0 non-ASCII characters');
   let depth = 0;

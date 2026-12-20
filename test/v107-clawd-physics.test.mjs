@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
-const rig = require('../dual-mascot-rig.js');
+const rig = require('../runtime/dual-mascot-rig.js');
 
 /**
  * 构建具备可控 rAF、ResizeObserver、MutationObserver 与零回流计数器的舞台测试夹具
@@ -685,7 +685,7 @@ test('v107 P0-3.5: mini-crab ballistic flight streams 60fps GPU translate3d+rota
 
 test('mini-crab fast dash uses smooth .1s linear transition (0 steps()) and chase/scatter states bypass enforceGroundSeparation pullback', () => {
   // 1) CSS alignment: both style.css and workbench/styles/v2-components.css align mini-crab transition to TICK=100ms (.1s linear) with 0 steps()
-  const styleCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const styleCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   const v2Css = fs.readFileSync(path.join(ROOT, 'workbench', 'styles', 'v2-components.css'), 'utf8');
   assert.equal(/steps\(/i.test(styleCss), false, 'style.css must have strictly 0 steps() usages');
   const styleMiniLine = styleCss.split('\n').find((l) => l.includes('.ag-v2-mini-crab-canvas{')) || '';
@@ -702,7 +702,7 @@ test('mini-crab fast dash uses smooth .1s linear transition (0 steps()) and chas
   assert.equal(/steps\(/i.test(v2MiniMatch[0]), false, 'v2-components.css .ag-v2-mini-crab-canvas must not use steps()');
 
   // 2) Runtime chase: sprinting mini-crab crossing past stationary pets & other mini-crabs suffers 0 enforceGroundSeparation pullback
-  const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
+  const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
   const scheduledTimers = [];
   let timerSeq = 1;
   let vmNow = 20000;

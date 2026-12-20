@@ -11,7 +11,7 @@ const cdp = require('../runtime/cdp.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('light-theme overlays avoid specificity inversion and dark fallback leaks across palettes', () => {
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   const lightBlockIdx = css.indexOf('html[data-ag-cs-style][data-ag-cs-theme="light"]');
   assert.ok(lightBlockIdx > 0, 'style.css must contain light-theme override block');
 

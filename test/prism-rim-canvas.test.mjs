@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), '..');
-const { createPrismRimCanvasController } = require(path.join(ROOT, 'prism-rim-canvas.js'));
+const { createPrismRimCanvasController } = require(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'));
 
 function createMockRimDom() {
   const attrsOf = new WeakMap();
@@ -205,7 +205,7 @@ test('surface-composer-card 使用全周 prism rim，interaction-takeover-card �
   }
 
   // style.css 共享底边反射 canvas 样式与暗/浅双主题边缘质感契约
-  const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.ok(
     css.includes('& .surface-composer-card>.ag-cs-prism-rim-cv,& [data-ag-cs-prism-reflect="bottom"]>.ag-cs-prism-rim-cv{'),
     'style.css 必须为 [data-ag-cs-prism-reflect="bottom"] 卡片（含问答卡与排队卡）挂载共享 .ag-cs-prism-rim-cv 定位样式'
@@ -310,7 +310,7 @@ test('同一 surface-composer-card 节点圆角从 28px 切换为 10px/14px/6px 
   }
 
   // 验证 ui-runtime.js 监听 data-ag-prism-mode 与 data-ag-cs-corners 变更时均调用 invRim()
-  const uiRt = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiRt = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
   assert.ok(uiRt.includes('data-ag-cs-corners'), 'ui-runtime.js ROOT_ATTR_FILTER 必须包含 data-ag-cs-corners');
   assert.match(
     uiRt,

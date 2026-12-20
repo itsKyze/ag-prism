@@ -10,7 +10,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
 const domBusMod = require(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'));
-const rippleCore = require(path.join(ROOT, 'ripple-core.js'));
+const rippleCore = require(path.join(ROOT, 'runtime', 'ripple-core.js'));
 const cssFlatten = require(path.join(ROOT, 'src', 'compiler', 'css-flatten.cjs'));
 const cssPack = require(path.join(ROOT, 'src', 'compiler', 'css-pack.cjs'));
 
@@ -263,8 +263,8 @@ test('Bug 1: 60Hz VSync (16.5ms) never beats down to 30fps in performance mode w
   assert.equal(domBusMod.PERF_CAPS_TABLE.quality.minFrameGapMs, 0, 'quality 必须保持 0ms 无节流');
 
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'ripple-worker.js'), 'utf8');
-  const hostSrc = fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8');
-  const auraSrc = fs.readFileSync(path.join(ROOT, 'conv-aura.js'), 'utf8');
+  const hostSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8');
+  const auraSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'conv-aura.js'), 'utf8');
 
   // 2) ripple-worker 渲染循环采用 g * 0.88 安全余量，且对外 getPerfMinGapMs 保留 16.67 / 0 语义
   assert.ok(workerSrc.includes('n-lD<g*.88'), 'ripple-worker 内部 rAF 节流必须应用 0.88 VSync 安全余量');
@@ -458,9 +458,9 @@ test('Bug 1: 60Hz VSync (16.5ms) never beats down to 30fps in performance mode w
 
 // ── Bug 2: 热切 performanceMode 立刻触发 optics / ripple / aura / rim 重同步 + CdpClient.cs 无 domBus 兜底 ──
 test('Bug 2: hot-switching performanceMode immediately syncs ripple/aura/rim/optics without restart and CdpClient.cs has no-domBus fallback', () => {
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
   const domBusSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'), 'utf8');
-  const i18nCoreSrc = fs.readFileSync(path.join(ROOT, 'i18n-core.js'), 'utf8');
+  const i18nCoreSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'i18n-core.js'), 'utf8');
   const clock = makeClock(1000);
   const lsMap = new Map();
   const doc = { hidden: false, readyState: 'complete', hasFocus: () => true };
@@ -670,9 +670,9 @@ test('Bug 3: performance/eco blocks CPU 2D fallback on WebGL2 failure or context
 
   // 2) home-ripple-host + 真实 ripple-core：WebGL2 失败 -> 0 CPU 静态停绘；热切 balanced <-> performance 自动淘汰/恢复 2D
   {
-    const hostSrc = fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8');
+    const hostSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8');
     const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'ripple-worker.js'), 'utf8');
-    const coreSrc = fs.readFileSync(path.join(ROOT, 'ripple-core.js'), 'utf8');
+    const coreSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ripple-core.js'), 'utf8');
     const clock = makeClock(1000);
     const counters = { createImageData: 0, putImageData: 0, fillRect: 0, fillText: 0, clearRect: 0, fill: 0, stroke: 0 };
     const doc = { hidden: false };
@@ -788,9 +788,9 @@ test('Bug 3: performance/eco blocks CPU 2D fallback on WebGL2 failure or context
 
   // 3) conv-aura + 真实 ripple-core：performance 档 WebGL2 失败直接停绘 0fps；balanced 档正常 2D
   {
-    const auraSrc = fs.readFileSync(path.join(ROOT, 'conv-aura.js'), 'utf8');
+    const auraSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'conv-aura.js'), 'utf8');
     const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'ripple-worker.js'), 'utf8');
-    const coreSrc = fs.readFileSync(path.join(ROOT, 'ripple-core.js'), 'utf8');
+    const coreSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ripple-core.js'), 'utf8');
     const clock = makeClock(1000);
     const counters = { createImageData: 0, putImageData: 0, fillRect: 0, fillText: 0, clearRect: 0, fill: 0, stroke: 0 };
     const doc = { hidden: false, hasFocus: () => true };
@@ -860,7 +860,7 @@ test('Bug 3: performance/eco blocks CPU 2D fallback on WebGL2 failure or context
 test('Bug 4: performance-only drains disable prism-rim-canvas, cap dual-mascot-rig DPR to 1, and scope style.css decorations while leaving balanced/quality intact', () => {
   // 1) prism-rim-canvas：balanced/quality 正常绘制；performance/eco 立即停绘归零释放；切回 balanced 恢复
   {
-    const rimSrc = fs.readFileSync(path.join(ROOT, 'prism-rim-canvas.js'), 'utf8');
+    const rimSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'), 'utf8');
     const clock = makeClock(1000);
     const doc = { hidden: false };
     const html = makeFakeEl('html', doc);
@@ -940,7 +940,7 @@ test('Bug 4: performance-only drains disable prism-rim-canvas, cap dual-mascot-r
 
   // 2) dual-mascot-rig：2x 高分屏下 performance 封顶 DPR=1 (96x84)，balanced/quality 保持 DPR=2 (192x168)，热切同步缩放
   {
-    const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
+    const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
     const mountAt = (perfMode) => {
       const clock = makeClock(1000);
       const mos = [];
@@ -1006,7 +1006,7 @@ test('Bug 4: performance-only drains disable prism-rim-canvas, cap dual-mascot-r
 
   // 3) style.css 扁平化产物精准校验：仅在 performance 作用域关纯装饰模糊/滚动合成/流光，保留加载状态语义且 0 影响默认档
   {
-    const rawCss = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+    const rawCss = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
     const flatCss = cssPack.minifyCss(cssFlatten.flattenNestedCss(cssPack.minifyCss(rawCss)));
     assert.ok(flatCss.includes('html[data-ag-cs-style][data-ag-cs-perf-mode="performance"] [data-testid="conversation-view"]::before{animation:none!important;animation-timeline:auto!important;opacity:0!important}'));
     assert.ok(flatCss.includes('html[data-ag-cs-style][data-ag-cs-perf-mode="performance"] :is(.ag-cs-model-glyph,[data-ag-cs-sonar="1"]){filter:none!important;animation:none!important}'));

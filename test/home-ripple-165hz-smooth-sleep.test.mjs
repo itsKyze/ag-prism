@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const rippleCore = require(path.join(ROOT, 'ripple-core.js'));
+const rippleCore = require(path.join(ROOT, 'runtime', 'ripple-core.js'));
 
 test('165Hz smooth GPU draw + 500ms idle texture upload throttling (-94% idle CPU/VRAM upload, immediate wave upload)', () => {
   assert.ok(
@@ -83,7 +83,7 @@ test('mountBrandHorizonGlow honors explicit { width: 0, height: 0 } without read
 });
 
 test('home-ripple-host pause-safe clock prevents time-teleport on wake and smoothly fades cursor aura before 0fps sleep', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8');
   let now = 5000;
   let rafSeq = 1;
   const rafs = new Map();
@@ -189,7 +189,7 @@ test('home-ripple-host pause-safe clock prevents time-teleport on wake and smoot
 });
 
 test('home-ripple-host wake() stays idempotent when paused/reduced-motion while already sleeping (0 attribute flip)', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8');
   let attrChanges = 0;
   let reduced = false;
   const hostAttrs = new Map();

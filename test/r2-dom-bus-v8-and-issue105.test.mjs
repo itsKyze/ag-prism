@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const domBusMod = require(path.join(ROOT, 'src', 'runtime', 'dom-bus.js'));
 const hostI18nMod = require(path.join(ROOT, 'vendor', 'host-i18n', 'host-i18n-runtime.js'));
-const enhancerMod = require(path.join(ROOT, 'host-workbench-enhancer.js'));
+const enhancerMod = require(path.join(ROOT, 'runtime', 'host-workbench-enhancer.js'));
 
 function createMockElement(tag = 'div', attrs = {}) {
   const attrMap = new Map(Object.entries(attrs));
@@ -536,7 +536,7 @@ test('MO convergence into dom-bus & offscreen skipping across host-i18n, omni-cl
   wbBus.destroy(wbEnv.doc, wbEnv.win);
 
   // 3) Static architectural verification across all R2 targets
-  const uiSrc = fs.readFileSync(path.join(ROOT, 'ui-runtime.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'ui-runtime.js'), 'utf8');
   assert.equal(/\bnew\s+Proxy\b/.test(uiSrc), false, 'ui-runtime.js must contain 0 new Proxy allocations');
   assert.equal(/(?:Array\.from|AF)\s*\([^)]*\.children\b/.test(uiSrc), false, 'ui-runtime.js must contain 0 Array.from/AF(*.children) allocations');
   assert.ok(uiSrc.includes('PICK_SETS') && !uiSrc.includes("s.split('|').includes(v)"), 'ui-runtime.js pickOf must use cached Set');
@@ -556,10 +556,10 @@ test('MO convergence into dom-bus & offscreen skipping across host-i18n, omni-cl
   const thSrc = fs.readFileSync(path.join(ROOT, 'vendor', 'thought-translator', 'thought-client.js'), 'utf8');
   assert.ok(thSrc.includes('getDomBus()?.isSkipped?.(el)') && thSrc.includes("bus.scheduleTask('conv:thought-scan'"), 'thought-client must integrate domBus.isSkipped and background scheduleTask');
 
-  const scSrc = fs.readFileSync(path.join(ROOT, 'stream-choreography.js'), 'utf8');
+  const scSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'stream-choreography.js'), 'utf8');
   assert.ok(scSrc.includes('bus?.isSkipped?.(hdr)') && scSrc.includes('getBus()?.isSkipped?.(baseEl)') && scSrc.includes("bus.measure('sc:caustics-r'"), 'stream-choreography must integrate domBus.isSkipped and measure/mutate');
 
-  const rimSrc = fs.readFileSync(path.join(ROOT, 'prism-rim-canvas.js'), 'utf8');
+  const rimSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'prism-rim-canvas.js'), 'utf8');
   assert.ok(rimSrc.includes('bus.observeVisibility(p') && rimSrc.includes('bus.observeSize(box') && rimSrc.includes("bus.measure('rim:rects'"), 'prism-rim-canvas must integrate observeVisibility, observeSize and measure');
 
   const hiSrc = fs.readFileSync(path.join(ROOT, 'vendor', 'host-i18n', 'host-i18n-runtime.js'), 'utf8');

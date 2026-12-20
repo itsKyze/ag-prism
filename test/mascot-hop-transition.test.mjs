@@ -670,7 +670,7 @@ test('5) Motion level & accessibility matrix: subtle / off / prefers-reduced-mot
   assert.equal(offRes.animated, false);
 
   // Verify dual-mascot-rig.js unified prefers-reduced-motion + data-ag-cs-ignore-rm="1" contract (mount + mq change + MO attr toggle)
-  const rigMod = require(path.join(ROOT, 'dual-mascot-rig.js'));
+  const rigMod = require(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'));
   const rigHost = env.mkEl('div', { class: 'ag-cs-crab ag-cs-dual-stage' });
   paneA.card.appendChild(rigHost);
 
@@ -726,9 +726,9 @@ test('6) End-to-end ui-runtime + Ch10 mascot wiring, complete dispose/teardown &
     rect: { left: 960, top: 520, width: 340, height: 96, right: 1300, bottom: 616 },
   });
 
-  const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
-  const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-  const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+  const uiMainFactory = require(path.join(ROOT, 'runtime', 'ui-runtime.js'));
+  const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+  const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
   const hopSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'mascot-hop-transition.js'), 'utf8');
 
   const sb = env.win;
@@ -846,9 +846,9 @@ test('7) Real Antigravity Split View DOM ([data-main-content-body] > [data-split
   assert.equal(recallDec.reason, 'primary-main-body');
 
   // End-to-end ui-runtime check on the real nested Split View DOM
-  const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
-  const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-  const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+  const uiMainFactory = require(path.join(ROOT, 'runtime', 'ui-runtime.js'));
+  const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+  const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
   const hopSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'mascot-hop-transition.js'), 'utf8');
 
   const sb = env.win;
@@ -945,9 +945,9 @@ test('8) ask_question 问答卡与 side-question-panel 点击焦点转移 + 多 
   assert.equal(decSq.reason, 'split-composer-input');
 
   // 2) 端到端 ui-runtime 验证：多 conversation-view 场景点击 pane2 问答卡可切焦点并立刻 peek，且全局无归属 takeover 卡也不被多 CV 误跳过
-  const uiMainFactory = require(path.join(ROOT, 'ui-runtime.js'));
-  const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-  const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+  const uiMainFactory = require(path.join(ROOT, 'runtime', 'ui-runtime.js'));
+  const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+  const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
   const hopSrc = fs.readFileSync(path.join(ROOT, 'src', 'runtime', 'mascot-hop-transition.js'), 'utf8');
 
   const sb = env.win;

@@ -40,7 +40,7 @@ async function createIsolatedPluginSnapshot(prefix) {
     syncShortcuts: false,
   });
   assert.equal(installRes.ok, true);
-  const cdpPath = path.join(pluginDir, 'cdp.js');
+  const cdpPath = path.join(pluginDir, 'runtime', 'cdp.js');
   const cleanup = () => {
     try {
       delete require.cache[require.resolve(cdpPath)];
@@ -235,7 +235,7 @@ test('v107 A2-4: SHA-256 source hash detects 1-byte source edits even when file 
     });
     assert.equal(installRes.ok, true);
 
-    const isolatedCdpPath = path.join(pluginDir, 'cdp.js');
+    const isolatedCdpPath = path.join(pluginDir, 'runtime', 'cdp.js');
     const cachePath = path.join(pluginDir, '.bundle-cache.json');
     const cdpIso = loadFreshCdp(isolatedCdpPath);
 
@@ -243,7 +243,7 @@ test('v107 A2-4: SHA-256 source hash detects 1-byte source edits even when file 
     const hashBefore = JSON.parse(fs.readFileSync(cachePath, 'utf8')).sourceHash;
 
     // Modify style.css keeping EXACT byte length and restoring EXACT original atime/mtime
-    const stylePath = path.join(pluginDir, 'style.css');
+    const stylePath = path.join(pluginDir, 'styles', 'style.css');
     const origStat = fs.statSync(stylePath);
     const origCss = fs.readFileSync(stylePath, 'utf8');
     const mutatedCss = origCss.replace(/#([0-9a-fA-F]{6})/, (m, hex) => {
@@ -283,7 +283,7 @@ test('v107 A2-4: SHA-256 source hash detects 1-byte source edits even when file 
     assert.equal(fs.existsSync(pluginDir), false);
   } finally {
     try {
-      delete require.cache[require.resolve(path.join(pluginDir, 'cdp.js'))];
+      delete require.cache[require.resolve(path.join(pluginDir, 'runtime', 'cdp.js'))];
     } catch {}
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

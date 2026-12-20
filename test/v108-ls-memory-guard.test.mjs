@@ -32,11 +32,11 @@ import { discoverLocalConversations } from '../vendor/pulse-dashboard/sidecars/p
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const cdp = require(path.join(ROOT, 'runtime/cdp.js'));
-const usageCore = require(path.join(ROOT, 'usage-core.js'));
-const homeStudioPanel = require(path.join(ROOT, 'home-studio-panel.js'));
-const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
+const usageCore = require(path.join(ROOT, 'runtime', 'usage-core.js'));
+const homeStudioPanel = require(path.join(ROOT, 'runtime', 'home-studio-panel.js'));
+const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
 
 const SUPPORTED_8 = ['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'es', 'fr', 'de'];
 const CJK_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/;

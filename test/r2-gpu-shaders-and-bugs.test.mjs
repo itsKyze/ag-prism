@@ -27,8 +27,8 @@ function assertBalancedDelimiters(src, label) {
 }
 
 test('Issue #109 & PR #111: DeepSeek whale & cat keep eyes closed (loafShut) across all loaf/sleep ticks with 0 blinking', () => {
-  const rig = require(path.join(ROOT, 'dual-mascot-rig.js'));
-  const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
+  const rig = require(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'));
+  const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
   const loafBlock = /loaf\s*\([^)]*\)\s*\{[\s\S]*?\n\s*\},/.exec(rigSrc);
   assert.ok(loafBlock && loafBlock[0].includes("s.eyes = 'loafShut';"), 'POSE_RECIPES.loaf must force s.eyes = \'loafShut\'');
 
@@ -82,14 +82,14 @@ test('Repo-wide WebGL2 redline: strictly 0 preserveDrawingBuffer:true and explic
 });
 
 test('PR #108 & home-ripple-host: reattach sync wake(true), ResizeObserver !isLost guard, dom-bus subscription, and GlyphField Worker offload + fallback', async () => {
-  const hostSrc = fs.readFileSync(path.join(ROOT, 'home-ripple-host.js'), 'utf8');
+  const hostSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'home-ripple-host.js'), 'utf8');
   assert.ok(hostSrc.includes('invAll(); wake(true);'), 'reattach must invoke sync wake(true) anti-flicker');
   assert.ok(hostSrc.includes('hasFSz() && !fLost && !isLost(cv, st.field)'), 'ResizeObserver live check must guard !isLost');
   assert.ok(hostSrc.includes('wRef.__agDomBus || wRef.__agPrismDomBus'), 'home-ripple-host must prefer __agDomBus when available');
 
   // Verify GlyphField OffscreenCanvas Worker offload & fallback in ripple-worker.js
   const workerMod = require(path.join(ROOT, 'src/runtime/ripple-worker.js'));
-  const rippleCore = require(path.join(ROOT, 'ripple-core.js'));
+  const rippleCore = require(path.join(ROOT, 'runtime', 'ripple-core.js'));
   assert.equal(typeof workerMod.mountFieldWorker, 'function');
   assert.equal(typeof workerMod.mountManagedField, 'function');
   assert.ok(workerMod.RENDER_WORKER_SRC.includes("mode==='field'"), 'RENDER_WORKER_SRC must support GlyphField mode');
@@ -149,8 +149,8 @@ test('PR #108 & home-ripple-host: reattach sync wake(true), ResizeObserver !isLo
 });
 
 test('Canvas slimming: dual-mascot-rig lazy miniCrabs (0 canvas when disabled), pure CSS SVG habitat prop (0 canvas, 0 innerHTML), and dom-bus subscription', () => {
-  const rig = require(path.join(ROOT, 'dual-mascot-rig.js'));
-  const rigSrc = fs.readFileSync(path.join(ROOT, 'dual-mascot-rig.js'), 'utf8');
+  const rig = require(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'));
+  const rigSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'dual-mascot-rig.js'), 'utf8');
   assert.equal(/\.innerHTML\s*=/.test(rigSrc), false, 'dual-mascot-rig.js must keep 0 innerHTML writes');
 
   let canvasCreated = 0;
@@ -370,9 +370,9 @@ test('3D Periodic Picker: 20s warm standby (<16ms reuse), 2s hidden reclaim, isC
 });
 
 test('Four core GLSL shaders: syntax balance, CPU precomputation, ALU reductions & early-out guards', () => {
-  const rippleCore = require(path.join(ROOT, 'ripple-core.js'));
-  const crystalSrc = fs.readFileSync(path.join(ROOT, 'crystal-prism-core.js'), 'utf8');
-  const vialSrc = fs.readFileSync(path.join(ROOT, 'vial-core.js'), 'utf8');
+  const rippleCore = require(path.join(ROOT, 'runtime', 'ripple-core.js'));
+  const crystalSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'crystal-prism-core.js'), 'utf8');
+  const vialSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'vial-core.js'), 'utf8');
 
   // 1) HORIZON_FRAGMENT_SHADER
   const hFrag = rippleCore.HORIZON_FRAGMENT_SHADER;
@@ -418,7 +418,7 @@ test('Four core GLSL shaders: syntax balance, CPU precomputation, ALU reductions
 });
 
 test('conv-aura.js dom-bus + borderBoxSize priority & docs/CONTRIBUTORS.md credits', () => {
-  const convSrc = fs.readFileSync(path.join(ROOT, 'conv-aura.js'), 'utf8');
+  const convSrc = fs.readFileSync(path.join(ROOT, 'runtime', 'conv-aura.js'), 'utf8');
   assert.ok(convSrc.includes('wRef.__agDomBus || wRef.__agPrismDomBus'), 'conv-aura.js must prefer __agDomBus');
   assert.ok(convSrc.includes('borderBoxSize') && convSrc.includes('inlineSize') && convSrc.includes('blockSize'), 'conv-aura.js ResizeObserver must prefer entry.borderBoxSize?.[0]');
 

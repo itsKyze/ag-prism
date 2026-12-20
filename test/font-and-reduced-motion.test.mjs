@@ -16,11 +16,11 @@ const rmGuard = require(path.join(ROOT, 'src', 'runtime', 'reduced-motion-guard.
 const fontCustomizer = require(path.join(ROOT, 'src', 'runtime', 'font-customizer.js'));
 const i18nExt = require(path.join(ROOT, 'src', 'runtime', 'i18n-ext-beta4.js'));
 const settingsExt = require(path.join(ROOT, 'src', 'runtime', 'settings-ext-beta4.js'));
-const settingsPanel = require(path.join(ROOT, 'settings-panel.js'));
-const i18nLocales = require(path.join(ROOT, 'i18n-locales.js'));
-const i18nCore = require(path.join(ROOT, 'i18n-core.js'));
-const motionEngine = require(path.join(ROOT, 'motion-engine.js'));
-const pulseVialBridge = require(path.join(ROOT, 'pulse-vial-bridge.js'));
+const settingsPanel = require(path.join(ROOT, 'runtime', 'settings-panel.js'));
+const i18nLocales = require(path.join(ROOT, 'runtime', 'i18n-locales.js'));
+const i18nCore = require(path.join(ROOT, 'runtime', 'i18n-core.js'));
+const motionEngine = require(path.join(ROOT, 'runtime', 'motion-engine.js'));
+const pulseVialBridge = require(path.join(ROOT, 'runtime', 'pulse-vial-bridge.js'));
 
 const CANONICAL_9_LOCALES = ['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'tr'];
 const NON_CJK_LOCALES = ['en', 'ko', 'es', 'fr', 'de', 'tr'];
@@ -367,7 +367,7 @@ test('Issue #101 in-page ignoreReducedMotion honors motionLevel="off" top priori
   pvInst.destroy();
 
   // 8) Verify style.css @media (prefers-reduced-motion:reduce) has :root:not([data-ag-cs-ignore-rm="1"]) guard
-  const cssText = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+  const cssText = fs.readFileSync(path.join(ROOT, 'styles', 'style.css'), 'utf8');
   assert.ok(
     cssText.includes('@media (prefers-reduced-motion:reduce){:root:not([data-ag-cs-ignore-rm="1"]){'),
     'style.css prefers-reduced-motion block must be guarded by :root:not([data-ag-cs-ignore-rm="1"])'

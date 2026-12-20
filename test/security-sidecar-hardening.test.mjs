@@ -978,7 +978,7 @@ test('security-sidecar 4: update-service verifies SHA-256 in memory before disk 
 });
 
 test('security-sidecar 5: inject.js isolates injectOnce errors (preserving Channel 5), enforces fail-closed mainFrame context & dynamically adds SIDEBAR_BINDING on hot toggle', async () => {
-  const injectSrc = fs.readFileSync(path.join(ROOT, 'inject.js'), 'utf8');
+  const injectSrc = fs.readFileSync(path.join(ROOT, 'cli', 'inject.js'), 'utf8');
 
   function loadInjectHarness({ initialConfig, pages, connectHandler, watchMode = false }) {
     let configState = { ...initialConfig };
@@ -1063,7 +1063,7 @@ test('security-sidecar 5: inject.js isolates injectOnce errors (preserving Chann
       module: moduleObj,
       exports: moduleObj.exports,
       __dirname: ROOT,
-      __filename: path.join(ROOT, 'inject.js'),
+      __filename: path.join(ROOT, 'cli', 'inject.js'),
       process: mockProcess,
       console: { log() {}, error() {}, warn() {} },
       Buffer,
