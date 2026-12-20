@@ -1011,7 +1011,7 @@ test('Wave3 P2-6a & P2-6b: discoverLocalConversations bounded concurrency + mtim
 
 test('Audit P0-1, P1-4c & P1-5b: inject.js equal-length config write invalidates readConfig cache, autoUpdate boolean normalization, and REMOVE_EXPRESSION fallback cleanup', async () => {
   const snap = await createIsolatedPlugin('prism-audit-fix-');
-  const injectPath = path.join(snap.pluginDir, 'inject.js');
+  const injectPath = path.join(snap.pluginDir, 'cli', 'inject.js');
   try {
     const cdp = loadFreshCdp(snap.cdpPath);
     delete require.cache[require.resolve(injectPath)];
@@ -1138,7 +1138,7 @@ test('Audit P0-1, P1-4c & P1-5b: inject.js equal-length config write invalidates
 
 test('SetFix #5/#6/#7b/#7d: legacy alias normalization, thoughtView off removal, update-status channel race elimination, and inject.js disabled-module zero-eval', async () => {
   const snap = await createIsolatedPlugin('prism-setfix-backend-');
-  const injectPath = path.join(snap.pluginDir, 'inject.js');
+  const injectPath = path.join(snap.pluginDir, 'cli', 'inject.js');
   try {
     const cdp = loadFreshCdp(snap.cdpPath);
 
