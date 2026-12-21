@@ -12,7 +12,7 @@ Four dark & daylight themes · A living 512K context vial · Reasoning effort sl
 
 <p>
   <a href="https://github.com/itsKyze/ag-prism/releases"><img src="https://img.shields.io/github/v/release/itsKyze/ag-prism?style=flat-square&color=3186ff&label=Release" alt="Latest Release" /></a>
-  <img src="https://img.shields.io/badge/Version-1.0.8--beta.5-0f172a?style=flat-square" alt="Version 1.0.8" />
+  <img src="https://img.shields.io/badge/Version-1.0.8-0f172a?style=flat-square" alt="Version 1.0.8" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20Universal-1e293b?style=flat-square" alt="Platform" />
   <a href="https://github.com/itsKyze/ag-prism/actions"><img src="https://img.shields.io/github/actions/workflow/status/itsKyze/ag-prism/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=flat-square" alt="License: GPL-3.0" /></a>
