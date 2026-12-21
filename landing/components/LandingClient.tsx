@@ -68,7 +68,7 @@ export default function LandingClient() {
         </h1>
         <p className="hero-sub">
           Four dark &amp; daylight themes, a living 512K context vial, starfield
-          reasoning effort slider, pixel companions, live wallpaper (Beta), and
+          reasoning effort slider, pixel companions, live wallpaper, and
           Chat Mode — all in a zero-dependency local plugin.
         </p>
         <div className="hero-actions">
@@ -210,7 +210,7 @@ export default function LandingClient() {
               alt="Chat Mode Beta"
             />
             <div className="showcase-meta">
-              <h3>Chat Mode (Beta)</h3>
+              <h3>Chat Mode</h3>
               <p>
                 A dedicated space for everyday chats and notes, kept isolated
                 from global coding settings.

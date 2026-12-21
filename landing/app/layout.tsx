@@ -6,7 +6,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'AG Prism — Native Optical UI Suite for Google Antigravity',
   description:
-    'Four dark & daylight themes, a living 512K context vial, reasoning effort slider, pixel companions, live wallpaper (Beta), and Chat Mode for Google Antigravity.',
+    'Four dark & daylight themes, a living 512K context vial, reasoning effort slider, pixel companions, live wallpaper, and Chat Mode for Google Antigravity.',
   openGraph: {
     title: 'AG Prism — Native Optical UI Suite for Google Antigravity',
     description:

@@ -94,7 +94,7 @@ export const FEATURES = [
   },
   {
     icon: 'fas fa-image',
-    title: 'Static & Video Wallpaper (Beta)',
+    title: 'Static & Video Wallpaper',
     body: '100% local read-only streaming for images and MP4/WebM videos with blur/dim controls, browser-hole avoidance, and 0fps pause on blur.',
   },
   {

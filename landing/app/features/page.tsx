@@ -60,7 +60,7 @@ export default function FeaturesPage() {
               alt="Chat Mode Beta"
             />
             <div className="showcase-meta">
-              <h3>Chat Mode (Beta)</h3>
+              <h3>Chat Mode</h3>
               <p>
                 Isolated everyday chat workspace with folders and project-scoped
                 permissions.
