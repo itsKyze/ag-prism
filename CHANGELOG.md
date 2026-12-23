@@ -2,6 +2,12 @@
 
 All notable changes to **AG Prism** will be documented in this file.
 
+## [1.0.9] - 2026-12-23
+
+### Fixed
+- Fixed native toggle switches (`Archived Only`, `Auto Pin`, `Show Automations`, `Show Plugins`, and `[role=switch]`) inside Antigravity overlay menus being distorted by `.rounded-full` pill-badge styles in `styles/style.css` (excluded `[role=switch]`, `[role=switch] *`, `.w-7`, and `.h-3`).
+- Standardized all On/Off controls in the AG Prism Settings panel (`runtime/settings-panel.js`) as clear segmented **On | Off** buttons with distinct accent active and muted gray inactive styling.
+
 ## [1.0.8] - 2026-12-20
 
 ### Changed

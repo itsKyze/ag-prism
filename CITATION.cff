@@ -6,7 +6,7 @@ abstract: "Modular optical UI themes, split-rate WebGL2 rendering, host workbenc
 authors:
   - name: "itsKyze"
     website: "https://github.com/itsKyze"
-version: 1.0.8
+version: 1.0.9
 date-released: "2026-11-25"
 license: GPL-3.0-only
 repository-code: "https://github.com/itsKyze/ag-prism"

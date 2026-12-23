@@ -56,6 +56,8 @@
       `${S} .ag-cs-subtab-btn{height:25px;padding:0 10px;border-radius:6px;border:0;background:transparent;color:var(--muted-foreground);font-size:11.5px;font-weight:500;cursor:pointer;transition:background-color 140ms ease,color 140ms ease,box-shadow 140ms ease;}`,
       `${S} .ag-cs-subtab-btn:hover{color:var(--foreground);background:var(--ag-cs-hover-wash);}`,
       `${S} .ag-cs-subtab-btn[aria-selected="true"]{background:var(--_k2);box-shadow:var(--_ks2);color:var(--foreground);font-weight:600;}`,
+      `${S} [role="group"] button:is([data-ag-cs-val="true"],[data-ag-cs-val='"on"'])[aria-pressed="true"]{background:var(--primary,#5B8DEF)!important;border:1px solid var(--primary,#5B8DEF)!important;color:#fff!important;font-weight:600!important;}`,
+      `${S} [role="group"] button:is([data-ag-cs-val="false"],[data-ag-cs-val='"off"'])[aria-pressed="true"]{background:rgba(128,128,128,.22)!important;border:1px solid rgba(128,128,128,.35)!important;color:var(--muted-foreground)!important;}`,
       `${S} .ag-cs-settings-groups{display:flex;flex-direction:column;gap:12px;}`,
       `${S} .ag-cs-settings-group{display:flex;flex-direction:column;gap:6px;}`,
       `${S} .ag-cs-cfg-footer{margin-top:2px;padding:11px 14px;border-radius:12px;border:1px solid var(--_kb);background:var(--_k0);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);}`,
@@ -1492,7 +1494,7 @@
     return spec.allowed.includes(val) ? { valid: true, value: val } : { valid: false };
   };
 
-  const buildSanitizedConfigExport = (currentSettings = {}, rawThoughtCfg = null, version = '1.0.8') => {
+  const buildSanitizedConfigExport = (currentSettings = {}, rawThoughtCfg = null, version = '1.0.9') => {
     const settings = {};
     for (const [k, spec] of O.entries(PRISM_SETTINGS_SCHEMA)) {
       if (k === 'language' && String(currentSettings[k] ?? '').trim().toLowerCase() === 'auto') {
@@ -1502,7 +1504,7 @@
       const c = sanitizeKeyVal(k, currentSettings[k]);
       settings[k] = c.valid ? c.value : spec.default;
     }
-    const out = { schema: 'ag-prism-config-v1', version: String(version || '1.0.8'), exportedAt: new Date().toISOString(), settings };
+    const out = { schema: 'ag-prism-config-v1', version: String(version || '1.0.9'), exportedAt: new Date().toISOString(), settings };
     const tSrc = isObj(rawThoughtCfg) && isObj(rawThoughtCfg.config) ? rawThoughtCfg.config : rawThoughtCfg;
     if (isObj(tSrc) && !isArr(tSrc) && !isFn(tSrc.then) && tSrc.ok !== false) {
       out.thought = {
@@ -2466,10 +2468,7 @@
             const group = mkEl('div', 'ag-cs-seg-group');
             sa(group, 'role', 'group');
             const curVal = effVal(r.key, lang);
-            const isSwitch =
-              r.key !== 'sidebarNavFold' &&
-              r.opts.length === 2 &&
-              ((r.opts[0][0] === true && r.opts[1][0] === false) || (r.opts[0][0] === 'on' && r.opts[1][0] === 'off'));
+            const isSwitch = false;
             if (isSwitch) {
               sa(group, 'data-ui-kind', 'switch');
               sa(group, 'data-switch-on', isSwitchValOn(curVal) ? '1' : '0');
