@@ -70,7 +70,8 @@ export function fallbackQuotaFromUserStatus(user, now = Date.now()) {
     const fracNum = typeof rawFrac === 'number' || (typeof rawFrac === 'string' && rawFrac.trim() !== '') ? Number(rawFrac) : NaN;
     if (!Number.isFinite(fracNum) || fracNum < 0 || fracNum > 1) continue;
     const label = String(cfg.label || cfg.displayName || cfg.modelOrAlias?.model || cfg.model || cfg.id || '').trim();
-    const modelId = String(cfg.modelOrAlias?.model || cfg.model || cfg.id || '').trim();
+    const modelId = String(cfg.modelId || cfg.modelOrAlias?.model || cfg.model || cfg.id || '').trim();
+    if (cfg.disabled === true || qi.disabled === true || /-disabled$/i.test(modelId)) continue;
     const hay = `${label} ${modelId}`.toLowerCase();
     let family = 'model';
     let displayName = label || modelId || 'Quota Pool';
@@ -80,6 +81,7 @@ export function fallbackQuotaFromUserStatus(user, now = Date.now()) {
     else if (modelId || label) { family = (modelId || label).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'model'; }
     const winKey = typeof qi.window === 'string' && /week|7d|7_days/i.test(qi.window) ? 'weekly' : '5h';
     const resetTime = toIsoResetTime(qi.resetTime ?? qi.resetAt);
+    if (fracNum === 0 && !resetTime) continue;
     const bucket = {
       bucketId: `${family}-${winKey}`,
       window: winKey,

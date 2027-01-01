@@ -156,6 +156,7 @@ export function normalizeRendererUserStatus(raw) {
     ? us.cascadeModelConfigData.clientModelConfigs.map((cfg) => ({
         label: typeof cfg?.label === 'string' ? cfg.label : '',
         modelId: typeof cfg?.modelId === 'string' ? cfg.modelId : '',
+        ...(cfg?.disabled === true ? { disabled: true } : {}),
         modelOrAlias: cfg?.modelOrAlias || undefined,
         quotaInfo: cfg?.quotaInfo
           ? {
